@@ -30,6 +30,8 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   Cada caractere é uma cor de rampa. O script gera PNGs em `assets/...`.
   O PNG é a saída e o `.py` é a fonte editável.
 - Rode o gerador e **olhe o PNG ampliado** (Read na imagem) antes de dar por feito.
+- Depois de mudar a cena, rode a captura de screenshots e olhe `docs/screenshots/*_x4.png`.
+- Godot instalado em `~/.local/bin/godot` (4.8).
 - Origem dos personagens: centro dos pés. Chão padrão: y = 224.
 - Animação de personagem: 6–10 FPS, por `SpriteFrames`, independente dos 60 FPS.
 
@@ -48,4 +50,5 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 godot --path .                              # abre o jogo
 godot --path . --editor                     # abre o editor
 python3 tools/build_palette.py              # regenera a paleta
+godot --path . -s res://scripts/debug/capture_sectors.gd   # screenshots p/ revisão
 ```

@@ -76,6 +76,13 @@ func travel_to(target: Vector2) -> void:
 	_tween.tween_method(_tween_step, _exact_position, _clamped(target), travel_time)
 
 
+## Move a câmera instantaneamente (usado pela captura de screenshots).
+func snap_to(target: Vector2) -> void:
+	_kill_tween()
+	_exact_position = target
+	_commit_position()
+
+
 func current_sector() -> int:
 	return _current_sector
 

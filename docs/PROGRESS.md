@@ -4,7 +4,7 @@
 
 | # | Etapa | Modelo | Status |
 |---|---|---|---|
-| 1 | Estrutura do projeto, resolução, paleta, proporções e câmera | Opus | **feito (sem teste no Godot)** |
+| 1 | Estrutura do projeto, resolução, paleta, proporções e câmera | Opus | **feito** |
 | 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | Opus | — |
 | 3 | Cais Imperial com todas as camadas e iluminação | Opus | — |
 | 4 | Caminho das Oliveiras + Portão da Fortaleza | Opus (estrutura) → Sonnet (props) | — |
@@ -28,5 +28,7 @@
 - Direção de arte e proporções documentadas.
 
 **Pendências da etapa 1:**
-- [ ] Abrir no Godot 4.4+ e validar se as cenas `.tscn` (escritas à mão) carregam sem erro.
+- [x] Validado no Godot 4.8: importa e roda sem erros nem avisos.
+- [x] Captura automática de screenshots: `scripts/debug/capture_sectors.gd`
+  (3 setores × 3 períodos, 480x270 e 1920x1080 em `docs/screenshots/`).
 - [ ] Fonte bitmap em pixel art para os rótulos F1 e o painel F2. Hoje é a fonte padrão em tamanho 8.
