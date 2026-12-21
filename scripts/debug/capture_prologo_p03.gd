@@ -12,7 +12,7 @@ const VIEWS := [
 	["cena_oratorio", Vector2(330, 320)],
 	["cena_patamar", Vector2(512, 288)],
 	["cena_arcada", Vector2(860, 320)],
-	["cena_marco", Vector2(1180, 320)],
+	["cena_leste", Vector2(1180, 320)],
 ]
 
 var scene: Node

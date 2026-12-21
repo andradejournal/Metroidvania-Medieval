@@ -86,6 +86,8 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   passa entre fases. Teste: `scripts/debug/passage_test.gd`.
 - Música: autoload `Music` (`scripts/core/music_player.gd`), troca por cena com crossfade; trilhas
   geradas por `tools/audio/gen_music.py` em `assets/audio/music/`. M liga/desliga.
+- SFX do jogador: `PlayerAudio` (`player.audio`, `scripts/player/player_audio.gd`) escuta estados, hitbox e
+  quadro do sprite (passos). WAV gerados por `tools/audio/gen_sfx.py` em `assets/audio/sfx/`.
 - Prólogo (Via Egnatia): graybox em `scenes/environments/prologo/`, gerado por
   `tools/levels/gen_prologo_graybox.py` a partir de `docs/Metroidvania_Medieval_Prologo_Level_Design.md`.
   Medidas do controlador (M0): `scripts/debug/m0_medicao_saltos.gd`. Edite o gerador, não as cenas.

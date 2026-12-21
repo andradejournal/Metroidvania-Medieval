@@ -15,7 +15,6 @@
 //   patamar.png        128x32   patamar baixo de cantaria (o sólido do graybox, 448..576)
 //   bau.png             30x20   baú de viagem com cintas de ferro (bagagem das delegações)
 //   fardos.png          36x16   fardos de dormir enrolados e um alforje de couro
-//   marco.png           16x44   marco miliário da Via Egnatia, na saída leste
 //   fachadas.png       640x144  casario da cidade (parallax L4, repete em x), com uma
 //                               abertura para o porto: mastros atrás de um parapeito
 // Uso: node tools/sprites/elenco_v3/praca_p03.js
@@ -394,21 +393,6 @@ function pilar(z, x0, sombraLeste) {
 	z.rect(C[5], 26, 5, 7, 1); z.rect(M[6], 29, 10, 2, 1); z.line(M[2], 26, 6, 31, 1); z.line(M[2], 31, 1, 34, 6)   // fivela e alça
 	z.selout(new Set([M[1]]))
 	z.save('fardos.png')
-}
-
-// ------------------------------------------------------------------ marco miliário
-// Coluna curta de pedra sobre base quadrada, com linhas de inscrição gastas: o começo da
-// Via Egnatia em Dirráquio. Sol de oeste: lado esquerdo claro, direito na sombra.
-{
-	const W = 16, H = 44, z = canvas(W, H)
-	z.rect(K[3], 0, 36, 16, 8); z.rect(K[5], 0, 36, 16, 1); z.rect(K[4], 0, 37, 1, 7); z.rect(K[2], 12, 37, 4, 7)
-	const tons = [K[5], K[4], K[4], K[4], K[3], K[3], K[3], K[3], K[2], K[2], K[2], K[1]]
-	for (let y = 4; y < 36; y++) tons.forEach((c, i) => z.px(c, 2 + i, y))
-	for (const y of [10, 14, 18, 22]) for (let x = 4; x < 12; x++) if ((x * 7 + y) % 5 !== 0) z.px(K[1], x, y)
-	z.rect(K[4], 1, 1, 14, 3); z.rect(K[5], 1, 1, 14, 1); z.rect(K[2], 11, 2, 4, 2)
-	z.rect(K[2], 3, 0, 10, 1)
-	z.selout()
-	z.save('marco.png')
 }
 
 // ------------------------------------------------------------------ fachadas da cidade

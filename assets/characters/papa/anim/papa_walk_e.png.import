@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnn2wsd2u2go6"
-path="res://.godot/imported/marco.png-f7dd65f33cca9a2cf81320e86a9da6c4.ctex"
+uid="uid://dqc07w83spq1b"
+path="res://.godot/imported/papa_walk_e.png-890f180da5b1601d9eeabc093a00a940.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/praca_p03/marco.png"
-dest_files=["res://.godot/imported/marco.png-f7dd65f33cca9a2cf81320e86a9da6c4.ctex"]
+source_file="res://assets/characters/papa/anim/papa_walk_e.png"
+dest_files=["res://.godot/imported/papa_walk_e.png-890f180da5b1601d9eeabc093a00a940.ctex"]
 
 [params]
 

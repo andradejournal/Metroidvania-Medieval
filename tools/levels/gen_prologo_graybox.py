@@ -15,8 +15,8 @@ Ligações:
 
 ARTE: salas que já têm arte. A colisão continua a mesma do graybox; o cinza
 some e entram os sprites (P01: peças de tools/sprites/elenco_v3/cais_p01.js e
-props do cais V3; P03: peças de tools/sprites/elenco_v3/praca_p03.js). Ver arte_p01()
-e arte_p03().
+props do cais V3; P02: cais_p02.js; P03: praca_p03.js; P04: portao_p04.js). Ver
+arte_p01(), arte_p02(), arte_p03() e arte_p04().
 
 Coordenadas locais: origem no canto superior esquerdo, Y para baixo.
     python3 tools/levels/gen_prologo_graybox.py
@@ -440,6 +440,89 @@ def arte_p01(room: dict) -> Arte:
     return a
 
 
+P2 = "res://assets/environment/cais_p02/"
+
+
+def arte_p02(room: dict) -> Arte:
+    """Armazéns do porto. Interior: forro e tesouras no alto (linha em y = 300), parede de
+    cascalho, três janelas altas com feixes de luz que param na primeira superfície, paredes
+    de cantaria nas pontas com o portal de arco (só a metade de dentro aparece). Patamares,
+    mezanino e recesso do graybox viram tablados de tábua sobre esteios. Peças de
+    tools/sprites/elenco_v3/cais_p02.js e props do cais V3; a colisão é a do graybox."""
+    a = Arte()
+    w, f = room["w"], room["piso"]
+    LINHA = 300                              # pé da linha das tesouras
+    PONTA = 56                               # largura visível das paredes das pontas
+    PORTAL_Y = f - 136
+    plats = [s for s in room["solidos"] if s[4]]                 # atravessáveis
+    topos = [(s[1], s[0], s[0] + s[2]) for s in plats] + [(f, 0, w)]
+
+    def apoio(x: float, y: float) -> float:
+        """Topo da primeira superfície abaixo de y no x dado."""
+        return min(t for t, x0, x1 in topos if t > y and x0 <= x < x1)
+
+    a.node("Arte", "Node2D", ".")
+    # Telhado: forro escuro e tesouras centradas na sala (pendurais em 64 + 192k).
+    a.sprite("Forro", P2 + "forro.png", 0, 0, region=(w, LINHA))
+    a.sprite("Tesouras", P2 + "tesoura.png", -32, LINHA - 112, region=(w + 64, 112))
+    a.sprite("Parede", P2 + "parede.png", 0, LINHA, region=(w, f - LINHA))
+    a.sprite("ParedeBase", P2 + "parede_base.png", 0, f - 24, region=(w, 24))
+    # Janelas altas entre as tesouras e os feixes de luz (descem 0.42 px por linha).
+    for i, cx in enumerate((160, 544, 928)):
+        a.sprite(f"Janela{i}", P2 + "janela.png", cx - 20, LINHA + 12)
+        y0 = LINHA + 52
+        y = next(yy for yy in range(y0 + 1, f + 1)
+                 if any(t == yy and x0 <= cx + 12 + (yy - y0) * 0.42 < x1 for t, x0, x1 in topos))
+        a.sprite(f"Feixe{i}", P2 + "feixe.png", cx - 12, y0, region=(168, y - y0 + 4),
+                 extra=("modulate = Color(1, 1, 1, 0.3)",))
+    # Paredes das pontas: cantaria com as fiadas casando com o portal (topo em PORTAL_Y).
+    topo_fiada = PORTAL_Y - 14 * ((PORTAL_Y // 14) + 1)
+    for nome, x in (("Oeste", 0), ("Leste", w - PONTA)):
+        a.sprite(f"Ponta{nome}", CJ + "cantaria.png", x, topo_fiada, region=(PONTA, PORTAL_Y - topo_fiada))
+        a.sprite(f"Portal{nome}", P2 + "portal.png", x - PONTA if nome == "Oeste" else x, PORTAL_Y)
+    a.sprite("QuinaLeste", P1 + "muro_quina.png", w - PONTA - 12, 0, region=(12, PORTAL_Y))
+    # Guarda-corpos de ripas (atrás dos props) no fundo do mezanino e do recesso.
+    a.sprite("GuardaMezanino", P2 + "guarda_corpo.png", 448, 576 - 20, region=(256, 20))
+    a.sprite("GuardaRecesso", P2 + "guarda_corpo.png", 1072, 480 - 20, region=(128, 20))
+    # Estantes e props do cais V3 no chão, sob os patamares e o mezanino.
+    for i, x in enumerate((470, 556, 1000)):
+        a.no_chao(f"Estante{i}", P2 + ("prateleira_a.png", "prateleira_b.png")[i % 2], x, f)
+    a.no_chao("EstanteMezanino", P2 + "prateleira_b.png", 600, 576)
+    props = [("sacos_empilhados", 186), ("barril", 268), ("barril_deitado", 290),
+             ("caixas_empilhadas", 366), ("caixa_alta", 400), ("caixa_pequena", 426),
+             ("anfora_tampada", 640), ("anfora", 660), ("carroca_mao", 780), ("sacos_empilhados", 880),
+             ("escada_mao", 1070), ("saco_graos", 1104), ("caixa_pano", 1132), ("corda_enrolada", 1176)]
+    for i, (nome, x) in enumerate(props):
+        a.no_chao(f"Prop{i}_{nome}", V3 + nome + ".png", x, f)
+    no_alto = [("caixa_alta", 392, 576), ("sacos_empilhados", 420, 576), ("anfora_oliveira", 712, 576),
+               ("barril", 736, 576), ("cesto_vazio", 1168, 480)]
+    for i, (nome, x, chao) in enumerate(no_alto):
+        a.no_chao(f"PropAlto{i}_{nome}", V3 + nome + ".png", x, chao)
+    a.sprite("Lanterna0", V3 + "lanterna_parede.png", 806, 600)
+    a.sprite("Lanterna1", V3 + "lanterna_parede.png", 300, 520)
+    a.sprite("Talha", P2 + "talha.png", 832 - 16, LINHA - 2)
+    # Esteios: na ponta oeste de cada tablado, na ponta leste quando nada continua dali,
+    # e a cada ~128 px nos tablados longos; escoras nos esteios do meio.
+    n = 0
+    for x, y, pw, _ph, *_ in plats:
+        xs = [x + 2] + [x + k for k in range(128, int(pw) - 64, 128)]
+        if not any(abs(o[0] - (x + pw)) < 1 for o in plats):   # o tablado seguinte já tem esteio ali
+            xs.append(x + pw - 12)
+        for k, px in enumerate(xs):
+            pe = apoio(px + 5, y)
+            a.sprite(f"Esteio{n}", P2 + "esteio.png", px, y + 12, region=(10, pe - y - 12))
+            if pe == f:
+                a.sprite(f"Sapata{n}", P2 + "sapata.png", px - 2, f - 6)
+            if 0 < k < len(xs) - 1:
+                a.sprite(f"EscoraD{n}", P1 + "escora.png", px + 10, y + 12)
+                a.sprite(f"EscoraE{n}", P2 + "escora_e.png", px - 32, y + 12)
+            n += 1
+    for i, (x, y, pw, _ph, *_) in enumerate(plats):
+        a.sprite(f"Tablado{i}", P2 + "plataforma.png", x, y, region=(pw, 12))
+    a.sprite("Piso", P2 + "piso.png", 0, f, region=(w, room["h"] - f))
+    return a
+
+
 P3 = "res://assets/environment/praca_p03/"
 
 
@@ -449,7 +532,7 @@ def arte_p03(room: dict) -> Arte:
     Oeste: muro do armazém com o portal (saída para a P02) e o oratório com o banco
     (descanso, 20%). Meio: o patamar do graybox (448..576) virou tribuna de pedra.
     Leste: a arcada (640..1134) com nichos, estandartes e as bagagens das delegações
-    (55–75%), e o marco miliário da Via Egnatia junto à saída para a P04. Atrás de
+    (55–75%), e a carroça de mão junto à saída para a P04. Atrás de
     tudo, o casario da cidade em parallax com uma abertura para o porto.
     Os nichos do documento são visuais (no fundo da arcada): a rota não muda."""
     a = Arte()
@@ -500,12 +583,43 @@ def arte_p03(room: dict) -> Arte:
     a.no_chao("Bau1", P3 + "bau.png", 1040, f)
     a.no_chao("CaixaPano", V3 + "caixa_pano.png", 1072, f)
     a.no_chao("Carroca", V3 + "carroca_mao.png", 1146, f)
-    # Saída leste: marco miliário do começo da Via Egnatia.
-    a.no_chao("Marco", P3 + "marco.png", 1232, f)
     return a
 
 
-ARTE = {"P01": arte_p01, "P03": arte_p03}
+P4 = "res://assets/environment/portao_p04/"
+
+
+def arte_p04(room: dict) -> Arte:
+    """Portão de Dirráquio. Mesma montagem de tools/sprites/elenco_v3/previa_p04.py,
+    no chão do graybox (f = 704). A muralha aparece em corte: os degraus do graybox
+    (96..384) viram a escada de cantaria, a plataforma alta (384..576, f - 128) é o
+    adarve sobre o túnel do portão, com a torre atrás; a leste, a estrada de terra."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    MX = 576                                 # face de fora da muralha: daí para leste, terra
+    # Fundo: céu, cidade e serras numa peça só (a sala tem a largura da tela: sem parallax).
+    a.node("Fundo", "Node2D", ".")
+    a.sprite("Ceu", P4 + "fundo.png", 0, 0, "Fundo")
+    a.node("Arte", "Node2D", ".")
+    # Torre atrás do adarve; escada encostada na muralha; corte da muralha com o túnel.
+    a.sprite("Torre", P4 + "torre.png", 392, f - 352)
+    a.sprite("Escada", P4 + "escada.png", 96, f - 96)
+    a.sprite("Muralha", P4 + "muralha_portao.png", 384, f - 160)
+    a.sprite("FolhaPortao", P4 + "portao_aberto.png", 508, f - 92)
+    a.sprite("Lanterna", V3 + "lanterna_parede.png", 440, f - 90)
+    # Chão: calçamento e cantaria dentro da cidade e no túnel; terra fora.
+    a.sprite("RuaTopo", P4 + "calcada_topo.png", 0, f, region=(MX, 14))
+    a.sprite("RuaCorpo", CJ + "cantaria.png", 0, f + 14, region=(MX, h - f - 14))
+    a.sprite("TerraCorpo", P4 + "terra.png", MX, f + 14, region=(w - MX, h - f - 14))
+    a.sprite("TerraTopo", P4 + "terra_topo.png", MX, f - 4, region=(w - MX, 18))
+    # Comboio do EV03 (carroça) e carga; marco miliário da Via Egnatia fora do portão.
+    for i, (path, x) in enumerate(((P4 + "carroca.png", 0), (V3 + "barril.png", 300),
+                                   (V3 + "saco_graos.png", 322), (P4 + "marco.png", 598))):
+        a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, f)
+    return a
+
+
+ARTE = {"P01": arte_p01, "P02": arte_p02, "P03": arte_p03, "P04": arte_p04}
 
 
 # --- Cena ----------------------------------------------------------------------

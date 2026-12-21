@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -25,7 +25,6 @@
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/fardos.png" id="t16"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_pano.png" id="t17"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/carroca_mao.png" id="t18"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/marco.png" id="t19"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -228,11 +227,6 @@ position = Vector2(1072, 300)
 texture = ExtResource("t18")
 centered = false
 position = Vector2(1146, 282)
-
-[node name="Marco" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t19")
-centered = false
-position = Vector2(1232, 276)
 
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)

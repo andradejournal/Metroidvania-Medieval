@@ -19,6 +19,8 @@ cada (`equipado`/`livre` × `d`/`e`). **Falta animação** para todos.
 | Anselmo | assets/characters/anselmo | 5 | — | OK (estático) |
 | Eirene | assets/characters/eirene | 5 | — | OK (estático) |
 | Rurik | assets/characters/rurik | 5 | — | OK (estático) |
+| Papa (base) | assets/characters/papa | 5 | idle, walk, bless (anim/) | RASCUNHO (desenhado por código, `tools/sprites/clero/gen_clero.py`; abaixo do acabamento do elenco V3) |
+| Patriarca (base) | assets/characters/patriarca | 5 | idle, walk, bless (anim/) | RASCUNHO (idem) |
 | Soldados imperiais secundários | assets/characters/niketas (variante) | 5 | — | — |
 
 ## Inimigos
@@ -145,14 +147,15 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 | Música da cisterna (`cisterna_dies_irae`) | audio/music | S | RASCUNHO |
 | Música da muralha (`muralha_phos_hilaron`) | audio/music | S | RASCUNHO |
 | Música de combate / chefe | audio/music | S | — |
-| Efeitos sonoros (passos, golpes, parry, portão) | audio/sfx | S | — |
+| SFX do jogador: passos em pedra (4), golpes 1–3 e aéreo, acerto, bloqueio, aparo, pulo, aterrissagem, esquiva | audio/sfx | S | RASCUNHO (gerados por `tools/audio/gen_sfx.py`; não ouvidos) |
+| SFX do inimigo, portão, chave, interações, passos em madeira/água | audio/sfx | S | — |
 
 ## Prólogo: Via Egnatia (graybox)
 
 | Asset | Pasta | Modelo | Status |
 |---|---|---|---|
 | Salas P01–P04 e V01–V04 em cinza (`gen_prologo_graybox.py`) | scenes/environments/prologo | S | GRAYBOX (sem arte; sem `Passage`) |
-| Arte das salas do Prólogo | environment | O | P01 e P03 com arte (RASCUNHO); demais em graybox |
+| Arte das salas do Prólogo | environment | O | P01, P02, P03 e P04 com arte (RASCUNHO); demais em graybox |
 
 ### P01: Cais de Dirráquio (lista aprovada pelo dono em 2026-12-21)
 
@@ -171,12 +174,33 @@ Capturas de revisão: `docs/screenshots/p01_navio_x3.png` e `p01_chegada_x3.png`
 | muralhas (trecho de muralha com torres à direita; mar, sol e colinas livres) | 640x64, repete em x | O | RASCUNHO |
 | amarra, amarra_longa; muro_quina (borda oeste do muro do arco, repete em y) | 64x16, 112x24, 12x56 | O | RASCUNHO |
 
+### P02: Armazéns (lista aprovada pelo dono em 2026-12-21)
+
+Primeiro interior. Reaproveita a cantaria do cais V3 (paredes das pontas), a escora e a
+quina de muro da P01 e os props do cais V3. Gerador das peças novas:
+`node tools/sprites/elenco_v3/cais_p02.js` → `assets/environment/cais_p02/`. Cores do cais V3
+mais as faixas do céu do ceu_mar. Na cena: `arte_p02()` em `gen_prologo_graybox.py`.
+Capturas: `docs/screenshots/p02_cena_{entrada,caixas,mezanino,recesso,saida}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| parede (cascalho com restos de reboco, repete em x e y); parede_base (fiada junto ao piso) | 256x168; 64x24 | O | RASCUNHO |
+| forro (repete) e tesoura do telhado (linha, pernas, pendural, escoras, estribo; repete a cada 192) | 64x64; 192x112 | O | RASCUNHO |
+| janela (fresta alta de arco pleno, sem vidro, derrame ao sol) | 40x64 | O | RASCUNHO |
+| feixe (luz filtrada em pontilhado; cena usa modulate 0.3 e corta a altura na superfície) | 168x340 | O | RASCUNHO |
+| piso (tábua, viga, vão escuro e fundação; repete em x) | 64x64 | O | RASCUNHO |
+| plataforma (borda de patamar/mezanino, repete em x); esteio (repete em y); sapata; escora_e | 32x12; 10x16; 14x6; 32x24 | O | RASCUNHO |
+| guarda_corpo (ripas, repete em x) | 32x20 | O | RASCUNHO |
+| prateleira_a (ânforas e sacos), prateleira_b (rolos de pano e caixotes) | 64x60 | O | RASCUNHO |
+| talha (roldana, corda e fardo suspenso) | 32x140 | O | RASCUNHO |
+| portal (arco pleno com a luz de fora; metade fica fora da sala, usado nas duas pontas) | 112x136 | O | RASCUNHO |
+
 ### P03: Praça de Dirráquio
 
 Pavimento, arcada, bancos, estandartes discretos e bagagens; fachadas urbanas e o porto ao fundo (documento, seção 5.4).
 Gerador: `node tools/sprites/elenco_v3/praca_p03.js` → `assets/environment/praca_p03/`. Cores do cais V3.
 Reaproveita do cais: `ceu_mar`, `cantaria` (corpo do chão), `oratorio`, `lanterna_parede`, `sacos_empilhados`, `caixa_pano`, `carroca_mao`.
-Capturas na cena: `docs/screenshots/p03_cena_{portal,oratorio,patamar,arcada,marco}_x3.png`.
+Capturas na cena (sem marco miliário: o da P04, fora do portão, é o da estrada): `docs/screenshots/p03_cena_{portal,oratorio,patamar,arcada,leste}_x3.png`.
 
 | Asset | Tamanho | Modelo | Status |
 |---|---|---|---|
@@ -187,5 +211,23 @@ Capturas na cena: `docs/screenshots/p03_cena_{portal,oratorio,patamar,arcada,mar
 | estandarte (8 quadros de 14, 8 FPS) | 112x42 | O | RASCUNHO |
 | banco, patamar (tribuna; o sólido do graybox) | 40x10, 128x32 | O | RASCUNHO |
 | bau, fardos (bagagens das delegações) | 30x20, 36x16 | O | RASCUNHO (fardos leem mal em 1x) |
-| marco (marco miliário da Via Egnatia) | 16x44 | O | RASCUNHO |
 | fachadas (casario L4, abertura para o porto; repete em x) | 640x144 | O | RASCUNHO (chapado) |
+
+### P04: Portão de Dirráquio (2026-12-21)
+
+Muralha em corte: os degraus do graybox viram a escada de cantaria, a plataforma alta é o
+adarve sobre o túnel do portão, com a torre atrás. Mesmo padrão e cores da P01 (cais V3 +
+céu do ceu_mar + ferro do elenco). Gerador: `node tools/sprites/elenco_v3/portao_p04.js` →
+`assets/environment/portao_p04/`. Montagem (não é cena): `python3 tools/sprites/elenco_v3/previa_p04.py <saida.png>`.
+Na cena: `arte_p04()` em `gen_prologo_graybox.py`. Capturas: `docs/screenshots/p04_cena_{chegada,escada,adarve,tunel,saida}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| fundo (céu do fim da tarde, sol baixo, cidade com cúpula e torre sineira, serras, colina com ciprestes) | 640x768 | O | RASCUNHO |
+| torre (torre do portão atrás do adarve, ameias, seteiras, janela acesa, estandarte) | 176x232 | O | RASCUNHO |
+| muralha_portao (parapeito, adarve, túnel, grade levadiça erguida) | 192x160 | O | RASCUNHO |
+| escada (três lances de cantaria, um tom abaixo da muralha) | 288x96 | O | RASCUNHO |
+| calcada_topo (repete em x); terra_topo e terra (estrada fora da muralha) | 64x14; 64x18, 64x56 | O | RASCUNHO |
+| portao_aberto (folha de frente, ferragens e dobradiças); portao_fechado (de lado, reserva para o EV02) | 56x92; 18x96 | O | RASCUNHO (fechado ainda fora da cena) |
+| carroca (duas rodas, carga e lona; comboio do EV03) | 104x58 | O | RASCUNHO |
+| marco (marco miliário da Via Egnatia) | 14x30 | O | RASCUNHO |
