@@ -2,9 +2,11 @@
 
 Metroidvania de dark fantasy medieval histórica, ambientado no sul da Itália em 1064.
 
-**Estado atual:** Beta 0.1, movimentação e combate. Niketas anda, corre, pula, se esquiva,
-defende, apara e luta contra um Soldado Reanimado num cais bizantino jogável (tela interna
-640x360). As animações ainda são provisórias (poses estáticas). Veja o andamento em
+**Estado atual:** Beta 0.1 (movimentação e combate) e Beta 1 (primeira fase, com cisterna, chave
+e portão). Niketas anda, corre, pula, se esquiva, defende, apara e luta contra um Soldado
+Reanimado num cais bizantino jogável (tela interna 640x360), e atravessa para a Fase Beta 1.
+Há música ambiente nas três áreas (tecla **M** liga/desliga) e um graybox do Prólogo (Via
+Egnatia) em construção. As animações ainda são provisórias (poses estáticas). Veja o andamento em
 [docs/PROGRESS.md](docs/PROGRESS.md) e o que falta desenhar em
 [docs/ANIMATION_MANIFEST.md](docs/ANIMATION_MANIFEST.md).
 
@@ -45,6 +47,7 @@ Godot_v4.x-stable_win64.exe --path .
 | Subir e descer escada | W/S ou ↑/↓ | cima/baixo |
 | Subir borda | no ar, segurar contra a parede; depois ↑ ou pulo | idem |
 | Reiniciar | F5 | Back/View |
+| Música ligada/desligada | M | — |
 
 Ferramentas de debug:
 
@@ -88,10 +91,10 @@ F3 liga e desliga a iluminação e F4 troca dia, entardecer e noite.
 ## Estrutura
 
 ```
-assets/      sprites, tilesets, fundos e paleta (PNG gerados)
+assets/      sprites, tilesets, fundos, paleta (PNG gerados) e música (OGG, em assets/audio/music)
 scenes/      cenas Godot (ambientes, personagens, inimigos, componentes)
 scripts/     GDScript (câmera, ambiente, personagens, debug, core)
-tools/       geradores da pixel art: Python para o cenário, Node.js para o elenco
+tools/       geradores: Python para o cenário, fases (graybox) e música; Node.js para o elenco
 docs/        direção de arte, paleta, lista de assets e progresso
 ```
 

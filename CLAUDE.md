@@ -84,6 +84,11 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   no Marker2D `entry` e mantém a vida; `metadata/facing` no marcador define o lado.
   Hoje: borda leste do cais jogável ↔ borda oeste da Fase Beta 1. O inventário ainda não
   passa entre fases. Teste: `scripts/debug/passage_test.gd`.
+- Música: autoload `Music` (`scripts/core/music_player.gd`), troca por cena com crossfade; trilhas
+  geradas por `tools/audio/gen_music.py` em `assets/audio/music/`. M liga/desliga.
+- Prólogo (Via Egnatia): graybox em `scenes/environments/prologo/`, gerado por
+  `tools/levels/gen_prologo_graybox.py` a partir de `docs/Metroidvania_Medieval_Prologo_Level_Design.md`.
+  Medidas do controlador (M0): `scripts/debug/m0_medicao_saltos.gd`. Edite o gerador, não as cenas.
 - Em `.tscn` escrito à mão, as propriedades de script vêm **depois** da linha `script =`;
   antes dela o Godot as descarta sem avisar.
 

@@ -136,3 +136,20 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 | Fumaça de chaminé | effects | 6 | S | — |
 | Fonte bitmap para F1/F2 | fonts | 2 | S | — (usando fonte padrão sem antialias) |
 | Escudo caído (prop do reanimado) | environment/props | 2 | O | SUBSTITUIR (escala antiga; fonte só no histórico do git) |
+
+## Áudio
+
+| Asset | Pasta | Modelo | Status |
+|---|---|---|---|
+| Música do cais (`cais_kyrie_ison`) | audio/music | S | RASCUNHO (gerada por `tools/audio/gen_music.py`; não ouvida) |
+| Música da cisterna (`cisterna_dies_irae`) | audio/music | S | RASCUNHO |
+| Música da muralha (`muralha_phos_hilaron`) | audio/music | S | RASCUNHO |
+| Música de combate / chefe | audio/music | S | — |
+| Efeitos sonoros (passos, golpes, parry, portão) | audio/sfx | S | — |
+
+## Prólogo: Via Egnatia (graybox)
+
+| Asset | Pasta | Modelo | Status |
+|---|---|---|---|
+| Salas P01–P04 e V01–V04 em cinza (`gen_prologo_graybox.py`) | scenes/environments/prologo | S | GRAYBOX (sem arte; sem `Passage`) |
+| Arte das salas do Prólogo | environment | O | — |

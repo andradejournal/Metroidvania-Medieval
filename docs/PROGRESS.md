@@ -349,3 +349,32 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - As falas dos três NPCs do cais tinham sumido num salvamento do editor e foram restauradas; o teste de movimento voltou a 42/42.
 - Pendente: o Reanimado patrulha a borda leste do cais (1790–1905), então quem volta da Fase Beta 1 chega ao lado dele.
 
+
+## Música ambiente beta (2026-12-21)
+- `tools/audio/gen_music.py` (só stdlib + ffmpeg) gera 3 trilhas em `assets/audio/music/`, com loop sem emenda:
+  `cais_kyrie_ison` (Kyrie ortodoxo, ison e semantron), `cisterna_dies_irae` (Dies irae com organum em quinta),
+  `muralha_phos_hilaron` (procissão inspirada no Phos Hilaron, com pulso lento). Tratamento vaporwave: coro de serra
+  desafinado, sinos FM, chorus, reverb, fita ondulando, lo-fi.
+- Autoload `Music` (`scripts/core/music_player.gd`): troca por cena com crossfade; na Beta 1, y > 440 toca a cisterna. **M** liga/desliga.
+- As melodias são de domínio público, escritas de memória e aproximadas (não transcrições fiéis). Não ouvi as faixas; só conferi níveis (≈ -20 dB médio).
+- Pendente: ouvir e ajustar, faixas mais longas, música de combate/chefe, efeitos sonoros.
+
+## Graybox do Prólogo: Via Egnatia (2026-12-21)
+
+- Gerador `tools/levels/gen_prologo_graybox.py` cria 8 cenas cinza em `scenes/environments/prologo/`: P01–P04 e V01–V04.
+- Geometria descartável (retângulos e plataformas atravessáveis), sem arte. Saídas W/E como `Marker2D`, `camera_bounds` em metadata.
+- Validado: as 8 cenas carregam no Godot headless sem erro.
+- Correção (mesmo dia): tamanhos agora seguem o documento (V01 3x1, V02 2x2, V03 3x2, V04 2x2), piso comum a 64 px da base (saídas se encontram), portas com ID `V03_W`/`V03_E`, e o gerador valida o alcance de cada plataforma com A e J do M0 (desnível ≤ 35,9 px, vão ≤ 62,6 px). Mapa alinhado pelo piso em `docs/level_design/prologo_graybox_mapa.svg`.
+- Pendente: nada testado em jogo com o Niketas (o alcance é checado só por cálculo); faltam as rampas da V01, o muro da P04, a água da P01, o recesso da V02 e os três estados da V03; as salas ainda não estão ligadas por `Passage`.
+- Os tons cinza estão direto em `Color(...)` dentro do gerador. É exceção de graybox, não arte: trocar pela paleta quando entrar arte.
+
+### M0: medição do controlador (2026-12-21)
+
+- Cena `scenes/test/m0_saltos.tscn` (chão plano em y=288) e script `scripts/debug/m0_medicao_saltos.gd`, headless: `godot --headless --path . -s res://scripts/debug/m0_medicao_saltos.gd`.
+- Medidas com a física atual de Niketas:
+  - H (colisão do corpo): 58 px
+  - corrida: 140 px/s
+  - A (altura máxima, parado e em corrida): 51,3 px
+  - J (distância horizontal, salto em corrida no chão plano): 89,4 px
+- Limiares derivados (seção 2.1 do documento): iniciante vão ≤ 49 px e desnível ≤ 28 px; intermediário vão ≤ 63 px e desnível ≤ 36 px; difícil vão ≤ 76 px; corredor e plataforma ≥ 87 px.
+- Limitação: J foi medido só em chão plano e com o botão segurado até o pouso. Não mede o pulo solto cedo nem o pulo da borda.
