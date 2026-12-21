@@ -2,9 +2,11 @@
 
 Metroidvania de dark fantasy medieval histórica, ambientado no sul da Itália em 1064.
 
-**Estado atual:** Protótipo Visual 01, *Castrum Sancti Michaelis*. É uma cena de
-demonstração artística, ainda não jogável. A cena principal mostra o elenco (10
-personagens, tela interna de 640x360) sobre um cais provisório. Veja o andamento em [docs/PROGRESS.md](docs/PROGRESS.md).
+**Estado atual:** Beta 0.1, movimentação e combate. Niketas anda, corre, pula, se esquiva,
+defende, apara e luta contra um Soldado Reanimado num cais bizantino jogável (tela interna
+640x360). As animações ainda são provisórias (poses estáticas). Veja o andamento em
+[docs/PROGRESS.md](docs/PROGRESS.md) e o que falta desenhar em
+[docs/ANIMATION_MANIFEST.md](docs/ANIMATION_MANIFEST.md).
 
 ## Requisitos
 
@@ -28,7 +30,46 @@ Godot_v4.x-stable_win64.exe --path .
 
 ## Controles
 
-Cena principal (elenco no cais provisório):
+### Cena principal: cais jogável (Beta 0.1)
+
+| Ação | Teclado (esquema A / B) | Gamepad (Xbox) |
+|---|---|---|
+| Mover | A/D ou ←/→ | analógico esquerdo ou direcional |
+| Correr | segurar Shift (Caps Lock trava) | segurar RT |
+| Pular (a altura varia com o tempo apertado) | Espaço / Z | A |
+| Golpe (combo de 3; no ar, golpe aéreo) | J / X | X |
+| Esquiva | K / C | B |
+| Defesa (aperto no tempo certo = parry) | L / V | RB ou LB |
+| Interagir (falar, rezar no oratório) | E ou ↑ | Y |
+| Agachar / descer de plataforma fina (↓ + pulo) | S ou ↓ | baixo |
+| Subir e descer escada | W/S ou ↑/↓ | cima/baixo |
+| Subir borda | no ar, segurar contra a parede; depois ↑ ou pulo | idem |
+| Reiniciar | F5 | Back/View |
+
+Ferramentas de debug:
+
+| Tecla | Ação |
+|---|---|
+| F1 | painel: FPS, estado, animação e quadro, velocidades, posição, chão, invulnerabilidade, coyote, buffers, recarga da esquiva |
+| F2 | colisões (azul: cenário; ciano: corpos; verde: hurtbox; vermelho: hitbox ativa; amarelo: interação) |
+| F3 | invencibilidade |
+| F4 | câmera lenta (0,25x) |
+| F5 | reiniciar o cenário |
+| F6 | congelar a simulação |
+| F7 | avançar um quadro (com a simulação congelada) |
+| F8 | editor de parâmetros (o botão Salvar grava o `.tres`) |
+| F9 | câmera livre de vitrine (A/D/↑/↓, roda do mouse) |
+| F11 | tela cheia |
+
+Os parâmetros ficam em `data/player/niketas_config.tres`. Para conferir a física depois de mudá-los, rode o teste automático:
+
+```bash
+godot --headless --path . -s res://scripts/debug/movement_test.gd
+```
+
+### Visualizador do elenco
+
+Abre com `godot --path . res://scenes/environments/cais_provisorio.tscn`:
 
 | Tecla | Ação |
 |---|---|
@@ -65,6 +106,6 @@ cd builds/web && python3 -m http.server 8060 --bind 0.0.0.0
 ```
 
 No celular, no mesmo Wi-Fi, abra `http://<IP-do-PC>:8060` com a tela **deitada**.
-Botões na tela: **Nomes** no topo e, embaixo, **<** e **>** (trocar o personagem em foco),
-**Grupo** (voltar ao elenco), **Equip.** (equipado/livre) e **Virar**. Os botões só
-aparecem em aparelhos com tela de toque.
+Botões na tela (multitoque): direcional **< > ^ v** à esquerda; **Pular**, **Golpe**,
+**Esquiva**, **Defesa**, **Usar** e **Correr** (trava a corrida) à direita; **Painel** e
+**Reinic.** no topo. Os botões só aparecem em aparelhos com tela de toque.

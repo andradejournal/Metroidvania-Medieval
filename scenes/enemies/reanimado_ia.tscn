@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/reanimado_ai.gd" id="1_ai"]
+[ext_resource type="Script" path="res://scripts/combat/sprite_animator.gd" id="2_anim"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="4_hit"]
+
+[sub_resource type="RectangleShape2D" id="Shape_corpo"]
+size = Vector2(16, 56)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(20, 62)
+
+[sub_resource type="RectangleShape2D" id="Shape_golpe"]
+size = Vector2(40, 40)
+
+[node name="Reanimado" type="CharacterBody2D"]
+script = ExtResource("1_ai")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+script = ExtResource("2_anim")
+manifest_path = "res://data/animations/reanimado.json"
+
+[node name="Corpo" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("Shape_corpo")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("3_hurt")
+team = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -31)
+shape = SubResource("Shape_hurt")
+
+[node name="Golpe" type="Area2D" parent="."]
+script = ExtResource("4_hit")
+team = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Golpe"]
+position = Vector2(24, -34)
+shape = SubResource("Shape_golpe")

@@ -8,13 +8,14 @@ config_version=5
 config/name="Imago Dei — Visual Prototype 01"
 config/description="Protótipo visual: Castrum Sancti Michaelis, Apúlia, 1064."
 config/icon="res://icon.svg"
-run/main_scene="res://scenes/environments/cais_provisorio.tscn"
+run/main_scene="res://scenes/environments/cais_jogavel.tscn"
 run/max_fps=60
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]
 
 VisualSettings="*res://scripts/core/visual_settings.gd"
+GameTime="*res://scripts/core/game_time.gd"
 
 [display]
 
@@ -32,6 +33,19 @@ window/vsync/vsync_mode=1
 theme/default_font_antialiasing=0
 theme/default_font_hinting=2
 theme/default_font_subpixel_positioning=0
+
+[layer_names]
+
+2d_physics/layer_1="mundo"
+2d_physics/layer_2="plataforma_fina"
+2d_physics/layer_3="jogador"
+2d_physics/layer_4="inimigo"
+2d_physics/layer_5="hurtbox_jogador"
+2d_physics/layer_6="hurtbox_inimigo"
+2d_physics/layer_7="hitbox_jogador"
+2d_physics/layer_8="hitbox_inimigo"
+2d_physics/layer_9="interacao"
+2d_physics/layer_10="escada"
 
 [physics]
 

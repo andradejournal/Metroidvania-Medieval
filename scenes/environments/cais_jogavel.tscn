@@ -1,0 +1,236 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/stone_block.gd" id="1_sb"]
+[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/pilar.png" id="3_pil"]
+[ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="4_pl"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="5_cam"]
+[ext_resource type="Script" path="res://scripts/camera/showcase_camera.gd" id="6_free"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/debug/debug_tools.gd" id="8_dbg"]
+[ext_resource type="Script" path="res://scripts/debug/collision_overlay.gd" id="9_ovl"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="10_tch"]
+[ext_resource type="Script" path="res://scripts/level/ladder.gd" id="11_lad"]
+[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="12_ora"]
+[ext_resource type="Script" path="res://scripts/level/interactable.gd" id="13_int"]
+[ext_resource type="Script" path="res://scripts/level/training_dummy.gd" id="14_dum"]
+[ext_resource type="Script" path="res://scripts/level/kill_zone.gd" id="15_kz"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="16_rea"]
+[ext_resource type="PackedScene" path="res://scenes/characters/eirene.tscn" id="17_eir"]
+[ext_resource type="PackedScene" path="res://scenes/characters/anselmo.tscn" id="18_ans"]
+[ext_resource type="PackedScene" path="res://scenes/characters/theodoros.tscn" id="19_the"]
+
+[sub_resource type="RectangleShape2D" id="Shape_abismo"]
+size = Vector2(140, 40)
+
+[node name="CaisJogavel" type="Node2D"]
+
+[node name="Fundo" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.4, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="CeuMar" type="Sprite2D" parent="Fundo"]
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Pilares" type="Node2D" parent="."]
+
+[node name="Pilar1" type="Sprite2D" parent="Pilares"]
+position = Vector2(40, -2)
+texture = ExtResource("3_pil")
+centered = false
+
+[node name="Pilar2" type="Sprite2D" parent="Pilares"]
+position = Vector2(380, -2)
+texture = ExtResource("3_pil")
+centered = false
+
+[node name="Pilar3" type="Sprite2D" parent="Pilares"]
+position = Vector2(880, -2)
+texture = ExtResource("3_pil")
+centered = false
+
+[node name="Pilar4" type="Sprite2D" parent="Pilares"]
+position = Vector2(1130, -2)
+texture = ExtResource("3_pil")
+centered = false
+
+[node name="Pilar5" type="Sprite2D" parent="Pilares"]
+position = Vector2(1580, -2)
+texture = ExtResource("3_pil")
+centered = false
+
+[node name="Pilar6" type="Sprite2D" parent="Pilares"]
+position = Vector2(1870, -2)
+texture = ExtResource("3_pil")
+centered = false
+
+[node name="Cenario" type="Node2D" parent="."]
+
+[node name="ParedeEsquerda" type="StaticBody2D" parent="Cenario"]
+position = Vector2(-32, 0)
+script = ExtResource("1_sb")
+size = Vector2i(32, 360)
+top_row = false
+
+[node name="ParedeDireita" type="StaticBody2D" parent="Cenario"]
+position = Vector2(1920, 0)
+script = ExtResource("1_sb")
+size = Vector2i(32, 360)
+top_row = false
+
+[node name="PisoOeste" type="StaticBody2D" parent="Cenario"]
+position = Vector2(0, 288)
+script = ExtResource("1_sb")
+size = Vector2i(940, 72)
+
+[node name="PisoLeste" type="StaticBody2D" parent="Cenario"]
+position = Vector2(1080, 288)
+script = ExtResource("1_sb")
+size = Vector2i(840, 72)
+
+[node name="Obstaculo" type="StaticBody2D" parent="Cenario"]
+position = Vector2(300, 270)
+script = ExtResource("1_sb")
+size = Vector2i(28, 18)
+
+[node name="Degrau1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(560, 252)
+script = ExtResource("1_sb")
+size = Vector2i(64, 14)
+
+[node name="Degrau2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(660, 220)
+script = ExtResource("1_sb")
+size = Vector2i(64, 14)
+one_way = true
+
+[node name="Degrau3" type="StaticBody2D" parent="Cenario"]
+position = Vector2(760, 186)
+script = ExtResource("1_sb")
+size = Vector2i(72, 14)
+
+[node name="PlataformaSuspensa" type="StaticBody2D" parent="Cenario"]
+position = Vector2(980, 248)
+script = ExtResource("1_sb")
+size = Vector2i(60, 14)
+one_way = true
+
+[node name="TetoPassagemBaixa" type="StaticBody2D" parent="Cenario"]
+position = Vector2(1180, 120)
+script = ExtResource("1_sb")
+size = Vector2i(110, 124)
+in_front = true
+
+[node name="Passarela" type="StaticBody2D" parent="Cenario"]
+position = Vector2(1440, 176)
+script = ExtResource("1_sb")
+size = Vector2i(180, 14)
+one_way = true
+
+[node name="BlocoBorda" type="StaticBody2D" parent="Cenario"]
+position = Vector2(1680, 216)
+script = ExtResource("1_sb")
+size = Vector2i(90, 72)
+
+[node name="Escada" type="Area2D" parent="."]
+position = Vector2(1470, 176)
+script = ExtResource("11_lad")
+height = 112
+
+[node name="Oratorio" type="Sprite2D" parent="."]
+position = Vector2(1352, 192)
+texture = ExtResource("12_ora")
+centered = false
+
+[node name="Descanso" type="Area2D" parent="Oratorio"]
+position = Vector2(28, 96)
+script = ExtResource("13_int")
+kind = 1
+prompt = "Ajoelhar e rezar"
+reach = Vector2(48, 64)
+
+[node name="Boneco" type="Node2D" parent="."]
+position = Vector2(430, 288)
+script = ExtResource("14_dum")
+
+[node name="Aliados" type="Node2D" parent="."]
+
+[node name="Eirene" parent="Aliados" instance=ExtResource("17_eir")]
+position = Vector2(170, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Eirene"]
+script = ExtResource("13_int")
+speaker = "Eirene"
+lines = PackedStringArray("Os sinos de São Miguel calaram ontem à noite.", "Dizem que os mortos do naufrágio voltaram a andar pelo cais, ainda de armadura.", "Vai com Deus, Niketas. E não te afastes da luz das velas.")
+
+[node name="Anselmo" parent="Aliados" instance=ExtResource("18_ans")]
+position = Vector2(500, 288)
+facing_right = false
+
+[node name="Conversa" type="Area2D" parent="Aliados/Anselmo"]
+script = ExtResource("13_int")
+speaker = "Anselmo"
+lines = PackedStringArray("Anoto tudo neste códice: o dia, a maré, os nomes dos que caíram.", "O boneco de palha não revida. Treina o golpe enquanto podes.")
+
+[node name="Theodoros" parent="Aliados" instance=ExtResource("19_the")]
+position = Vector2(1326, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Theodoros"]
+script = ExtResource("13_int")
+speaker = "Theodoros"
+lines = PackedStringArray("Ajoelha-te diante do ícone e descansa um pouco.", "Quem vigia o cais à noite precisa de mais que uma espada.")
+reach = Vector2(28, 64)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="Reanimado" parent="Inimigos" instance=ExtResource("16_rea")]
+position = Vector2(1850, 288)
+patrol_left = 1790.0
+patrol_right = 1905.0
+
+[node name="Abismo" type="Area2D" parent="."]
+position = Vector2(1010, 345)
+script = ExtResource("15_kz")
+respawn_point = NodePath("../RetornoAbismo")
+
+[node name="Forma" type="CollisionShape2D" parent="Abismo"]
+shape = SubResource("Shape_abismo")
+
+[node name="RetornoAbismo" type="Marker2D" parent="."]
+position = Vector2(900, 288)
+
+[node name="Niketas" parent="." instance=ExtResource("4_pl")]
+position = Vector2(80, 288)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("5_cam")
+target_path = NodePath("../Niketas")
+
+[node name="CameraLivre" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("6_free")
+world_size = Vector2i(1920, 360)
+sector_centers = Array[float]([320.0, 960.0, 1600.0])
+sector_names = Array[String](["Treino", "Abismo", "Oratório"])
+start_position = Vector2(320, 180)
+
+[node name="Colisoes" type="Node2D" parent="."]
+script = ExtResource("9_ovl")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("7_hud")
+player_path = NodePath("../Niketas")
+
+[node name="Debug" type="CanvasLayer" parent="."]
+script = ExtResource("8_dbg")
+player_path = NodePath("../Niketas")
+overlay_path = NodePath("../Colisoes")
+follow_camera_path = NodePath("../Camera")
+free_camera_path = NodePath("../CameraLivre")
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("10_tch")
+layout = 2

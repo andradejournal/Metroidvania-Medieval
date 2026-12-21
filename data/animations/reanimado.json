@@ -1,0 +1,20 @@
+{
+	"character": "Soldado Imperial Reanimado",
+	"cell": [96, 80],
+	"pivot": [48, 79],
+	"sheet_pattern": "res://assets/enemies/reanimated/anim/reanimado_{anim}_{dir}.png",
+	"layout": "Faixa horizontal, células 96x80, pivô (48,79). Folhas _d e _e.",
+	"placeholders": {
+		"equipado": ["res://assets/enemies/reanimated/reanimado_equipado_d.png", "res://assets/enemies/reanimated/reanimado_equipado_e.png"],
+		"livre": ["res://assets/enemies/reanimated/reanimado_livre_d.png", "res://assets/enemies/reanimated/reanimado_livre_e.png"]
+	},
+	"animations": {
+		"idle":    {"frames": 6,  "fps": 6,  "loop": true,  "placeholder": "equipado", "notes": "Espasmos lentos, espada lascada arrastando."},
+		"walk":    {"frames": 8,  "fps": 8,  "loop": true,  "placeholder": "equipado", "notes": "Patrulha arrastada, perna rígida."},
+		"chase":   {"frames": 8,  "fps": 10, "loop": true,  "placeholder": "equipado", "notes": "Avanço inclinado, mais rápido."},
+		"attack":  {"frames": 9,  "fps": 10, "loop": false, "placeholder": "equipado", "notes": "Preparação longa e legível 0,55 s (q. 1-5), ativo 0,12 s (q. 6), recuperação 0,7 s (q. 7-9)."},
+		"hurt":    {"frames": 3,  "fps": 10, "loop": false, "placeholder": "equipado", "notes": "Recuo."},
+		"stagger": {"frames": 4,  "fps": 8,  "loop": true,  "placeholder": "livre",    "notes": "Desequilíbrio depois de sofrer parry: guarda aberta."},
+		"death":   {"frames": 10, "fps": 10, "loop": false, "placeholder": "livre",    "notes": "Desmorona em ossos e armadura."}
+	}
+}

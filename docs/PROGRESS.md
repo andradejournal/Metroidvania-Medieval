@@ -187,3 +187,81 @@
 - **Validado numa cópia do projeto**: o `visual_settings.gd` do commit 517daa3 não compila (usa
   `ACTION_JOY_BUTTONS`, `ACTION_JOY_AXES` e `JOY_DEADZONE` sem declarar; trabalho de controle em andamento
   em outra sessão). Com as três constantes vazias, a cena roda sem erros e todos os números batem.
+
+### 2026-12-21: Beta 0.1, movimentação e combate (a pedido do dono)
+Especificação do dono: "CASTRUM — BETA 0.1, Player Movement & Combat Prototype". As cinco fases
+foram feitas e testadas em ordem.
+
+**Cena principal nova:** `scenes/environments/cais_jogavel.tscn`, um mundo de 1920x360 com chão em y = 288.
+- Gerador `tools/sprites/elenco_v3/cais_jogavel.js` (Node). Usa as mesmas cores e o mesmo traço do cais
+  provisório, separados em camadas: céu e mar repetíveis (parallax 0,4), pilar, cantaria de topo e de corpo,
+  escada, oratório com ícone e velas, e boneco de palha. Saída em `assets/environment/cais_jogavel/`.
+- `StoneBlock` (bloco com colisão que desenha a cantaria, opcionalmente plataforma fina ou na frente do
+  jogador), `Ladder`, `KillZone`, `Interactable` (conversa e descanso) e `TrainingDummy`, em `scripts/level/`.
+- Percurso: trecho plano com Eirene e Anselmo, obstáculo, boneco de treino, três degraus de alturas
+  diferentes, abismo com plataforma suspensa e retorno, passagem baixa (o teto cobre o elmo), Theodoros
+  e o oratório, escada até a passarela, bloco alto para agarrar a borda e o Reanimado patrulhando.
+
+**Jogador:** `scenes/player/niketas_jogador.tscn`.
+- `Player` (CharacterBody2D) com 25 estados, um script por estado em `scripts/player/states/`. Os 22
+  estados obrigatórios mais CLIMB, LEDGE_HANG e LEDGE_CLIMB. Cada estado declara para onde pode ir; a
+  máquina recusa transições fora da lista (HURT e DEATH entram à força). Cada estado também define corpo,
+  hurtbox e invulnerabilidade.
+- Física em px/s a 60 Hz. Todos os valores da especificação ficam em `data/player/niketas_config.tres`
+  (`PlayerConfig`), inclusive os golpes (`AttackData`). Medido no teste: andar 70, correr 145, pulo de
+  51–54 px (20 quadros subindo e 17 descendo), pulo curto de 21 px, parada em 5 quadros e esquiva de 73 px.
+- Controle com buffer por evento (pulo 120 ms, golpe 180 ms), coyote de 100 ms e corte do pulo 0,45.
+  Aterrissagem leve (0,06 s) ou pesada (0,16 s, meia velocidade e tremor de 1 px).
+- Combate: `Hitbox`, `Hurtbox` e `HitInfo` (`scripts/combat/`). Combo 10/12/18 com preparação, ativo e
+  recuperação em segundos, buffer, janela de continuidade de 0,25 s, um acerto por alvo, hitstop de
+  45/55/80 ms (`GameTime`), empurrão proporcional, faísca em pixel (`ImpactSpark`) e número de dano.
+  Golpe aéreo, um por salto.
+- Defesa e parry no mesmo botão: janela de 120 ms. O parry dá hitstop de 70 ms e faísca metálica,
+  desequilibra o inimigo por 1 s e abre uma janela de contra-ataque de 0,6 s (dano x1,5). Fora da janela,
+  a defesa reduz o dano frontal a 20%; golpes pelas costas passam inteiros.
+- Esquiva rasteira com corpo baixo, colisão com paredes, 100 ms invulnerável e recarga de 450 ms.
+- Interações: conversa com NPC (caixa de diálogo), ajoelhar e rezar no oratório (cura e vira ponto de
+  retorno), escada, agarrar e subir bordas, descer de plataforma fina (↓ + pulo).
+- Morte: some aos poucos e volta no oratório com a vida cheia. Abismo: perde 15 de vida e volta ao ponto seguro.
+
+**Reanimado com IA** (`scripts/enemies/reanimado_ai.gd`, `scenes/enemies/reanimado_ia.tscn`): parado,
+patrulha (não cai em vãos), perseguição, ataque (preparação legível de 0,55 s com brilho na lâmina),
+dano, desequilíbrio depois do parry e morte. Tem 40 de vida, então o combo completo o mata.
+
+**Animação:** `SpriteAnimator` lê o manifesto `data/animations/{niketas,reanimado}.json` e usa a folha da
+animação quando ela existe. Sem a folha, mostra a pose estática (equipado ou livre) marcada como PROVISÓRIA,
+sem deformação. Documentação completa em `docs/ANIMATION_MANIFEST.md`.
+
+**Câmera** (`FollowCamera`): zona morta horizontal e vertical, antecipação de 26 px, suavização exponencial,
+a vertical só acompanha no chão (sem tremor em pulos curtos), limites do mundo, arredondamento para pixel e
+tremor discreto. A câmera livre de vitrine continua no F9.
+
+**Debug:** F1 painel, F2 colisões, F3 invencível, F4 câmera lenta, F5 reiniciar, F6 congelar, F7 avançar um
+quadro, F8 editor de parâmetros (salva o `.tres`), F9 câmera livre. Na cena jogável, `VisualSettings.showcase_hotkeys`
+fica desligado, então os F1–F4 da vitrine não disparam junto.
+
+**Entrada:** ações novas em `VisualSettings` para teclado (dois esquemas), gamepad (botões e eixos com zona
+morta) e toque. `TouchControls` ganhou o layout `PLAYER`, com `TouchScreenButton` multitoque que segura a ação.
+
+**Testes:**
+- `scripts/debug/movement_test.gd` (headless): 38 verificações, todas passando. Cobrem andar, correr, parada,
+  virar, pulo cheio e curto, fases do pulo, buffer, coyote, esquiva, combo de 40 no boneco, golpe aéreo,
+  passagem baixa, teto, escada, borda, abismo, oratório, NPC, parry e morte do inimigo.
+- Screenshots reais em `docs/screenshots/beta01_*_x3.png` (`scripts/debug/capture_gameplay.gd`).
+- Exportação web refeita e conferida no navegador do app com toque emulado: os botões de toque movem o
+  jogador e abrem o painel. **Não foi testada num iPhone de verdade.** O navegador do app estava em segundo
+  plano (FPS baixo), então a sensação de resposta na web não foi medida.
+
+**Conflito com outra sessão:** o commit 517daa3 (HP básico) gravou o `visual_settings.gd` por cima da edição
+desta sessão e deixou de fora as constantes `ACTION_JOY_*`, o que impedia o arquivo de compilar. As
+constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
+
+**Limitações e pendências:**
+- [ ] Todas as animações são provisórias (pose estática). Faltam 26 do Niketas e 7 do Reanimado
+  (`docs/ANIMATION_MANIFEST.md`). Agachado, pendurado e rezando mostram a pose em pé.
+- [ ] Sem áudio: o parry ainda não tem som metálico.
+- [ ] O `Player` tem vida própria e ainda não usa o `Health` nem o `Inventory` da cena de teste de HP. Falta unificar.
+- [ ] O boneco, o oratório, a escada e a cantaria jogável são funcionais, mas não passaram por revisão de arte (etapa 7).
+- [ ] O céu repete a cada 640 px (o sol aparece duas vezes ao atravessar o mundo).
+- [ ] Mundo com uma tela de altura: a zona morta vertical existe, mas a câmera ainda não sobe.
+- [ ] Fonte padrão em tamanho 8 no HUD, no diálogo e no painel. Falta a fonte bitmap.

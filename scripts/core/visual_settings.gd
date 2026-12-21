@@ -50,7 +50,52 @@ const ACTION_KEYS := {
 	"hp_reset": [KEY_R],
 	# Inventário no teste de HP
 	"inv_toggle_gear": [KEY_E],
+	# Jogador (Beta 0.1). Esquema A: WASD + Espaço/J/K/L/E.
+	# Esquema B: setas + Z/X/C/V.
+	"move_left": [KEY_A, KEY_LEFT],
+	"move_right": [KEY_D, KEY_RIGHT],
+	"move_up": [KEY_W, KEY_UP],
+	"move_down": [KEY_S, KEY_DOWN],
+	"jump": [KEY_SPACE, KEY_Z],
+	"attack": [KEY_J, KEY_X],
+	"dash": [KEY_K, KEY_C],
+	"block": [KEY_L, KEY_V],
+	"interact": [KEY_E],
+	"run": [KEY_SHIFT],
+	"run_toggle": [KEY_CAPSLOCK],
+	# Ferramentas de debug da cena jogável.
+	"debug_panel": [KEY_F1],
+	"debug_collisions": [KEY_F2],
+	"debug_invincible": [KEY_F3],
+	"debug_slowmo": [KEY_F4],
+	"debug_restart": [KEY_F5],
+	"debug_freeze": [KEY_F6],
+	"debug_step": [KEY_F7],
+	"debug_params": [KEY_F8],
+	"debug_free_camera": [KEY_F9],
 }
+## Gamepad (layout Xbox): ação -> botões.
+const ACTION_JOY_BUTTONS := {
+	"move_left": [JOY_BUTTON_DPAD_LEFT],
+	"move_right": [JOY_BUTTON_DPAD_RIGHT],
+	"move_up": [JOY_BUTTON_DPAD_UP],
+	"move_down": [JOY_BUTTON_DPAD_DOWN],
+	"jump": [JOY_BUTTON_A],
+	"attack": [JOY_BUTTON_X],
+	"dash": [JOY_BUTTON_B],
+	"block": [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER],
+	"interact": [JOY_BUTTON_Y],
+	"debug_restart": [JOY_BUTTON_BACK],
+}
+## Gamepad: ação -> [eixo, sentido]. Gatilho direito segura a corrida.
+const ACTION_JOY_AXES := {
+	"move_left": [JOY_AXIS_LEFT_X, -1.0],
+	"move_right": [JOY_AXIS_LEFT_X, 1.0],
+	"move_up": [JOY_AXIS_LEFT_Y, -1.0],
+	"move_down": [JOY_AXIS_LEFT_Y, 1.0],
+	"run": [JOY_AXIS_TRIGGER_RIGHT, 1.0],
+}
+const JOY_DEADZONE := 0.35
 const ACTION_MOUSE := {
 	"zoom_in": MOUSE_BUTTON_WHEEL_UP,
 	"zoom_out": MOUSE_BUTTON_WHEEL_DOWN,
