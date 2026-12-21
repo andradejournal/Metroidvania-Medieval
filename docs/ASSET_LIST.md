@@ -152,4 +152,21 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 | Asset | Pasta | Modelo | Status |
 |---|---|---|---|
 | Salas P01–P04 e V01–V04 em cinza (`gen_prologo_graybox.py`) | scenes/environments/prologo | S | GRAYBOX (sem arte; sem `Passage`) |
-| Arte das salas do Prólogo | environment | O | — |
+| Arte das salas do Prólogo | environment | O | P01 com arte (RASCUNHO); demais em graybox |
+
+### P01: Cais de Dirráquio (lista aprovada pelo dono em 2026-12-21)
+
+Reaproveita o cais V3 (chão, céu e mar, pilar, props). Gerador das peças novas:
+`node tools/sprites/elenco_v3/cais_p01.js` → `assets/environment/cais_p01/`. Cores do cais V3.
+Capturas de revisão: `docs/screenshots/p01_navio_x3.png` e `p01_chegada_x3.png` (navio, prancha, ponta do cais e água juntos) e `p01_saida_x3.png` (tablado, degrau e arco). Montagem da sala inteira (1280 px, não é cena): `python3 tools/sprites/elenco_v3/previa_p01.py` → `p01_montagem_{oeste,leste}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| navio_mercante (vela latina recolhida, popa curva, leme lateral; sem colisão) | 264x124 | O | RASCUNHO |
+| prancha (prancha de desembarque com corrimão de corda) | 88x28 | O | RASCUNHO |
+| cais_borda (ponta oeste do cais) + agua_frente (4 quadros de 64, 6 FPS, repete em x) | 16x72 + 256x48 | O | RASCUNHO |
+| degrau_meio (repete em x), degrau_esq, degrau_dir | 64x24, 16x24 | O | RASCUNHO |
+| tabuas (repete em x), estaca, escora | 32x10, 12x72, 32x24 | O | RASCUNHO |
+| arco_leste (arco pleno num muro alinhado à cantaria; vão 56x108) | 96x128 | O | RASCUNHO |
+| muralhas (trecho de muralha com torres à direita; mar, sol e colinas livres) | 640x64, repete em x | O | RASCUNHO |
+| amarra, amarra_longa; muro_quina (borda oeste do muro do arco, repete em y) | 64x16, 112x24, 12x56 | O | RASCUNHO |

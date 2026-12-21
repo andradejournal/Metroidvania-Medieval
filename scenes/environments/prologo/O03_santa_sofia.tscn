@@ -1,0 +1,235 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
+[ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+
+[sub_resource type="RectangleShape2D" id="Shape_0"]
+size = Vector2(1280, 32)
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(1280, 64)
+[sub_resource type="RectangleShape2D" id="Shape_2"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_3"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_4"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_5"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_6"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_7"]
+size = Vector2(224, 32)
+[sub_resource type="RectangleShape2D" id="Shape_8"]
+size = Vector2(224, 32)
+[sub_resource type="RectangleShape2D" id="Shape_9"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_10"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_11"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_12"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_13"]
+size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="Shape_14"]
+size = Vector2(32, 768)
+
+[node name="O03_Santa_sofia" type="Node2D"]
+metadata/room_id = "O03"
+metadata/camera_bounds = Rect2(0, 0, 1280, 768)
+
+[node name="Solido_0" type="StaticBody2D" parent="."]
+position = Vector2(640, -16)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_0"]
+shape = SubResource("Shape_0")
+
+[node name="Visual" type="Polygon2D" parent="Solido_0"]
+color = Color(0.5, 0.5, 0.52, 1)
+polygon = PackedVector2Array(-640, -16, 640, -16, 640, 16, -640, 16)
+
+[node name="Solido_1" type="StaticBody2D" parent="."]
+position = Vector2(640, 736)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_1"]
+shape = SubResource("Shape_1")
+
+[node name="Visual" type="Polygon2D" parent="Solido_1"]
+color = Color(0.5, 0.5, 0.52, 1)
+polygon = PackedVector2Array(-640, -32, 640, -32, 640, 32, -640, 32)
+
+[node name="Solido_2" type="StaticBody2D" parent="."]
+position = Vector2(48, 688)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_2"]
+shape = SubResource("Shape_2")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_2"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_3" type="StaticBody2D" parent="."]
+position = Vector2(80, 656)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_3"]
+shape = SubResource("Shape_3")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_3"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_4" type="StaticBody2D" parent="."]
+position = Vector2(112, 624)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_4"]
+shape = SubResource("Shape_4")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_4"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_5" type="StaticBody2D" parent="."]
+position = Vector2(144, 592)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_5"]
+shape = SubResource("Shape_5")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_5"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_6" type="StaticBody2D" parent="."]
+position = Vector2(176, 560)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_6"]
+shape = SubResource("Shape_6")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_6"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_7" type="StaticBody2D" parent="."]
+position = Vector2(304, 560)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_7"]
+shape = SubResource("Shape_7")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_7"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-112, -16, 112, -16, 112, 16, -112, 16)
+
+[node name="Solido_8" type="StaticBody2D" parent="."]
+position = Vector2(976, 560)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_8"]
+shape = SubResource("Shape_8")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_8"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-112, -16, 112, -16, 112, 16, -112, 16)
+
+[node name="Solido_9" type="StaticBody2D" parent="."]
+position = Vector2(1104, 560)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_9"]
+shape = SubResource("Shape_9")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_9"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_10" type="StaticBody2D" parent="."]
+position = Vector2(1136, 592)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_10"]
+shape = SubResource("Shape_10")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_10"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_11" type="StaticBody2D" parent="."]
+position = Vector2(1168, 624)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_11"]
+shape = SubResource("Shape_11")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_11"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_12" type="StaticBody2D" parent="."]
+position = Vector2(1200, 656)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_12"]
+shape = SubResource("Shape_12")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_12"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_13" type="StaticBody2D" parent="."]
+position = Vector2(1232, 688)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_13"]
+shape = SubResource("Shape_13")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_13"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Solido_14" type="StaticBody2D" parent="."]
+position = Vector2(1296, 384)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_14"]
+shape = SubResource("Shape_14")
+
+[node name="Visual" type="Polygon2D" parent="Solido_14"]
+color = Color(0.5, 0.5, 0.52, 1)
+polygon = PackedVector2Array(-16, -384, 16, -384, 16, 384, -16, 384)
+
+[node name="EntradaOeste" type="Marker2D" parent="."]
+position = Vector2(64, 704)
+metadata/facing = 1
+
+[node name="EntradaLeste" type="Marker2D" parent="."]
+position = Vector2(1216, 704)
+metadata/facing = -1
+
+[node name="PassagemOeste" type="Area2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("pass")
+target_scene = "res://scenes/environments/prologo/O02_patio.tscn"
+entry = &"EntradaLeste"
+size = Vector2i(16, 768)
+
+[node name="SalaHUD" type="CanvasLayer" parent="."]
+script = ExtResource("sala")
+room_id = "O03"
+
+[node name="Niketas" parent="." instance=ExtResource("nik")]
+position = Vector2(96, 704)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("cam")
+target_path = NodePath("../Niketas")
+world_rect = Rect2(0, 0, 1280, 768)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("hud")
+player_path = NodePath("../Niketas")

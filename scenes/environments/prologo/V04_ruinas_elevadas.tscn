@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
+[ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -21,8 +22,6 @@ size = Vector2(320, 32)
 size = Vector2(96, 32)
 [sub_resource type="RectangleShape2D" id="Shape_7"]
 size = Vector2(224, 32)
-[sub_resource type="RectangleShape2D" id="Shape_8"]
-size = Vector2(32, 768)
 
 [node name="V04_Ruinas_elevadas" type="Node2D"]
 metadata/room_id = "V04"
@@ -114,24 +113,6 @@ one_way_collision = true
 color = Color(0.65, 0.65, 0.68, 1)
 polygon = PackedVector2Array(-112, -16, 112, -16, 112, 16, -112, 16)
 
-[node name="Solido_8" type="StaticBody2D" parent="."]
-position = Vector2(1296, 384)
-
-[node name="Forma" type="CollisionShape2D" parent="Solido_8"]
-shape = SubResource("Shape_8")
-
-[node name="Visual" type="Polygon2D" parent="Solido_8"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-16, -384, 16, -384, 16, 384, -16, 384)
-
-[node name="V04_W" type="Marker2D" parent="."]
-position = Vector2(0, 672)
-metadata/facing = "west"
-
-[node name="V04_E" type="Marker2D" parent="."]
-position = Vector2(1280, 672)
-metadata/facing = "east"
-
 [node name="EntradaOeste" type="Marker2D" parent="."]
 position = Vector2(64, 704)
 metadata/facing = 1
@@ -141,10 +122,22 @@ position = Vector2(1216, 704)
 metadata/facing = -1
 
 [node name="PassagemOeste" type="Area2D" parent="."]
+position = Vector2(0, 0)
 script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/V03_ponte.tscn"
 entry = &"EntradaLeste"
 size = Vector2i(16, 768)
+
+[node name="PassagemLeste" type="Area2D" parent="."]
+position = Vector2(1264, 0)
+script = ExtResource("pass")
+target_scene = "res://scenes/environments/prologo/M01_subida.tscn"
+entry = &"EntradaOeste"
+size = Vector2i(16, 768)
+
+[node name="SalaHUD" type="CanvasLayer" parent="."]
+script = ExtResource("sala")
+room_id = "V04"
 
 [node name="Niketas" parent="." instance=ExtResource("nik")]
 position = Vector2(96, 704)

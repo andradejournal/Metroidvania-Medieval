@@ -1,0 +1,222 @@
+{
+ "salas": {
+  "P01": {
+   "nome": "Cais",
+   "col": 0,
+   "row": 0
+  },
+  "P02": {
+   "nome": "Armazéns",
+   "col": 1,
+   "row": 0
+  },
+  "P03": {
+   "nome": "Praça",
+   "col": 2,
+   "row": 0
+  },
+  "P04": {
+   "nome": "Portão",
+   "col": 3,
+   "row": 0
+  },
+  "V01": {
+   "nome": "Estrada florestal",
+   "col": 4,
+   "row": 0
+  },
+  "V02": {
+   "nome": "Ruínas da estrada",
+   "col": 5,
+   "row": 0
+  },
+  "V03": {
+   "nome": "Ponte do Genuso",
+   "col": 6,
+   "row": 0
+  },
+  "V04": {
+   "nome": "Ruínas da encosta",
+   "col": 7,
+   "row": 0
+  },
+  "M01": {
+   "nome": "Subida",
+   "col": 8,
+   "row": 0
+  },
+  "M02": {
+   "nome": "Desfiladeiro",
+   "col": 9,
+   "row": 0
+  },
+  "H01": {
+   "nome": "Entrada rural",
+   "col": 10,
+   "row": 0
+  },
+  "H02": {
+   "nome": "Praça do povoado",
+   "col": 11,
+   "row": 0
+  },
+  "H03": {
+   "nome": "Casas e saída",
+   "col": 12,
+   "row": 0
+  },
+  "O01": {
+   "nome": "Portão urbano",
+   "col": 13,
+   "row": 0
+  },
+  "O02": {
+   "nome": "Pátio",
+   "col": 14,
+   "row": 0
+  },
+  "O03": {
+   "nome": "Santa Sofia",
+   "col": 15,
+   "row": 0
+  },
+  "D01": {
+   "nome": "Vestíbulo",
+   "col": 9,
+   "row": 1
+  },
+  "D02": {
+   "nome": "Cripta",
+   "col": 10,
+   "row": 1
+  },
+  "D03": {
+   "nome": "Poço",
+   "col": 10,
+   "row": 2
+  },
+  "D04": {
+   "nome": "Ossuário",
+   "col": 10,
+   "row": 3
+  },
+  "D05": {
+   "nome": "Fosso lateral",
+   "col": 11,
+   "row": 2
+  },
+  "D06": {
+   "nome": "Celas",
+   "col": 9,
+   "row": 4
+  },
+  "D07": {
+   "nome": "Câmara ritual",
+   "col": 9,
+   "row": 3
+  },
+  "D08": {
+   "nome": "Arena",
+   "col": 9,
+   "row": 2
+  }
+ },
+ "ligacoes": [
+  [
+   "P01",
+   "P02"
+  ],
+  [
+   "P02",
+   "P03"
+  ],
+  [
+   "P03",
+   "P04"
+  ],
+  [
+   "P04",
+   "V01"
+  ],
+  [
+   "V01",
+   "V02"
+  ],
+  [
+   "V02",
+   "V03"
+  ],
+  [
+   "V03",
+   "V04"
+  ],
+  [
+   "V04",
+   "M01"
+  ],
+  [
+   "M01",
+   "M02"
+  ],
+  [
+   "M02",
+   "H01"
+  ],
+  [
+   "H01",
+   "H02"
+  ],
+  [
+   "H02",
+   "H03"
+  ],
+  [
+   "H03",
+   "O01"
+  ],
+  [
+   "O01",
+   "O02"
+  ],
+  [
+   "O02",
+   "O03"
+  ],
+  [
+   "D01",
+   "D02"
+  ],
+  [
+   "D03",
+   "D05"
+  ],
+  [
+   "D06",
+   "D04"
+  ],
+  [
+   "M02",
+   "D01"
+  ],
+  [
+   "D02",
+   "D03"
+  ],
+  [
+   "D03",
+   "D04"
+  ],
+  [
+   "D06",
+   "D07"
+  ],
+  [
+   "D07",
+   "D08"
+  ],
+  [
+   "D08",
+   "D01"
+  ]
+ ]
+}

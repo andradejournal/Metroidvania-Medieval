@@ -46,6 +46,13 @@ func _player() -> CharacterBody2D:
 ## Anda na direção dada até a passagem disparar e a nova sala carregar.
 func _atravessa(st: Node, action: String, destino: String) -> void:
 	await _frames(5)
+	# Teste rápido de transição: põe o jogador a 100 px da borda, no piso.
+	var bounds: Rect2 = current_scene.get_meta(&"camera_bounds")
+	var piso: float = (current_scene.get_node("EntradaOeste") as Node2D).position.y
+	var p := _player()
+	p.global_position = Vector2(bounds.size.x - 100.0 if action == "move_right" else 100.0, piso - 1.0)
+	p.velocity = Vector2.ZERO
+	await _frames(3)
 	Input.action_press(action)
 	var quadros := 0
 	while quadros < 1800:

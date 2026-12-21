@@ -378,3 +378,55 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
   - J (distância horizontal, salto em corrida no chão plano): 89,4 px
 - Limiares derivados (seção 2.1 do documento): iniciante vão ≤ 49 px e desnível ≤ 28 px; intermediário vão ≤ 63 px e desnível ≤ 36 px; difícil vão ≤ 76 px; corredor e plataforma ≥ 87 px.
 - Limitação: J foi medido só em chão plano e com o botão segurado até o pouso. Não mede o pulo solto cedo nem o pulo da borda.
+
+### Graybox ligado por Passage (2026-12-21)
+
+- Cada sala P01–V04 agora tem Niketas, câmera de seguimento, HUD, marcadores `EntradaOeste`/`EntradaLeste` e `Passage` para a vizinha. A borda leste da V04 está fechada por parede até existir a M01.
+- Teste `scripts/debug/prologo_travessia_test.gd`: ida P01→V04 e volta até P01 pelas passagens, 16 transições, tudo OK (o jogador é posto a 100 px da borda; não anda a sala inteira).
+- Pendente: caminhada completa em tempo real por cada sala (a primeira tentativa estourou 5 min); catacumbas D01–D08, montanhas, povoado e Ócrida; entradas verticais (T/F) no gerador.
+- Caminhada completa: `scripts/debug/prologo_caminhada_test.gd` (rodar com `--headless --fixed-fps 60`, leva segundos). Um robô corre cada sala de ponta a ponta e pula quando trava, P01→V04→P01: 14 travessias OK. Só cobre o corredor do piso; mezaninos, plataformas altas e o tabuleiro da V03 seguem validados só por cálculo. Atenção: o pulo precisa de `InputEventAction`; `Input.action_press("jump")` não dispara o jogador.
+
+### Graybox das 24 salas (2026-12-21)
+
+- `tools/levels/gen_prologo_graybox.py` gera as 24 salas: P01–P04, V01–V04, M01–M02, H01–H03, O01–O03 e D01–D08.
+- Ligações: 15 horizontais na cadeia P01→O03, mais D01–D02, D03–D05 e D06–D04. Buracos (poços) ligam M02–D01, D02–D03, D03–D04, D06–D07 e D07–D08. Atalho de mão única D08→D01 (liberado pelo lado D08).
+- M02 tem o buraco de D01 numa plataforma de 32 px (não no piso), porque a rota passa pelo piso.
+- Validação de alcance das plataformas: tudo alcançável (desnível ≤ 35,9 px, vão ≤ 62,6 px). Verificação estática: 47 passagens, todas com cena de destino e marcador de chegada existentes.
+- Caminhada completa das 16 salas da superfície (P01→O03 e volta): `scripts/debug/prologo_caminhada_test.gd`, 30 travessias OK.
+- Pendente: a dungeon (D01–D08) ainda não foi percorrida em jogo; poços são só queda (sem escadas), e a arena D08 é vazia. Escadas, portões e os estados da V03 ficam para depois.
+- Rota da dungeon: `scripts/debug/prologo_dungeon_test.gd`, 7 trechos OK: D01→D02→D03→D04→D06→D07→D08→D01 (o atalho). O robô cai nos buracos e chega pelo lado da saída horizontal, para não cruzar o próprio buraco. Antes, a chegada em D04 caía de volta sobre o buraco de D03.
+- HUD de localização em cada sala (`scripts/ui/prologo_sala_hud.gd`): nome da sala no canto superior direito e mini mapa das 24 salas no canto inferior direito, com a sala atual destacada. Dados em `data/level/prologo_mapa.json`, gerados junto com as cenas. Nascimento do jogador agora escolhe um x sem buraco por perto (antes caía no buraco de D03 logo ao entrar).
+
+### Comparação do graybox com o documento (2026-12-21)
+
+Topologia (24 salas, tabela de conexões 3.2) e tamanhos em módulos já batiam. Corrigido por causa dos esboços 3.3:
+- D03 (poço 1×3): agora é vertical de verdade. Entrada pelo topo, 28 patamares atravessáveis em ziguezague descendo (dá para subir de volta com o kit básico), saída F no piso para D04 e saída lateral E para D05 numa abertura parcial da parede, no patamar do 1º giro.
+- D01: entrada pelo topo (borda alta com gatilho de subida para a M02). D08: acesso superior ao atalho para D01 (degraus até uma borda no canto direito, gatilho no alto) e entrada inferior vinda de D07.
+- V01: rampas suaves de verdade (polígonos de colisão), mais o obstáculo baixo. O robô de caminhada passa por elas.
+- Recessos opcionais no alto: P02 e V02. Galerias de O03 (uma de cada lado). Dois patamares em D02, plataformas intermediárias em D04, segunda reentrância em D06.
+- "Subida" para outra sala agora é um gatilho acima de uma borda (o jogador pula): é a "escada" do graybox.
+
+Ainda diferente do documento: P01 sem margem de água; P04 sem o muro; P03 sem nichos; M02 sem o volume fechável G na saída E e com o acesso a D01 numa plataforma, não no poço do piso; M01 sem as duas rotas locais; H02 sem a torre/escada interna. Passagens do atalho: o portão G de D01/D08 não existe.
+
+**V03 refeita (2026-12-21):** a ponte B (laje plana a 128 px do piso) agora é a rota principal, subida por escadas de 4 degraus nas duas margens largas. A camada L é o piso sob a laje, opcional, partida por um pilar central em dois bolsões com blocos de pedra seca. O caminhador sobe e desce a ponte (o robô passou a pular só junto ao degrau e a segurar o pulo). `sol()` ganhou o 7º campo `estrutura` (peça ignorada na validação de alcance).
+
+## Referências abertas de cenário (2026-12-21)
+
+Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copiada do pacote "Assets_Abertos_Via_Egnatia" trazido pelo dono. Só PNGs de packs **CC0**: Ansimuz (igreja e coleção: castelo, castelo escuro, cidade noturna), Stony Tiles 32 px, karsiori Mountains e Woods, Forest Pass. Origem, autores e links em `referencias_abertas/CREDITOS.md`; não exigem crédito.
+- Uso: base de forma, material e composição. A arte final é redesenhada com as cores do jogo (a P01 segue as cores do cais V3, decisão do dono) e na escala do jogo; nada é ampliado nem recolorido direto para `assets/`. Os tiles do Ansimuz são de 16 px e não devem ser ampliados 2×.
+- Fora: SeaHook (CC BY 4.0, exigiria crédito; as peças de madeira do cais serão feitas do zero), Kenney e Cam Tatz (não são pixel art), RottingPixels e carroça Pixor (estilo/vista).
+- Lista de peças da P01 aprovada pelo dono: reaproveita o cais V3 e acrescenta navio mercante, prancha de desembarque, borda com água, degrau de cantaria, tábuas sobre estacas, arco da saída leste, muralhas de Dirráquio no fundo (camada nova sobre o céu e mar do V3) e amarras. Começa pelo navio.
+- Navio mercante (peça 1) em RASCUNHO: `tools/sprites/elenco_v3/cais_p01.js` gera `assets/environment/cais_p01/navio_mercante.png` (264x124, cores do cais V3 via rampas da paleta de `raster.js`, contorno colorido automático). Casco cortado 6 px abaixo da linha d'água: a faixa de água da frente (peça 3) cobre o resto. Três rodadas de revisão; captura em `docs/screenshots/p01_navio_x3.png`. Ainda não está em nenhuma cena.
+- Peças 2 e 3 em RASCUNHO, no mesmo gerador: `prancha.png` (88x28; do convés, antes da cabine, ao topo do cais), `cais_borda.png` (16x72; encaixa à esquerda da cantaria, coroamento saliente com contraluz, faixa molhada) e `agua_frente.png` (4 quadros de 64x48 que repetem em x; topo da faixa 28 px abaixo do chão, cobre o fundo do navio). Cores novas no gerador: rampas `cantaria`, `mar` e `reflexo`, tiradas de `cais_jogavel.js`. Montagem de teste (não é cena): navio em x = -24, prancha em (150, chão-24), cais a partir de x = 232. Captura: `docs/screenshots/p01_chegada_x3.png`.
+- Peças 4 a 6 em RASCUNHO: degrau de cantaria (meio de 64 que repete + pontas), tablado de tábuas (borda de 32 que repete, estaca com linha d'água a 30 px, escora) e `arco_leste.png` (96x128; fiadas alinhadas com a cantaria, para o muro continuar com `cantaria.png` por cima e dos lados; no vão, fachada de casa com janela acesa). Captura: `docs/screenshots/p01_saida_x3.png`. Restam as muralhas de fundo (7) e as amarras (8).
+- Peças 7 e 8 em RASCUNHO, mais a quina do muro: `muralhas.png` (640x64, L3; muralha e torres só de x = 372 à borda e de 0 a 52, para deixar mar, sol e colinas livres; tons da cidade do ceu_mar, um degrau mais claros), `amarra.png`/`amarra_longa.png` e `muro_quina.png`. Com isso as 8 peças da lista da P01 existem.
+- Montagem de teste da sala inteira (1280 px): `tools/sprites/elenco_v3/previa_p01.py`. Navio atrás do tablado de tábuas a oeste (Niketas nasce no tablado, ao pé da prancha), cantaria a partir de x = 160, degrau de 384 a 640 (como no graybox), props do cais V3 espalhados e o muro com o arco a partir de x = 1184. Capturas: `docs/screenshots/p01_montagem_{oeste,leste}_x3.png`. Ainda não é cena: a `P01_cais.tscn` continua graybox.
+
+### P01 com arte na cena (2026-12-21)
+
+- `tools/levels/gen_prologo_graybox.py` ganhou a camada `ARTE` (hoje só `arte_p01`). A colisão da sala é a mesma do graybox; o cinza some e entram os sprites, na mesma montagem da prévia: fundo `ceu_mar` em `Parallax2D` (0.4, descido `f - 288` px para o pé escuro do abismo não aparecer acima do cais, com a faixa de cima na cor do topo do céu), muralhas em outro `Parallax2D` (0.45), navio atrás do tablado, água animada, cantaria em `Sprite2D` com `region` repetida, degrau sobre o sólido do graybox (384..640), muro com o arco e props do cais V3. Continua: edite o gerador, não a cena.
+- `scripts/level/frame_cycler.gd` (`FrameCycler`): avança o `frame` dos `Sprite2D` filhos a `fps` (água a 6 FPS).
+- Capturas no Godot: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p01.gd` → `docs/screenshots/p01_cena_{chegada,degrau,guindaste,arco}_x3.png`.
+- Testes depois da troca: `movement_test` 42/0, `passage_test` OK, `prologo_travessia_test` OK.
+- Pendente na P01: marinheiro e guarda (NPCs), luz/`CanvasModulate`, o pé da prancha cai atrás do Niketas no nascimento.
+

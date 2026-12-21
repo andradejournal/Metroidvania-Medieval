@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
+[ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(640, 32)
@@ -86,14 +87,6 @@ one_way_collision = true
 color = Color(0.65, 0.65, 0.68, 1)
 polygon = PackedVector2Array(-96, -16, 96, -16, 96, 16, -96, 16)
 
-[node name="P04_W" type="Marker2D" parent="."]
-position = Vector2(0, 672)
-metadata/facing = "west"
-
-[node name="P04_E" type="Marker2D" parent="."]
-position = Vector2(640, 672)
-metadata/facing = "east"
-
 [node name="EntradaOeste" type="Marker2D" parent="."]
 position = Vector2(64, 704)
 metadata/facing = 1
@@ -103,6 +96,7 @@ position = Vector2(576, 704)
 metadata/facing = -1
 
 [node name="PassagemOeste" type="Area2D" parent="."]
+position = Vector2(0, 0)
 script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/P03_praca.tscn"
 entry = &"EntradaLeste"
@@ -114,6 +108,10 @@ script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/V01_estrada.tscn"
 entry = &"EntradaOeste"
 size = Vector2i(16, 768)
+
+[node name="SalaHUD" type="CanvasLayer" parent="."]
+script = ExtResource("sala")
+room_id = "P04"
 
 [node name="Niketas" parent="." instance=ExtResource("nik")]
 position = Vector2(96, 704)
