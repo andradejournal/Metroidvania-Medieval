@@ -159,3 +159,57 @@ def save_sheet(frames: list[Canvas], out: str | Path, preview_scale: int = 6) ->
     bg.resize((sheet.width * preview_scale, sheet.height * preview_scale), Image.NEAREST) \
         .save(prev_dir / (out.stem + ".png"))
     return out.with_suffix(".png")
+
+
+# ---------------------------------------------------------------- texturas
+# Funções para a legenda de `Canvas.stamp`: recebem (i, j, row) e devolvem
+# um caractere da legenda. A legenda precisa ter k, n, o, p, q (rampa metal).
+
+def row_extent(row: str) -> tuple[int, int]:
+    """Primeira e última coluna não vazia da linha."""
+    s = row.rstrip(". ")
+    return len(row) - len(row.lstrip(". ")), len(s) - 1
+
+
+def lamellar(i: int, j: int, row: str) -> str:
+    """Armadura lamelar: fileiras de placas de 3 px que se sobrepõem.
+    Ciclo de 3 linhas: cordão (sombra), topo da placa (brilho), corpo da placa.
+    Fileiras alternadas são deslocadas (amarração escalonada).
+    Luz da esquerda: brilho nas 2 primeiras colunas, sombra nas 2 últimas."""
+    lo, hi = row_extent(row)
+    if i == hi:
+        return "k"
+    cyc = j % 3
+    edge = (i + (j // 3) % 2) % 3 == 0
+    near_light, near_shadow = i <= lo + 1, i >= hi - 2
+    if cyc == 0:
+        return "o" if near_light else "n" if not near_shadow else "k"
+    if edge:
+        return "o" if cyc == 1 and near_light else "n"
+    if cyc == 1:
+        return "q" if near_light else "o" if near_shadow else "p"
+    return "p" if near_light else "n" if near_shadow else "o"
+
+
+def mail(i: int, j: int, row: str) -> str:
+    """Cota de malha: base média, anéis escuros em fileiras alternadas."""
+    lo, hi = row_extent(row)
+    if i == lo:
+        return "p"
+    if i >= hi - 1:
+        return "k" if i == hi else "n"
+    if j % 2 == 0 and (i + j // 2) % 3 == 0:
+        return "n"
+    return "p" if i == lo + 1 and j % 2 else "o"
+
+
+def outline_part(cv: "Canvas", art: str | list[str], x: int, y: int, color: str) -> None:
+    """Contorna uma parte por cima do que já está no canvas, para separá-la
+    do corpo (escudo sobre malha, por exemplo). Chame antes de carimbar a parte."""
+    rows = art.strip("\n").split("\n") if isinstance(art, str) else art
+    solid = {(x + i, y + j) for j, r in enumerate(rows) for i, ch in enumerate(r) if ch not in ". "}
+    for (px, py) in solid:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (px + dx, py + dy)
+            if q not in solid and cv.get(*q) is not None:
+                cv.set(*q, color)

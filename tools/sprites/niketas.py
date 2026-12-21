@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lib.sprite import R, Canvas, save_sheet  # noqa: E402
+from lib.sprite import R, Canvas, lamellar, outline_part, save_sheet  # noqa: E402
 
 W, H = 44, 48
 BX, BY = 14, 3          # origem do corpo no canvas (pés na linha 46)
@@ -26,10 +26,11 @@ L = {
     "k": R("metal", 1), "n": R("metal", 2), "o": R("metal", 3),
     "p": R("metal", 4), "q": R("metal", 5),
     "g": R("ouro", 1), "G": R("ouro", 2), "H": R("ouro", 3),
-    "s": R("imperial", 2), "t": R("imperial", 3), "u": R("imperial", 4), "v": R("imperial", 5),
+    "r": R("imperial", 1), "s": R("imperial", 2), "t": R("imperial", 3), "u": R("imperial", 4), "v": R("imperial", 5),
     "w": R("purpura", 1), "x": R("purpura", 2),
     "b": R("terracota", 0), "c": R("terracota", 1), "d": R("terracota", 2),
     "i": R("mar", 3), "J": R("mar", 2), "j": R("mar", 1),
+    "L": lamellar,
     "e": R("pele", 0), "f": R("pele", 1), "F": R("pele", 2),
 }
 
@@ -47,15 +48,15 @@ UPPER = """
 .......nonoonk..........
 ......knponook..........
 .....kqponoHnok.........
-.....qpopopopok.........
-....kononononnk.........
-....qopopopopok.........
-....onononononk.........
-....popopopopok.........
-....onononononk.........
-....popopopopok.........
-....onononononk.........
-.....popopopok..........
+.....LLLLLLLLLk.........
+....LLLLLLLLLLk.........
+....LLLLLLLLLLk.........
+....LLLLLLLLLLk.........
+....LLLLLLLLLLk.........
+....LLLLLLLLLLk.........
+....LLLLLLLLLLk.........
+....LLLLLLLLLLk.........
+.....LLLLLLLLk..........
 .....gGGHGGggk..........
 .....cdcdcdcc...........
 .....cbcbcbcb...........
@@ -135,30 +136,45 @@ def shield() -> list[str]:
 
 
 def cape(t: float) -> list[tuple[int, int, str]]:
-    """Manto bordô: preso nos ombros, ondulando para trás (esquerda)."""
+    """Manto bordô preso nos ombros, ondulando para trás (esquerda).
+
+    A borda externa é suavizada (no máximo 1 px de recuo por linha) e as dobras
+    são faixas que seguem a onda do tecido: luz quente nas dobras externas,
+    bordô profundo junto ao corpo. A barra sobe levemente na ponta solta."""
     pts = []
     top, bottom = 10, 37
+    prev = None
+    lefts = {}
     for y in range(top, bottom + 1):
-        k = (y - top) / (bottom - top)           # 0 no ombro, 1 na barra
-        wave = math.sin(t - k * 4.2) * (0.5 + 2.2 * k)
-        right = 9 if y < 21 else 8                # some atrás do corpo
-        left = round(6 - (2 + 9 * k ** 1.15) - wave)
-        hem = bottom - round((math.sin(t * 1.0 + left * 0.6) + 1) * 1.2 * k)
-        if y > hem:
-            continue
+        k = (y - top) / (bottom - top)
+        wave = math.sin(t - k * 3.4) * (0.3 + 2.0 * k)
+        left = math.floor(4 - 11 * k ** 1.1 - wave + 0.5)
+        if prev is not None:
+            left = max(prev - 2, min(prev + 1, left))
+        lefts[y] = prev = left
+    lb = lefts[bottom]
+    for y in range(top, bottom + 1):
+        k = (y - top) / (bottom - top)
+        left = lefts[y]
+        right = 9 if y < 21 else 8
         for x in range(left, right + 1):
-            fold = math.sin((x - left) * 1.1 - t * 0.8 + k * 2.0)
-            edge = x - left
-            if edge == 0:
+            lift = round((1 - (x - lb) / max(1, right - lb)) * 1.5 + math.sin(t + x * 0.7) * 0.7)
+            if y > bottom - max(0, lift) * (k > 0.8):
+                continue
+            u = (x - left) / max(1, right - left)
+            f = math.sin(u * 2.6 * math.pi - t * 0.6 + k * 1.5)
+            if x == left:
                 c = "u"
-            elif fold > 0.45:
+            elif u > 0.82:
+                c = "r"
+            elif f > 0.55 and k > 0.15:
+                c = "u"
+            elif f > -0.1:
                 c = "t"
-            elif fold < -0.55:
+            elif f > -0.7:
                 c = "s"
             else:
-                c = "t" if edge < 3 else "s" if x > right - 2 else "t"
-            if y >= hem - 0 and k > 0.9:
-                c = "s"
+                c = "r"
             pts.append((x, y, c))
     return pts
 

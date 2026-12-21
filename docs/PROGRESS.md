@@ -5,7 +5,7 @@
 | # | Etapa | Modelo | Status |
 |---|---|---|---|
 | 1 | Estrutura do projeto, resolução, paleta, proporções e câmera | Opus | **feito** |
-| 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | Opus | **rascunho v1** |
+| 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | Opus | **v2 (refinado)** |
 | 3 | Cais Imperial com todas as camadas e iluminação | Opus | — |
 | 4 | Caminho das Oliveiras + Portão da Fortaleza | Opus (estrutura) → Sonnet (props) | — |
 | 5 | Personagens restantes | Sonnet, seguindo o padrão da etapa 2 | — |
@@ -55,3 +55,17 @@
 - O Devotano está bom de silhueta, mas o flagelo não se lê.
 - Todos estão abaixo do nível Blasphemous. É o teto do pipeline ASCII
   (ver ART_DIRECTION §8); candidatos a refinamento humano no Aseprite.
+
+### 2026-12-21: Etapa 2 (refino v2)
+- Textura `lamellar` compartilhada (`tools/lib/sprite.py`): fileiras de placas
+  de 3 px com cordão, brilho e corpo, escalonadas. Resolve o xadrez de Niketas e do Reanimado.
+- Manto de Niketas: borda suavizada (máximo 1 px de recuo por linha), dobras em faixas
+  que seguem a onda, bordô profundo junto ao corpo e barra subindo na ponta solta.
+- Guillaume: escudo dois degraus mais escuro que a malha e contorno `outline_part`
+  separando escudo e corpo.
+- Devotano: flagelo com cabo de madeira e cordas escuras com nós, fora da silhueta.
+- Reanimado: túnica com dobras verticais em vez de xadrez.
+- `mail` e `lamellar` agora são texturas da lib, reutilizáveis na etapa 5.
+
+**Ainda pendente:** rostos mínimos e a qualidade geral abaixo da referência premium
+(limite do pipeline). A fonte do F1 tem kerning irregular, então precisa de uma fonte bitmap própria.

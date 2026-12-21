@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lib.sprite import R, Canvas, save_sheet  # noqa: E402
+from lib.sprite import R, Canvas, mail, outline_part, save_sheet  # noqa: E402
 
 W, H = 40, 52
 BX, BY = 8, 5          # pés na linha 50
@@ -28,28 +28,16 @@ L = {
     "e": R("pele", 0), "f": R("pele", 1), "F": R("pele", 2),
     "b": R("terracota", 0), "c": R("terracota", 1), "d": R("terracota", 2),
     "y": R("pedra", 2), "Y": R("pedra", 3), "Z": R("pedra", 4), "W": R("pedra", 5),
-    "i": R("mar", 3), "I": R("mar", 4), "M": R("mar", 5), "j": R("mar", 2),
+    "i": R("mar", 3), "I": R("mar", 4), "M": R("mar", 5), "j": R("mar", 2), "J": R("mar", 1),
+    "K": R("pedra", 0),
     "g": R("ouro", 1), "G": R("ouro", 2),
-    "m": lambda i, j, row: mail(i, j, row),
+    "m": mail,
     "l": lambda i, j, row: wraps(i, j, row),
 }
 
 
 def _extent(row: str, ch: str) -> tuple[int, int]:
     return row.index(ch), row.rindex(ch)
-
-
-def mail(i: int, j: int, row: str) -> str:
-    """Malha: base média, anéis escuros em fileiras alternadas,
-    volume com luz à esquerda e sombra à direita."""
-    lo, hi = _extent(row, "m")
-    if i == lo:
-        return "p"
-    if i >= hi - 1:
-        return "k" if i == hi else "n"
-    if j % 2 == 0 and (i + j // 2) % 3 == 0:
-        return "n"
-    return "p" if i == lo + 1 and j % 2 else "o"
 
 
 def wraps(i: int, j: int, row: str) -> str:
@@ -129,14 +117,14 @@ def kite_shield() -> list[str]:
             if abs(dx) > half:
                 row += "."
             elif abs(dx) > half - 1.1:
-                row += "c" if dx < 0 else "b"
+                row += "d" if dx < 0 and y < 12 else "c" if dx < 0 else "b"
             elif abs(dx) < 0.6 and y > 2:
                 row += "G" if y < 9 else "g"     # faixa vertical ocre
             elif (x + y) % 5 == 0 and abs(dx) > half - 2.2:
                 row += "q"                       # rebites junto à borda
             else:
                 shade = dx * 0.7 + y * 0.12
-                row += "M" if shade < -2.4 else "I" if shade < 0.6 else "i" if shade < 2.4 else "j"
+                row += "I" if shade < -2.4 else "i" if shade < 0.6 else "j" if shade < 2.4 else "J"
         rows.append(row)
     # bossa
     rows[8] = rows[8][:5] + "q" + rows[8][6:]
@@ -166,7 +154,9 @@ def frame(i: int) -> Canvas:
     cv.stamp(UPPER, L, BX, BY + b)
     # mão direita segurando o cabo sobre o ombro
     cv.set(hx, hy, L["d"]); cv.set(hx + 1, hy, L["c"]); cv.set(hx, hy + 1, L["c"])
-    cv.stamp(kite_shield(), L, BX + 11, BY + 15 + b)
+    ks = kite_shield()
+    outline_part(cv, ks, BX + 11, BY + 15 + b, L["K"])
+    cv.stamp(ks, L, BX + 11, BY + 15 + b)
     cv.rim_light(strength=1, y_max=BY + 30)
     cv.outline()
     # espelha: olha para a esquerda

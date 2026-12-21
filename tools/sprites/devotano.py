@@ -95,13 +95,16 @@ def chain(cv: Canvas, x: int, y: int, length: int, sway: int = 0) -> None:
 
 
 def flagellum(cv: Canvas, hx: int, hy: int, t: float) -> None:
-    """Cabo curto e três cordas com nós, balançando levemente."""
-    cv.set(hx, hy, L["r"]); cv.set(hx + 1, hy + 1, L["r"]); cv.set(hx + 1, hy + 2, L["R"])
-    for c, off in enumerate((0, 1, 2)):
-        sway = math.sin(t + c * 0.9) * 1.2
-        for k in range(7 - c):
-            x = round(hx + 1 + off * 0.6 + sway * k / 6)
-            cv.set(x, hy + 3 + k, L["Z" if k in (2, 5) else "y"])
+    """Cabo de madeira de 4 px saindo da mão para a frente e três cordas
+    escuras com nós, pendendo fora da silhueta do corpo e balançando."""
+    for k in range(4):
+        cv.set(hx + k, hy - k // 2, L["R" if k < 3 else "r"])
+    tx, ty = hx + 4, hy - 1
+    for c in range(3):
+        for k in range(8 - c):
+            sway = math.sin(t + c * 1.1 - k * 0.3) * (k / 7) * 1.5
+            x = round(tx + c * 0.7 + sway)
+            cv.set(x, ty + 1 + k, L["r" if k in (3, 6) else "x"])
 
 
 def frame(i: int) -> Canvas:
