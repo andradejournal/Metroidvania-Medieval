@@ -105,7 +105,7 @@
 
 ## Exportação web (para iPhone)
 
-- Preset `Web` em `export_presets.cfg`, sem threads (compatível com Safari iOS), saída em `builds/web/` (ignorada pelo git).
+- Preset `Web` em `export_presets.cfg`, sem threads (compatível com Safari iOS), saída em `web/` (versionada no git desde 2026-12-21).
 - `scripts/ui/touch_controls.gd`: botões na tela que disparam as mesmas ações do teclado; só aparecem com tela de toque.
 - `ShowcaseCamera`: arrastar (mouse ou dedo) move a câmera; pinça com dois dedos troca o nível de zoom.
 - Testado no navegador do app com emulação de toque em 740x360: carrega, botões e arrastar funcionam. **Pinça e Safari real do iPhone ainda não testados.**
