@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -34,6 +34,9 @@
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco_graos.png" id="t25"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cabeco_madeira.png" id="t26"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p01/amarra.png" id="t27"]
+[ext_resource type="Script" path="res://scripts/level/interactable.gd" id="int"]
+[ext_resource type="PackedScene" path="res://scenes/characters/eirene.tscn" id="npc_eirene"]
+[ext_resource type="PackedScene" path="res://scenes/characters/rurik.tscn" id="npc_rurik"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -303,6 +306,26 @@ script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/P02_armazens.tscn"
 entry = &"EntradaOeste"
 size = Vector2i(16, 384)
+
+[node name="Personagens" type="Node2D" parent="."]
+
+[node name="Eirene" parent="Personagens" instance=ExtResource("npc_eirene")]
+position = Vector2(448, 296)
+facing_right = false
+
+[node name="Conversa" type="Area2D" parent="Personagens/Eirene"]
+script = ExtResource("int")
+speaker = "Eirene"
+lines = PackedStringArray("Bem-vindo a Dirráquio, soldado. Os navios de Constantinopla chegam cansados, e os homens também.", "Os enviados de Roma desembarcaram ontem. Esperam na praça, depois dos armazéns.", "Andam sumindo viajantes na Via Egnatia. Que Deus guarde o teu caminho.")
+
+[node name="Rurik" parent="Personagens" instance=ExtResource("npc_rurik")]
+position = Vector2(998, 320)
+facing_right = false
+
+[node name="Conversa" type="Area2D" parent="Personagens/Rurik"]
+script = ExtResource("int")
+speaker = "Rurik"
+lines = PackedStringArray("Alto. Ah, és da escolta. Passa.", "Servi a guarda do imperador em Constantinopla. Aqui me pagam para vigiar caixas de azeite.", "A praça fica a leste, depois dos armazéns. A delegação já te espera.")
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

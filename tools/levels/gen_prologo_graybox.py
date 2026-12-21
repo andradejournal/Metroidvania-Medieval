@@ -622,6 +622,49 @@ def arte_p04(room: dict) -> Arte:
 ARTE = {"P01": arte_p01, "P02": arte_p02, "P03": arte_p03, "P04": arte_p04}
 
 
+# --- Personagens ---------------------------------------------------------------
+# NPCs do elenco V3 nas posições da tabela da seção 5 do documento (X% da largura,
+# no piso B). As falas são rascunhos a partir do roteiro da seção 6 (EV01, EV02);
+# nomes e papéis dos acompanhantes ainda dependem de aprovação do dono.
+# (cena, nome do nó, X%, olha para a direita, falas)
+NPCS = {
+    "P01": [
+        ("eirene", "Eirene", 0.35, False, (
+            "Bem-vindo a Dirráquio, soldado. Os navios de Constantinopla chegam cansados, e os homens também.",
+            "Os enviados de Roma desembarcaram ontem. Esperam na praça, depois dos armazéns.",
+            "Andam sumindo viajantes na Via Egnatia. Que Deus guarde o teu caminho.")),
+        ("rurik", "Rurik", 0.78, False, (
+            "Alto. Ah, és da escolta. Passa.",
+            "Servi a guarda do imperador em Constantinopla. Aqui me pagam para vigiar caixas de azeite.",
+            "A praça fica a leste, depois dos armazéns. A delegação já te espera.")),
+    ],
+    "P03": [
+        ("guillaume", "Guillaume", 0.42, True, (
+            "Guillaume, da escolta dos enviados latinos. Meu povo e o teu brigam na Apúlia; aqui, vamos pela mesma estrada.",
+            "Faz o reconhecimento das passagens. Se houver perigo, avisa antes de seguirmos.",
+            "Fala com os religiosos. Depois, o portão fica a leste.")),
+        ("anselmo", "Anselmo", 0.60, False, (
+            "Agradecemos a escolta. Há notícias inquietantes sobre a estrada.",
+            "Anoto cada passo desta viagem. Que fique escrito que viemos para ouvir.")),
+        ("theodoros", "Theodoros", 0.72, False, (
+            "O caminho para Ócrida exige cautela. Seguiremos juntos.",
+            "Rezemos antes de partir. As montanhas de Candávia não perdoam o descuido.")),
+    ],
+}
+
+
+def chao_em(room: dict, x: float) -> float:
+    """Topo da superfície sólida mais alta sob x, perto do piso (degraus, blocos)."""
+    f = room["piso"]
+    tops = [s[1] for s in room["solidos"]
+            if not s[4] and not s[5] and s[0] <= x < s[0] + s[2] and f - 100 <= s[1] <= f]
+    return min(tops, default=f)
+
+
+def tscn_str(t: str) -> str:
+    return '"' + t.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
 # --- Cena ----------------------------------------------------------------------
 
 def fmt(x: float) -> str:
@@ -652,6 +695,11 @@ def build_room(room: dict) -> str:
     ]
     if arte:
         exts += [("ciclo", "Script", "res://scripts/level/frame_cycler.gd")] + arte.exts
+    npcs = NPCS.get(room["id"], [])
+    if npcs:
+        exts.append(("int", "Script", "res://scripts/level/interactable.gd"))
+        for cena, *_ in npcs:
+            exts.append((f"npc_{cena}", "PackedScene", f"res://scenes/characters/{cena}.tscn"))
     lines.append(f"[gd_scene load_steps={1 + len(exts) + len(subs)} format=3]")
     lines.append("")
     for key, typ, path in exts:
@@ -711,6 +759,22 @@ def build_room(room: dict) -> str:
         lines.append(f'target_scene = "{caminho(p["alvo"])}"')
         lines.append(f'entry = &"{p["entrada"]}"')
         lines.append(f"size = Vector2i({fmt(p['w'])}, {fmt(p['h'])})")
+
+    if npcs:
+        lines.append("")
+        lines.append('[node name="Personagens" type="Node2D" parent="."]')
+    for cena, nome, frac, direita, falas in npcs:
+        x = round(room["w"] * frac)
+        lines.append("")
+        lines.append(f'[node name="{nome}" parent="Personagens" instance=ExtResource("npc_{cena}")]')
+        lines.append(f"position = Vector2({fmt(x)}, {fmt(chao_em(room, x))})")
+        lines.append(f"facing_right = {'true' if direita else 'false'}")
+        lines.append("")
+        # Propriedades do script depois da linha script = (antes, o Godot as descarta).
+        lines.append(f'[node name="Conversa" type="Area2D" parent="Personagens/{nome}"]')
+        lines.append('script = ExtResource("int")')
+        lines.append(f"speaker = {tscn_str(nome)}")
+        lines.append("lines = PackedStringArray(" + ", ".join(tscn_str(t) for t in falas) + ")")
 
     lines.append("")
     lines.append('[node name="SalaHUD" type="CanvasLayer" parent="."]')

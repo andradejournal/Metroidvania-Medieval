@@ -492,3 +492,16 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Conferido nas capturas `beta01_*`: diálogo nítido e com acentos.
 - Pendente: ², ≤ e ≥ não têm glifo (só aparecem em comentários hoje).
 
+
+### 2026-12-21: Personagens no Prólogo (P01 e P03)
+- `tools/levels/gen_prologo_graybox.py` ganhou `NPCS`: personagens do elenco V3 com conversa
+  (`Interactable`) nas posições da tabela da seção 5 do documento do Prólogo, apoiados no degrau ou
+  no bloco que estiver embaixo (`chao_em`). Nó `Personagens` em cada sala.
+  - P01 Cais: Eirene a 35% (no degrau, no lugar do "marinheiro", que não tem sprite) e Rurik como
+    guarda a 78%.
+  - P03 Praça: Guillaume (escolta latina) a 42%, Anselmo (religioso latino) a 60% e Theodoros
+    (religioso bizantino) a 72%, com as falas do EV02 adaptadas.
+- As falas são rascunhos; os nomes e papéis dos acompanhantes ainda dependem de aprovação do dono.
+  Papa e Patriarca ficaram de fora (são da cinemática EV00, não de Dirráquio). P04 continua sem NPCs.
+- Testes `prologo_caminhada_test` e `prologo_travessia_test` passam (rodar com `--fixed-fps 60`,
+  senão o teste anda em tempo real). Capturas `p01_cena_*` e `p03_cena_*` refeitas.
