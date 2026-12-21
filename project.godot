@@ -26,6 +26,7 @@ config/icon="res://icon.svg"
 VisualSettings="*res://scripts/core/visual_settings.gd"
 GameTime="*res://scripts/core/game_time.gd"
 SceneTransition="*res://scripts/core/scene_transition.gd"
+Music="*res://scripts/core/music_player.gd"
 
 [display]
 

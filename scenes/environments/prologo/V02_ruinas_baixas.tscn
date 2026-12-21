@@ -1,0 +1,140 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
+
+[sub_resource type="RectangleShape2D" id="Shape_0"]
+size = Vector2(1280, 32)
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(1280, 64)
+[sub_resource type="RectangleShape2D" id="Shape_2"]
+size = Vector2(96, 32)
+[sub_resource type="RectangleShape2D" id="Shape_3"]
+size = Vector2(512, 32)
+[sub_resource type="RectangleShape2D" id="Shape_4"]
+size = Vector2(96, 32)
+[sub_resource type="RectangleShape2D" id="Shape_5"]
+size = Vector2(96, 32)
+[sub_resource type="RectangleShape2D" id="Shape_6"]
+size = Vector2(96, 32)
+
+[node name="V02_Ruinas_baixas" type="Node2D"]
+metadata/room_id = "V02"
+metadata/camera_bounds = Rect2(0, 0, 1280, 768)
+
+[node name="Solido_0" type="StaticBody2D" parent="."]
+position = Vector2(640, -16)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_0"]
+shape = SubResource("Shape_0")
+
+[node name="Visual" type="Polygon2D" parent="Solido_0"]
+color = Color(0.5, 0.5, 0.52, 1)
+polygon = PackedVector2Array(-640, -16, 640, -16, 640, 16, -640, 16)
+
+[node name="Solido_1" type="StaticBody2D" parent="."]
+position = Vector2(640, 736)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_1"]
+shape = SubResource("Shape_1")
+
+[node name="Visual" type="Polygon2D" parent="Solido_1"]
+color = Color(0.5, 0.5, 0.52, 1)
+polygon = PackedVector2Array(-640, -32, 640, -32, 640, 32, -640, 32)
+
+[node name="Solido_2" type="StaticBody2D" parent="."]
+position = Vector2(368, 688)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_2"]
+shape = SubResource("Shape_2")
+
+[node name="Visual" type="Polygon2D" parent="Solido_2"]
+color = Color(0.5, 0.5, 0.52, 1)
+polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
+
+[node name="Solido_3" type="StaticBody2D" parent="."]
+position = Vector2(672, 592)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_3"]
+shape = SubResource("Shape_3")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_3"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-256, -16, 256, -16, 256, 16, -256, 16)
+
+[node name="Solido_4" type="StaticBody2D" parent="."]
+position = Vector2(976, 624)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_4"]
+shape = SubResource("Shape_4")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_4"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
+
+[node name="Solido_5" type="StaticBody2D" parent="."]
+position = Vector2(1072, 656)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_5"]
+shape = SubResource("Shape_5")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_5"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
+
+[node name="Solido_6" type="StaticBody2D" parent="."]
+position = Vector2(1168, 688)
+
+[node name="Forma" type="CollisionShape2D" parent="Solido_6"]
+shape = SubResource("Shape_6")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Solido_6"]
+color = Color(0.65, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
+
+[node name="V02_W" type="Marker2D" parent="."]
+position = Vector2(0, 672)
+metadata/facing = "west"
+
+[node name="V02_E" type="Marker2D" parent="."]
+position = Vector2(1280, 672)
+metadata/facing = "east"
+
+[node name="EntradaOeste" type="Marker2D" parent="."]
+position = Vector2(64, 704)
+metadata/facing = 1
+
+[node name="EntradaLeste" type="Marker2D" parent="."]
+position = Vector2(1216, 704)
+metadata/facing = -1
+
+[node name="PassagemOeste" type="Area2D" parent="."]
+script = ExtResource("pass")
+target_scene = "res://scenes/environments/prologo/V01_estrada.tscn"
+entry = &"EntradaLeste"
+size = Vector2i(16, 768)
+
+[node name="PassagemLeste" type="Area2D" parent="."]
+position = Vector2(1264, 0)
+script = ExtResource("pass")
+target_scene = "res://scenes/environments/prologo/V03_ponte.tscn"
+entry = &"EntradaOeste"
+size = Vector2i(16, 768)
+
+[node name="Niketas" parent="." instance=ExtResource("nik")]
+position = Vector2(96, 704)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("cam")
+target_path = NodePath("../Niketas")
+world_rect = Rect2(0, 0, 1280, 768)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("hud")
+player_path = NodePath("../Niketas")

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="1_nik"]
+
+[sub_resource type="RectangleShape2D" id="Shape_chao"]
+size = Vector2(2800, 200)
+
+[node name="M0Saltos" type="Node2D"]
+
+[node name="Chao" type="StaticBody2D" parent="."]
+position = Vector2(1000, 388)
+
+[node name="Forma" type="CollisionShape2D" parent="Chao"]
+shape = SubResource("Shape_chao")
+
+[node name="Visual" type="Polygon2D" parent="Chao"]
+color = Color(0.5, 0.5, 0.52, 1)
+polygon = PackedVector2Array(-1400, -100, 1400, -100, 1400, 100, -1400, 100)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Niketas" parent="." instance=ExtResource("1_nik")]
+position = Vector2(200, 288)
