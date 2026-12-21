@@ -32,17 +32,24 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 
 ## Pipeline de arte
 
-- **Toda cor vem de `tools/lib/palette.py`.** Nunca escreva hex soltos em
-  sprites. Mudou a paleta? Rode `python3 tools/build_palette.py`.
-- Sprites são **mapas de pixel em ASCII** dentro de scripts Python em
-  `tools/sprites/` (personagens/inimigos) e `tools/environment/` (cenário).
-  Cada caractere é uma cor de rampa. O script gera PNGs em `assets/...`.
-  O PNG é a saída e o `.py` é a fonte editável.
+- **Tela interna 640x360** (3x em 1080p). Personagens com 62–77 px.
+- **Personagens: elenco V3** (promovido em 2026-12-21). PNGs prontos em
+  `assets/characters/` e `assets/enemies/`, `<nome>_{equipado,livre}_{d,e}.png`,
+  células 96x80, pés na linha 79. Paleta própria, fora de `palette.py` (exceção
+  aceita pelo dono). A fonte está em `tools/sprites/elenco_v3/` (Node.js +
+  ImageMagick 7); não edite os PNGs à mão sem pedido.
+- **Cenário: toda cor vem de `tools/lib/palette.py`.** Nunca escreva hex soltos.
+  Mudou a paleta? Rode `python3 tools/build_palette.py`.
+- Cenário é **mapa de pixel em ASCII** dentro de scripts Python em
+  `tools/environment/`. Cada caractere é uma cor de rampa. O script gera PNGs
+  em `assets/...`. O PNG é a saída e o `.py` é a fonte editável.
 - Rode o gerador e **olhe o PNG ampliado** (Read na imagem) antes de dar por feito.
-- Depois de mudar a cena, rode a captura de screenshots e olhe `docs/screenshots/*_x4.png`.
+- Depois de mudar a cena, rode a captura de screenshots e olhe `docs/screenshots/*_x3.png`.
 - Godot instalado em `~/.local/bin/godot` (4.8).
-- Origem dos personagens: centro dos pés. Chão padrão: y = 224.
-- Animação de personagem: 6–10 FPS, por `SpriteFrames`, independente dos 60 FPS.
+- Origem dos personagens: centro dos pés. Chão do cais provisório: y = 288.
+- Cena principal provisória: `scenes/environments/cais_provisorio.tscn` (fundo estático
+  do pacote V3). O Cais Imperial v1 (480x270) está posto de lado até ser refeito.
+- Animação de personagem: 6–10 FPS, independente dos 60 FPS. O elenco V3 ainda é estático.
 
 ## Convenções de código
 

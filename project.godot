@@ -8,7 +8,7 @@ config_version=5
 config/name="Imago Dei — Visual Prototype 01"
 config/description="Protótipo visual: Castrum Sancti Michaelis, Apúlia, 1064."
 config/icon="res://icon.svg"
-run/main_scene="res://scenes/environments/castrum_sancti_michaelis.tscn"
+run/main_scene="res://scenes/environments/cais_provisorio.tscn"
 run/max_fps=60
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
@@ -18,8 +18,8 @@ VisualSettings="*res://scripts/core/visual_settings.gd"
 
 [display]
 
-window/size/viewport_width=480
-window/size/viewport_height=270
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="viewport"

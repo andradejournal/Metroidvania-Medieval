@@ -1,15 +1,19 @@
 extends SceneTree
-## Captura screenshots reais dos três setores para revisão visual.
+## Captura screenshots reais para revisão visual (tela interna 640x360).
 ##
 ## Uso (precisa de janela, não funciona com --headless):
 ##   godot --display-driver x11 --path . -s res://scripts/debug/capture_sectors.gd
-## Saída: docs/screenshots/<período>_setor<N>.png (480x270) e _x4.png (ampliado).
+## Saída em docs/screenshots/: <nome>.png (640x360) e <nome>_x3.png (1920x1080).
+##   cais_grupo, cais_livre, cais_virado: o elenco V3 no cais provisório;
+##   cais_foco_<personagem>: cada personagem em 3x;
+##   lineup_zoom1 e lineup_zoom3: fila sobre fundo neutro.
+## As capturas do Cais Imperial v1 (480x270) ficam em docs/screenshots/cais_v1_480x270/.
 
-const MAIN_SCENE := "res://scenes/environments/castrum_sancti_michaelis.tscn"
+const MAIN_SCENE := "res://scenes/environments/cais_provisorio.tscn"
 const LINEUP_SCENE := "res://scenes/characters/lineup.tscn"
 const OUT_DIR := "res://docs/screenshots"
-const SETTLE_FRAMES := 20
-const UPSCALE := 4
+const SETTLE_FRAMES := 12
+const UPSCALE := 3
 
 
 func _initialize() -> void:
@@ -19,20 +23,27 @@ func _initialize() -> void:
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	await _capture_lineup()
+
+	# Sem tipo estático: CastViewer depende do autoload VisualSettings, que ainda
+	# não existe quando o Godot compila este script (-s).
 	var scene: Node = load(MAIN_SCENE).instantiate()
 	root.add_child(scene)
-	var cam := scene.get_node("ShowcaseCamera") as ShowcaseCamera
-	var settings := root.get_node("VisualSettings")
-	var periods := ["dia", "entardecer", "noite"]
+	await _wait(SETTLE_FRAMES)
+	_save("cais_grupo")
+	scene.set("equipped", false)
+	await _wait(SETTLE_FRAMES)
+	_save("cais_livre")
+	scene.set("equipped", true)
+	scene.set("flipped", true)
+	await _wait(SETTLE_FRAMES)
+	_save("cais_virado")
+	scene.set("flipped", false)
 
-	for t in periods.size():
-		settings.time_of_day = t
-		settings.time_of_day_changed.emit(t)
-		await _wait(90)  # transição de cor do CanvasModulate
-		for i in cam.sector_centers.size():
-			cam.snap_to(Vector2(cam.sector_centers[i], 135))
-			await _wait(SETTLE_FRAMES)
-			_save("%s/%s_setor%d" % [OUT_DIR, periods[t], i + 1])
+	var cast := scene.get_node("Elenco").get_children()
+	for i in cast.size():
+		scene.set("focus", i)
+		await _wait(SETTLE_FRAMES)
+		_save("cais_foco_%s" % String(cast[i].name).to_lower())
 	quit()
 
 
@@ -46,20 +57,21 @@ func _capture_lineup() -> void:
 		settings.labels_visible = z == 1
 		settings.labels_toggled.emit(z == 1)
 		cam.zoom = Vector2(z, z)
-		cam.position = Vector2(240, 135) if z == 1 else Vector2(130, 205)
+		cam.position = Vector2(320, 180) if z == 1 else Vector2(110, 258)
 		await _wait(SETTLE_FRAMES)
-		_save("%s/lineup_zoom%d" % [OUT_DIR, z])
+		_save("lineup_zoom%d" % z)
 	settings.labels_visible = false
 	settings.labels_toggled.emit(false)
 	lineup.queue_free()
 	await _wait(2)
 
 
-func _save(base: String) -> void:
+func _save(nome: String) -> void:
+	var base := "%s/%s" % [OUT_DIR, nome]
 	var img := root.get_texture().get_image()
 	img.save_png(ProjectSettings.globalize_path(base + ".png"))
 	img.resize(img.get_width() * UPSCALE, img.get_height() * UPSCALE, Image.INTERPOLATE_NEAREST)
-	img.save_png(ProjectSettings.globalize_path(base + "_x4.png"))
+	img.save_png(ProjectSettings.globalize_path("%s_x%d.png" % [base, UPSCALE]))
 	print("capturado: ", base)
 
 

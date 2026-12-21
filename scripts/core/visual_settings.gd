@@ -33,6 +33,12 @@ const ACTION_KEYS := {
 	"toggle_lighting": [KEY_F3],
 	"cycle_time": [KEY_F4],
 	"toggle_fullscreen": [KEY_F11],
+	# Visualizador do elenco (cena provisória do cais)
+	"cast_next": [KEY_RIGHT],
+	"cast_prev": [KEY_LEFT],
+	"cast_clear_focus": [KEY_ESCAPE],
+	"cast_toggle_equipment": [KEY_SPACE],
+	"cast_flip": [KEY_V],
 }
 const ACTION_MOUSE := {
 	"zoom_in": MOUSE_BUTTON_WHEEL_UP,

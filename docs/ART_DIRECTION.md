@@ -24,7 +24,8 @@ espiritualidade · solidão.
 
 ## 2. Regras de pixel art
 
-1. **Densidade única.** 1 pixel de arte = 1 pixel interno (480x270). Nada é
+1. **Densidade única.** 1 pixel de arte = 1 pixel interno (**640x360** desde a promoção do
+   elenco V3; antes era 480x270). Nada é
    escalado dentro do jogo. Zoom só em inteiros (0.5x é visão geral e perde pixels).
 2. **Contorno colorido (*selout*).** Contorno externo no tom mais escuro da rampa
    do próprio material, nunca `#000000`. `#10151D` só em sombra de contato e
@@ -41,26 +42,36 @@ espiritualidade · solidão.
 
 ## 3. Escala e proporções
 
-Grade de tiles: **16x16**. Linha de chão padrão: **y = 224** (14 tiles do topo;
-os 46 px abaixo são a fundação e o reflexo na água no cais).
+Tela interna: **640x360**, ampliada por inteiro (3x em 1920x1080), na escala do
+Blasphemous 2: o personagem ocupa cerca de 1/5 da altura da tela.
 
-| Personagem | Altura (px) | Cabeças | Leitura da silhueta |
-|---|---|---|---|
-| Eirene | 40 | ~6.5 | véu + painel retangular |
-| Theodoros | 42 | ~6 (curvado) | capuz cônico, cajado vertical, barba |
-| Anselmo | 42 | ~6.5 | tonsura, hábito reto, livro |
-| **Niketas** | **44** | ~7 | elmo cônico + **manto bordô ao vento** + escudo redondo |
-| Guillaume | 46 | ~7 | elmo nasal, escudo de pipa longo |
-| Rurik | 50 | ~7 | volume largo, machado acima da cabeça |
-| Devotano | ~38 (curvado) | — | capuz caído, corrente pendente |
-| Kenosiano | ~44 | — | túnica clara em sino, braços abertos |
-| Almanasiano | ~44 | — | máscara de bronze, perfil reto, cajado curto |
-| Soldado reanimado | ~42 (inclinado) | — | elmo quebrado, espada arrastada |
+Chão no cenário provisório do cais: **y = 288**. O Cais Imperial v1 (480x270, chão
+y = 224, tiles 16x16) foi desenhado para a escala antiga e está posto de lado até ser
+refeito; a grade de tiles do novo cenário ainda será definida.
 
+Elenco V3 (promovido em 2026-12-21; células de 96x80, pés na linha 79):
+
+| Personagem | Altura (px) | Leitura da silhueta |
+|---|---|---|
+| Eirene | 62 | véu claro, manto terracota, ícone nas mãos |
+| Theodoros | 65 | capuz, barba branca, cajado |
+| Anselmo | 65 | tonsura, hábito, manuscrito aberto |
+| Devotano | 64 (curvado) | capuz áspero, corpo dobrado, flagelo |
+| Kenosiano | 68 | túnica marfim esvoaçante, venda, incensário |
+| Soldado reanimado | 69 (inclinado) | elmo partido, espada lascada arrastada |
+| **Niketas** | **70** | elmo cônico, **manto carmesim ao vento**, escudo com cristograma |
+| Guillaume | 71 | elmo nasal, sobreveste clara, escudo de pipa |
+| Almanasiano | 71 | capuz e máscara, cajado ritual |
+| Rurik | 77 | o mais largo: barba ruiva, manto verde, machado de duas mãos |
+
+- Cada personagem tem 4 variantes: `equipado`/`livre` × `d` (olha à direita)/`e` (à esquerda).
+  A variante `e` é desenhada espelhada: **não use `flip_h`**.
+- Cores: o elenco tem **paleta própria** (até ~50 cores por sprite), fora de
+  `tools/lib/palette.py`. É exceção aceita pelo dono; cenários continuam na paleta mestre.
 - A altura inclui o elmo e exclui armas erguidas.
 - Origem do sprite: **centro dos pés** (`offset` vertical negativo), para que a posição
   do nó seja o ponto de contato com o chão.
-- Cabeça ≈ 6 px (rosto 4–5 px). Olhos raramente visíveis: o rosto é sombra sob o elmo.
+- Rosto com 6–8 px de altura; olhos raramente visíveis: o rosto é sombra sob o elmo.
 
 ## 4. Camadas e perspectiva atmosférica
 
@@ -105,3 +116,7 @@ sem ferramenta de desenho à mão. Isso garante paleta e escala consistentes, ma
 tem um teto de qualidade abaixo de um pixel artist humano em Aseprite, sobretudo
 em rostos, mãos, dobras de tecido e animação orgânica. Todo asset que não atingir
 o padrão é marcado em `docs/ASSET_LIST.md` com o status **SUBSTITUIR**.
+
+Os personagens não seguem mais esse pipeline: o elenco V3 veio de ilustrações em alta
+resolução reduzidas e retocadas na grade por código (`tools/sprites/elenco_v3/`, Node.js +
+ImageMagick 7). Os sprites antigos em ASCII ficaram no histórico do git.

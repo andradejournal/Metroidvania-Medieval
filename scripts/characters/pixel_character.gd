@@ -6,10 +6,37 @@ extends Node2D
 ## A posição do nó é o ponto de contato dos pés com o chão.
 ## A animação roda em FPS próprio (6–10), independente dos 60 FPS da engine.
 ## Mostra o nome com F1 (sinal VisualSettings.labels_toggled).
+##
+## Variantes opcionais (elenco V3): equipado/livre e direita/esquerda.
+## `sheet` é a variante equipada olhando para a direita; as outras três são
+## texturas próprias, desenhadas já espelhadas (nunca use flip_h).
 
 @export var sheet: Texture2D:
 	set(v):
 		sheet = v
+		_rebuild()
+## Livre (sem o objeto principal nas mãos), olhando para a direita.
+@export var sheet_free: Texture2D:
+	set(v):
+		sheet_free = v
+		_rebuild()
+## Equipado, olhando para a esquerda.
+@export var sheet_left: Texture2D:
+	set(v):
+		sheet_left = v
+		_rebuild()
+## Livre, olhando para a esquerda.
+@export var sheet_free_left: Texture2D:
+	set(v):
+		sheet_free_left = v
+		_rebuild()
+@export var equipped := true:
+	set(v):
+		equipped = v
+		_rebuild()
+@export var facing_right := true:
+	set(v):
+		facing_right = v
 		_rebuild()
 @export_range(1, 32) var frame_count := 8:
 	set(v):
@@ -70,6 +97,16 @@ func _rebuild() -> void:
 		_sprite = Sprite2D.new()
 		_sprite.centered = false
 		add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
-	_sprite.texture = sheet
+	_sprite.texture = _current_sheet()
 	_sprite.hframes = maxi(1, frame_count)
 	_sprite.offset = Vector2(-anchor_x, -(feet_row + 1))
+
+
+## Textura da variante atual; cai para `sheet` se a variante não existir.
+func _current_sheet() -> Texture2D:
+	var chosen: Texture2D
+	if facing_right:
+		chosen = sheet if equipped else sheet_free
+	else:
+		chosen = sheet_left if equipped else sheet_free_left
+	return chosen if chosen != null else sheet

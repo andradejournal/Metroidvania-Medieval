@@ -5,10 +5,10 @@
 | # | Etapa | Modelo | Status |
 |---|---|---|---|
 | 1 | Estrutura do projeto, resolução, paleta, proporções e câmera | Opus | **feito** |
-| 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | Opus | **v2 (refinado)** |
-| 3 | Cais Imperial com todas as camadas e iluminação | Opus | **v1** |
+| 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | ChatGPT (V3) | **substituído pelo elenco V3** |
+| 3 | Cais Imperial com todas as camadas e iluminação | Opus | **v1 posto de lado (escala antiga)** |
 | 4 | Caminho das Oliveiras + Portão da Fortaleza | Opus (estrutura) → Sonnet (props) | — |
-| 5 | Personagens restantes | Sonnet, seguindo o padrão da etapa 2 | — |
+| 5 | Personagens restantes | ChatGPT (V3) | **feito (estático)** |
 | 6 | Animações ambientais e de idle | Sonnet | — |
 | 7 | Revisão visual com screenshots | Opus | — |
 
@@ -106,3 +106,29 @@
 - `ShowcaseCamera`: arrastar (mouse ou dedo) move a câmera; pinça com dois dedos troca o nível de zoom.
 - Testado no navegador do app com emulação de toque em 740x360: carrega, botões e arrastar funcionam. **Pinça e Safari real do iPhone ainda não testados.**
 - Limitação: a escala inteira deixa bordas pretas; em telas sem HiDPI pequenas o jogo pode aparecer em 1x.
+
+### 2026-12-21: Promoção do elenco V3 e tela 640x360
+- Os sprites em ASCII ficaram abaixo do padrão (limite do pipeline). O dono trouxe pacotes do
+  ChatGPT: V2 (pixel art desenhada por código) e V3 (ilustrações em alta resolução reduzidas e
+  retocadas na grade). Os dois estão guardados em `arte_experimental/referencias/`; promoveu-se o V3.
+- **Tela interna 640x360** (era 480x270), janela 1920x1080 (3x). Escala inspirada no Blasphemous 2.
+- 10 personagens em `assets/characters/` e `assets/enemies/`, 4 variantes cada (`equipado`/`livre`
+  × `d`/`e`), células 96x80, pés na linha 79, paleta própria. Fonte em `tools/sprites/elenco_v3/`.
+- Removidos (ficam no histórico do git): os sprites `*_idle` antigos, `tools/sprites/*.py` e as prévias
+  em `docs/reference/sprites/`. O `shield_fallen.png` continua, mas sem fonte ativa.
+- `PixelCharacter` ganhou variantes (`sheet_free`, `sheet_left`, `sheet_free_left`, `equipped`,
+  `facing_right`). As 10 cenas de personagem estão em `scenes/characters/` e `scenes/enemies/`.
+- Cena principal provisória: `scenes/environments/cais_provisorio.tscn`, com o fundo estático do pacote
+  e o visualizador `CastViewer`: ←/→ foca um personagem em 3x, Esc volta ao grupo, Espaço alterna
+  equipado/livre e V vira todos. Ações registradas em `VisualSettings`.
+- O Cais Imperial v1 (`castrum_sancti_michaelis.tscn`) foi posto de lado: foi desenhado para 480x270 e
+  personagens de 44 px. A cena ainda abre, mas não está na escala nova.
+- Captura (`capture_sectors.gd`) refeita para a cena nova; saída `*_x3.png`. As capturas antigas estão em
+  `docs/screenshots/cais_v1_480x270/`.
+- Validado no Godot 4.8: importa e captura sem erros.
+
+**Pendências:**
+- [ ] Refazer o cenário (Cais Imperial) na escala nova, com camadas, luzes e a paleta mestre.
+- [ ] Animar o elenco (idle no mínimo). O ChatGPT não gera quadros consistentes; precisa de outro caminho.
+- [ ] Fonte bitmap para os rótulos F1, que se sobrepõem na fila com nomes longos.
+- [ ] Definir a grade de tiles e a linha de chão do cenário novo.

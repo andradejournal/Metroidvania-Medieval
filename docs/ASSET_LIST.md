@@ -8,26 +8,38 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 
 ## Personagens
 
+Elenco V3 (ChatGPT, promovido em 2026-12-21): poses estáticas de perfil, 4 variantes
+cada (`equipado`/`livre` × `d`/`e`). **Falta animação** para todos.
+
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Niketas: idle + manto | assets/characters/niketas | 2 | O | RASCUNHO |
-| Guillaume: idle | assets/characters/guillaume | 2 | O | RASCUNHO |
-| Theodoros: idle | assets/characters/theodoros | 5 | S | — |
-| Anselmo: idle | assets/characters/anselmo | 5 | S | — |
-| Eirene: idle | assets/characters/eirene | 5 | S | — |
-| Rurik: idle | assets/characters/rurik | 5 | S | — |
-| Soldados imperiais secundários | assets/characters/niketas (variante) | 5 | S | — |
+| Niketas | assets/characters/niketas | 2 | — | OK (estático) |
+| Guillaume | assets/characters/guillaume | 2 | — | OK (estático) |
+| Theodoros | assets/characters/theodoros | 5 | — | OK (estático) |
+| Anselmo | assets/characters/anselmo | 5 | — | OK (estático) |
+| Eirene | assets/characters/eirene | 5 | — | OK (estático) |
+| Rurik | assets/characters/rurik | 5 | — | OK (estático) |
+| Soldados imperiais secundários | assets/characters/niketas (variante) | 5 | — | — |
 
 ## Inimigos
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Devotano penitente | assets/enemies/devotanos | 2 | O | RASCUNHO |
-| Soldado reanimado | assets/enemies/reanimated | 2 | O | RASCUNHO |
-| Kenosiano contemplativo | assets/enemies/kenosianos | 5 | S | — |
-| Almanasiano | assets/enemies/almanasianos | 5 | S | — |
+| Devotano penitente | assets/enemies/devotanos | 2 | — | OK (estático) |
+| Soldado reanimado | assets/enemies/reanimated | 2 | — | OK (estático) |
+| Kenosiano contemplativo | assets/enemies/kenosianos | 5 | — | OK (estático) |
+| Almanasiano | assets/enemies/almanasianos | 5 | — | OK (estático) |
+
+## Cenário provisório
+
+| Asset | Pasta | Status |
+|---|---|---|
+| Cais estático 640x360 (pacote V3) | assets/backgrounds/cais_provisorio.png | provisório |
 
 ## Fundos (parallax)
+
+> Tudo abaixo é do Cais Imperial v1, desenhado para 480x270 e personagens de 44 px.
+> Está **posto de lado** e precisa ser refeito na escala nova (status efetivo: SUBSTITUIR).
 
 | Asset | Camada | Etapa | Modelo | Status |
 |---|---|---|---|---|
@@ -87,4 +99,4 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 | Folhas caindo, poeira iluminada | effects | 6 | S | — |
 | Fumaça de chaminé | effects | 6 | S | — |
 | Fonte bitmap para F1/F2 | fonts | 2 | S | — (usando fonte padrão sem antialias) |
-| Escudo caído (prop do reanimado) | environment/props | 2 | O | RASCUNHO |
+| Escudo caído (prop do reanimado) | environment/props | 2 | O | SUBSTITUIR (escala antiga; fonte só no histórico do git) |

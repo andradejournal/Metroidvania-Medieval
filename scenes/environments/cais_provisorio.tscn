@@ -1,0 +1,58 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/cast_viewer.gd" id="1_cv"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cais_provisorio.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="3_nik"]
+[ext_resource type="PackedScene" path="res://scenes/characters/guillaume.tscn" id="4_gui"]
+[ext_resource type="PackedScene" path="res://scenes/characters/theodoros.tscn" id="5_the"]
+[ext_resource type="PackedScene" path="res://scenes/characters/anselmo.tscn" id="6_ans"]
+[ext_resource type="PackedScene" path="res://scenes/characters/eirene.tscn" id="7_eir"]
+[ext_resource type="PackedScene" path="res://scenes/characters/rurik.tscn" id="8_rur"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/devotano.tscn" id="9_dev"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kenosiano.tscn" id="10_ken"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/almanasiano.tscn" id="11_alm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado.tscn" id="12_rea"]
+
+[node name="CaisProvisorio" type="Node2D"]
+script = ExtResource("1_cv")
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Elenco" type="Node2D" parent="."]
+
+[node name="Niketas" parent="Elenco" instance=ExtResource("3_nik")]
+position = Vector2(40, 288)
+
+[node name="Guillaume" parent="Elenco" instance=ExtResource("4_gui")]
+position = Vector2(99, 288)
+
+[node name="Theodoros" parent="Elenco" instance=ExtResource("5_the")]
+position = Vector2(159, 288)
+
+[node name="Anselmo" parent="Elenco" instance=ExtResource("6_ans")]
+position = Vector2(216, 288)
+
+[node name="Eirene" parent="Elenco" instance=ExtResource("7_eir")]
+position = Vector2(274, 288)
+
+[node name="Rurik" parent="Elenco" instance=ExtResource("8_rur")]
+position = Vector2(335, 288)
+
+[node name="Devotano" parent="Elenco" instance=ExtResource("9_dev")]
+position = Vector2(414, 288)
+facing_right = false
+
+[node name="Kenosiano" parent="Elenco" instance=ExtResource("10_ken")]
+position = Vector2(476, 288)
+facing_right = false
+
+[node name="Almanasiano" parent="Elenco" instance=ExtResource("11_alm")]
+position = Vector2(539, 288)
+facing_right = false
+
+[node name="Reanimado" parent="Elenco" instance=ExtResource("12_rea")]
+position = Vector2(605, 288)
+facing_right = false
+
