@@ -36,6 +36,7 @@ EXT = [
     ("nik", "PackedScene", "res://scenes/player/niketas_jogador.tscn"),
     ("ceu", "Texture2D", "res://assets/environment/cais_jogavel/ceu_mar.png"),
     ("ora", "Texture2D", "res://assets/environment/cais_jogavel/oratorio.png"),
+    ("pilar", "Texture2D", "res://assets/environment/cais_jogavel/pilar.png"),
     ("chave", "Resource", "res://data/items/chave_poterna.tres"),
     ("ramo", "Resource", "res://data/items/ramo_arruda.tres"),
     ("pao", "Resource", "res://data/items/pao_cevada.tres"),
@@ -96,9 +97,24 @@ def build() -> str:
     prop("texture", ref("ceu"))
     prop("centered", "false")
 
+    # céu alto: continua a cor do topo do céu do cais acima da altura dele
+    node("CeuAlto", "Node2D", ".")
+    prop("script", ref("back"))
+    prop("rect", "Rect2(0, -200, 3840, 200)")
+    prop("color", "Color(0.2039, 0.1961, 0.3294, 1)")
+
     node("FundoCisterna", "Node2D", ".")
     prop("script", ref("back"))
     prop("rect", "Rect2(0, 408, 2560, 312)")
+    prop("color", "Color(0.1098, 0.0902, 0.1569, 1)")
+    # pilares ao fundo da cisterna, escurecidos
+    node("PilaresCisterna", "Node2D", ".")
+    prop("modulate", "Color(0.55, 0.5, 0.65, 1)")
+    for i, px in enumerate(range(160, 2560, 320)):
+        node(f"Pilar{i}", "Sprite2D", "PilaresCisterna")
+        prop("position", v2(px, 358))
+        prop("texture", ref("pilar"))
+        prop("centered", "false")
 
     # ---- cenário: blocos de cantaria ---------------------------------------
     # (nome, x, y, w, h, opções)
@@ -235,8 +251,8 @@ def build() -> str:
         ("ReanimadoDegraus", 1120, 288, 1080, 1260, None, None),
         ("DevotanoPasseio1", 2200, -72, 2130, 2470, None, None),
         ("DevotanoPasseio2", 2380, -72, 2130, 2470, None, None),
-        ("ReanimadoPasseio1", 2750, -72, 2600, 2900, None, None),
-        ("ReanimadoPasseio2", 3050, -72, 2930, 3180, None, None),
+        ("ReanimadoPasseio1", 2900, -72, 2830, 2990, None, None),
+        ("ReanimadoPasseio2", 3100, -72, 3040, 3200, None, None),
         ("ReanimadoCisterna", 2000, 648, 1940, 2140, None, None),
         ("DevotanoCorredor", 1850, 648, 1700, 1900, None, None),
         ("DevotanoAltar", 800, 648, 740, 840, None, None),

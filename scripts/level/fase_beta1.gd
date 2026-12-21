@@ -21,7 +21,7 @@ func use_consumable() -> bool:
 	var inv := player.get_node_or_null("Inventory") as Inventory
 	if inv == null:
 		return false
-	if player.health >= player.config.max_health:
+	if player.health >= player.vitals.max_hp:
 		_toast("Vida cheia.")
 		return false
 	var consumables := inv.items(ItemData.Category.CONSUMABLE)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://scripts/level/stone_block.gd" id="1_sb"]
 [ext_resource type="Script" path="res://scripts/level/ladder.gd" id="2_lad"]
@@ -22,10 +22,11 @@
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="20_nik"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="21_ceu"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="22_ora"]
-[ext_resource type="Resource" path="res://data/items/chave_poterna.tres" id="23_chave"]
-[ext_resource type="Resource" path="res://data/items/ramo_arruda.tres" id="24_ramo"]
-[ext_resource type="Resource" path="res://data/items/pao_cevada.tres" id="25_pao"]
-[ext_resource type="Resource" path="res://data/items/lasca_gargano.tres" id="26_lasca"]
+[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/pilar.png" id="23_pilar"]
+[ext_resource type="Resource" path="res://data/items/chave_poterna.tres" id="24_chave"]
+[ext_resource type="Resource" path="res://data/items/ramo_arruda.tres" id="25_ramo"]
+[ext_resource type="Resource" path="res://data/items/pao_cevada.tres" id="26_pao"]
+[ext_resource type="Resource" path="res://data/items/lasca_gargano.tres" id="27_lasca"]
 
 [sub_resource type="RectangleShape2D" id="Shape_abismo"]
 size = Vector2(200, 100)
@@ -42,9 +43,58 @@ repeat_times = 6
 texture = ExtResource("21_ceu")
 centered = false
 
+[node name="CeuAlto" type="Node2D" parent="."]
+script = ExtResource("13_back")
+rect = Rect2(0, -200, 3840, 200)
+color = Color(0.2039, 0.1961, 0.3294, 1)
+
 [node name="FundoCisterna" type="Node2D" parent="."]
 script = ExtResource("13_back")
 rect = Rect2(0, 408, 2560, 312)
+color = Color(0.1098, 0.0902, 0.1569, 1)
+
+[node name="PilaresCisterna" type="Node2D" parent="."]
+modulate = Color(0.55, 0.5, 0.65, 1)
+
+[node name="Pilar0" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(160, 358)
+texture = ExtResource("23_pilar")
+centered = false
+
+[node name="Pilar1" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(480, 358)
+texture = ExtResource("23_pilar")
+centered = false
+
+[node name="Pilar2" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(800, 358)
+texture = ExtResource("23_pilar")
+centered = false
+
+[node name="Pilar3" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(1120, 358)
+texture = ExtResource("23_pilar")
+centered = false
+
+[node name="Pilar4" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(1440, 358)
+texture = ExtResource("23_pilar")
+centered = false
+
+[node name="Pilar5" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(1760, 358)
+texture = ExtResource("23_pilar")
+centered = false
+
+[node name="Pilar6" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(2080, 358)
+texture = ExtResource("23_pilar")
+centered = false
+
+[node name="Pilar7" type="Sprite2D" parent="PilaresCisterna"]
+position = Vector2(2400, 358)
+texture = ExtResource("23_pilar")
+centered = false
 
 [node name="Cenario" type="Node2D" parent="."]
 
@@ -240,7 +290,7 @@ position = Vector2(1340, 288)
 [node name="PortaoPoterna" type="StaticBody2D" parent="."]
 position = Vector2(3200, -72)
 script = ExtResource("11_gate")
-required_item = ExtResource("23_chave")
+required_item = ExtResource("24_chave")
 size = Vector2(20, 120)
 locked_text = "Trancado. A chave da poterna ficou na cisterna."
 open_text = "A poterna da muralha se abre."
@@ -250,31 +300,31 @@ open_text = "A poterna da muralha se abre."
 [node name="PaoDeCevada" type="Area2D" parent="Itens"]
 position = Vector2(900, 228)
 script = ExtResource("12_pick")
-item = ExtResource("25_pao")
+item = ExtResource("26_pao")
 amount = 1
 
 [node name="RamoMuralha" type="Area2D" parent="Itens"]
 position = Vector2(2060, -84)
 script = ExtResource("12_pick")
-item = ExtResource("24_ramo")
+item = ExtResource("25_ramo")
 amount = 1
 
 [node name="RamoCisterna" type="Area2D" parent="Itens"]
 position = Vector2(2150, 630)
 script = ExtResource("12_pick")
-item = ExtResource("24_ramo")
+item = ExtResource("25_ramo")
 amount = 1
 
 [node name="ChaveDaPoterna" type="Area2D" parent="Itens"]
 position = Vector2(704, 616)
 script = ExtResource("12_pick")
-item = ExtResource("23_chave")
+item = ExtResource("24_chave")
 amount = 1
 
 [node name="LascaGargano" type="Area2D" parent="Itens"]
 position = Vector2(60, 560)
 script = ExtResource("12_pick")
-item = ExtResource("26_lasca")
+item = ExtResource("27_lasca")
 amount = 1
 
 [node name="Aliados" type="Node2D" parent="."]
@@ -323,14 +373,14 @@ patrol_left = 2130
 patrol_right = 2470
 
 [node name="ReanimadoPasseio1" parent="Inimigos" instance=ExtResource("16_rea")]
-position = Vector2(2750, -72)
-patrol_left = 2600
-patrol_right = 2900
+position = Vector2(2900, -72)
+patrol_left = 2830
+patrol_right = 2990
 
 [node name="ReanimadoPasseio2" parent="Inimigos" instance=ExtResource("16_rea")]
-position = Vector2(3050, -72)
-patrol_left = 2930
-patrol_right = 3180
+position = Vector2(3100, -72)
+patrol_left = 3040
+patrol_right = 3200
 
 [node name="ReanimadoCisterna" parent="Inimigos" instance=ExtResource("16_rea")]
 position = Vector2(2000, 648)

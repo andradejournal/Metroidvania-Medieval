@@ -29,6 +29,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if inv == null or inv.add(item, amount) == 0:
 		return
 	_taken = true
+	if item.is_equippable():
+		inv.equip(item)
 	set_deferred("monitoring", false)
 	hide()
 	var hud: Node = get_tree().get_first_node_in_group(&"hud")

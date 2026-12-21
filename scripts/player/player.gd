@@ -124,10 +124,12 @@ func _ready() -> void:
 	vitals.name = "Health"
 	vitals.max_hp = roundi(config.max_health)
 	add_child(vitals)
-	vitals.changed.connect(func(_c: int, _m: int) -> void: health_changed.emit(health, config.max_health))
+	vitals.changed.connect(func(_c: int, _m: int) -> void: health_changed.emit(health, vitals.max_hp))
 	var inv := get_node_or_null("Inventory") as Inventory
 	if inv != null:
 		inv.health_path = inv.get_path_to(vitals)
+		inv.equipment_changed.connect(func(_s: StringName, _i: ItemData) -> void: refresh_stats())
+		refresh_stats()
 	checkpoint = global_position
 	floor_snap_length = 4.0
 	collision_layer = 1 << 2
@@ -139,7 +141,7 @@ func _ready() -> void:
 	_build_states()
 	facing = facing
 	change_state(IDLE, true)
-	health_changed.emit(health, config.max_health)
+	health_changed.emit(health, vitals.max_hp)
 
 
 func _build_states() -> void:
@@ -549,15 +551,32 @@ func start_rest(target: Interactable) -> void:
 
 
 ## Cura `amount` de vida, sem passar do máximo. Usado pelos consumíveis.
+func refresh_stats() -> void:
+	var inv := get_node_or_null("Inventory") as Inventory
+	var bonus := inv.modifier(&"max_hp") if inv != null else 0
+	var new_max := roundi(config.max_health) + bonus
+	var gained := new_max - vitals.max_hp
+	vitals.max_hp = new_max
+	if gained > 0:
+		vitals.current += gained
+	vitals.changed.emit(vitals.current, vitals.max_hp)
+
+
+## Defesa dos itens equipados, descontada de cada golpe (mínimo 1).
+func defense_bonus() -> int:
+	var inv := get_node_or_null("Inventory") as Inventory
+	return inv.modifier(&"defense") if inv != null else 0
+
+
 func heal(amount: float) -> void:
 	vitals.heal(roundi(amount))
 
 
 func finish_rest() -> void:
 	add_to_group(&"player")
-	health = config.max_health
+	health = vitals.max_hp
 	checkpoint = global_position
-	health_changed.emit(health, config.max_health)
+	health_changed.emit(health, vitals.max_hp)
 	rested.emit()
 
 
@@ -589,7 +608,7 @@ func receive_hit(hit: HitInfo) -> int:
 		GameTime.hitstop(hit.hitstop_ms * 0.5)
 		velocity.x = -facing * config.block_pushback
 		if not debug_invincible:
-			_apply_damage(hit.damage * config.block_damage_factor)
+			_apply_damage(maxf(1.0, hit.damage - defense_bonus()) * config.block_damage_factor)
 		if health <= 0.0:
 			last_hit = hit
 			change_state(DEATH, true)
@@ -597,7 +616,7 @@ func receive_hit(hit: HitInfo) -> int:
 	if is_invulnerable() or not state.can_be_hurt():
 		return HitInfo.Result.IGNORED
 	last_hit = hit
-	_apply_damage(hit.damage)
+	_apply_damage(maxf(1.0, hit.damage - defense_bonus()))
 	ImpactSpark.spawn(self, hit.contact_point, ImpactSpark.Kind.FLESH)
 	GameTime.hitstop(hit.hitstop_ms)
 	if hit.shake > 0.0:
@@ -619,8 +638,8 @@ func respawn(at: Vector2, full_heal: bool) -> void:
 	global_position = at
 	velocity = Vector2.ZERO
 	if full_heal:
-		health = config.max_health
-	health_changed.emit(health, config.max_health)
+		health = vitals.max_hp
+	health_changed.emit(health, vitals.max_hp)
 	invulnerable_timer = 1.0
 	clear_buffers()
 	hitbox.deactivate()

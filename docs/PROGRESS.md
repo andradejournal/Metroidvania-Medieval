@@ -331,3 +331,12 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
   - [ ] O Reanimado da passarela fica colado no oratório, sem espaço de leitura antes do combate.
   - [ ] `HitReaction` e os `modifiers` de itens ainda não afetam o jogador (relíquia +10 HP não vale).
   - [ ] Devotano sem IA e arena do Guardião sem fechamento.
+
+### 2026-12-21: Correções da revisão da Beta 1
+- Céu alto: faixa na cor do topo do céu acima da altura do cais (acabou o preto atrás da passarela).
+- Cisterna: fundo mais legível e pilares escurecidos a cada 320 px. Portão virou grade de ferro com fechadura.
+- Reanimados da passarela afastados do oratório (patrulhas em 2830–2990 e 3040–3200).
+- Aviso de interação ("E: ...") e diálogo usam `assets/fonts/DejaVuSansMono.ttf` (livre, provisória até haver fonte bitmap).
+- Itens: `Player.refresh_stats` aplica `max_hp` (relíquia +10, cura o ganho) e `defense` (desconta de cada golpe, mínimo 1);
+  `ItemPickup` equipa sozinho o que é equipável. **`attack` ainda não afeta o golpe do jogador.**
+- Testes: 42/42 e 16/16. Capturas `beta1_*` refeitas. Falta: tochas e luz na cisterna, água, `attack`, HitReaction no jogador.

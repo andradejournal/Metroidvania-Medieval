@@ -1,5 +1,7 @@
 class_name GameHUD
 extends CanvasLayer
+
+const HUD_FONT: Font = preload("res://assets/fonts/DejaVuSansMono.ttf")
 ## HUD mínimo da Beta 0.1: vida, aviso de interação, diálogo e mensagens
 ## curtas. Fica no grupo "hud"; o jogador chama os métodos públicos.
 
@@ -40,6 +42,7 @@ func _label(pos: Vector2, size: Vector2) -> Label:
 	var l := Label.new()
 	l.position = pos
 	l.size = size
+	l.add_theme_font_override("font", HUD_FONT)
 	l.add_theme_font_size_override("font_size", 8)
 	l.add_theme_color_override("font_color", Palette.MARFIM)
 	l.add_theme_color_override("font_shadow_color", Palette.SOMBRA_PROFUNDA)
@@ -63,10 +66,12 @@ func _build_dialogue() -> void:
 	box.add_theme_constant_override("separation", 2)
 	_dialogue.add_child(box)
 	_speaker = Label.new()
+	_speaker.add_theme_font_override("font", HUD_FONT)
 	_speaker.add_theme_font_size_override("font_size", 8)
 	_speaker.add_theme_color_override("font_color", Palette.DOURADO_ANTIGO)
 	box.add_child(_speaker)
 	_text = Label.new()
+	_text.add_theme_font_override("font", HUD_FONT)
 	_text.add_theme_font_size_override("font_size", 8)
 	_text.add_theme_color_override("font_color", Palette.MARFIM)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -80,7 +85,7 @@ func _draw_bar() -> void:
 	if _player == null:
 		return
 	var w := 84.0
-	var r := clampf(_player.health / _player.config.max_health, 0.0, 1.0)
+	var r := clampf(_player.health / float(_player.vitals.max_hp), 0.0, 1.0)
 	_bar.draw_rect(Rect2(0, 0, w, 7), Palette.SOMBRA_PROFUNDA)
 	_bar.draw_rect(Rect2(1, 1, w - 2, 5), Palette.BORDO_PROFUNDO)
 	_bar.draw_rect(Rect2(1, 1, roundf((w - 2) * r), 5), Palette.VERMELHO_IMPERIAL)
@@ -99,7 +104,7 @@ func _process(delta: float) -> void:
 	if s in [Player.IDLE, Player.WALK, Player.RUN, Player.TURN]:
 		var it := _player.nearest_interactable()
 		if it != null:
-			_prompt.text = "E / ↑ : %s" % it.prompt
+			_prompt.text = "E: %s" % it.prompt
 
 
 func show_toast(text: String) -> void:

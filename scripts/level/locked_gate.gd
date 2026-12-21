@@ -65,9 +65,15 @@ func _toast(text: String) -> void:
 func _draw() -> void:
 	if opened:
 		return
-	var door := Rect2(-size.x / 2.0, -size.y, size.x, size.y)
-	draw_rect(door, Palette.BORDO_PROFUNDO)
-	draw_rect(Rect2(door.position.x, door.position.y, size.x, 1), Palette.DOURADO_ANTIGO)
-	for y in [-size.y * 0.3, -size.y * 0.7]:
-		draw_rect(Rect2(door.position.x, y, size.x, 2), Palette.PEDRA_ESCURA)
-	draw_rect(Rect2(-1, -size.y * 0.5, 2, 2), Palette.DOURADO_ANTIGO)
+	# Grade de ferro: duas travessas, barras verticais e fechadura dourada.
+	var left := -size.x / 2.0
+	var top := -size.y
+	draw_rect(Rect2(left, top, size.x, size.y), Color(Palette.SOMBRA_PROFUNDA, 0.85))
+	for x in range(int(left) + 2, int(left + size.x), 5):
+		draw_rect(Rect2(x, top, 2, size.y), Palette.PEDRA_ESCURA)
+		draw_rect(Rect2(x, top, 1, size.y), Palette.PEDRA_ENVELHECIDA)
+	for y in [top + 8.0, top + size.y * 0.5, top + size.y - 10.0]:
+		draw_rect(Rect2(left, y, size.x, 3), Palette.PEDRA_ESCURA)
+		draw_rect(Rect2(left, y, size.x, 1), Palette.PEDRA_ENVELHECIDA)
+	draw_rect(Rect2(-2, top + size.y * 0.5 - 3, 4, 6), Palette.DOURADO_ANTIGO)
+	draw_rect(Rect2(left - 2, top - 2, size.x + 4, 3), Palette.PEDRA_ESCURA)

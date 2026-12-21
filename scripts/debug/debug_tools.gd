@@ -130,7 +130,7 @@ func _info() -> String:
 	lines.append("Vel x %+.0f  y %+.0f" % [p.velocity.x, p.velocity.y])
 	lines.append("Pos %.1f, %.1f" % [p.global_position.x, p.global_position.y])
 	lines.append("No chao %s  Parede %s" % [_yn(p.is_on_floor()), _yn(p.is_on_wall())])
-	lines.append("Vida %.0f/%.0f" % [p.health, p.config.max_health])
+	lines.append("Vida %.0f/%.0f" % [p.health, p.vitals.max_hp])
 	lines.append("Invul %s %.2f" % [_yn(p.is_invulnerable()), p.invulnerable_timer])
 	lines.append("Coyote %.3f" % p.coyote_timer)
 	lines.append("Buffer pulo %.3f  golpe %.3f" % [p._buffers[&"jump"], p._buffers[&"attack"]])
