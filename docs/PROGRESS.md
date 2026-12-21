@@ -5,7 +5,7 @@
 | # | Etapa | Modelo | Status |
 |---|---|---|---|
 | 1 | Estrutura do projeto, resolução, paleta, proporções e câmera | Opus | **feito** |
-| 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | Opus | — |
+| 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | Opus | **rascunho v1** |
 | 3 | Cais Imperial com todas as camadas e iluminação | Opus | — |
 | 4 | Caminho das Oliveiras + Portão da Fortaleza | Opus (estrutura) → Sonnet (props) | — |
 | 5 | Personagens restantes | Sonnet, seguindo o padrão da etapa 2 | — |
@@ -32,3 +32,26 @@
 - [x] Captura automática de screenshots: `scripts/debug/capture_sectors.gd`
   (3 setores × 3 períodos, 480x270 e 1920x1080 em `docs/screenshots/`).
 - [ ] Fonte bitmap em pixel art para os rótulos F1 e o painel F2. Hoje é a fonte padrão em tamanho 8.
+
+### 2026-12-21: Etapa 2 (rascunho v1)
+- `tools/lib/sprite.py`: composição de partes ASCII, texturas por função
+  (malha, faixas), contraluz automática do lado oeste e contorno colorido automático.
+- Sprites com idle: Niketas (44 px, 8 frames a 8 FPS, manto com ciclo próprio),
+  Guillaume (46 px, 6 frames a 6 FPS, espada no ombro), Devotano (38 px curvado,
+  8 frames a 8 FPS, tique de cabeça), Reanimado (~40 px inclinado, 8 frames a 6 FPS,
+  espasmos), mais o escudo caído.
+- `PixelCharacter` (`scripts/characters/pixel_character.gd`): idle em FPS próprio,
+  frame inicial aleatório, origem nos pés e rótulo F1.
+- Cenas em `scenes/characters` e `scenes/enemies`. A fila de avaliação está em
+  `scenes/characters/lineup.tscn`. Os personagens já estão posicionados nos setores (chão y = 224).
+- Screenshots: `docs/screenshots/lineup_zoom1_x4.png` e `lineup_zoom3_x4.png`.
+
+**Autoavaliação (a resolver na etapa 7):**
+- Lamelas de Niketas e do Reanimado parecem xadrez; falta a leitura de
+  fileiras de placas sobrepostas.
+- Os rostos são mínimos: aceitável pela direção (rosto escondido), mas sem expressão.
+- O manto de Niketas forma um triângulo em degraus; precisa de dobras desenhadas à mão.
+- Na malha de Guillaume, o escudo se confunde com o corpo; falta separar por valor.
+- O Devotano está bom de silhueta, mas o flagelo não se lê.
+- Todos estão abaixo do nível Blasphemous. É o teto do pipeline ASCII
+  (ver ART_DIRECTION §8); candidatos a refinamento humano no Aseprite.

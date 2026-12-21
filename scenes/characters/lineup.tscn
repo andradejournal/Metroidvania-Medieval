@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="1_nik"]
+[ext_resource type="PackedScene" path="res://scenes/characters/guillaume.tscn" id="2_gui"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/devotano.tscn" id="3_dev"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado.tscn" id="4_rea"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/shield_fallen.png" id="5_shd"]
+
+[node name="Lineup" type="Node2D"]
+
+[node name="Fundo" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 224.0
+color = Color(0.3255, 0.3961, 0.4549, 1)
+
+[node name="Chao" type="ColorRect" parent="."]
+offset_top = 224.0
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.3176, 0.2902, 0.2627, 1)
+
+[node name="Niketas" parent="." instance=ExtResource("1_nik")]
+position = Vector2(80, 224)
+
+[node name="Guillaume" parent="." instance=ExtResource("2_gui")]
+position = Vector2(180, 224)
+
+[node name="Devotano" parent="." instance=ExtResource("3_dev")]
+position = Vector2(290, 224)
+
+[node name="Reanimado" parent="." instance=ExtResource("4_rea")]
+position = Vector2(400, 224)
+
+[node name="EscudoCaido" type="Sprite2D" parent="."]
+position = Vector2(440, 220)
+texture = ExtResource("5_shd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(240, 135)

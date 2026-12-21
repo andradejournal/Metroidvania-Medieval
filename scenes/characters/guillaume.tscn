@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/pixel_character.gd" id="1_pc"]
+[ext_resource type="Texture2D" path="res://assets/characters/guillaume/guillaume_idle.png" id="2_sheet"]
+
+[node name="Guillaume" type="Node2D"]
+script = ExtResource("1_pc")
+sheet = ExtResource("2_sheet")
+frame_count = 6
+fps = 6.0
+anchor_x = 18
+feet_row = 50
+display_name = "Guillaume"

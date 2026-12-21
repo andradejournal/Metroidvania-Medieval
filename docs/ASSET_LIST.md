@@ -10,8 +10,8 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Niketas: idle + manto | assets/characters/niketas | 2 | O | — |
-| Guillaume: idle | assets/characters/guillaume | 2 | O | — |
+| Niketas: idle + manto | assets/characters/niketas | 2 | O | RASCUNHO |
+| Guillaume: idle | assets/characters/guillaume | 2 | O | RASCUNHO |
 | Theodoros: idle | assets/characters/theodoros | 5 | S | — |
 | Anselmo: idle | assets/characters/anselmo | 5 | S | — |
 | Eirene: idle | assets/characters/eirene | 5 | S | — |
@@ -22,8 +22,8 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Devotano penitente | assets/enemies/devotanos | 2 | O | — |
-| Soldado reanimado | assets/enemies/reanimated | 2 | O | — |
+| Devotano penitente | assets/enemies/devotanos | 2 | O | RASCUNHO |
+| Soldado reanimado | assets/enemies/reanimated | 2 | O | RASCUNHO |
 | Kenosiano contemplativo | assets/enemies/kenosianos | 5 | S | — |
 | Almanasiano | assets/enemies/almanasianos | 5 | S | — |
 
@@ -86,4 +86,5 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 | Névoa marítima | effects | 3 | S | — |
 | Folhas caindo, poeira iluminada | effects | 6 | S | — |
 | Fumaça de chaminé | effects | 6 | S | — |
-| Fonte bitmap para F1/F2 | fonts | 2 | S | — |
+| Fonte bitmap para F1/F2 | fonts | 2 | S | — (usando fonte padrão sem antialias) |
+| Escudo caído (prop do reanimado) | environment/props | 2 | O | RASCUNHO |

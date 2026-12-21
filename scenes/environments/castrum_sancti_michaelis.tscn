@@ -1,8 +1,13 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/environment/time_of_day.gd" id="1_tod"]
 [ext_resource type="Script" path="res://scripts/camera/showcase_camera.gd" id="2_cam"]
 [ext_resource type="PackedScene" path="res://scenes/components/debug_overlay.tscn" id="3_dbg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="4_nik"]
+[ext_resource type="PackedScene" path="res://scenes/characters/guillaume.tscn" id="5_gui"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/devotano.tscn" id="6_dev"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado.tscn" id="7_rea"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/shield_fallen.png" id="8_shd"]
 
 [node name="CastrumSanctiMichaelis" type="Node2D"]
 
@@ -32,6 +37,9 @@ scroll_scale = Vector2(0.7, 1)
 
 [node name="Personagens" type="Node2D" parent="L5_PlanoJogavel/SetorA_CaisImperial"]
 
+[node name="Niketas" parent="L5_PlanoJogavel/SetorA_CaisImperial/Personagens" instance=ExtResource("4_nik")]
+position = Vector2(200, 224)
+
 [node name="Luzes" type="Node2D" parent="L5_PlanoJogavel/SetorA_CaisImperial"]
 
 [node name="SetorB_CaminhoOliveiras" type="Node2D" parent="L5_PlanoJogavel"]
@@ -45,6 +53,9 @@ position = Vector2(480, 0)
 
 [node name="Personagens" type="Node2D" parent="L5_PlanoJogavel/SetorB_CaminhoOliveiras"]
 
+[node name="Devotano" parent="L5_PlanoJogavel/SetorB_CaminhoOliveiras/Personagens" instance=ExtResource("6_dev")]
+position = Vector2(330, 224)
+
 [node name="Luzes" type="Node2D" parent="L5_PlanoJogavel/SetorB_CaminhoOliveiras"]
 
 [node name="SetorC_PortaoFortaleza" type="Node2D" parent="L5_PlanoJogavel"]
@@ -55,6 +66,16 @@ position = Vector2(960, 0)
 [node name="Objetos" type="Node2D" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza"]
 
 [node name="Personagens" type="Node2D" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza"]
+
+[node name="Guillaume" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens" instance=ExtResource("5_gui")]
+position = Vector2(140, 224)
+
+[node name="Reanimado" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens" instance=ExtResource("7_rea")]
+position = Vector2(340, 224)
+
+[node name="EscudoCaido" type="Sprite2D" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens"]
+position = Vector2(372, 220)
+texture = ExtResource("8_shd")
 
 [node name="Luzes" type="Node2D" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza"]
 

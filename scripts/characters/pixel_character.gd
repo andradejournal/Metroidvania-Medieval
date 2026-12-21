@@ -1,0 +1,75 @@
+@tool
+class_name PixelCharacter
+extends Node2D
+## Personagem ou inimigo em idle, para o protótipo visual.
+##
+## A posição do nó é o ponto de contato dos pés com o chão.
+## A animação roda em FPS próprio (6–10), independente dos 60 FPS da engine.
+## Mostra o nome com F1 (sinal VisualSettings.labels_toggled).
+
+@export var sheet: Texture2D:
+	set(v):
+		sheet = v
+		_rebuild()
+@export_range(1, 32) var frame_count := 8:
+	set(v):
+		frame_count = v
+		_rebuild()
+@export_range(1.0, 12.0, 1.0) var fps := 8.0
+## Coluna, dentro do frame, que fica sobre a posição do nó (centro entre os pés).
+@export var anchor_x := 0:
+	set(v):
+		anchor_x = v
+		_rebuild()
+## Linha, dentro do frame, da última fileira de pixels do pé.
+@export var feet_row := 0:
+	set(v):
+		feet_row = v
+		_rebuild()
+@export var display_name := ""
+## Começa num frame aleatório para personagens iguais não ficarem sincronizados.
+@export var random_start := true
+
+var _sprite: Sprite2D
+var _label: Label
+var _time := 0.0
+
+
+func _ready() -> void:
+	_rebuild()
+	if random_start and not Engine.is_editor_hint():
+		_time = randf() * frame_count / fps
+	if Engine.is_editor_hint():
+		return
+	_label = Label.new()
+	_label.text = display_name
+	_label.add_theme_font_size_override("font_size", 8)
+	_label.add_theme_color_override("font_color", Palette.MARFIM)
+	_label.add_theme_color_override("font_shadow_color", Palette.SOMBRA_PROFUNDA)
+	_label.add_theme_constant_override("shadow_offset_x", 1)
+	_label.add_theme_constant_override("shadow_offset_y", 1)
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label.size = Vector2(80, 10)
+	_label.position = Vector2(-40, -feet_row - 12)
+	_label.visible = VisualSettings.labels_visible
+	add_child(_label)
+	VisualSettings.labels_toggled.connect(func(v: bool) -> void: _label.visible = v)
+
+
+func _process(delta: float) -> void:
+	if _sprite == null or frame_count <= 1:
+		return
+	_time += delta
+	_sprite.frame = int(_time * fps) % frame_count
+
+
+func _rebuild() -> void:
+	if not is_inside_tree():
+		return
+	if _sprite == null:
+		_sprite = Sprite2D.new()
+		_sprite.centered = false
+		add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
+	_sprite.texture = sheet
+	_sprite.hframes = maxi(1, frame_count)
+	_sprite.offset = Vector2(-anchor_x, -(feet_row + 1))
