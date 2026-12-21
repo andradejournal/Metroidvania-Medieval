@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/debug/hp_test.gd" id="1_hpt"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/cais_provisorio.png" id="2_bg"]
@@ -7,6 +7,12 @@
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="5_hp"]
 [ext_resource type="Script" path="res://scripts/combat/health_bar.gd" id="6_bar"]
 [ext_resource type="Script" path="res://scripts/combat/hit_reaction.gd" id="7_hit"]
+[ext_resource type="Script" path="res://scripts/items/inventory.gd" id="8_inv"]
+[ext_resource type="Resource" path="res://data/items/ramo_arruda.tres" id="9_arr"]
+[ext_resource type="Resource" path="res://data/items/spathion.tres" id="10_spa"]
+[ext_resource type="Resource" path="res://data/items/klibanion.tres" id="11_kli"]
+[ext_resource type="Resource" path="res://data/items/lasca_gargano.tres" id="12_las"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="13_itd"]
 
 [node name="TesteHP" type="Node2D"]
 script = ExtResource("1_hpt")
@@ -25,6 +31,12 @@ invulnerability_time = 0.4
 
 [node name="HitReaction" type="Node" parent="Niketas"]
 script = ExtResource("7_hit")
+
+[node name="Inventory" type="Node" parent="Niketas"]
+script = ExtResource("8_inv")
+starting_items = Array[ExtResource("13_itd")]([ExtResource("9_arr"), ExtResource("9_arr"), ExtResource("9_arr"), ExtResource("10_spa"), ExtResource("11_kli"), ExtResource("12_las")])
+health_path = NodePath("../Health")
+character_path = NodePath("..")
 
 [node name="Reanimado" parent="." instance=ExtResource("4_rea")]
 position = Vector2(370, 288)
@@ -48,7 +60,7 @@ height = 3
 [node name="Nome" type="Label" parent="HUD"]
 offset_left = 10.0
 offset_top = 6.0
-offset_right = 150.0
+offset_right = 400.0
 offset_bottom = 16.0
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
@@ -71,4 +83,4 @@ theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
-text = "J golpear   K receber golpe   H curar   R reviver"
+text = "J golpear   K receber golpe   H usar arruda   E equipamento   R reviver"

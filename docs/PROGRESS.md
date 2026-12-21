@@ -155,3 +155,35 @@
 - [ ] Sem botões de toque para a cena de HP (versão web).
 - [ ] A cena principal continua sendo o cais provisório; o teste de HP abre à parte.
 - [ ] Sem animação de golpe ou de morte: o elenco é estático, então o retorno é só piscar e sumir.
+
+### 2026-12-21: Inventário (só lógica, a pedido do dono)
+- Fora do escopo "só arte", como o HP. **Sem tela**: só componentes, no padrão do `Health`.
+- `scripts/items/item_data.gd` (`ItemData`, Resource): `id`, nome, descrição, ícone, categoria
+  (`CONSUMABLE`, `RELIC`, `KEY`, `WEAPON`, `ARMOR`), `max_stack` (só consumíveis empilham),
+  `heal_amount` e `modifiers` (atributo → bônus). `ItemData.find(id)` carrega `data/items/<id>.tres`.
+- `scripts/items/inventory.gd` (`Inventory`, Node): `add`/`remove`/`count`/`has`/`items(categoria)`;
+  `use` (consumível cura o `Health` de `health_path` e não é gasto com HP cheio); `equip`/`unequip`
+  nos encaixes `weapon`, `armor` e `relic_0..N` (`relic_slots`, padrão 3); `modifier(stat)` soma os
+  bônus equipados; `to_dict`/`from_dict` para save (ids; ignora itens que sumiram).
+  Sinais `item_added`, `item_removed`, `item_used`, `equipment_changed`. Opcional: `character_path`
+  liga o visual equipado/livre do `PixelCharacter` à arma ou armadura.
+- Itens de exemplo em `data/items/`: Ramo de arruda (cura 25, pilha 9), Pão de cevada (cura 10),
+  Lasca da gruta do Gargano (relíquia, +10 max_hp), Chave da poterna, Spathion (+12 attack),
+  Klibanion (+6 defense).
+- Teste: `godot --headless --path . -s res://scripts/debug/inventory_test.gd`, com 23 verificações, todas passando.
+
+**Pendências:**
+- [ ] Os `modifiers` só valem na cena de teste (`hp_test.gd`); falta um sistema de atributos do jogador.
+- [ ] Sem tela de inventário, ícones nem coleta no mundo (esperando a fase de jogo).
+
+### 2026-12-21: Inventário ligado ao Niketas (teste de HP)
+- `teste_hp.tscn`: Niketas ganhou um nó `Inventory` com 3 arrudas, Spathion, Klibanion e a Lasca do
+  Gargano, que começam equipados. O `character_path` liga o visual equipado/livre.
+- `hp_test.gd`: **H** agora gasta um Ramo de arruda (não é gasto com HP cheio). A tecla **E** (ação nova
+  `inv_toggle_gear`) veste e tira arma e armadura. O golpe dado soma `attack` (20 → 32), o recebido desconta
+  `defense` (15 → 9, mínimo 1) e a relíquia dá +10 de HP máximo (110). **R** também repõe 3 arrudas.
+  O HUD mostra HP, arrudas, equipado/livre e os bônus.
+- Corrigido: o `Inventory` adia a troca de visual no `_ready` (o pai ainda montava os filhos).
+- **Validado numa cópia do projeto**: o `visual_settings.gd` do commit 517daa3 não compila (usa
+  `ACTION_JOY_BUTTONS`, `ACTION_JOY_AXES` e `JOY_DEADZONE` sem declarar; trabalho de controle em andamento
+  em outra sessão). Com as três constantes vazias, a cena roda sem erros e todos os números batem.

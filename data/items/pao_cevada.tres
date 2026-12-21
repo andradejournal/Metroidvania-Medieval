@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"pao_cevada"
+display_name = "Pão de cevada"
+description = "Ração dos soldados do tema. Duro, mas sustenta."
+category = 0
+max_stack = 9
+heal_amount = 10
+modifiers = Dictionary[StringName, int]({})

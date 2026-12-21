@@ -48,6 +48,8 @@ const ACTION_KEYS := {
 	"hp_take_hit": [KEY_K],
 	"hp_heal": [KEY_H],
 	"hp_reset": [KEY_R],
+	# Inventário no teste de HP
+	"inv_toggle_gear": [KEY_E],
 }
 const ACTION_MOUSE := {
 	"zoom_in": MOUSE_BUTTON_WHEEL_UP,
