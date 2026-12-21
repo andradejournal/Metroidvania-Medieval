@@ -5,62 +5,71 @@ O `SpriteAnimator` (`scripts/combat/sprite_animator.gd`) lê o manifesto. Se a f
 animação existir, ele a usa sozinho. Se faltar, mostra a pose estática indicada em `placeholder`
 e marca a animação como **PROVISÓRIA** (aparece no painel F1).
 
-**Niketas: as 26 animações abaixo têm folha** (2026-12-21; `_e` é espelho por quadro, a retocar). **Reanimado: nenhuma pronta**, ainda usa a pose estática do elenco V3.
-Nada é deformado, esticado, interpolado nem espelhado por código.
+**Niketas: as 26 animações têm folha no pacote V4** (`Niketas_70px_Arte_V4`, 2026-12-21). **Reanimado: nenhuma pronta**, ainda usa a pose estática do elenco V3.
+Nada é deformado, esticado, interpolado nem espelhado por código. As folhas `_e` vêm espelhadas pelo pacote.
 
 ## Convenção das folhas
 
 | Item | Valor |
 |---|---|
-| Célula | 96 x 80 px, sem espaçamento nem margem |
-| Organização | faixa horizontal: quadro 1 à esquerda |
-| Pivô | (48, 79): centro entre os pés, na última linha de pixels do pé |
-| Pés | todos os quadros com o pé de apoio na linha 79 (exceto no ar) |
-| Direção | duas folhas: `_d` (olha à direita) e `_e` (à esquerda, espelhada à mão; nunca `flip_h`) |
-| Paleta | a do elenco V3 (`tools/sprites/elenco_v3/raster.js`) |
+| Célula | 128 x 112 px (Niketas, V4); o Reanimado ainda usa 96 x 80 |
+| Organização | faixa horizontal, sem espaçamento: quadro 1 à esquerda |
+| Pivô | Niketas (64, 111): última linha de pixels da célula, centro entre os pés. O offset do sprite é −(64, 112) |
+| Pés | no chão, a linha de apoio fica na última linha. Quadros de ar (jump_rise, jump_apex, fall) ficam acima dela |
+| Direção | duas folhas: `_d` (olha à direita) e `_e` (à esquerda, pré-espelhada; nunca `flip_h`) |
 | Caminho | `assets/characters/niketas/anim/niketas_<anim>_<d/e>.png` |
-| Altura | Niketas tem 70 px em pé (elmo incluso); agachado e na esquiva, até 44 px |
+| Altura | Niketas tem ~70 px em pé; agachado e na esquiva, menos |
 
-Para entregar uma animação, salve as duas folhas no caminho acima com o número de quadros do
-manifesto. Não precisa mexer em código: a física não muda, porque golpes e estados contam o tempo
-em segundos e a animação só acompanha.
+Para trocar uma animação, substitua as duas folhas com o mesmo número de quadros e atualize
+`frames`/`fps` no manifesto se mudar. Os tempos dos golpes (`data/player/niketas_config.tres`)
+já batem com os quadros ativos do pacote. Se a arte mudar o quadro ativo, ajuste também os
+tempos do golpe. Lembre que um `.png` substituído precisa de reimportação do Godot
+(`godot --headless --path . --import`), senão o jogo segue usando o cache antigo.
 
-## Niketas
+## Niketas (V4)
 
-| Animação | Estado(s) | Quadros | FPS | Loop | Provisória usa | Observações |
-|---|---|---|---|---|---|---|
-| idle | IDLE | 8 | 8 | sim | equipado | respiração, peso, tecidos, espada natural |
-| walk | WALK | 8 | 10 | sim | equipado | passo militar, contato do pé nos quadros 1 e 5 |
-| run | RUN | 10 | 12 | sim | equipado | tronco inclinado, manto reage |
-| turn | TURN | 3 | 16 | não | equipado | troca de peso (só visual, o controle responde na hora) |
-| jump_start | JUMP_START | 2 | 16 | não | equipado | preparação; o impulso sai no 1º quadro |
-| jump_rise | JUMP_RISE | 2 | 10 | sim | equipado | subida |
-| jump_apex | JUMP_APEX | 2 | 10 | sim | equipado | ápice |
-| fall | FALL | 2 | 10 | sim | equipado | queda |
-| land | LAND | 3 | 16 | não | equipado | 0,06 s leve / 0,16 s pesada |
-| crouch | CROUCH parado | 2 | 8 | sim | equipado | ≤ 44 px de altura |
-| crouch_walk | CROUCH andando | 6 | 10 | sim | equipado | |
-| attack_01 | ATTACK_01 | 7 | 16 | não | equipado | prep. 0,10 · ativo 0,07 · rec. 0,265 s |
-| attack_02 | ATTACK_02 | 8 | 16 | não | equipado | prep. 0,12 · ativo 0,08 · rec. 0,30 s |
-| attack_03 | ATTACK_03 | 10 | 14 | não | equipado | prep. 0,20 · ativo 0,09 · rec. 0,425 s |
-| air_attack | AIR_ATTACK | 6 | 16 | não | equipado | prep. 0,07 · ativo 0,10 · rec. 0,20 s |
-| dash | DASH | 4 | 16 | não | equipado | 0,18 s, corpo baixo |
-| block | BLOCK | 2 | 8 | sim | equipado | escudo à frente |
-| parry | PARRY | 4 | 16 | não | equipado | |
-| hurt | HURT | 3 | 12 | não | equipado | 0,3 s |
-| death | DEATH | 10 | 10 | não | equipado | último quadro parado |
-| interact | INTERACT | 4 | 8 | sim | livre | conversa |
-| kneel | KNEEL | 6 | 10 | não | livre | 0,6 s |
-| pray | PRAY | 12 | 8 | não | livre | sinal da cruz bizantino: testa, peito, ombro direito, ombro esquerdo |
-| climb | CLIMB | 6 | 8 | sim | livre | |
-| ledge_hang | LEDGE_HANG | 4 | 6 | sim | livre | mãos 52 px acima dos pés |
-| ledge_climb | LEDGE_CLIMB | 5 | 16 | não | livre | 0,32 s |
+| Animação | Estado(s) | Quadros | FPS | Loop | Golpe e quadros ativos |
+|---|---|---|---|---|---|
+| idle | IDLE | 12 | 6 | sim |  |
+| walk | WALK | 8 | 12 | sim |  |
+| run | RUN | 8 | 15 | sim |  |
+| turn | TURN | 2 | 18 | não |  |
+| jump_start | JUMP_START | 2 | 20 | não |  |
+| jump_rise | JUMP_RISE | 2 | 8 | sim |  |
+| jump_apex | JUMP_APEX | 1 | 6 | sim |  |
+| fall | FALL | 1 | 6 | sim |  |
+| land | LAND | 3 | 16 | não |  |
+| crouch | CROUCH parado | 1 | 6 | sim |  |
+| crouch_walk | CROUCH andando | 4 | 10 | sim |  |
+| attack_01 | ATTACK_01 | 8 | 16 | não | ativo nos quadros 4 · prep. 0.19 s · ativo 0.06 s · rec. 0.25 s |
+| attack_02 | ATTACK_02 | 8 | 16 | não | ativo nos quadros 3, 4 · prep. 0.12 s · ativo 0.12 s · rec. 0.25 s |
+| attack_03 | ATTACK_03 | 8 | 14 | não | ativo nos quadros 4, 5 · prep. 0.21 s · ativo 0.14 s · rec. 0.21 s |
+| air_attack | AIR_ATTACK | 4 | 13 | não | ativo nos quadros 2, 3 · prep. 0.08 s · ativo 0.15 s · rec. 0.08 s |
+| block | BLOCK | 2 | 6 | sim |  |
+| parry | PARRY | 5 | 15 | não | quadro 3 aparado |
+| hurt | HURT | 3 | 12 | não |  |
+| dash | DASH | 3 | 15 | não |  |
+| death | DEATH | 8 | 12 | não |  |
+| interact | INTERACT | 4 | 5 | sim |  |
+| kneel | KNEEL | 4 | 8 | não |  |
+| pray | PRAY | 8 | 5 | não |  |
+| climb | CLIMB | 4 | 8 | sim |  |
+| ledge_hang | LEDGE_HANG | 2 | 4 | sim |  |
+| ledge_climb | LEDGE_CLIMB | 5 | 10 | não |  |
 
-Quadros de golpe sincronizados pelo progresso do estado: quadro = ⌊t / duração total × quadros⌋.
+Os tempos de golpe são em segundos e não mudam com o FPS da animação. Cada golpe mapeia o
+progresso do estado para o quadro: quadro = ⌊t / duração total × quadros⌋, então a hitbox
+cai sobre os quadros ativos marcados acima.
+
+**Pendências do pacote V4:**
+- Os quadros `_e` foram espelhados no pacote, incluindo o símbolo do escudo: revisão manual antes da versão final.
+- Há diferenças pequenas de silhueta e equipamento entre algumas folhas (vem de desenhos diferentes).
+- Algumas poses são protótipos: virar, rezar, escalar, agachar e sequências curtas. Algumas reaproveitam desenhos.
+- Alguns estados rodam abaixo de 8 FPS (idle, interact, pray, ledge_hang, e outros de 6 FPS): é a escolha do pacote, mas a regra do CLAUDE.md fala em 8–16.
 
 ## Soldado Imperial Reanimado
 
-Caminho: `assets/enemies/reanimated/anim/reanimado_<anim>_<d/e>.png`, mesma convenção.
+Caminho: `assets/enemies/reanimated/anim/reanimado_<anim>_<d/e>.png`, mesma convenção, mas com célula 96 x 80.
 
 | Animação | Quadros | FPS | Loop | Provisória usa | Observações |
 |---|---|---|---|---|---|

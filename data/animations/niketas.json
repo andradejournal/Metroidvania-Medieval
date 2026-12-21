@@ -1,39 +1,222 @@
 {
 	"character": "Niketas",
-	"cell": [96, 80],
-	"pivot": [48, 79],
+	"source": "Niketas_70px_Arte_V4 (pacote do dono, 2026-12-21)",
+	"cell": [
+		128,
+		112
+	],
+	"pivot": [
+		64,
+		111
+	],
 	"sheet_pattern": "res://assets/characters/niketas/anim/niketas_{anim}_{dir}.png",
-	"layout": "Faixa horizontal, um quadro por célula de 96x80, sem espaçamento. Pivô (48,79) = centro dos pés na última linha. Duas folhas por animação: _d (olha à direita) e _e (à esquerda, desenhada espelhada à mão; nunca flip_h).",
+	"layout": "Faixa horizontal, células de 128x112, sem espaçamento. Pivô (64,111) = última linha de pixels da célula, centro entre os pés (o offset do SpriteAnimator é -(64,112)). Duas folhas por animação: _d (olha à direita) e _e (à esquerda, pré-espelhada no pacote; nunca flip_h). Quadros de ar (jump_rise, jump_apex, fall) ficam acima da linha de chão, como deve ser.",
 	"placeholders": {
-		"equipado": ["res://assets/characters/niketas/niketas_equipado_d.png", "res://assets/characters/niketas/niketas_equipado_e.png"],
-		"livre": ["res://assets/characters/niketas/niketas_livre_d.png", "res://assets/characters/niketas/niketas_livre_e.png"]
+		"equipado": [
+			"res://assets/characters/niketas/niketas_equipado_d.png",
+			"res://assets/characters/niketas/niketas_equipado_e.png"
+		],
+		"livre": [
+			"res://assets/characters/niketas/niketas_livre_d.png",
+			"res://assets/characters/niketas/niketas_livre_e.png"
+		]
 	},
+	"note_placeholders": "Só são usados se uma folha de animação faltar. São células de 96x80 do elenco V3, então não casam com o pivô de 128x112.",
 	"animations": {
-		"idle":        {"frames": 8,  "fps": 8,  "loop": true,  "placeholder": "equipado", "notes": "Prontidão: respiração sutil, peso alternando, manto e tecidos discretos, espada em posição natural."},
-		"walk":        {"frames": 8,  "fps": 10, "loop": true,  "placeholder": "equipado", "notes": "Passo militar firme, braços coordenados, pés em contato nos quadros 1 e 5."},
-		"run":         {"frames": 10, "fps": 12, "loop": true,  "placeholder": "equipado", "notes": "Tronco inclinado à frente, passadas longas, manto reage à velocidade."},
-		"turn":        {"frames": 3,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Troca de peso e de orientação. Quadro 1 ainda na direção antiga."},
-		"jump_start":  {"frames": 2,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Preparação curta: joelhos flexionam. O impulso físico já sai no 1º quadro."},
-		"jump_rise":   {"frames": 2,  "fps": 10, "loop": true,  "placeholder": "equipado", "notes": "Impulsão e ascensão, pernas recolhidas, manto para baixo."},
-		"jump_apex":   {"frames": 2,  "fps": 10, "loop": true,  "placeholder": "equipado", "notes": "Ápice: corpo suspenso, manto flutua."},
-		"fall":        {"frames": 2,  "fps": 10, "loop": true,  "placeholder": "equipado", "notes": "Queda: pernas estendidas para o impacto, manto sobe."},
-		"land":        {"frames": 3,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Aterrissagem com peso: joelhos dobram e voltam. Interrompível."},
-		"crouch":      {"frames": 2,  "fps": 8,  "loop": true,  "placeholder": "equipado", "notes": "Agachado, altura ~44 px (cabe na passagem baixa), espada recolhida junto ao corpo."},
-		"crouch_walk": {"frames": 6,  "fps": 10, "loop": true,  "placeholder": "equipado", "notes": "Avanço agachado lento."},
-		"attack_01":   {"frames": 7,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Corte horizontal. Preparação 0,10 s (q. 1-2), ativo 0,07 s (q. 3), recuperação 0,265 s (q. 4-7)."},
-		"attack_02":   {"frames": 8,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Corte diagonal reverso. Preparação 0,12 s (q. 1-2), ativo 0,08 s (q. 3-4), recuperação 0,30 s (q. 5-8)."},
-		"attack_03":   {"frames": 10, "fps": 14, "loop": false, "placeholder": "equipado", "notes": "Golpe descendente pesado. Preparação 0,20 s (q. 1-3), ativo 0,09 s (q. 4), recuperação 0,425 s (q. 5-10)."},
-		"air_attack":  {"frames": 6,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Corte aéreo horizontal. Preparação 0,07 s, ativo 0,10 s, recuperação 0,20 s."},
-		"dash":        {"frames": 4,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Esquiva rasteira: centro de gravidade baixo (~44 px de altura), corpo projetado à frente. Sem rastro mágico."},
-		"block":       {"frames": 2,  "fps": 8,  "loop": true,  "placeholder": "equipado", "notes": "Escudo à frente do tronco, peso no pé de trás."},
-		"parry":       {"frames": 4,  "fps": 16, "loop": false, "placeholder": "equipado", "notes": "Escudo/lâmina desviam o golpe; abre para o contra-ataque."},
-		"hurt":        {"frames": 3,  "fps": 12, "loop": false, "placeholder": "equipado", "notes": "Recuo com o impacto."},
-		"death":       {"frames": 10, "fps": 10, "loop": false, "placeholder": "equipado", "notes": "Cai de joelhos e tomba. Último quadro fica parado."},
-		"interact":    {"frames": 4,  "fps": 8,  "loop": true,  "placeholder": "livre",    "notes": "Conversa: postura relaxada, mão livre."},
-		"kneel":       {"frames": 6,  "fps": 10, "loop": false, "placeholder": "livre",    "notes": "Ajoelhar diante do ícone, espada deposta ao lado."},
-		"pray":        {"frames": 12, "fps": 8,  "loop": false, "placeholder": "livre",    "notes": "Sinal da cruz bizantino: testa, peito, ombro direito, ombro esquerdo (dedos polegar, indicador e médio unidos). Sóbrio, sem brilho."},
-		"climb":       {"frames": 6,  "fps": 8,  "loop": true,  "placeholder": "livre",    "notes": "Subida de escada, de costas para a câmera ou de lado."},
-		"ledge_hang":  {"frames": 4,  "fps": 6,  "loop": true,  "placeholder": "livre",    "notes": "Pendurado pelas mãos na borda; mãos a 52 px acima dos pés."},
-		"ledge_climb": {"frames": 5,  "fps": 16, "loop": false, "placeholder": "livre",    "notes": "Ergue o corpo sobre a borda em 0,32 s."}
+		"idle": {
+			"frames": 12,
+			"fps": 6,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"walk": {
+			"frames": 8,
+			"fps": 12,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"run": {
+			"frames": 8,
+			"fps": 15,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"turn": {
+			"frames": 2,
+			"fps": 18,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"jump_start": {
+			"frames": 2,
+			"fps": 20,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"jump_rise": {
+			"frames": 2,
+			"fps": 8,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"jump_apex": {
+			"frames": 1,
+			"fps": 6,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"fall": {
+			"frames": 1,
+			"fps": 6,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"land": {
+			"frames": 3,
+			"fps": 16,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"crouch": {
+			"frames": 1,
+			"fps": 6,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"crouch_walk": {
+			"frames": 4,
+			"fps": 10,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"attack_01": {
+			"frames": 8,
+			"fps": 16,
+			"loop": false,
+			"active_1_based": [
+				4
+			],
+			"placeholder": "equipado"
+		},
+		"attack_02": {
+			"frames": 8,
+			"fps": 16,
+			"loop": false,
+			"active_1_based": [
+				3,
+				4
+			],
+			"placeholder": "equipado"
+		},
+		"attack_03": {
+			"frames": 8,
+			"fps": 14,
+			"loop": false,
+			"active_1_based": [
+				4,
+				5
+			],
+			"placeholder": "equipado"
+		},
+		"air_attack": {
+			"frames": 4,
+			"fps": 13,
+			"loop": false,
+			"active_1_based": [
+				2,
+				3
+			],
+			"placeholder": "equipado"
+		},
+		"block": {
+			"frames": 2,
+			"fps": 6,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"parry": {
+			"frames": 5,
+			"fps": 15,
+			"loop": false,
+			"active_1_based": [
+				3
+			],
+			"placeholder": "equipado"
+		},
+		"hurt": {
+			"frames": 3,
+			"fps": 12,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"dash": {
+			"frames": 3,
+			"fps": 15,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"death": {
+			"frames": 8,
+			"fps": 12,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"interact": {
+			"frames": 4,
+			"fps": 5,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"kneel": {
+			"frames": 4,
+			"fps": 8,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"pray": {
+			"frames": 8,
+			"fps": 5,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"climb": {
+			"frames": 4,
+			"fps": 8,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"ledge_hang": {
+			"frames": 2,
+			"fps": 4,
+			"loop": true,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"ledge_climb": {
+			"frames": 5,
+			"fps": 10,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		}
 	}
 }
