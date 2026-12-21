@@ -505,3 +505,17 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   Papa e Patriarca ficaram de fora (são da cinemática EV00, não de Dirráquio). P04 continua sem NPCs.
 - Testes `prologo_caminhada_test` e `prologo_travessia_test` passam (rodar com `--fixed-fps 60`,
   senão o teste anda em tempo real). Capturas `p01_cena_*` e `p03_cena_*` refeitas.
+
+### 2026-12-21: Trailer vertical do Prólogo (reels, vídeo conceitual)
+- `scripts/debug/trailer_prologo.gd`: roteiro gravado no Godot, tela 360x640 (x3 = 1080x1920). Faixa de cima com título
+  da cena, jogo num quadrado 360x360 (SubViewport), faixa de baixo com legenda ou diálogo em máquina de escrever, tudo na Imago Pixel.
+  Aviso "VÍDEO CONCEITUAL · JOGO EM DESENVOLVIMENTO" fixo no topo, cartela de abertura e repetido no fim.
+- Ordem: aviso → Papa (Roma) e Patriarca (Constantinopla) com a animação `bless` → P01 (Eirene, Rurik) → P02 (corrida e saltos)
+  → P03 (Guillaume, Anselmo, Theodoros, virados para o Niketas só no trailer) → P04 (combo no adarve) → Reanimado, Almanasianos,
+  Devotanos e Kenosianos (sprites estáticos 3x) → combate real com o Reanimado com IA → título.
+- Montagem: `tools/trailer/montar_trailer.sh` (grava, junta SFX do Movie Maker, Kyrie e Dies irae, gera
+  `docs/trailer/imago_dei_prologo_reels.mp4`, ~65 s, H.264 60 FPS). O Movie Maker só fixa o passo e grava o áudio; os quadros
+  são salvos pelo script, porque ele grava no tamanho base do projeto (640x360).
+- Notas: em script `-s` não dá para tipar `Player` (compila antes dos autoloads); a entrada do buffer precisa de
+  `SubViewport.push_input`; `_walk_to` para (ou pula) quando o Niketas encosta numa parede, em vez de andar no lugar.
+  Os números de dano não aparecem (vão para a cena atual, fora da SubViewport).
