@@ -1,48 +1,49 @@
-[gd_scene load_steps=46 format=3]
+[gd_scene format=3 uid="uid://c7pk86433crlx"]
 
-[ext_resource type="Script" path="res://scripts/level/stone_block.gd" id="1_sb"]
-[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/pilar.png" id="3_pil"]
+[ext_resource type="Script" uid="uid://dmpuyg1prjnxt" path="res://scripts/level/stone_block.gd" id="1_sb"]
+[ext_resource type="Texture2D" uid="uid://cniky5moxhl4u" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://b7i0l2ilguylc" path="res://assets/environment/cais_jogavel/pilar.png" id="3_pil"]
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="4_pl"]
-[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="5_cam"]
-[ext_resource type="Script" path="res://scripts/camera/showcase_camera.gd" id="6_free"]
-[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="7_hud"]
-[ext_resource type="Script" path="res://scripts/debug/debug_tools.gd" id="8_dbg"]
-[ext_resource type="Script" path="res://scripts/debug/collision_overlay.gd" id="9_ovl"]
-[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="10_tch"]
-[ext_resource type="Script" path="res://scripts/level/ladder.gd" id="11_lad"]
-[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="12_ora"]
-[ext_resource type="Script" path="res://scripts/level/interactable.gd" id="13_int"]
-[ext_resource type="Script" path="res://scripts/level/training_dummy.gd" id="14_dum"]
-[ext_resource type="Script" path="res://scripts/level/kill_zone.gd" id="15_kz"]
+[ext_resource type="Script" uid="uid://l0xb5eee00j4" path="res://scripts/camera/follow_camera.gd" id="5_cam"]
+[ext_resource type="Script" uid="uid://yhplmkkx850f" path="res://scripts/camera/showcase_camera.gd" id="6_free"]
+[ext_resource type="Script" uid="uid://bg5yyogjhrulv" path="res://scripts/ui/game_hud.gd" id="7_hud"]
+[ext_resource type="Script" uid="uid://cjrq2yqd7amst" path="res://scripts/debug/debug_tools.gd" id="8_dbg"]
+[ext_resource type="Script" uid="uid://dw2fu8lg4qjt4" path="res://scripts/debug/collision_overlay.gd" id="9_ovl"]
+[ext_resource type="Script" uid="uid://bjucm1nymsynb" path="res://scripts/ui/touch_controls.gd" id="10_tch"]
+[ext_resource type="Script" uid="uid://cue4y5j1jd4ve" path="res://scripts/level/ladder.gd" id="11_lad"]
+[ext_resource type="Texture2D" uid="uid://s1y7c227olw4" path="res://assets/environment/cais_jogavel/oratorio.png" id="12_ora"]
+[ext_resource type="Script" uid="uid://cp5nxoga3rbhw" path="res://scripts/level/interactable.gd" id="13_int"]
+[ext_resource type="Script" uid="uid://c26jbqburttx6" path="res://scripts/level/training_dummy.gd" id="14_dum"]
+[ext_resource type="Script" uid="uid://df66urgpo2ytv" path="res://scripts/level/kill_zone.gd" id="15_kz"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="16_rea"]
 [ext_resource type="PackedScene" path="res://scenes/characters/eirene.tscn" id="17_eir"]
 [ext_resource type="PackedScene" path="res://scenes/characters/anselmo.tscn" id="18_ans"]
 [ext_resource type="PackedScene" path="res://scenes/characters/theodoros.tscn" id="19_the"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cabeco_ferro.png" id="p_cabeco_ferro"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/corda_enrolada.png" id="p_corda_enrolada"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barraca.png" id="p_barraca"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_pano.png" id="p_caixa_pano"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="p_barril"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora.png" id="p_anfora"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/carroca_mao.png" id="p_carroca_mao"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="p_sacos_empilhados"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/guindaste.png" id="p_guindaste"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barco_quebrado.png" id="p_barco_quebrado"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/poste_corda.png" id="p_poste_corda"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/corda_solta.png" id="p_corda_solta"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/ancora.png" id="p_ancora"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/pilha_tabuas.png" id="p_pilha_tabuas"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/rede_pendurada.png" id="p_rede_pendurada"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril_deitado.png" id="p_barril_deitado"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco_graos.png" id="p_saco_graos"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/lanterna_parede.png" id="p_lanterna_parede"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/poste_roldana.png" id="p_poste_roldana"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cabeco_madeira.png" id="p_cabeco_madeira"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril_quebrado.png" id="p_barril_quebrado"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora_quebrada.png" id="p_anfora_quebrada"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_quebrada.png" id="p_caixa_quebrada"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/escadaria_pedra.png" id="p_escadaria_pedra"]
+[ext_resource type="Texture2D" uid="uid://b3xfqrwvrj883" path="res://assets/environment/props/cais_v3/ancora.png" id="p_ancora"]
+[ext_resource type="Texture2D" uid="uid://yem76jfckdpb" path="res://assets/environment/props/cais_v3/anfora.png" id="p_anfora"]
+[ext_resource type="Texture2D" uid="uid://ccalsy2a3ifty" path="res://assets/environment/props/cais_v3/anfora_quebrada.png" id="p_anfora_quebrada"]
+[ext_resource type="Texture2D" uid="uid://ehkemd5oex58" path="res://assets/environment/props/cais_v3/barco_quebrado.png" id="p_barco_quebrado"]
+[ext_resource type="Texture2D" uid="uid://3sh7xrirpjrf" path="res://assets/environment/props/cais_v3/barraca.png" id="p_barraca"]
+[ext_resource type="Texture2D" uid="uid://bnm4tman0gqtu" path="res://assets/environment/props/cais_v3/barril.png" id="p_barril"]
+[ext_resource type="Texture2D" uid="uid://r3o45qon427g" path="res://assets/environment/props/cais_v3/barril_deitado.png" id="p_barril_deitado"]
+[ext_resource type="Texture2D" uid="uid://bvepwertg4lrb" path="res://assets/environment/props/cais_v3/barril_quebrado.png" id="p_barril_quebrado"]
+[ext_resource type="Texture2D" uid="uid://cd6d0n3xn6ds" path="res://assets/environment/props/cais_v3/cabeco_ferro.png" id="p_cabeco_ferro"]
+[ext_resource type="Texture2D" uid="uid://klpucnw4le3n" path="res://assets/environment/props/cais_v3/cabeco_madeira.png" id="p_cabeco_madeira"]
+[ext_resource type="Texture2D" uid="uid://by72o6a83g5yh" path="res://assets/environment/props/cais_v3/caixa_pano.png" id="p_caixa_pano"]
+[ext_resource type="Texture2D" uid="uid://dyhndgf30j7kl" path="res://assets/environment/props/cais_v3/caixa_quebrada.png" id="p_caixa_quebrada"]
+[ext_resource type="Texture2D" uid="uid://cb3pqrdxm2wvu" path="res://assets/environment/props/cais_v3/carroca_mao.png" id="p_carroca_mao"]
+[ext_resource type="Texture2D" uid="uid://o5l2nmd74fbb" path="res://assets/environment/props/cais_v3/corda_enrolada.png" id="p_corda_enrolada"]
+[ext_resource type="Texture2D" uid="uid://cmxatyn7s4x6e" path="res://assets/environment/props/cais_v3/corda_solta.png" id="p_corda_solta"]
+[ext_resource type="Texture2D" uid="uid://dlrtda1dx20s8" path="res://assets/environment/props/cais_v3/escadaria_pedra.png" id="p_escadaria_pedra"]
+[ext_resource type="Texture2D" uid="uid://cfw2b866nap55" path="res://assets/environment/props/cais_v3/guindaste.png" id="p_guindaste"]
+[ext_resource type="Texture2D" uid="uid://ie2a25007skg" path="res://assets/environment/props/cais_v3/lanterna_parede.png" id="p_lanterna_parede"]
+[ext_resource type="Texture2D" uid="uid://cpmldliqhlhn6" path="res://assets/environment/props/cais_v3/pilha_tabuas.png" id="p_pilha_tabuas"]
+[ext_resource type="Texture2D" uid="uid://dbmph4eogmajl" path="res://assets/environment/props/cais_v3/poste_corda.png" id="p_poste_corda"]
+[ext_resource type="Texture2D" uid="uid://2i6il77iucp4" path="res://assets/environment/props/cais_v3/poste_roldana.png" id="p_poste_roldana"]
+[ext_resource type="Texture2D" uid="uid://dgp0qceh53v01" path="res://assets/environment/props/cais_v3/rede_pendurada.png" id="p_rede_pendurada"]
+[ext_resource type="Texture2D" uid="uid://37lajo7tpc0h" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="p_sacos_empilhados"]
+[ext_resource type="Texture2D" uid="uid://cfq4nh1u28ds" path="res://assets/environment/props/cais_v3/saco_graos.png" id="p_saco_graos"]
+[ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass_1"]
 
 [sub_resource type="ConvexPolygonShape2D" id="Shape_escadaria"]
 points = PackedVector2Array(-13, 68, 61, 0, 105, 0, 105, 68)
@@ -50,316 +51,347 @@ points = PackedVector2Array(-13, 68, 61, 0, 105, 0, 105, 68)
 [sub_resource type="RectangleShape2D" id="Shape_abismo"]
 size = Vector2(140, 40)
 
-[node name="CaisJogavel" type="Node2D"]
+[node name="CaisJogavel" type="Node2D" unique_id=1086531799]
 
-[node name="Fundo" type="Parallax2D" parent="."]
+[node name="Fundo" type="Parallax2D" parent="." unique_id=1342852326]
 scroll_scale = Vector2(0.4, 1)
 repeat_size = Vector2(640, 0)
 repeat_times = 3
 
-[node name="CeuMar" type="Sprite2D" parent="Fundo"]
+[node name="CeuMar" type="Sprite2D" parent="Fundo" unique_id=1900418859]
 texture = ExtResource("2_bg")
 centered = false
 
-[node name="Pilares" type="Node2D" parent="."]
+[node name="Pilares" type="Node2D" parent="." unique_id=1065803046]
 
-[node name="Pilar1" type="Sprite2D" parent="Pilares"]
+[node name="Pilar1" type="Sprite2D" parent="Pilares" unique_id=1096984360]
 position = Vector2(40, -2)
 texture = ExtResource("3_pil")
 centered = false
 
-[node name="Pilar2" type="Sprite2D" parent="Pilares"]
+[node name="Pilar2" type="Sprite2D" parent="Pilares" unique_id=869389108]
 position = Vector2(380, -2)
 texture = ExtResource("3_pil")
 centered = false
 
-[node name="Pilar3" type="Sprite2D" parent="Pilares"]
+[node name="Pilar3" type="Sprite2D" parent="Pilares" unique_id=48031508]
 position = Vector2(880, -2)
 texture = ExtResource("3_pil")
 centered = false
 
-[node name="Pilar4" type="Sprite2D" parent="Pilares"]
+[node name="Pilar4" type="Sprite2D" parent="Pilares" unique_id=1950381094]
 position = Vector2(1130, -2)
 texture = ExtResource("3_pil")
 centered = false
 
-[node name="Pilar5" type="Sprite2D" parent="Pilares"]
+[node name="Pilar5" type="Sprite2D" parent="Pilares" unique_id=627164070]
 position = Vector2(1580, -2)
 texture = ExtResource("3_pil")
 centered = false
 
-[node name="Pilar6" type="Sprite2D" parent="Pilares"]
+[node name="Pilar6" type="Sprite2D" parent="Pilares" unique_id=2015641100]
 position = Vector2(1870, -2)
 texture = ExtResource("3_pil")
 centered = false
 
-[node name="Cenario" type="Node2D" parent="."]
+[node name="Cenario" type="Node2D" parent="." unique_id=873020282]
 
-[node name="ParedeEsquerda" type="StaticBody2D" parent="Cenario"]
+[node name="ParedeEsquerda" type="StaticBody2D" parent="Cenario" unique_id=1245755668]
+texture_repeat = 2
 position = Vector2(-32, 0)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(32, 360)
 top_row = false
 
-[node name="ParedeDireita" type="StaticBody2D" parent="Cenario"]
+[node name="ParedeDireita" type="StaticBody2D" parent="Cenario" unique_id=789275503]
+texture_repeat = 2
 position = Vector2(1920, 0)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(32, 360)
 top_row = false
 
-[node name="PisoOeste" type="StaticBody2D" parent="Cenario"]
+[node name="PisoOeste" type="StaticBody2D" parent="Cenario" unique_id=204730533]
+texture_repeat = 2
 position = Vector2(0, 288)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(940, 72)
 
-[node name="PisoLeste" type="StaticBody2D" parent="Cenario"]
+[node name="PisoLeste" type="StaticBody2D" parent="Cenario" unique_id=398327176]
+texture_repeat = 2
 position = Vector2(1080, 288)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(840, 72)
 
-[node name="Obstaculo" type="StaticBody2D" parent="Cenario"]
+[node name="Obstaculo" type="StaticBody2D" parent="Cenario" unique_id=1709239957]
+texture_repeat = 2
 position = Vector2(300, 270)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(28, 18)
 
-[node name="Escadaria" type="StaticBody2D" parent="Cenario"]
+[node name="Escadaria" type="StaticBody2D" parent="Cenario" unique_id=1072089954]
 position = Vector2(557, 220)
 collision_mask = 0
 
-[node name="Arte" type="Sprite2D" parent="Cenario/Escadaria"]
+[node name="Arte" type="Sprite2D" parent="Cenario/Escadaria" unique_id=986310057]
+position = Vector2(-25.999994, 0)
+scale = Vector2(1.2571424, 1.1911764)
 texture = ExtResource("p_escadaria_pedra")
 centered = false
 
-[node name="Forma" type="CollisionShape2D" parent="Cenario/Escadaria"]
+[node name="Forma" type="CollisionShape2D" parent="Cenario/Escadaria" unique_id=1772108497]
 shape = SubResource("Shape_escadaria")
 
-[node name="Degrau2" type="StaticBody2D" parent="Cenario"]
+[node name="Degrau2" type="StaticBody2D" parent="Cenario" unique_id=1657805604]
+texture_repeat = 2
 position = Vector2(660, 220)
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(64, 14)
 one_way = true
 
-[node name="Degrau3" type="StaticBody2D" parent="Cenario"]
+[node name="Degrau3" type="StaticBody2D" parent="Cenario" unique_id=2020681346]
+texture_repeat = 2
 position = Vector2(760, 186)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(72, 14)
 
-[node name="PlataformaSuspensa" type="StaticBody2D" parent="Cenario"]
+[node name="PlataformaSuspensa" type="StaticBody2D" parent="Cenario" unique_id=1201371650]
+texture_repeat = 2
 position = Vector2(980, 248)
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(60, 14)
 one_way = true
 
-[node name="TetoPassagemBaixa" type="StaticBody2D" parent="Cenario"]
+[node name="TetoPassagemBaixa" type="StaticBody2D" parent="Cenario" unique_id=977324416]
+z_index = 5
+texture_repeat = 2
 position = Vector2(1180, 120)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(110, 124)
 in_front = true
 
-[node name="Passarela" type="StaticBody2D" parent="Cenario"]
+[node name="Passarela" type="StaticBody2D" parent="Cenario" unique_id=145468139]
+texture_repeat = 2
 position = Vector2(1440, 176)
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(180, 14)
 one_way = true
 
-[node name="BlocoBorda" type="StaticBody2D" parent="Cenario"]
+[node name="BlocoBorda" type="StaticBody2D" parent="Cenario" unique_id=245173739]
+texture_repeat = 2
 position = Vector2(1680, 216)
+collision_mask = 0
 script = ExtResource("1_sb")
 size = Vector2i(90, 72)
 
-[node name="Props" type="Node2D" parent="."]
+[node name="Props" type="Node2D" parent="." unique_id=2046898352]
 
-[node name="CabecoFerro" type="Sprite2D" parent="Props"]
+[node name="CabecoFerro" type="Sprite2D" parent="Props" unique_id=619247106]
 position = Vector2(8, 268)
 texture = ExtResource("p_cabeco_ferro")
 centered = false
 
-[node name="CordaEnrolada" type="Sprite2D" parent="Props"]
+[node name="CordaEnrolada" type="Sprite2D" parent="Props" unique_id=728194386]
 position = Vector2(26, 272)
 texture = ExtResource("p_corda_enrolada")
 centered = false
 
-[node name="Barraca" type="Sprite2D" parent="Props"]
+[node name="Barraca" type="Sprite2D" parent="Props" unique_id=1880800266]
 position = Vector2(196, 218)
 texture = ExtResource("p_barraca")
 centered = false
 
-[node name="CaixaPano" type="Sprite2D" parent="Props"]
+[node name="CaixaPano" type="Sprite2D" parent="Props" unique_id=473644333]
 position = Vector2(332, 268)
 texture = ExtResource("p_caixa_pano")
 centered = false
 
-[node name="Barril" type="Sprite2D" parent="Props"]
+[node name="Barril" type="Sprite2D" parent="Props" unique_id=54128990]
 position = Vector2(361, 264)
 texture = ExtResource("p_barril")
 centered = false
 
-[node name="Anfora" type="Sprite2D" parent="Props"]
+[node name="Anfora" type="Sprite2D" parent="Props" unique_id=533678497]
 position = Vector2(383, 258)
 texture = ExtResource("p_anfora")
 centered = false
 
-[node name="Carroca" type="Sprite2D" parent="Props"]
+[node name="Carroca" type="Sprite2D" parent="Props" unique_id=1250760114]
 position = Vector2(688, 250)
 texture = ExtResource("p_carroca_mao")
 centered = false
 
-[node name="SacosEmpilhados" type="Sprite2D" parent="Props"]
+[node name="SacosEmpilhados" type="Sprite2D" parent="Props" unique_id=853780695]
 position = Vector2(756, 268)
 texture = ExtResource("p_sacos_empilhados")
 centered = false
 
-[node name="Guindaste" type="Sprite2D" parent="Props"]
+[node name="Guindaste" type="Sprite2D" parent="Props" unique_id=653893459]
 position = Vector2(833, 192)
 texture = ExtResource("p_guindaste")
 centered = false
 
-[node name="BarcoNaufragado" type="Sprite2D" parent="Props"]
+[node name="BarcoNaufragado" type="Sprite2D" parent="Props" unique_id=639513841]
 position = Vector2(962, 330)
 texture = ExtResource("p_barco_quebrado")
 centered = false
 
-[node name="PosteCorda" type="Sprite2D" parent="Props"]
+[node name="PosteCorda" type="Sprite2D" parent="Props" unique_id=524514533]
 position = Vector2(1082, 258)
 texture = ExtResource("p_poste_corda")
 centered = false
 
-[node name="CordaSolta" type="Sprite2D" parent="Props"]
+[node name="CordaSolta" type="Sprite2D" parent="Props" unique_id=1994743752]
 position = Vector2(1104, 276)
 texture = ExtResource("p_corda_solta")
 centered = false
 
-[node name="Ancora" type="Sprite2D" parent="Props"]
+[node name="Ancora" type="Sprite2D" parent="Props" unique_id=707427046]
 position = Vector2(1122, 248)
 texture = ExtResource("p_ancora")
 centered = false
 
-[node name="PilhaTabuas" type="Sprite2D" parent="Props"]
+[node name="PilhaTabuas" type="Sprite2D" parent="Props" unique_id=1928607838]
 position = Vector2(1150, 261)
 texture = ExtResource("p_pilha_tabuas")
 centered = false
 
-[node name="RedePendurada" type="Sprite2D" parent="Props"]
+[node name="RedePendurada" type="Sprite2D" parent="Props" unique_id=1617754734]
 position = Vector2(1506, 190)
 texture = ExtResource("p_rede_pendurada")
 centered = false
 
-[node name="BarrilDeitado" type="Sprite2D" parent="Props"]
+[node name="BarrilDeitado" type="Sprite2D" parent="Props" unique_id=514644830]
 position = Vector2(1532, 268)
 texture = ExtResource("p_barril_deitado")
 centered = false
 
-[node name="SacoGraos" type="Sprite2D" parent="Props"]
+[node name="SacoGraos" type="Sprite2D" parent="Props" unique_id=810210337]
 position = Vector2(1558, 270)
 texture = ExtResource("p_saco_graos")
 centered = false
 
-[node name="Lanterna" type="Sprite2D" parent="Props"]
+[node name="Lanterna" type="Sprite2D" parent="Props" unique_id=378960004]
 position = Vector2(1584, 198)
 texture = ExtResource("p_lanterna_parede")
 centered = false
 
-[node name="PosteRoldana" type="Sprite2D" parent="Props"]
+[node name="PosteRoldana" type="Sprite2D" parent="Props" unique_id=634840681]
 position = Vector2(1634, 234)
 texture = ExtResource("p_poste_roldana")
 centered = false
 
-[node name="CabecoMadeira" type="Sprite2D" parent="Props"]
+[node name="CabecoMadeira" type="Sprite2D" parent="Props" unique_id=668441181]
 position = Vector2(1748, 196)
 texture = ExtResource("p_cabeco_madeira")
 centered = false
 
-[node name="BarrilQuebrado" type="Sprite2D" parent="Props"]
+[node name="BarrilQuebrado" type="Sprite2D" parent="Props" unique_id=1418372986]
 position = Vector2(1786, 266)
 texture = ExtResource("p_barril_quebrado")
 centered = false
 
-[node name="AnforaQuebrada" type="Sprite2D" parent="Props"]
+[node name="AnforaQuebrada" type="Sprite2D" parent="Props" unique_id=1708951602]
 position = Vector2(1870, 275)
 texture = ExtResource("p_anfora_quebrada")
 centered = false
 
-[node name="CaixaQuebrada" type="Sprite2D" parent="Props"]
+[node name="CaixaQuebrada" type="Sprite2D" parent="Props" unique_id=727457502]
 position = Vector2(1893, 271)
 texture = ExtResource("p_caixa_quebrada")
 centered = false
 
-[node name="Escada" type="Area2D" parent="."]
+[node name="Escada" type="Area2D" parent="." unique_id=1659242561]
+texture_repeat = 2
 position = Vector2(1470, 176)
+collision_layer = 512
+collision_mask = 0
+monitoring = false
 script = ExtResource("11_lad")
-height = 112
 
-[node name="Oratorio" type="Sprite2D" parent="."]
+[node name="Oratorio" type="Sprite2D" parent="." unique_id=1016493107]
 position = Vector2(1352, 192)
 texture = ExtResource("12_ora")
 centered = false
 
-[node name="Descanso" type="Area2D" parent="Oratorio"]
+[node name="Descanso" type="Area2D" parent="Oratorio" unique_id=887209233]
 position = Vector2(28, 96)
 script = ExtResource("13_int")
 kind = 1
 prompt = "Ajoelhar e rezar"
 reach = Vector2(48, 64)
 
-[node name="Boneco" type="Node2D" parent="."]
+[node name="Boneco" type="Node2D" parent="." unique_id=776921034]
 position = Vector2(430, 288)
 script = ExtResource("14_dum")
 
-[node name="Aliados" type="Node2D" parent="."]
+[node name="Aliados" type="Node2D" parent="." unique_id=1237885437]
 
-[node name="Eirene" parent="Aliados" instance=ExtResource("17_eir")]
+[node name="Eirene" parent="Aliados" unique_id=1921670205 instance=ExtResource("17_eir")]
 position = Vector2(170, 288)
 
-[node name="Conversa" type="Area2D" parent="Aliados/Eirene"]
+[node name="Conversa" type="Area2D" parent="Aliados/Eirene" unique_id=1276554231]
 script = ExtResource("13_int")
 speaker = "Eirene"
 lines = PackedStringArray("Os sinos de São Miguel calaram ontem à noite.", "Dizem que os mortos do naufrágio voltaram a andar pelo cais, ainda de armadura.", "Vai com Deus, Niketas. E não te afastes da luz das velas.")
 
-[node name="Anselmo" parent="Aliados" instance=ExtResource("18_ans")]
+[node name="Anselmo" parent="Aliados" unique_id=1216629920 instance=ExtResource("18_ans")]
 position = Vector2(500, 288)
 facing_right = false
 
-[node name="Conversa" type="Area2D" parent="Aliados/Anselmo"]
+[node name="Conversa" type="Area2D" parent="Aliados/Anselmo" unique_id=1653120708]
 script = ExtResource("13_int")
 speaker = "Anselmo"
 lines = PackedStringArray("Anoto tudo neste códice: o dia, a maré, os nomes dos que caíram.", "O boneco de palha não revida. Treina o golpe enquanto podes.")
 
-[node name="Theodoros" parent="Aliados" instance=ExtResource("19_the")]
+[node name="Theodoros" parent="Aliados" unique_id=2030935196 instance=ExtResource("19_the")]
 position = Vector2(1326, 288)
 
-[node name="Conversa" type="Area2D" parent="Aliados/Theodoros"]
+[node name="Conversa" type="Area2D" parent="Aliados/Theodoros" unique_id=517032140]
 script = ExtResource("13_int")
 speaker = "Theodoros"
 lines = PackedStringArray("Ajoelha-te diante do ícone e descansa um pouco.", "Quem vigia o cais à noite precisa de mais que uma espada.")
 reach = Vector2(28, 64)
 
-[node name="Inimigos" type="Node2D" parent="."]
+[node name="Inimigos" type="Node2D" parent="." unique_id=166280044]
 
-[node name="Reanimado" parent="Inimigos" instance=ExtResource("16_rea")]
+[node name="Reanimado" parent="Inimigos" unique_id=378775251 instance=ExtResource("16_rea")]
 position = Vector2(1850, 288)
 patrol_left = 1790.0
 patrol_right = 1905.0
 
-[node name="Abismo" type="Area2D" parent="."]
+[node name="Abismo" type="Area2D" parent="." unique_id=1146880059]
 position = Vector2(1010, 345)
 script = ExtResource("15_kz")
 respawn_point = NodePath("../RetornoAbismo")
 
-[node name="Forma" type="CollisionShape2D" parent="Abismo"]
+[node name="Forma" type="CollisionShape2D" parent="Abismo" unique_id=789364609]
 shape = SubResource("Shape_abismo")
 
-[node name="RetornoAbismo" type="Marker2D" parent="."]
+[node name="RetornoAbismo" type="Marker2D" parent="." unique_id=861219724]
 position = Vector2(900, 288)
 
-[node name="Niketas" parent="." instance=ExtResource("4_pl")]
+[node name="Niketas" parent="." unique_id=1711481862 instance=ExtResource("4_pl")]
 position = Vector2(80, 288)
 
-[node name="Camera" type="Camera2D" parent="."]
+[node name="Camera" type="Camera2D" parent="." unique_id=2088575931]
 position = Vector2(320, 180)
 script = ExtResource("5_cam")
 target_path = NodePath("../Niketas")
 
-[node name="CameraLivre" type="Camera2D" parent="."]
+[node name="CameraLivre" type="Camera2D" parent="." unique_id=315328571]
 position = Vector2(320, 180)
 script = ExtResource("6_free")
 world_size = Vector2i(1920, 360)
@@ -367,20 +399,31 @@ sector_centers = Array[float]([320.0, 960.0, 1600.0])
 sector_names = Array[String](["Treino", "Abismo", "Oratório"])
 start_position = Vector2(320, 180)
 
-[node name="Colisoes" type="Node2D" parent="."]
+[node name="Colisoes" type="Node2D" parent="." unique_id=2032374601]
 script = ExtResource("9_ovl")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1226280440]
 script = ExtResource("7_hud")
 player_path = NodePath("../Niketas")
 
-[node name="Debug" type="CanvasLayer" parent="."]
+[node name="Debug" type="CanvasLayer" parent="." unique_id=156357774]
 script = ExtResource("8_dbg")
 player_path = NodePath("../Niketas")
 overlay_path = NodePath("../Colisoes")
 follow_camera_path = NodePath("../Camera")
 free_camera_path = NodePath("../CameraLivre")
 
-[node name="TouchControls" type="CanvasLayer" parent="."]
+[node name="TouchControls" type="CanvasLayer" parent="." unique_id=1832573753]
 script = ExtResource("10_tch")
 layout = 2
+
+[node name="PassagemLeste" type="Area2D" parent="."]
+position = Vector2(1896, 0)
+script = ExtResource("pass_1")
+target_scene = "res://scenes/environments/fase_beta1.tscn"
+entry = &"EntradaOeste"
+size = Vector2i(24, 288)
+
+[node name="EntradaLeste" type="Marker2D" parent="."]
+position = Vector2(1856, 288)
+metadata/facing = -1

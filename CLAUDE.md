@@ -79,6 +79,13 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   `player.health` é só um atalho em float, e o `Inventory` filho do jogador aponta para esse `Health`
   (consumíveis curam via `Inventory.use`). `HitReaction` e os `modifiers` do inventário ainda não
   afetam o jogador. Cena de teste isolada: `scenes/test/teste_hp.tscn`.
+- Fases ligadas por `Passage` (`scripts/level/passage.gd`, Area2D com `target_scene` e
+  `entry`) e o autoload `SceneTransition`. Ele escurece a tela, troca a cena, põe o jogador
+  no Marker2D `entry` e mantém a vida; `metadata/facing` no marcador define o lado.
+  Hoje: borda leste do cais jogável ↔ borda oeste da Fase Beta 1. O inventário ainda não
+  passa entre fases. Teste: `scripts/debug/passage_test.gd`.
+- Em `.tscn` escrito à mão, as propriedades de script vêm **depois** da linha `script =`;
+  antes dela o Godot as descarta sem avisar.
 
 ## Convenções de código
 
@@ -99,4 +106,5 @@ python3 tools/build_palette.py              # regenera a paleta
 godot --display-driver x11 --path . -s res://scripts/debug/capture_sectors.gd   # screenshots p/ revisão
 godot --display-driver x11 --path . -s res://scripts/debug/capture_gameplay.gd  # screenshots da Beta 0.1
 godot --headless --path . -s res://scripts/debug/movement_test.gd               # teste de física e combate
+godot --headless --path . -s res://scripts/debug/passage_test.gd                # teste da passagem entre fases
 ```

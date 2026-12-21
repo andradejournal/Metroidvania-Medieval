@@ -340,3 +340,12 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - Itens: `Player.refresh_stats` aplica `max_hp` (relíquia +10, cura o ganho) e `defense` (desconta de cada golpe, mínimo 1);
   `ItemPickup` equipa sozinho o que é equipável. **`attack` ainda não afeta o golpe do jogador.**
 - Testes: 42/42 e 16/16. Capturas `beta1_*` refeitas. Falta: tochas e luz na cisterna, água, `attack`, HitReaction no jogador.
+
+## Passagem entre fases (2026-12-21)
+
+- Autoload `SceneTransition` e área `Passage`: ao encostar na borda leste do cais jogável, a tela escurece e a Fase Beta 1 abre com o Niketas em `EntradaOeste`; a borda oeste da fase volta ao cais em `EntradaLeste`.
+- A vida passa de uma fase para a outra; o inventário ainda não.
+- `scripts/debug/passage_test.gd` anda até as bordas e confere ida, volta, posição, lado e vida (10 verificações).
+- As falas dos três NPCs do cais tinham sumido num salvamento do editor e foram restauradas; o teste de movimento voltou a 42/42.
+- Pendente: o Reanimado patrulha a borda leste do cais (1790–1905), então quem volta da Fase Beta 1 chega ao lado dele.
+

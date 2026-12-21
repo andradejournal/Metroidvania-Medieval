@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://scripts/level/stone_block.gd" id="1_sb"]
 [ext_resource type="Script" path="res://scripts/level/ladder.gd" id="2_lad"]
@@ -27,6 +27,7 @@
 [ext_resource type="Resource" path="res://data/items/ramo_arruda.tres" id="25_ramo"]
 [ext_resource type="Resource" path="res://data/items/pao_cevada.tres" id="26_pao"]
 [ext_resource type="Resource" path="res://data/items/lasca_gargano.tres" id="27_lasca"]
+[ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass_1"]
 
 [sub_resource type="RectangleShape2D" id="Shape_abismo"]
 size = Vector2(200, 100)
@@ -442,3 +443,14 @@ free_camera_path = NodePath("../CameraLivre")
 [node name="TouchControls" type="CanvasLayer" parent="."]
 script = ExtResource("10_touch")
 layout = 2
+
+[node name="PassagemOeste" type="Area2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("pass_1")
+target_scene = "res://scenes/environments/cais_jogavel.tscn"
+entry = &"EntradaLeste"
+size = Vector2i(16, 288)
+
+[node name="EntradaOeste" type="Marker2D" parent="."]
+position = Vector2(64, 288)
+metadata/facing = 1

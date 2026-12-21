@@ -1,21 +1,28 @@
-[gd_resource type="Resource" script_class="PlayerConfig" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="PlayerConfig" format=3 uid="uid://dogujprgsot0x"]
 
-[ext_resource type="Script" path="res://scripts/player/player_config.gd" id="1_cfg"]
-[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2_atk"]
+[ext_resource type="Script" uid="uid://ctjnyhias6r0r" path="res://scripts/player/player_config.gd" id="1_cfg"]
+[ext_resource type="Script" uid="uid://cg3clx2ywka41" path="res://scripts/combat/attack_data.gd" id="2_atk"]
+
+[sub_resource type="Resource" id="Resource_air"]
+script = ExtResource("2_atk")
+id = &"air_attack"
+display_name = "Corte aéreo"
+animation = &"air_attack"
+startup = 0.0769
+active = 0.1538
+recovery = 0.0769
+cancel_delay = 0.2
+knockback = Vector2(100, -40)
+advance_speed = 0.0
+advance_time = 0.0
+hitbox = Rect2(0, -60, 42, 40)
 
 [sub_resource type="Resource" id="Resource_atk01"]
 script = ExtResource("2_atk")
-id = &"attack_01"
-display_name = "Corte horizontal"
-animation = &"attack_01"
 startup = 0.1875
 active = 0.0625
 recovery = 0.25
-cancel_delay = 0.06
-damage = 10.0
 knockback = Vector2(90, -30)
-hitstop_ms = 45.0
-shake = 0.0
 advance_speed = 55.0
 advance_time = 0.1
 hitbox = Rect2(4, -52, 40, 22)
@@ -32,7 +39,6 @@ cancel_delay = 0.07
 damage = 12.0
 knockback = Vector2(120, -50)
 hitstop_ms = 55.0
-shake = 0.0
 advance_speed = 85.0
 advance_time = 0.14
 hitbox = Rect2(2, -62, 42, 44)
@@ -54,67 +60,7 @@ advance_speed = 70.0
 advance_time = 0.2
 hitbox = Rect2(8, -54, 38, 54)
 
-[sub_resource type="Resource" id="Resource_air"]
-script = ExtResource("2_atk")
-id = &"air_attack"
-display_name = "Corte aéreo"
-animation = &"air_attack"
-startup = 0.0769
-active = 0.1538
-recovery = 0.0769
-cancel_delay = 0.2
-damage = 10.0
-knockback = Vector2(100, -40)
-hitstop_ms = 45.0
-shake = 0.0
-advance_speed = 0.0
-advance_time = 0.0
-hitbox = Rect2(0, -60, 42, 40)
-
 [resource]
 script = ExtResource("1_cfg")
-walk_speed = 70.0
-run_speed = 145.0
-ground_acceleration = 1400.0
-ground_deceleration = 1800.0
-turn_time = 0.12
-crouch_speed = 35.0
-air_acceleration = 850.0
-air_drag_factor = 0.45
-jump_velocity = 320.0
-gravity = 950.0
-fall_gravity_multiplier = 1.45
-max_fall_speed = 480.0
-coyote_time = 0.1
-jump_buffer = 0.12
-jump_cut_multiplier = 0.45
-jump_start_time = 0.05
-apex_threshold = 55.0
-hard_landing_speed = 400.0
-soft_landing_time = 0.06
-hard_landing_time = 0.16
-hard_landing_speed_factor = 0.5
-dash_distance = 72.0
-dash_duration = 0.18
-dash_cooldown = 0.45
-dash_invulnerability = 0.1
-parry_window = 0.12
-block_damage_factor = 0.2
-block_pushback = 70.0
-counter_window = 0.6
-counter_damage_multiplier = 1.5
-parry_recover_time = 0.22
-parry_hitstop_ms = 70.0
-attack_buffer = 0.18
-combo_window = 0.25
 attacks = Array[ExtResource("2_atk")]([SubResource("Resource_atk01"), SubResource("Resource_atk02"), SubResource("Resource_atk03")])
 air_attack = SubResource("Resource_air")
-max_health = 100.0
-hurt_time = 0.3
-hurt_invulnerability = 0.8
-death_time = 1.8
-abyss_damage = 15.0
-climb_speed = 60.0
-ledge_climb_time = 0.32
-kneel_time = 0.6
-pray_time = 2.4
