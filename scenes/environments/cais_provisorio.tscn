@@ -1,7 +1,8 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/cast_viewer.gd" id="1_cv"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/cais_provisorio.png" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="13_tch"]
 [ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="3_nik"]
 [ext_resource type="PackedScene" path="res://scenes/characters/guillaume.tscn" id="4_gui"]
 [ext_resource type="PackedScene" path="res://scenes/characters/theodoros.tscn" id="5_the"]
@@ -56,3 +57,6 @@ facing_right = false
 position = Vector2(605, 288)
 facing_right = false
 
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("13_tch")
+layout = 1

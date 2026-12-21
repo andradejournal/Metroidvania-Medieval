@@ -126,6 +126,9 @@
 - Captura (`capture_sectors.gd`) refeita para a cena nova; saída `*_x3.png`. As capturas antigas estão em
   `docs/screenshots/cais_v1_480x270/`.
 - Validado no Godot 4.8: importa e captura sem erros.
+- Versão web: a cena nova ganhou botões de toque (`TouchControls` com `layout = CAST`):
+  Nomes, <, >, Grupo, Equip. e Virar. Testados no PC com `force_visible`; a exportação
+  web compila. Não foi testada num iPhone de verdade.
 
 **Pendências:**
 - [ ] Refazer o cenário (Cais Imperial) na escala nova, com camadas, luzes e a paleta mestre.

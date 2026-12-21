@@ -6,8 +6,13 @@ extends CanvasLayer
 ## então teclado e toque seguem o mesmo caminho. O arrastar e a pinça da
 ## câmera ficam em ShowcaseCamera.
 
+enum Layout { SHOWCASE, CAST }
+
 ## Força os botões mesmo sem tela de toque (útil para testar no PC).
 @export var force_visible := false
+## SHOWCASE: cena com ShowcaseCamera (hora, luz, setores, zoom).
+## CAST: visualizador do elenco (CastViewer) no cais provisório.
+@export var layout := Layout.SHOWCASE
 
 const TOP_LEFT := [
 	["Nomes", "toggle_labels"],
@@ -17,12 +22,24 @@ const TOP_LEFT := [
 ]
 const TOP_RIGHT := [["1", "sector_1"], ["2", "sector_2"], ["3", "sector_3"]]
 const BOTTOM_RIGHT := [["-", "zoom_out"], ["+", "zoom_in"], ["R", "cam_reset"]]
+const CAST_TOP_LEFT := [["Nomes", "toggle_labels"]]
+const CAST_BOTTOM := [
+	["<", "cast_prev"],
+	["Grupo", "cast_clear_focus"],
+	[">", "cast_next"],
+	["Equip.", "cast_toggle_equipment"],
+	["Virar", "cast_flip"],
+]
 
 
 func _ready() -> void:
 	layer = 90
 	visible = force_visible or DisplayServer.is_touchscreen_available()
 	if not visible:
+		return
+	if layout == Layout.CAST:
+		_row(CAST_TOP_LEFT, Control.PRESET_TOP_LEFT, 30)
+		_row(CAST_BOTTOM, Control.PRESET_CENTER_BOTTOM, 30)
 		return
 	_row(TOP_LEFT, Control.PRESET_TOP_LEFT, 30)
 	_row(TOP_RIGHT, Control.PRESET_TOP_RIGHT, 18)

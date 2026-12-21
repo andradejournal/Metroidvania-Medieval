@@ -3,7 +3,8 @@
 Metroidvania de dark fantasy medieval histórica, ambientado no sul da Itália em 1064.
 
 **Estado atual:** Protótipo Visual 01, *Castrum Sancti Michaelis*. É uma cena de
-demonstração artística, ainda não jogável. Veja o andamento em [docs/PROGRESS.md](docs/PROGRESS.md).
+demonstração artística, ainda não jogável. A cena principal mostra o elenco (10
+personagens, tela interna de 640x360) sobre um cais provisório. Veja o andamento em [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Requisitos
 
@@ -27,18 +28,21 @@ Godot_v4.x-stable_win64.exe --path .
 
 ## Controles
 
+Cena principal (elenco no cais provisório):
+
 | Tecla | Ação |
 |---|---|
-| A / D | mover câmera na horizontal |
-| Setas | mover câmera livremente |
-| Roda do mouse | zoom em níveis (1x, 2x, 3x) |
-| R | voltar à posição inicial |
-| 1 / 2 / 3 | Cais Imperial / Caminho das Oliveiras / Portão da Fortaleza |
+| → / ← | focar o próximo / anterior personagem em 3x |
+| Esc | voltar ao grupo |
+| Espaço | equipado / livre (com ou sem o objeto nas mãos) |
+| V | virar todos de lado |
 | F1 | nomes dos personagens |
-| F2 | informações técnicas |
-| F3 | iluminação dinâmica on/off |
-| F4 | dia / entardecer / noite |
 | F11 | tela cheia |
+
+O Cais Imperial v1 (`scenes/environments/castrum_sancti_michaelis.tscn`, escala antiga
+de 480x270) ainda abre pelo editor. Lá valem: A/D e setas movem a câmera, roda do mouse
+dá zoom, R volta ao início, 1/2/3 trocam de setor, F2 mostra informações técnicas,
+F3 liga e desliga a iluminação e F4 troca dia, entardecer e noite.
 
 ## Estrutura
 
@@ -46,7 +50,7 @@ Godot_v4.x-stable_win64.exe --path .
 assets/      sprites, tilesets, fundos e paleta (PNG gerados)
 scenes/      cenas Godot (ambientes, personagens, inimigos, componentes)
 scripts/     GDScript (câmera, ambiente, personagens, debug, core)
-tools/       geradores Python da pixel art (fonte editável dos PNGs)
+tools/       geradores da pixel art: Python para o cenário, Node.js para o elenco
 docs/        direção de arte, paleta, lista de assets e progresso
 ```
 
@@ -61,6 +65,6 @@ cd builds/web && python3 -m http.server 8060 --bind 0.0.0.0
 ```
 
 No celular, no mesmo Wi-Fi, abra `http://<IP-do-PC>:8060` com a tela **deitada**.
-Toque: arrastar move a câmera, pinça muda o zoom e há botões na tela
-(Nomes, Hora, Luz, Debug, setores 1/2/3, zoom −/+ e R). Os botões só
+Botões na tela: **Nomes** no topo e, embaixo, **<** e **>** (trocar o personagem em foco),
+**Grupo** (voltar ao elenco), **Equip.** (equipado/livre) e **Virar**. Os botões só
 aparecem em aparelhos com tela de toque.
