@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/environment/time_of_day.gd" id="tod"]
 [ext_resource type="Script" path="res://scripts/camera/showcase_camera.gd" id="cam"]
@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" path="res://assets/effects/luz_fogo.png" id="luz"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/pp_cabos.png" id="ppc"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/pp_poste.png" id="ppp"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="tch"]
 
 [node name="CastrumSanctiMichaelis" type="Node2D"]
 
@@ -234,3 +235,6 @@ script = ExtResource("cam")
 
 [node name="DebugOverlay" parent="." instance=ExtResource("dbg")]
 camera_path = NodePath("../ShowcaseCamera")
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("tch")

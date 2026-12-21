@@ -49,3 +49,18 @@ scripts/     GDScript (câmera, ambiente, personagens, debug, core)
 tools/       geradores Python da pixel art (fonte editável dos PNGs)
 docs/        direção de arte, paleta, lista de assets e progresso
 ```
+
+## Versão web (iPhone/iPad/celular)
+
+Precisa dos modelos de exportação do Godot 4.8 (web) em
+`~/.local/share/godot/export_templates/4.8.stable/`.
+
+```bash
+godot --headless --path . --export-release "Web" builds/web/index.html
+cd builds/web && python3 -m http.server 8060 --bind 0.0.0.0
+```
+
+No celular, no mesmo Wi-Fi, abra `http://<IP-do-PC>:8060` com a tela **deitada**.
+Toque: arrastar move a câmera, pinça muda o zoom e há botões na tela
+(Nomes, Hora, Luz, Debug, setores 1/2/3, zoom −/+ e R). Os botões só
+aparecem em aparelhos com tela de toque.

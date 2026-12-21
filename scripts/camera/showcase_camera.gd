@@ -4,6 +4,7 @@ extends Camera2D
 ##
 ## A/D ou ←/→: horizontal · ↑/↓: vertical · roda do mouse: zoom em níveis
 ## discretos · R: posição inicial · 1/2/3: centraliza nos setores.
+## Toque: arrastar move a câmera e pinça com dois dedos muda o zoom.
 ## A posição é arredondada para pixels inteiros para não "tremer" a arte.
 
 signal sector_changed(index: int, sector_name: String)
@@ -28,6 +29,9 @@ var _zoom_index := 1
 var _exact_position := Vector2.ZERO
 var _tween: Tween
 var _current_sector := -1
+## Toques ativos (índice -> posição) para arrastar e pinça.
+var _touches: Dictionary = {}
+var _pinch_start := 0.0
 
 
 func _ready() -> void:
@@ -46,6 +50,16 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		_handle_touch(event)
+		return
+	# Arrastar: o Godot converte toque em mouse, então isto cobre dedo e mouse.
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		if _touches.size() < 2:
+			_kill_tween()
+			_exact_position -= event.relative / zoom.x
+			_commit_position()
+		return
 	if event.is_action_pressed("zoom_in"):
 		_set_zoom_index(_zoom_index + 1)
 	elif event.is_action_pressed("zoom_out"):
@@ -62,6 +76,37 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+func _handle_touch(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var t := event as InputEventScreenTouch
+		if t.pressed:
+			_touches[t.index] = t.position
+		else:
+			_touches.erase(t.index)
+		_pinch_start = _pinch_distance()
+		return
+	var d := event as InputEventScreenDrag
+	if not _touches.has(d.index):
+		return
+	_touches[d.index] = d.position
+	if _touches.size() == 2 and _pinch_start > 0.0:
+		# Zoom em níveis inteiros: só troca de nível após um gesto claro.
+		var ratio := _pinch_distance() / _pinch_start
+		if ratio > 1.4:
+			_set_zoom_index(_zoom_index + 1)
+			_pinch_start = _pinch_distance()
+		elif ratio < 0.7:
+			_set_zoom_index(_zoom_index - 1)
+			_pinch_start = _pinch_distance()
+
+
+func _pinch_distance() -> float:
+	if _touches.size() != 2:
+		return 0.0
+	var p: Array = _touches.values()
+	return (p[0] as Vector2).distance_to(p[1])
 
 
 func go_to_sector(index: int) -> void:

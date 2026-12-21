@@ -98,3 +98,11 @@
 - A repetição do tileset aparece na face do cais; faltam variações (blocos maiores, desgaste).
 - A popa do navio fica cortada na borda esquerda.
 - Faltam no setor A: Rurik e soldados secundários (etapa 5); gaivotas e folhas (etapa 6).
+
+## Exportação web (para iPhone)
+
+- Preset `Web` em `export_presets.cfg`, sem threads (compatível com Safari iOS), saída em `builds/web/` (ignorada pelo git).
+- `scripts/ui/touch_controls.gd`: botões na tela que disparam as mesmas ações do teclado; só aparecem com tela de toque.
+- `ShowcaseCamera`: arrastar (mouse ou dedo) move a câmera; pinça com dois dedos troca o nível de zoom.
+- Testado no navegador do app com emulação de toque em 740x360: carrega, botões e arrastar funcionam. **Pinça e Safari real do iPhone ainda não testados.**
+- Limitação: a escala inteira deixa bordas pretas; em telas sem HiDPI pequenas o jogo pode aparecer em 1x.
