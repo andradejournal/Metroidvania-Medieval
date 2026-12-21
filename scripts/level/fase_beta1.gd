@@ -29,9 +29,10 @@ func use_consumable() -> bool:
 		_toast("Sem ervas nem pão.")
 		return false
 	var item: ItemData = consumables[0]
-	player.heal(item.heal_amount)
-	inv.remove(item, 1)
-	_toast("Curou %d de vida." % int(item.heal_amount))
+	var before := player.health
+	if not inv.use(item):
+		return false
+	_toast("Curou %d de vida." % int(player.health - before))
 	return true
 
 

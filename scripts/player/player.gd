@@ -70,7 +70,17 @@ var facing := 1:
 		facing = 1 if v >= 0 else -1
 		if sprite:
 			sprite.facing_right = facing > 0
-var health := 100.0
+## Vida: o estado vive no componente `Health` (criado em `_ready`), o mesmo usado
+## pelo inventário e pelos testes de HP. Esta propriedade em float é só atalho.
+var vitals: Health
+var health: float:
+	get:
+		return float(vitals.current) if vitals != null else 0.0
+	set(v):
+		if vitals == null:
+			return
+		vitals.current = clampi(roundi(v), 0, vitals.max_hp)
+		vitals.changed.emit(vitals.current, vitals.max_hp)
 var states: Dictionary = {}
 var state: PlayerState
 var state_time := 0.0
@@ -110,7 +120,14 @@ func _ready() -> void:
 	if config == null:
 		config = load("res://data/player/niketas_config.tres")
 	add_to_group(&"player")
-	health = config.max_health
+	vitals = Health.new()
+	vitals.name = "Health"
+	vitals.max_hp = roundi(config.max_health)
+	add_child(vitals)
+	vitals.changed.connect(func(_c: int, _m: int) -> void: health_changed.emit(health, config.max_health))
+	var inv := get_node_or_null("Inventory") as Inventory
+	if inv != null:
+		inv.health_path = inv.get_path_to(vitals)
 	checkpoint = global_position
 	floor_snap_length = 4.0
 	collision_layer = 1 << 2
@@ -533,8 +550,7 @@ func start_rest(target: Interactable) -> void:
 
 ## Cura `amount` de vida, sem passar do máximo. Usado pelos consumíveis.
 func heal(amount: float) -> void:
-	health = minf(config.max_health, health + amount)
-	health_changed.emit(health, config.max_health)
+	vitals.heal(roundi(amount))
 
 
 func finish_rest() -> void:
@@ -591,8 +607,11 @@ func receive_hit(hit: HitInfo) -> int:
 
 
 func _apply_damage(amount: float) -> void:
-	health = maxf(0.0, health - amount)
-	health_changed.emit(health, config.max_health)
+	if amount <= 0.0:
+		return
+	# Health.take_damage é inteiro e respeita invulnerabilidade própria (0 aqui):
+	# a invulnerabilidade do jogador continua em `is_invulnerable()`.
+	vitals.take_damage(maxi(1, roundi(amount)))
 
 
 ## Volta ao ponto dado. Usado pelo abismo, pela morte e pelo reinício.

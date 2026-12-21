@@ -11,6 +11,10 @@
 | 5 | Personagens restantes | ChatGPT (V3) | **feito (estático)** |
 | 6 | Animações ambientais e de idle | Sonnet | — |
 | 7 | Revisão visual com screenshots | Opus | — |
+| 8 | Beta 0.1 (movimento e combate) e Beta 1 (fase jogável) | Opus | **feito, em revisão** |
+
+> As etapas 1–7 são do plano de arte original. O foco atual é gameplay (linha 8); o log abaixo é cronológico
+> e as menções a 480x270 e a sprites ASCII são históricas (hoje: 640x360 e elenco V3).
 
 ## Registro
 
@@ -314,3 +318,16 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - Capturas em `docs/screenshots/beta1_*` (`scripts/debug/capture_fase_beta1.gd`).
 - Pendências: arena sem fechamento, céu só na altura do cais, arte provisória, sem teste com jogador de verdade.
 
+
+### 2026-12-21: Revisão da Beta 1 e unificação da vida
+- Fase Beta 1 commitada (f1230c1).
+- **Player agora usa `Health`**: `player.vitals` (nó criado em `_ready`), `player.health` virou atalho em float
+  (arredondado para inteiro), `heal` e dano passam pelo componente, e o `Inventory` do jogador usa esse `Health`
+  (`FaseBeta1.use_consumable` chama `Inventory.use`). Testes: 42/42 e 16/16.
+- Revisão pelas capturas `beta1_*` (não foi jogada com teclado por mim; o teste de sensação é do dono):
+  - [ ] Cisterna e muralha são só pedra sobre preto, sem fundo, tocha, água ou identidade; o portão é um retângulo liso.
+  - [ ] O céu do cais aparece no canto da passarela, na altura errada (sol abaixo da muralha).
+  - [ ] O aviso de interação ("Ajoelhar e rezar") sai com letras quebradas na fonte padrão: precisa da fonte bitmap.
+  - [ ] O Reanimado da passarela fica colado no oratório, sem espaço de leitura antes do combate.
+  - [ ] `HitReaction` e os `modifiers` de itens ainda não afetam o jogador (relíquia +10 HP não vale).
+  - [ ] Devotano sem IA e arena do Guardião sem fechamento.

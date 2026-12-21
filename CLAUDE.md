@@ -1,10 +1,10 @@
 # IMAGO DEI: guia para sessões do Claude
 
-Metroidvania medieval 2D em Godot 4.4+ / GDScript. Fase atual: **Beta 0.1,
-movimentação e combate** de Niketas no cais jogável (Apúlia, 1064). Já tem movimento,
+Metroidvania medieval 2D em Godot 4.4+ / GDScript. Fase atual: **Beta 0.1
+(movimentação e combate) e Beta 1 (primeira fase com cisterna, chave e portão)** de Niketas (Apúlia, 1064). Já tem movimento,
 combo, esquiva, defesa e parry, o Reanimado com IA simples, interações (NPCs, oratório,
-escada, bordas), HUD mínimo e debug F1–F9. As animações ainda são **provisórias**
-(poses estáticas): veja `docs/ANIMATION_MANIFEST.md`.
+escada, bordas), HUD mínimo e debug F1–F9. Niketas tem 26 animações; o Reanimado ainda é
+provisório: veja `docs/ANIMATION_MANIFEST.md`.
 
 Antes de trabalhar, leia: `docs/PROGRESS.md` (onde estamos),
 `docs/ART_DIRECTION.md` (regras de arte) e `docs/ASSET_LIST.md` (o que falta).
@@ -49,7 +49,10 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 - Depois de mudar a cena, rode a captura de screenshots e olhe `docs/screenshots/*_x3.png`.
 - Godot instalado em `~/.local/bin/godot` (4.8).
 - Origem dos personagens: centro dos pés. Chão do cais provisório: y = 288.
-- Cena principal: `scenes/environments/cais_jogavel.tscn` (Beta 0.1, mundo 1920x360,
+- **Fase Beta 1** (O Cais e a Muralha): `scenes/environments/fase_beta1.tscn`, mundo 3840x920 com
+  câmera vertical, gerada por `tools/levels/gen_fase_beta1.py` a partir de `docs/LEVEL_DESIGN_BETA1.md`.
+  Edite o gerador, não a cena. Loop: Chave da poterna (cisterna) abre o Portão da muralha.
+- Cena do protótipo: `scenes/environments/cais_jogavel.tscn` (Beta 0.1, mundo 1920x360,
   chão em y = 288). As peças vêm de `tools/sprites/elenco_v3/cais_jogavel.js`, com as cores
   do cais V3. O visualizador do elenco continua em `scenes/environments/cais_provisorio.tscn`.
   O Cais Imperial v1 (480x270) está posto de lado até ser refeito.
@@ -68,11 +71,14 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 - Combate: `Hitbox`, `Hurtbox` e `HitInfo` em `scripts/combat/`. As camadas de física têm nome
   em `project.godot` (1 mundo, 2 plataforma fina, 3 jogador, 4 inimigo, 5–8 hurtboxes e
   hitboxes, 9 interação, 10 escada). O autoload `GameTime` faz hitstop, câmera lenta e congelamento.
-- Depois de mexer na física, rode o teste:
-  `godot --headless --path . -s res://scripts/debug/movement_test.gd` (38 verificações).
+- Depois de mexer na física, rode os testes:
+  `godot --headless --path . -s res://scripts/debug/movement_test.gd` (42 verificações) e
+  `.../fase_beta1_test.gd` (16 verificações). Capturas da fase: `capture_fase_beta1.gd` → `beta1_*`.
 - Screenshots da cena jogável: `scripts/debug/capture_gameplay.gd` → `docs/screenshots/beta01_*`.
-- A vida e o inventário da cena `scenes/test/teste_hp.tscn` (`Health`, `HitReaction`,
-  `Inventory`) são um sistema paralelo, ainda não ligado ao `Player`.
+- Vida e inventário **unificados**: o `Player` cria um nó `Health` (`player.vitals`) em `_ready`,
+  `player.health` é só um atalho em float, e o `Inventory` filho do jogador aponta para esse `Health`
+  (consumíveis curam via `Inventory.use`). `HitReaction` e os `modifiers` do inventário ainda não
+  afetam o jogador. Cena de teste isolada: `scenes/test/teste_hp.tscn`.
 
 ## Convenções de código
 
