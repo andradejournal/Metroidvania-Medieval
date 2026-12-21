@@ -13,9 +13,9 @@ signal sector_changed(index: int, sector_name: String)
 ## Velocidade em pixels internos por segundo, no zoom 1x.
 @export var pan_speed := 160.0
 ## Níveis de zoom permitidos. 1.0 = 480x270 pixels de mundo na tela.
-## Apenas inteiros preservam a densidade de pixels; 0.5 é visão geral.
-@export var zoom_levels: Array[float] = [0.5, 1.0, 2.0, 3.0]
-@export var start_zoom_index := 1
+## Apenas inteiros: preservam a densidade de pixels.
+@export var zoom_levels: Array[float] = [1.0, 2.0, 3.0]
+@export var start_zoom_index := 0
 ## Centros horizontais dos setores A, B e C.
 @export var sector_centers: Array[float] = [240.0, 720.0, 1200.0]
 @export var sector_names: Array[String] = [

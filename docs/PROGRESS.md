@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Estrutura do projeto, resolução, paleta, proporções e câmera | Opus | **feito** |
 | 2 | Sprites principais: Niketas, Guillaume, Devotano, Reanimado | Opus | **v2 (refinado)** |
-| 3 | Cais Imperial com todas as camadas e iluminação | Opus | — |
+| 3 | Cais Imperial com todas as camadas e iluminação | Opus | **v1** |
 | 4 | Caminho das Oliveiras + Portão da Fortaleza | Opus (estrutura) → Sonnet (props) | — |
 | 5 | Personagens restantes | Sonnet, seguindo o padrão da etapa 2 | — |
 | 6 | Animações ambientais e de idle | Sonnet | — |
@@ -69,3 +69,32 @@
 
 **Ainda pendente:** rostos mínimos e a qualidade geral abaixo da referência premium
 (limite do pipeline). A fonte do F1 tem kerning irregular, então precisa de uma fonte bitmap própria.
+
+### 2026-12-21: Laboratório `arte_experimental/`
+- Pasta para testes de arte de personagem mais trabalhada, **não oficial**, usada também
+  com o Codex. Uma subpasta por personagem, versões numeradas e `NOTAS.md` por personagem.
+- Protegida: nenhuma sessão mexe nela sem permissão do usuário (`CLAUDE.md`, `AGENTS.md`
+  na raiz e regra `ask` em `.claude/settings.json`). `.gdignore` mantém a pasta fora do Godot.
+- Regras internas em `arte_experimental/AGENTS.md`. Promover uma versão para `assets/` é decisão do usuário.
+
+### 2026-12-21: Etapa 3 (Cais Imperial v1)
+- `tools/lib/draw.py`: faixas com dither de Bayer, polígonos, elipses, cordas.
+- `tools/environment/backgrounds.py`: L1 (céu, nuvens com base dourada, sol meio
+  afundado e o reflexo dele no mar), L2 (cordilheira costeira, ilhas, barcos latinos),
+  L3 (promontório com fortim e farol, cidade na colina com cúpulas, aqueduto, colinas
+  com torre) e névoa marítima em degraus de alfa.
+- `tools/environment/cais.py`: tileset de cantaria (8 tiles), água animada (4 frames),
+  navio mercante com vela latina recolhida, guindaste com rede de ânforas, ânforas,
+  caixas e barril, varal de redes, cabeço, poste com lanterna, estandarte em travessa
+  (8 frames), armazém portuário, torre e molhe (L4), primeiro plano (L6) e textura de
+  luz em anéis.
+- Componentes: `AnimatedProp` e `TileLayout` (TileMapLayer preenchido por texto, editável no inspetor).
+- O zoom 0.5x foi removido (mostrava fora do mundo). Níveis: 1x, 2x e 3x.
+- A captura agora usa `--display-driver x11`, porque no Wayland a janela em segundo plano não renderiza.
+
+**Notas de revisão:**
+- Os anéis das luzes ficam visíveis demais à noite; é preciso suavizar o anel externo.
+- A parede do armazém (L4) está clara demais para uma camada de fundo.
+- A repetição do tileset aparece na face do cais; faltam variações (blocos maiores, desgaste).
+- A popa do navio fica cortada na borda esquerda.
+- Faltam no setor A: Rurik e soldados secundários (etapa 5); gaivotas e folhas (etapa 6).

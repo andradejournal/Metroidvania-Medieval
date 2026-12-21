@@ -2,7 +2,7 @@ extends SceneTree
 ## Captura screenshots reais dos três setores para revisão visual.
 ##
 ## Uso (precisa de janela, não funciona com --headless):
-##   godot --path . -s res://scripts/debug/capture_sectors.gd
+##   godot --display-driver x11 --path . -s res://scripts/debug/capture_sectors.gd
 ## Saída: docs/screenshots/<período>_setor<N>.png (480x270) e _x4.png (ampliado).
 
 const MAIN_SCENE := "res://scenes/environments/castrum_sancti_michaelis.tscn"

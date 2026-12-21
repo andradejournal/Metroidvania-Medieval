@@ -31,7 +31,7 @@ Godot_v4.x-stable_win64.exe --path .
 |---|---|
 | A / D | mover câmera na horizontal |
 | Setas | mover câmera livremente |
-| Roda do mouse | zoom em níveis (0.5x, 1x, 2x, 3x) |
+| Roda do mouse | zoom em níveis (1x, 2x, 3x) |
 | R | voltar à posição inicial |
 | 1 / 2 / 3 | Cais Imperial / Caminho das Oliveiras / Portão da Fortaleza |
 | F1 | nomes dos personagens |

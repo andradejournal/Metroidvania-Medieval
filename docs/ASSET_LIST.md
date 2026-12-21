@@ -31,25 +31,25 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 
 | Asset | Camada | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Céu + nuvens + horizonte dourado | L1 | 3 | O | — |
-| Mar Adriático, ilhas, barcos, montanhas | L2 | 3 | O | — |
-| Falésias, aqueduto, cidade, cúpulas, fumaça | L3 | 3 | O | — |
-| Arquitetura próxima (casas, muralhas, árvores) | L4 | 3–4 | O→S | — |
-| Primeiro plano (cordas, folhagem, colunas) | L6 | 3–4 | S | — |
+| Céu + nuvens + horizonte dourado | L1 | 3 | O | RASCUNHO |
+| Mar Adriático, ilhas, barcos, montanhas | L2 | 3 | O | RASCUNHO |
+| Falésias, aqueduto, cidade, cúpulas, fumaça | L3 | 3 | O | RASCUNHO |
+| Arquitetura próxima (casas, muralhas, árvores) | L4 | 3–4 | O→S | RASCUNHO |
+| Primeiro plano (cordas, folhagem, colunas) | L6 | 3–4 | S | RASCUNHO |
 
 ## Setor A: Cais Imperial (Etapa 3)
 
 | Asset | Pasta | Modelo | Status |
 |---|---|---|---|
-| Tileset do cais (calcário, escadas, fundação) | environment/tilesets | O | — |
-| Plataformas de madeira | environment/architecture | S | — |
-| Embarcação mercante bizantina | environment/props | O | — |
-| Mastros, cordas, redes | environment/props | S | — |
-| Ânforas, barris, caixas | environment/props | S | — |
-| Guindaste manual | environment/props | S | — |
-| Água + reflexos (animado) | effects | O | — |
-| Gaivotas (animado) | effects | S | — |
-| Estandarte imperial bordô (animado) | environment/props | O | — |
+| Tileset do cais (calcário, escadas, fundação) | environment/tilesets | O | RASCUNHO |
+| Plataformas de madeira | environment/architecture | S | — (prancha gerada, fora da cena) |
+| Embarcação mercante bizantina | environment/props | O | RASCUNHO |
+| Mastros, cordas, redes | environment/props | S | RASCUNHO |
+| Ânforas, barris, caixas | environment/props | S | RASCUNHO |
+| Guindaste manual | environment/props | S | RASCUNHO |
+| Água + reflexos (animado) | effects | O | RASCUNHO |
+| Gaivotas (animado) | effects | S | — (etapa 6) |
+| Estandarte imperial bordô (animado) | environment/props | O | RASCUNHO |
 
 ## Setor B: Caminho das Oliveiras (Etapa 4)
 
@@ -82,8 +82,8 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Texturas de luz em pixel art (fogo, sol) | effects | 3 | O | — |
-| Névoa marítima | effects | 3 | S | — |
+| Texturas de luz em pixel art (fogo, sol) | effects | 3 | O | RASCUNHO |
+| Névoa marítima | effects | 3 | S | RASCUNHO |
 | Folhas caindo, poeira iluminada | effects | 6 | S | — |
 | Fumaça de chaminé | effects | 6 | S | — |
 | Fonte bitmap para F1/F2 | fonts | 2 | S | — (usando fonte padrão sem antialias) |

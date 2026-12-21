@@ -1,31 +1,91 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=32 format=3]
 
-[ext_resource type="Script" path="res://scripts/environment/time_of_day.gd" id="1_tod"]
-[ext_resource type="Script" path="res://scripts/camera/showcase_camera.gd" id="2_cam"]
-[ext_resource type="PackedScene" path="res://scenes/components/debug_overlay.tscn" id="3_dbg"]
-[ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="4_nik"]
-[ext_resource type="PackedScene" path="res://scenes/characters/guillaume.tscn" id="5_gui"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/devotano.tscn" id="6_dev"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado.tscn" id="7_rea"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/shield_fallen.png" id="8_shd"]
+[ext_resource type="Script" path="res://scripts/environment/time_of_day.gd" id="tod"]
+[ext_resource type="Script" path="res://scripts/camera/showcase_camera.gd" id="cam"]
+[ext_resource type="PackedScene" path="res://scenes/components/debug_overlay.tscn" id="dbg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="nik"]
+[ext_resource type="PackedScene" path="res://scenes/characters/guillaume.tscn" id="gui"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/devotano.tscn" id="dev"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado.tscn" id="rea"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/shield_fallen.png" id="shd"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/l1_ceu_mar.png" id="l1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/l2_horizonte.png" id="l2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/l3_paisagem.png" id="l3"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/l3_nevoa.png" id="nev"]
+[ext_resource type="Texture2D" path="res://assets/environment/architecture/molhe.png" id="mol"]
+[ext_resource type="Texture2D" path="res://assets/environment/architecture/armazem_porto.png" id="arm"]
+[ext_resource type="Texture2D" path="res://assets/environment/architecture/torre_porto.png" id="tor"]
+[ext_resource type="Script" path="res://scripts/environment/tile_layout.gd" id="tl"]
+[ext_resource type="TileSet" path="res://assets/environment/tilesets/cais_tileset.tres" id="ts"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/navio_mercante.png" id="nav"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/guindaste.png" id="gdt"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/varal_redes.png" id="var"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cabeco_corda.png" id="cab"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/anforas.png" id="anf"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/poste_lanterna.png" id="pos"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/caixas_barris.png" id="cxb"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/estandarte_haste.png" id="eh"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/estandarte_tecido.png" id="et"]
+[ext_resource type="Script" path="res://scripts/environment/animated_prop.gd" id="ap"]
+[ext_resource type="Texture2D" path="res://assets/effects/agua_cais.png" id="agu"]
+[ext_resource type="Texture2D" path="res://assets/effects/luz_fogo.png" id="luz"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/pp_cabos.png" id="ppc"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/pp_poste.png" id="ppp"]
 
 [node name="CastrumSanctiMichaelis" type="Node2D"]
 
 [node name="TimeOfDay" type="CanvasModulate" parent="."]
 color = Color(0.851, 0.706, 0.549, 1)
-script = ExtResource("1_tod")
+script = ExtResource("tod")
 
 [node name="L1_Ceu" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.05, 1)
 
+[node name="CeuMar" type="Sprite2D" parent="L1_Ceu"]
+texture = ExtResource("l1")
+centered = false
+position = Vector2(-8, 0)
+
 [node name="L2_Horizonte" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.15, 1)
+
+[node name="Horizonte" type="Sprite2D" parent="L2_Horizonte"]
+texture = ExtResource("l2")
+centered = false
+position = Vector2(-8, 0)
 
 [node name="L3_PaisagemDistante" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.35, 1)
 
+[node name="Paisagem" type="Sprite2D" parent="L3_PaisagemDistante"]
+texture = ExtResource("l3")
+centered = false
+position = Vector2(-8, 0)
+
+[node name="NevoaMaritima" type="Sprite2D" parent="L3_PaisagemDistante"]
+texture = ExtResource("nev")
+centered = false
+position = Vector2(-8, 198)
+
 [node name="L4_ArquiteturaProxima" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.7, 1)
+
+[node name="SetorA" type="Node2D" parent="L4_ArquiteturaProxima"]
+
+[node name="Molhe" type="Sprite2D" parent="L4_ArquiteturaProxima/SetorA"]
+texture = ExtResource("mol")
+centered = false
+position = Vector2(40, 174)
+
+[node name="ArmazemPorto" type="Sprite2D" parent="L4_ArquiteturaProxima/SetorA"]
+texture = ExtResource("arm")
+centered = false
+position = Vector2(196, 128)
+
+[node name="TorrePorto" type="Sprite2D" parent="L4_ArquiteturaProxima/SetorA"]
+texture = ExtResource("tor")
+centered = false
+position = Vector2(400, 92)
 
 [node name="L5_PlanoJogavel" type="Node2D" parent="."]
 
@@ -33,14 +93,87 @@ scroll_scale = Vector2(0.7, 1)
 
 [node name="Arquitetura" type="Node2D" parent="L5_PlanoJogavel/SetorA_CaisImperial"]
 
+[node name="Cais" type="TileMapLayer" parent="L5_PlanoJogavel/SetorA_CaisImperial/Arquitetura"]
+tile_set = ExtResource("ts")
+script = ExtResource("tl")
+layout = PackedStringArray("...........50101010010100101010", "..........6232323232323232323232", "..........4432323232323232323232")
+
 [node name="Objetos" type="Node2D" parent="L5_PlanoJogavel/SetorA_CaisImperial"]
+
+[node name="Navio" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("nav")
+centered = false
+position = Vector2(-40, 40)
+
+[node name="Guindaste" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("gdt")
+centered = false
+position = Vector2(128, 121)
+
+[node name="VaralRedes" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("var")
+centered = false
+position = Vector2(218, 182)
+
+[node name="CabecoCorda" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("cab")
+centered = false
+position = Vector2(262, 212)
+
+[node name="Anforas" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("anf")
+centered = false
+position = Vector2(316, 200)
+
+[node name="PosteLanterna" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("pos")
+centered = false
+position = Vector2(360, 178)
+
+[node name="CaixasBarris" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("cxb")
+centered = false
+position = Vector2(382, 192)
+
+[node name="EstandarteHaste" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("eh")
+centered = false
+position = Vector2(447, 100)
+
+[node name="EstandarteTecido" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Objetos"]
+texture = ExtResource("et")
+position = Vector2(446, 108)
+script = ExtResource("ap")
+frame_count = 8
+fps = 8.0
 
 [node name="Personagens" type="Node2D" parent="L5_PlanoJogavel/SetorA_CaisImperial"]
 
-[node name="Niketas" parent="L5_PlanoJogavel/SetorA_CaisImperial/Personagens" instance=ExtResource("4_nik")]
-position = Vector2(200, 224)
+[node name="Niketas" parent="L5_PlanoJogavel/SetorA_CaisImperial/Personagens" instance=ExtResource("nik")]
+position = Vector2(292, 224)
+
+[node name="Agua" type="Sprite2D" parent="L5_PlanoJogavel/SetorA_CaisImperial"]
+texture = ExtResource("agu")
+position = Vector2(-24, 238)
+script = ExtResource("ap")
+frame_count = 4
+fps = 6.0
 
 [node name="Luzes" type="Node2D" parent="L5_PlanoJogavel/SetorA_CaisImperial"]
+
+[node name="LuzLanterna" type="PointLight2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Luzes" groups=["dynamic_lights", "night_lights"]]
+position = Vector2(369, 188)
+color = Color(0.855, 0.537, 0.318, 1)
+energy = 0.6
+texture = ExtResource("luz")
+texture_scale = 1.4
+
+[node name="LuzNavio" type="PointLight2D" parent="L5_PlanoJogavel/SetorA_CaisImperial/Luzes" groups=["dynamic_lights", "night_lights"]]
+position = Vector2(-32, 163)
+color = Color(0.855, 0.537, 0.318, 1)
+energy = 0.9
+texture = ExtResource("luz")
+texture_scale = 1.2
 
 [node name="SetorB_CaminhoOliveiras" type="Node2D" parent="L5_PlanoJogavel"]
 position = Vector2(480, 0)
@@ -53,7 +186,7 @@ position = Vector2(480, 0)
 
 [node name="Personagens" type="Node2D" parent="L5_PlanoJogavel/SetorB_CaminhoOliveiras"]
 
-[node name="Devotano" parent="L5_PlanoJogavel/SetorB_CaminhoOliveiras/Personagens" instance=ExtResource("6_dev")]
+[node name="Devotano" parent="L5_PlanoJogavel/SetorB_CaminhoOliveiras/Personagens" instance=ExtResource("dev")]
 position = Vector2(330, 224)
 
 [node name="Luzes" type="Node2D" parent="L5_PlanoJogavel/SetorB_CaminhoOliveiras"]
@@ -67,24 +200,37 @@ position = Vector2(960, 0)
 
 [node name="Personagens" type="Node2D" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza"]
 
-[node name="Guillaume" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens" instance=ExtResource("5_gui")]
+[node name="Guillaume" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens" instance=ExtResource("gui")]
 position = Vector2(140, 224)
 
-[node name="Reanimado" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens" instance=ExtResource("7_rea")]
+[node name="Reanimado" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens" instance=ExtResource("rea")]
 position = Vector2(340, 224)
 
 [node name="EscudoCaido" type="Sprite2D" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza/Personagens"]
-position = Vector2(372, 220)
-texture = ExtResource("8_shd")
+texture = ExtResource("shd")
+centered = false
+position = Vector2(362, 216)
 
 [node name="Luzes" type="Node2D" parent="L5_PlanoJogavel/SetorC_PortaoFortaleza"]
 
 [node name="L6_PrimeiroPlano" type="Parallax2D" parent="."]
 scroll_scale = Vector2(1.15, 1)
 
+[node name="SetorA" type="Node2D" parent="L6_PrimeiroPlano"]
+
+[node name="Cabos" type="Sprite2D" parent="L6_PrimeiroPlano/SetorA"]
+texture = ExtResource("ppc")
+centered = false
+position = Vector2(36, 0)
+
+[node name="Poste" type="Sprite2D" parent="L6_PrimeiroPlano/SetorA"]
+texture = ExtResource("ppp")
+centered = false
+position = Vector2(4, 198)
+
 [node name="ShowcaseCamera" type="Camera2D" parent="."]
 position = Vector2(240, 135)
-script = ExtResource("2_cam")
+script = ExtResource("cam")
 
-[node name="DebugOverlay" parent="." instance=ExtResource("3_dbg")]
+[node name="DebugOverlay" parent="." instance=ExtResource("dbg")]
 camera_path = NodePath("../ShowcaseCamera")

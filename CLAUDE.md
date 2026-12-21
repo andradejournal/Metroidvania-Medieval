@@ -8,6 +8,15 @@ Antes de trabalhar, leia: `docs/PROGRESS.md` (onde estamos),
 `docs/ART_DIRECTION.md` (regras de arte) e `docs/ASSET_LIST.md` (o que falta).
 Ao terminar, atualize `PROGRESS.md` e o status em `ASSET_LIST.md`.
 
+## Pasta protegida: `arte_experimental/`
+
+Laboratório de arte de personagem, mais trabalhada e **não oficial** (usado também
+com o Codex). **Não crie, edite, mova nem apague nada nela sem permissão explícita
+do usuário nesta conversa**, nem mesmo para "consertar" ou "promover" arte. Pode lê-la
+quando for pedido. Nada do projeto referencia a pasta (`.gdignore`). Promover uma
+versão para `assets/` só por pedido do usuário. As regras internas estão em
+`arte_experimental/AGENTS.md`.
+
 ## Divisão de modelos (economia)
 
 | Use **Opus** para | Use **Sonnet** para |
@@ -50,5 +59,5 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 godot --path .                              # abre o jogo
 godot --path . --editor                     # abre o editor
 python3 tools/build_palette.py              # regenera a paleta
-godot --path . -s res://scripts/debug/capture_sectors.gd   # screenshots p/ revisão
+godot --display-driver x11 --path . -s res://scripts/debug/capture_sectors.gd   # screenshots p/ revisão
 ```
