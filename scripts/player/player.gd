@@ -531,6 +531,12 @@ func start_rest(target: Interactable) -> void:
 	change_state(KNEEL)
 
 
+## Cura `amount` de vida, sem passar do máximo. Usado pelos consumíveis.
+func heal(amount: float) -> void:
+	health = minf(config.max_health, health + amount)
+	health_changed.emit(health, config.max_health)
+
+
 func finish_rest() -> void:
 	add_to_group(&"player")
 	health = config.max_health

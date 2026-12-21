@@ -267,6 +267,17 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - [ ] Mundo com uma tela de altura: a zona morta vertical existe, mas a câmera ainda não sobe.
 - [ ] Fonte padrão em tamanho 8 no HUD, no diálogo e no painel. Falta a fonte bitmap.
 
+### 2026-12-21: Level design da Fase Beta 1 (análise e rascunhos, sem código)
+- `docs/LEVEL_DESIGN_BETA1.md`: análise de princípios de metroidvania (hub, chave-fechadura,
+  descanso espaçado, atalho de volta, ensinar-testar-virar) e descrição da **Fase Beta 1: O Cais e
+  a Muralha**. 6 salas na superfície, 4 na cisterna, 1 arena. Loop central: a Chave da poterna
+  fica na cisterna e abre o Portão da muralha, com atalho de volta pelo poço.
+- Rascunhos em `docs/level_design/`: `beta1_mapa_salas.svg` (grade de salas) e
+  `beta1_corte_lateral.svg` (corte lateral alinhado com o mapa).
+- Falta para jogar a fase: câmera vertical, formato do mundo (um mundo ou salas), gatilho do
+  Portão ligado ao `Inventory`, IA do Devotano, parâmetros do Guardião e arte da cisterna e da muralha.
+- Perguntas de teste na seção 3 do documento.
+
 ### 2026-12-21: Props do cais V3 a partir das pranchas do dono
 - As duas pranchas de props que o dono mandou para a primeira fase (16 + 20 props, arte de IA em
   alta resolução imitando pixel art) foram copiadas para `assets/source/props_cais/` (com `.gdignore`).
@@ -291,3 +302,15 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - [ ] Revisão de arte (etapa 7): os props menores (cordas, redes, cestos com 12–16 px) ficam ruidosos.
 - [ ] A lanterna não acende (sem `PointLight2D`); a escadaria é um declive liso sob degraus desenhados.
 - [ ] Não usados ainda: escada de mão, rampa, barco inteiro, cestos, caixa alta, ânfora tampada e com oliveira.
+
+### 2026-12-21: Fase Beta 1 montada (O Cais e a Muralha)
+- `scenes/environments/fase_beta1.tscn`, gerada por `tools/levels/gen_fase_beta1.py` a partir do desenho em
+  `docs/LEVEL_DESIGN_BETA1.md`. Mundo de 3840x920 com câmera vertical: superfície, muralha e cisterna.
+- Novos scripts: `locked_gate.gd` (portão que abre com o item no inventário), `item_pickup.gd` (item no mundo
+  que vai para o `Inventory`), `backdrop_rect.gd` (fundo chapado) e `fase_beta1.gd` (H usa um consumível).
+- `Player.heal(amount)` adicionado. O `Niketas` da fase tem um nó `Inventory`.
+- Testes: `scripts/debug/fase_beta1_test.gd`, 16 verificações passando (rota pela cisterna, chave, portão,
+  abismo, oratório, consumível). `movement_test.gd` continua 42/42.
+- Capturas em `docs/screenshots/beta1_*` (`scripts/debug/capture_fase_beta1.gd`).
+- Pendências: arena sem fechamento, céu só na altura do cais, arte provisória, sem teste com jogador de verdade.
+

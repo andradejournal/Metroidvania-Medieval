@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 417" width="1240" height="417">
+<rect width="1240" height="417" fill="#efe6d2"/>
+<text x="500" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">IMAGO DEI · Fase Beta 1: corte lateral (rascunho)</text>
+<text x="500" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2b2118">Escala: 1 tela = 640 px de mundo, 192 px aqui. Superfície, muralha e cisterna alinhadas.</text>
+<rect x="40.0" y="208.0" width="768.0" height="36.0" fill="#cdbd9d"/>
+<rect x="40.0" y="244.0" width="768.0" height="72.0" fill="#4a3d33"/>
+<rect x="424.0" y="244.0" width="192.0" height="39.0" fill="#cdbd9d"/>
+<rect x="40.0" y="316.0" width="768.0" height="21.600000000000023" fill="#cdbd9d"/>
+<path d="M40.0,208.0 L232.0,208.0 L256.0,203.2 L280.0,203.2 L280.0,198.4 L298.0,198.4 L298.0,193.6 L322.0,193.6 L322.0,208.0 L424.0,208.0 L460.0,208.0 L460.0,217.6 L520.0,217.6 L520.0,208.0 L808.0,208.0" fill="none" stroke="#2b2118" stroke-width="3"/>
+<line x1="472.0" y1="196.0" x2="490.0" y2="196.0" stroke="#2b2118" stroke-width="4"/>
+<text x="481.0" y="191.2" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2b2118">plat.</text>
+<path d="M40.0,283.6 L226.0,283.6 L226.0,316.0 L808.0,316.0" fill="none" stroke="#2b2118" stroke-width="3"/>
+<path d="M694.0,100.0 L1192.0,100.0" fill="none" stroke="#2b2118" stroke-width="3"/>
+<rect x="808.0" y="100.0" width="384.0" height="108.0" fill="#cdbd9d" stroke="#2b2118" stroke-width="1.5" opacity="0.55"/>
+<text x="1000.0" y="157.6" font-family="Georgia, 'Times New Roman', serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2b2118">muralha do Castrum</text>
+<path d="M640.0,208.0 L640.0,190.0 L649.0,190.0 M649.0,190.0 L649.0,172.0 L658.0,172.0 M658.0,172.0 L658.0,154.0 L667.0,154.0 M667.0,154.0 L667.0,136.0 L676.0,136.0 M676.0,136.0 L676.0,118.0 L685.0,118.0 M685.0,118.0 L685.0,100.0 L694.0,100.0" fill="none" stroke="#2b2118" stroke-width="2.5"/>
+<rect x="775.0" y="208.0" width="15.0" height="108.0" fill="#4a3d33" opacity="0.35"/>
+<text x="782.5" y="220.6" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2b2118">escada</text>
+<rect x="340.0" y="208.0" width="18.0" height="108.0" fill="#4a3d33" opacity="0.35" stroke="#2b2118" stroke-dasharray="5 4"/>
+<text x="349.0" y="220.6" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2b2118">poço</text>
+<rect x="997.0" y="64.0" width="6.0" height="36.0" fill="#2b2118"/>
+<path d="M997.0,64.0 Q1000.0,55.0 1003.0,64.0" fill="#2b2118"/>
+<text x="1000.0" y="54.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">portão</text>
+<text x="136.0" y="226.0" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">S1</text>
+<text x="328.0" y="226.0" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">S2</text>
+<text x="520.0" y="226.0" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">S3</text>
+<text x="712.0" y="226.0" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">H</text>
+<text x="904.0" y="92.0" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">M2</text>
+<text x="1096.0" y="92.0" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">A</text>
+<text x="640.0" y="92.0" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">M1</text>
+<text x="136.0" y="353.6" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">C4</text>
+<text x="328.0" y="353.6" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">C3</text>
+<text x="520.0" y="353.6" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">C2</text>
+<text x="712.0" y="353.6" font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">C1</text>
+<rect x="754.0" y="192.0" width="12" height="16" fill="#e3b75a" stroke="#2b2118" stroke-width="1.5"/>
+<text x="760.0" y="186.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">OR 1</text>
+<rect x="844.0" y="84.0" width="12" height="16" fill="#e3b75a" stroke="#2b2118" stroke-width="1.5"/>
+<text x="850.0" y="78.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">OR 2</text>
+<rect x="382.0" y="300.0" width="12" height="16" fill="#e3b75a" stroke="#2b2118" stroke-width="1.5"/>
+<text x="388.0" y="294.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#f6efdc">OR 3</text>
+<circle cx="376.0" cy="198.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="376.0" y="186.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">R</text>
+<circle cx="715.0" cy="90.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="715.0" y="78.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">D</text>
+<circle cx="745.0" cy="90.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="745.0" y="78.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">D</text>
+<circle cx="919.0" cy="90.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="919.0" y="78.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">R</text>
+<circle cx="979.0" cy="90.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="979.0" y="78.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">R</text>
+<circle cx="640.0" cy="306.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="640.0" y="294.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#f6efdc">R</text>
+<circle cx="595.0" cy="306.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="595.0" y="294.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#f6efdc">D</text>
+<circle cx="268.0" cy="306.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="268.0" y="294.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#f6efdc">D</text>
+<circle cx="310.0" cy="306.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="310.0" y="294.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#f6efdc">D</text>
+<circle cx="1126.0" cy="90.0" r="8" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="1126.0" y="78.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2b2118">GUARDIÃO</text>
+<polygon points="244.0,294.0 250.0,302.0 244.0,310.0 238.0,302.0" fill="#b5d6a2" stroke="#2b2118" stroke-width="1.5"/>
+<text x="244.0" y="286.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#f6efdc">CHAVE</text>
+<polygon points="310.0,171.6 316.0,179.6 310.0,187.6 304.0,179.6" fill="#b5d6a2" stroke="#2b2118" stroke-width="1.5"/>
+<text x="310.0" y="163.6" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#2b2118">pão</text>
+<polygon points="670.0,294.0 676.0,302.0 670.0,310.0 664.0,302.0" fill="#b5d6a2" stroke="#2b2118" stroke-width="1.5"/>
+<text x="670.0" y="286.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#f6efdc">ramo</text>
+<polygon points="667.0,78.0 673.0,86.0 667.0,94.0 661.0,86.0" fill="#b5d6a2" stroke="#2b2118" stroke-width="1.5"/>
+<text x="667.0" y="70.0" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#2b2118">ramo</text>
+<polygon points="58.0,261.6 64.0,269.6 58.0,277.6 52.0,269.6" fill="#b5d6a2" stroke="#2b2118" stroke-width="1.5"/>
+<text x="58.0" y="253.60000000000002" font-family="Georgia, 'Times New Roman', serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#f6efdc">lasca</text>
+<rect x="60" y="373.6" width="14" height="14" fill="#e3b75a" stroke="#2b2118" stroke-width="1.5"/>
+<text x="80" y="384.6" font-family="Georgia, 'Times New Roman', serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#2b2118">oratório</text>
+<circle cx="170" cy="380.6" r="7" fill="#e9a59b" stroke="#2b2118" stroke-width="1.5"/>
+<text x="184" y="384.6" font-family="Georgia, 'Times New Roman', serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#2b2118">R = Reanimado · D = Devotano · GUARDIÃO</text>
+<polygon points="430,373.6 437,380.6 430,387.6 423,380.6" fill="#b5d6a2" stroke="#2b2118" stroke-width="1.5"/>
+<text x="446" y="384.6" font-family="Georgia, 'Times New Roman', serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#2b2118">item (ramo, chave, lasca)</text>
+<rect x="640" y="373.6" width="6" height="14" fill="#2b2118"/>
+<text x="652" y="384.6" font-family="Georgia, 'Times New Roman', serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#2b2118">portão trancado</text>
+<text x="760" y="384.6" font-family="Georgia, 'Times New Roman', serif" font-size="11" text-anchor="start" font-weight="normal" font-style="italic" fill="#2b2118">tracejado: poço e acesso opcional</text>
+</svg>
