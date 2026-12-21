@@ -15,7 +15,8 @@ Ligações:
 
 ARTE: salas que já têm arte. A colisão continua a mesma do graybox; o cinza
 some e entram os sprites (P01: peças de tools/sprites/elenco_v3/cais_p01.js e
-props do cais V3). Ver arte_p01().
+props do cais V3; P03: peças de tools/sprites/elenco_v3/praca_p03.js). Ver arte_p01()
+e arte_p03().
 
 Coordenadas locais: origem no canto superior esquerdo, Y para baixo.
     python3 tools/levels/gen_prologo_graybox.py
@@ -439,7 +440,72 @@ def arte_p01(room: dict) -> Arte:
     return a
 
 
-ARTE = {"P01": arte_p01}
+P3 = "res://assets/environment/praca_p03/"
+
+
+def arte_p03(room: dict) -> Arte:
+    """Praça de Dirráquio. Peças de tools/sprites/elenco_v3/praca_p03.js, céu do cais V3.
+
+    Oeste: muro do armazém com o portal (saída para a P02) e o oratório com o banco
+    (descanso, 20%). Meio: o patamar do graybox (448..576) virou tribuna de pedra.
+    Leste: a arcada (640..1134) com nichos, estandartes e as bagagens das delegações
+    (55–75%), e o marco miliário da Via Egnatia junto à saída para a P04. Atrás de
+    tudo, o casario da cidade em parallax com uma abertura para o porto.
+    Os nichos do documento são visuais (no fundo da arcada): a rota não muda."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    AX0, NV = 640, 5                        # arcada: início e número de vãos de 96
+    AX1 = AX0 + NV * 96
+    # Fundo: o mesmo céu e mar da P01 (o porto ao longe) e o casario em parallax (L4).
+    a.node("Fundo", "Parallax2D", ".", "scroll_scale = Vector2(0.4, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+    dy = f - 288
+    a.node("CeuTopo", "ColorRect", "Fundo", "offset_right = 640.0", f"offset_bottom = {fmt(dy)}.0",
+           "color = Color(0.203922, 0.196078, 0.329412, 1)")
+    a.sprite("CeuMar", CJ + "ceu_mar.png", 0, dy, "Fundo")
+    a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+    a.sprite("Fachadas", P3 + "fachadas.png", 0, f - 144, "Casario")
+    a.node("Arte", "Node2D", ".")
+    # Chão: lajeado por cima, cantaria do cais no corpo.
+    a.sprite("Lajes", P3 + "lajes_topo.png", 0, f, region=(w, 14))
+    a.sprite("ChaoCorpo", CJ + "cantaria.png", 0, f + 14, region=(w, h - f - 14))
+    # Muro do armazém com o portal da saída oeste; o muro sobe até o teto.
+    a.sprite("MuroOeste", P3 + "muro_oeste.png", 0, f - 144 - 224, region=(120, 224))
+    a.sprite("Portal", P3 + "portal_oeste.png", 0, f - 144)
+    a.no_chao("LanternaPortal", V3 + "lanterna_parede.png", 116, f - 84)
+    # Descanso (20%): oratório e banco; sacos do armazém junto ao muro.
+    a.no_chao("Oratorio", CJ + "oratorio.png", 232, f)
+    a.no_chao("BancoOratorio", P3 + "banco.png", 296, f)
+    a.no_chao("Sacos", V3 + "sacos_empilhados.png", 140, f)
+    # Patamar do graybox: sol(448, f - 32, 128, 32).
+    a.sprite("Patamar", P3 + "patamar.png", 448, f - 32)
+    # Arcada: vãos de 96 a partir de AX0 e o pilar que fecha a leste.
+    for i in range(NV):
+        a.sprite(f"Vao{i}", P3 + "arcada_vao.png", AX0 + i * 96, f - 152)
+    a.sprite("ArcadaFim", P3 + "arcada_fim.png", AX1, f - 152)
+    # Nichos no fundo do 2º e do 4º vão (no meio do vão: pilar de 14 + 41).
+    for i in (1, 3):
+        a.sprite(f"Nicho{i}", P3 + "nicho.png", AX0 + i * 96 + 55 - 14, f - 5 - 44)
+    a.no_chao("BancoArcada0", P3 + "banco.png", AX0 + 36, f)
+    a.no_chao("BancoArcada1", P3 + "banco.png", AX0 + 2 * 96 + 36, f)
+    for i in (2, 4):
+        a.no_chao(f"Lanterna{i}", V3 + "lanterna_parede.png", AX0 + i * 96 - 6, f - 92)
+    # Estandartes (8 quadros, 8 FPS) pendurados da cornija, sobre os pilares de dentro.
+    a.node("Estandartes", "Node2D", "Arte", 'script = ExtResource("ciclo")', "fps = 8.0")
+    for i in (1, 3, 5):
+        a.sprite(f"Estandarte{i}", P3 + "estandarte.png", AX0 + i * 96, f - 152 + 16, "Arte/Estandartes",
+                 extra=("hframes = 8", f"metadata/frame_offset = {i}"))
+    # Bagagens das delegações (delegações em 55–75%: 704..960).
+    a.no_chao("Bau0", P3 + "bau.png", 596, f)
+    a.no_chao("Fardos0", P3 + "fardos.png", 1000, f)
+    a.no_chao("Bau1", P3 + "bau.png", 1040, f)
+    a.no_chao("CaixaPano", V3 + "caixa_pano.png", 1072, f)
+    a.no_chao("Carroca", V3 + "carroca_mao.png", 1146, f)
+    # Saída leste: marco miliário do começo da Via Egnatia.
+    a.no_chao("Marco", P3 + "marco.png", 1232, f)
+    return a
+
+
+ARTE = {"P01": arte_p01, "P03": arte_p03}
 
 
 # --- Cena ----------------------------------------------------------------------

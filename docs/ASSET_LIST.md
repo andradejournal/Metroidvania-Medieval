@@ -152,7 +152,7 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 | Asset | Pasta | Modelo | Status |
 |---|---|---|---|
 | Salas P01–P04 e V01–V04 em cinza (`gen_prologo_graybox.py`) | scenes/environments/prologo | S | GRAYBOX (sem arte; sem `Passage`) |
-| Arte das salas do Prólogo | environment | O | P01 com arte (RASCUNHO); demais em graybox |
+| Arte das salas do Prólogo | environment | O | P01 e P03 com arte (RASCUNHO); demais em graybox |
 
 ### P01: Cais de Dirráquio (lista aprovada pelo dono em 2026-12-21)
 
@@ -170,3 +170,22 @@ Capturas de revisão: `docs/screenshots/p01_navio_x3.png` e `p01_chegada_x3.png`
 | arco_leste (arco pleno num muro alinhado à cantaria; vão 56x108) | 96x128 | O | RASCUNHO |
 | muralhas (trecho de muralha com torres à direita; mar, sol e colinas livres) | 640x64, repete em x | O | RASCUNHO |
 | amarra, amarra_longa; muro_quina (borda oeste do muro do arco, repete em y) | 64x16, 112x24, 12x56 | O | RASCUNHO |
+
+### P03: Praça de Dirráquio
+
+Pavimento, arcada, bancos, estandartes discretos e bagagens; fachadas urbanas e o porto ao fundo (documento, seção 5.4).
+Gerador: `node tools/sprites/elenco_v3/praca_p03.js` → `assets/environment/praca_p03/`. Cores do cais V3.
+Reaproveita do cais: `ceu_mar`, `cantaria` (corpo do chão), `oratorio`, `lanterna_parede`, `sacos_empilhados`, `caixa_pano`, `carroca_mao`.
+Capturas na cena: `docs/screenshots/p03_cena_{portal,oratorio,patamar,arcada,marco}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| lajes_topo (lajeado, topo do chão; repete em x) | 64x14 | O | RASCUNHO |
+| portal_oeste (muro do armazém, arco com portas abertas; saída para a P02) + muro_oeste (repete em y) | 120x144, 120x56 | O | RASCUNHO |
+| arcada_vao (pilar + arco pleno, telhado e cornija; repete em x) + arcada_fim | 96x152, 14x152 | O | RASCUNHO |
+| nicho (ícone com fundo de ouro e duas velas) | 28x44 | O | RASCUNHO |
+| estandarte (8 quadros de 14, 8 FPS) | 112x42 | O | RASCUNHO |
+| banco, patamar (tribuna; o sólido do graybox) | 40x10, 128x32 | O | RASCUNHO |
+| bau, fardos (bagagens das delegações) | 30x20, 36x16 | O | RASCUNHO (fardos leem mal em 1x) |
+| marco (marco miliário da Via Egnatia) | 16x44 | O | RASCUNHO |
+| fachadas (casario L4, abertura para o porto; repete em x) | 640x144 | O | RASCUNHO (chapado) |

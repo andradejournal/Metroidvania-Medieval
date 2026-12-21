@@ -406,7 +406,7 @@ Topologia (24 salas, tabela de conexões 3.2) e tamanhos em módulos já batiam.
 - Recessos opcionais no alto: P02 e V02. Galerias de O03 (uma de cada lado). Dois patamares em D02, plataformas intermediárias em D04, segunda reentrância em D06.
 - "Subida" para outra sala agora é um gatilho acima de uma borda (o jogador pula): é a "escada" do graybox.
 
-Ainda diferente do documento: P01 sem margem de água; P04 sem o muro; P03 sem nichos; M02 sem o volume fechável G na saída E e com o acesso a D01 numa plataforma, não no poço do piso; M01 sem as duas rotas locais; H02 sem a torre/escada interna. Passagens do atalho: o portão G de D01/D08 não existe.
+Ainda diferente do documento: P01 sem margem de água; P04 sem o muro; P03 com nichos só na arte (fundo da arcada); M02 sem o volume fechável G na saída E e com o acesso a D01 numa plataforma, não no poço do piso; M01 sem as duas rotas locais; H02 sem a torre/escada interna. Passagens do atalho: o portão G de D01/D08 não existe.
 
 **V03 refeita (2026-12-21):** a ponte B (laje plana a 128 px do piso) agora é a rota principal, subida por escadas de 4 degraus nas duas margens largas. A camada L é o piso sob a laje, opcional, partida por um pilar central em dois bolsões com blocos de pedra seca. O caminhador sobe e desce a ponte (o robô passou a pular só junto ao degrau e a segurar o pulo). `sol()` ganhou o 7º campo `estrutura` (peça ignorada na validação de alcance).
 
@@ -430,3 +430,14 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Testes depois da troca: `movement_test` 42/0, `passage_test` OK, `prologo_travessia_test` OK.
 - Pendente na P01: marinheiro e guarda (NPCs), luz/`CanvasModulate`, o pé da prancha cai atrás do Niketas no nascimento.
 
+
+### P03 (Praça) com arte na cena (2026-12-21)
+
+- Mesmo padrão da P01. Gerador das peças: `node tools/sprites/elenco_v3/praca_p03.js` → `assets/environment/praca_p03/`. Usa as cores do cais V3 (rampas de `cais_p01.js`, mais `frio` e `azul`, também da paleta de `raster.js`).
+- Peças novas (RASCUNHO): lajeado (`lajes_topo`), portal do armazém a oeste com o muro (`portal_oeste`, `muro_oeste`), arcada (`arcada_vao` repetido e `arcada_fim`), `nicho` com ícone e velas, `estandarte` (8 quadros, 8 FPS), `banco`, `patamar`, bagagens (`bau`, `fardos`), `marco` miliário da Via Egnatia e `fachadas` (casario em parallax 0.7, com uma abertura para o porto).
+- `gen_prologo_graybox.py` ganhou `arte_p03`. A colisão não mudou. Oeste: portal da saída para a P02 e o descanso (oratório do cais e banco, 20%). Meio: o patamar (448..576) virou tribuna de pedra. Leste: arcada de 5 vãos (640..1134) com dois nichos, estandartes e as bagagens das delegações (55–75%), e o marco junto à saída para a P04. Céu e mar do cais V3 ao fundo, como na P01.
+- Os **nichos** do documento entraram só como arte, no fundo da arcada. A rota e a geometria são as mesmas.
+- `FrameCycler` aceita `metadata/frame_offset` por sprite, para os estandartes não balançarem juntos.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p03.gd` → `docs/screenshots/p03_cena_{portal,oratorio,patamar,arcada,marco}_x3.png`.
+- Testes: `movement_test` 42/0, `passage_test` OK, `prologo_travessia_test` OK, `prologo_caminhada_test` OK (atravessa a P03 nos dois sentidos).
+- Pendente na P03: NPCs (delegações, capelão), o gatilho do EV02 e o checkpoint `CP_P03`; luz/`CanvasModulate`; o oratório é só decoração (não é o descanso de verdade); os bancos somem um pouco na sombra da arcada; os fardos leem mal em 1x; o casario está chapado (sem textura de reboco).
