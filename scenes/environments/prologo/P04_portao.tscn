@@ -1,10 +1,25 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/fundo.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/torre.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/escada.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/muralha_portao.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/portao_aberto.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/lanterna_parede.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/calcada_topo.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/cantaria.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra_topo.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/carroca.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco_graos.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/marco.png" id="t13"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(640, 32)
@@ -23,25 +38,103 @@ size = Vector2(192, 32)
 metadata/room_id = "P04"
 metadata/camera_bounds = Rect2(0, 0, 640, 768)
 
+[node name="Fundo" type="Node2D" parent="."]
+
+[node name="Ceu" type="Sprite2D" parent="Fundo"]
+texture = ExtResource("t0")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Arte" type="Node2D" parent="."]
+
+[node name="Torre" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t1")
+centered = false
+position = Vector2(392, 352)
+
+[node name="Escada" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t2")
+centered = false
+position = Vector2(96, 608)
+
+[node name="Muralha" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t3")
+centered = false
+position = Vector2(384, 544)
+
+[node name="FolhaPortao" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(508, 612)
+
+[node name="Lanterna" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t5")
+centered = false
+position = Vector2(440, 614)
+
+[node name="RuaTopo" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t6")
+centered = false
+position = Vector2(0, 704)
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 14)
+
+[node name="RuaCorpo" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t7")
+centered = false
+position = Vector2(0, 718)
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 50)
+
+[node name="TerraCorpo" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t8")
+centered = false
+position = Vector2(576, 718)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 50)
+
+[node name="TerraTopo" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t9")
+centered = false
+position = Vector2(576, 700)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 18)
+
+[node name="Prop0_carroca" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t10")
+centered = false
+position = Vector2(0, 646)
+
+[node name="Prop1_barril" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t11")
+centered = false
+position = Vector2(300, 680)
+
+[node name="Prop2_saco_graos" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t12")
+centered = false
+position = Vector2(322, 686)
+
+[node name="Prop3_marco" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t13")
+centered = false
+position = Vector2(598, 674)
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(320, -16)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_0"]
 shape = SubResource("Shape_0")
 
-[node name="Visual" type="Polygon2D" parent="Solido_0"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-320, -16, 320, -16, 320, 16, -320, 16)
-
 [node name="Solido_1" type="StaticBody2D" parent="."]
 position = Vector2(320, 736)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_1"]
 shape = SubResource("Shape_1")
-
-[node name="Visual" type="Polygon2D" parent="Solido_1"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-320, -32, 320, -32, 320, 32, -320, 32)
 
 [node name="Solido_2" type="StaticBody2D" parent="."]
 position = Vector2(144, 688)
@@ -50,20 +143,12 @@ position = Vector2(144, 688)
 shape = SubResource("Shape_2")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_2"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
-
 [node name="Solido_3" type="StaticBody2D" parent="."]
 position = Vector2(240, 656)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_3"]
 shape = SubResource("Shape_3")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_3"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
 
 [node name="Solido_4" type="StaticBody2D" parent="."]
 position = Vector2(336, 624)
@@ -72,20 +157,12 @@ position = Vector2(336, 624)
 shape = SubResource("Shape_4")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_4"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
-
 [node name="Solido_5" type="StaticBody2D" parent="."]
 position = Vector2(480, 592)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_5"]
 shape = SubResource("Shape_5")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_5"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-96, -16, 96, -16, 96, 16, -96, 16)
 
 [node name="EntradaOeste" type="Marker2D" parent="."]
 position = Vector2(64, 704)

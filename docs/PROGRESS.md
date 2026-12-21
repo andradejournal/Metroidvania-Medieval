@@ -264,7 +264,7 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - [x] Niketas: 26 animações entregues (`assets/characters/niketas/anim/`, pacote Niketas_Beta01, 2026-12-21). Os PNGs batem com o manifesto (quadros, 96x80, pés na linha 79) e o teste de movimento passa (38/38). A versão `_e` é espelho por quadro, inclusive monograma e gesto do `pray`; precisa de retoque. `turn`, `death` e `ledge_climb` pedem revisão no cenário. Falta ainda ver tudo rodando em jogo.
 - [ ] Reanimado: 7 animações ainda provisórias
   (`docs/ANIMATION_MANIFEST.md`). Agachado, pendurado e rezando mostram a pose em pé.
-- [ ] Sem áudio: o parry ainda não tem som metálico.
+- [x] Sem áudio: o parry ainda não tem som metálico. (resolvido: SFX do jogador, 2026-12-21)
 - [ ] O `Player` tem vida própria e ainda não usa o `Health` nem o `Inventory` da cena de teste de HP. Falta unificar.
 - [ ] O boneco, o oratório, a escada e a cantaria jogável são funcionais, mas não passaram por revisão de arte (etapa 7).
 - [ ] O céu repete a cada 640 px (o sol aparece duas vezes ao atravessar o mundo).
@@ -429,4 +429,46 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Capturas no Godot: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p01.gd` → `docs/screenshots/p01_cena_{chegada,degrau,guindaste,arco}_x3.png`.
 - Testes depois da troca: `movement_test` 42/0, `passage_test` OK, `prologo_travessia_test` OK.
 - Pendente na P01: marinheiro e guarda (NPCs), luz/`CanvasModulate`, o pé da prancha cai atrás do Niketas no nascimento.
+- O dono jogou a P01 e aprovou como está (2026-12-21); quer dar retoques mais adiante. Próxima sala com arte: P02 (Armazéns), primeiro interior.
 
+
+## Papa e Patriarca: base de sprite (2026-12-21)
+
+- Gerador novo por partes: `tools/sprites/clero/gen_clero.py` (Python + PIL). Usa as rampas da paleta do elenco V3 (lida de `raster.js`), célula 96x80, pés na linha 79, proporções do Niketas (cabeça ~9 px, rosto 7 px). Cada quadro redesenha as partes a partir de um esqueleto (respiração, passo, braço); nada é esticado. `_e` espelhado no gerador.
+- **Papa** (Roma, 1064): camelauco branco cônico com aro de ouro (sem tiara, que é do séc. XIV), casula vermelha em sino, alva branca, pálio com cruzes, sapatos vermelhos, barba branca curta, férula. 75 px com o gorro. `livre` = mãos juntas.
+- **Patriarca** (Constantinopla, 1064): cabeça descoberta (sem mitra, que é pós-1453), cabelo e barba longos, felônio índigo com cruzes de ouro (polystaurion), omofório branco com cruzes, sticharion marfim com galões, báculo em tau. 70 px com o báculo, 68 sem. `livre` = Evangeliário de ouro no peito.
+- Animações: `idle` (6 q., 6 FPS), `walk` (8 q., 8 FPS) e `bless` (8 q., 8 FPS), em `assets/characters/<nome>/anim/`, manifestos `data/animations/papa.json` e `patriarca.json`. Ainda não estão em nenhuma cena.
+- Prévias: `docs/screenshots/clero_estatico_x6.png` (ao lado do Niketas) e `clero_base_x3.png` (todas as folhas).
+- Rodada 2 (refino no código): cabeça, mãos e Evangeliário viraram mapas ASCII (`PAPA_HEAD`, `PATRIARCA_HEAD`, `HANDS`, `LIVRO`) com perfil de rosto (sobrancelha, olho, nariz, orelha); antebraço em outra veste (manga da alva no Papa, epimanikia de ouro no Patriarca); dobras da casula e do felônio caem do braço em diagonal; sombra sob o braço e barra escurecida; valores mais escuros, perto do elenco.
+- Status RASCUNHO: silhueta, figurino e escala funcionam, mas o acabamento (rosto, mãos, dobras) fica abaixo do elenco pintado. Caminho natural: usar estes PNGs como guia de pose e proporção para uma ilustração em alta, reduzida pelo pipeline do V3.
+
+### P04 (Portão de Dirráquio) com arte na cena (2026-12-21)
+
+- Mesmo padrão da P01: gerador Node `tools/sprites/elenco_v3/portao_p04.js` → `assets/environment/portao_p04/` (11 peças, cores do cais V3, mais as faixas do céu do `ceu_mar` e a rampa de ferro do elenco), montagem de teste `previa_p04.py` e `arte_p04()` no `gen_prologo_graybox.py`. A colisão é a do graybox; nada mudou na geometria.
+- Leitura da sala: a muralha em corte. Os três degraus do graybox (96..384) viram a escada de cantaria encostada na face de dentro (um tom mais escura, fica atrás do jogador); a plataforma alta (384..576, y 576) é o adarve sobre o túnel do portão, com parapeito na borda de fora e a torre do portão atrás (ameias, seteiras, janela da guarda acesa, estandarte). No túnel: grade levadiça erguida, lanterna do cais V3 e a folha do portão aberta encostada. Fora (576..640): estrada de terra, marco miliário da Via Egnatia, colina com ciprestes. Fundo numa peça só (640x768, a sala tem a largura da tela, então sem parallax): fim da tarde, sol baixo atrás da cidade (cúpula, torre sineira, casas com janelas acesas), serras da Candávia subindo a leste.
+- Props: carroça nova (comboio do EV03) a oeste; barril e saco de grãos do cais V3 ao pé da escada. `portao_fechado.png` (folha de lado) existe para o estado fechado do EV02, ainda fora da cena.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p04.gd` → `docs/screenshots/p04_cena_{chegada,escada,adarve,tunel,saida}_x3.png`. Teste: `prologo_travessia_test` OK.
+- Com isso a P04 deixa de estar "sem o muro" (ver a comparação acima).
+- Pendente na P04: guardas (NPCs), portão fechado até o EV02, luz/`CanvasModulate`. A carroça encosta no primeiro degrau por trás.
+
+### P02 (Armazéns) com arte na cena (2026-12-21)
+
+- Lista de peças aprovada pelo dono. Gerador novo `tools/sprites/elenco_v3/cais_p02.js` (mesmo padrão de `cais_p01.js`: rampas do cais V3, `selout`, nenhuma cor fora das rampas; acrescenta a rampa `ceu` com as faixas do ceu_mar) → 16 PNGs em `assets/environment/cais_p02/`. Lista e tamanhos em `ASSET_LIST.md`.
+- `arte_p02()` em `tools/levels/gen_prologo_graybox.py`. A colisão continua a do graybox e o tamanho da sala não mudou (1280x768, piso em y = 704). Leitura: interior de armazém com o telhado no alto (forro e tesouras, linha em y = 300, pendurais em 64 + 192k), parede de cascalho, três janelas altas (x 160, 544, 928) com feixes de luz que descem 0.42 px por linha e param na primeira superfície (o gerador calcula a altura e corta com `region`; `modulate` alfa 0.3). Os patamares, o mezanino e o recesso viram tablados sobre esteios (esteio na ponta oeste de cada tablado e na leste quando nada continua dali; a cada ~128 px no mezanino, com escoras), guarda-corpo de ripas no fundo do mezanino e do recesso. Paredes de cantaria nas pontas com o portal de arco: só a metade de dentro aparece, com o céu do entardecer no vão.
+- Props: estantes sob o mezanino e uma em cima; caixas do cais V3 em 30%B (só decoração, a passagem fica livre); talha pendurada na tesoura do meio; duas lanternas de parede. O recesso (75%U, x ≈ 960) fica livre para o item opcional, que ainda não existe.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p02.gd` → `docs/screenshots/p02_cena_{entrada,caixas,mezanino,recesso,saida}_x3.png`.
+- Testes depois da troca: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
+- Pendente na P02: item opcional no recesso, luz/`CanvasModulate` de interior, a parede ainda mostra a repetição dos remendos de reboco (peça de 256 px).
+
+## Sons do jogador: golpes e passos (2026-12-21)
+- `tools/audio/gen_sfx.py` (só stdlib) sintetiza 15 WAV mono 16 bits em `assets/audio/sfx/`: 4 passos de bota em
+  pedra, golpes `golpe_1..3` (o terceiro mais pesado) e `golpe_aereo`, `acerto_carne`, `acerto_bloqueado`,
+  `defesa_bloqueio`, `defesa_aparo` (clangor longo), `pulo`, `aterrissagem` e `esquiva`.
+- `PlayerAudio` (`scripts/player/player_audio.gd`), criado pelo `Player` em `_ready` (`player.audio`), com 6 vozes.
+  Passos nos quadros 0 e 4 do ciclo de WALK/RUN (o contador anda mesmo com a pose PROVISÓRIA; mais baixos ao
+  andar), sem repetir o mesmo passo seguido. Golpe quando a hitbox liga; impacto em `hitbox.landed`; pulo,
+  aterrissagem (mais alta se pesada) e esquiva por `state_changed`; `receive_hit` chama `on_hit_received`
+  (apanhou, defendeu, aparou). Tom sorteado ±5–10%. `audio.history` guarda os últimos sons para teste.
+- Verificado em headless: andar/correr 1,5 s + 1 s = 9 passos; combo, pulo, aterrissagem e esquiva tocam na ordem.
+  Testes: movimento 42/0, Fase Beta 1 16/0, passagem OK.
+- Pendente: ouvir e ajustar volumes; superfícies (madeira do cais, água); sons do Reanimado, do portão e da chave.

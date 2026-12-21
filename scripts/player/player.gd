@@ -73,6 +73,7 @@ var facing := 1:
 ## Vida: o estado vive no componente `Health` (criado em `_ready`), o mesmo usado
 ## pelo inventário e pelos testes de HP. Esta propriedade em float é só atalho.
 var vitals: Health
+var audio: PlayerAudio
 var health: float:
 	get:
 		return float(vitals.current) if vitals != null else 0.0
@@ -138,6 +139,8 @@ func _ready() -> void:
 	hurtbox.handler = receive_hit
 	hitbox.team = Hurtbox.Team.PLAYER
 	hitbox.landed.connect(_on_hit_landed)
+	audio = PlayerAudio.new(self)
+	add_child(audio)
 	_build_states()
 	facing = facing
 	change_state(IDLE, true)
@@ -602,9 +605,11 @@ func receive_hit(hit: HitInfo) -> int:
 		GameTime.hitstop(config.parry_hitstop_ms)
 		ImpactSpark.spawn(self, hit.contact_point, ImpactSpark.Kind.PARRY)
 		_toast("Aparado")
+		audio.on_hit_received(HitInfo.Result.PARRIED)
 		return HitInfo.Result.PARRIED
 	if from_front and (state.id == BLOCK or state.id == PARRY):
 		ImpactSpark.spawn(self, hit.contact_point, ImpactSpark.Kind.BLOCK)
+		audio.on_hit_received(HitInfo.Result.BLOCKED)
 		GameTime.hitstop(hit.hitstop_ms * 0.5)
 		velocity.x = -facing * config.block_pushback
 		if not debug_invincible:
@@ -618,6 +623,7 @@ func receive_hit(hit: HitInfo) -> int:
 	last_hit = hit
 	_apply_damage(maxf(1.0, hit.damage - defense_bonus()))
 	ImpactSpark.spawn(self, hit.contact_point, ImpactSpark.Kind.FLESH)
+	audio.on_hit_received(HitInfo.Result.HIT)
 	GameTime.hitstop(hit.hitstop_ms)
 	if hit.shake > 0.0:
 		get_tree().call_group(&"game_camera", &"shake", hit.shake, 0.18)

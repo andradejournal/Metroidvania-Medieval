@@ -1,0 +1,46 @@
+{
+	"character": "Papa (Roma, 1064)",
+	"cell": [
+		96,
+		80
+	],
+	"pivot": [
+		48,
+		79
+	],
+	"sheet_pattern": "res://assets/characters/papa/anim/papa_{anim}_{dir}.png",
+	"layout": "Faixa horizontal, células 96x80, pivô (48,79). Folhas _d e _e. Gerado por tools/sprites/clero/gen_clero.py.",
+	"placeholders": {
+		"equipado": [
+			"res://assets/characters/papa/papa_equipado_d.png",
+			"res://assets/characters/papa/papa_equipado_e.png"
+		],
+		"livre": [
+			"res://assets/characters/papa/papa_livre_d.png",
+			"res://assets/characters/papa/papa_livre_e.png"
+		]
+	},
+	"animations": {
+		"idle": {
+			"frames": 6,
+			"fps": 6,
+			"loop": true,
+			"placeholder": "equipado",
+			"notes": "Respiração de 1 px; a barra acompanha com 1 quadro de atraso."
+		},
+		"walk": {
+			"frames": 8,
+			"fps": 8,
+			"loop": true,
+			"placeholder": "equipado",
+			"notes": "Passo curto e solene: só as pontas dos pés saem da barra; corpo baixa 1 px no passo."
+		},
+		"bless": {
+			"frames": 8,
+			"fps": 8,
+			"loop": false,
+			"placeholder": "equipado",
+			"notes": "Bênção: mãos juntas, ergue a mão, traça a cruz (vertical, horizontal) e volta."
+		}
+	}
+}
