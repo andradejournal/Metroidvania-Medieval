@@ -37,7 +37,7 @@ func _monta_rotulo() -> void:
 	_rotulo.offset_right = -MARGEM
 	_rotulo.offset_top = MARGEM
 	_rotulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_rotulo.add_theme_font_size_override("font_size", 10)
+	_rotulo.add_theme_font_size_override("font_size", 8)
 	_rotulo.add_theme_color_override("font_color", COR_ATUAL)
 	var salas: Dictionary = _dados.get("salas", {})
 	var info: Dictionary = salas.get(room_id, {})

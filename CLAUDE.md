@@ -47,6 +47,10 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   em `assets/...`. O PNG é a saída e o `.py` é a fonte editável.
 - Rode o gerador e **olhe o PNG ampliado** (Read na imagem) antes de dar por feito.
 - Depois de mudar a cena, rode a captura de screenshots e olhe `docs/screenshots/*_x3.png`.
+- **Texto: fonte bitmap Imago Pixel** (`assets/fonts/imago_pixel.fnt`), padrão do projeto
+  (`gui/theme/custom_font`). Gerada por `tools/fonts/gen_pixel_font.py`; amostra em
+  `docs/reference/fonte_imago_pixel.png`. Use sempre `font_size` 8 (escala 1:1; maiúsculas
+  de 7 px, linha de 13 px). Falta um caractere? Desenhe no gerador, não use fonte vetorial.
 - Godot instalado em `~/.local/bin/godot` (4.8).
 - Origem dos personagens: centro dos pés. Chão do cais provisório: y = 288.
 - **Fase Beta 1** (O Cais e a Muralha): `scenes/environments/fase_beta1.tscn`, mundo 3840x920 com

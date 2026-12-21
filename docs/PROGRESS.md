@@ -483,3 +483,12 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Verificado em headless: andar/correr 1,5 s + 1 s = 9 passos; combo, pulo, aterrissagem e esquiva tocam na ordem.
   Testes: movimento 42/0, Fase Beta 1 16/0, passagem OK.
 - Pendente: ouvir e ajustar volumes; superfícies (madeira do cais, água); sons do Reanimado, do portão e da chave.
+
+## Fonte bitmap do texto (2026-12-21)
+
+- A DejaVu vetorial a 8 px na tela 640x360 trocava "o" por "a", comia espaços e acentos ("ícone" virava "kone").
+- Nova fonte **Imago Pixel** desenhada pixel a pixel em `tools/fonts/gen_pixel_font.py` (BMFont): maiúsculas de 7 px, minúsculas de 5 px, acentos do português compostos, ç, setas, travessões, ·, ×, …, º e °. 134 glifos.
+- É a fonte padrão do projeto; o HUD e o diálogo usam ela; o rótulo do Prólogo passou de 10 para 8 px (escala 1:1).
+- Conferido nas capturas `beta01_*`: diálogo nítido e com acentos.
+- Pendente: ², ≤ e ≥ não têm glifo (só aparecem em comentários hoje).
+

@@ -1,7 +1,7 @@
 class_name GameHUD
 extends CanvasLayer
 
-const HUD_FONT: Font = preload("res://assets/fonts/DejaVuSansMono.ttf")
+const HUD_FONT: Font = preload("res://assets/fonts/imago_pixel.fnt")
 ## HUD mínimo da Beta 0.1: vida, aviso de interação, diálogo e mensagens
 ## curtas. Fica no grupo "hud"; o jogador chama os métodos públicos.
 
