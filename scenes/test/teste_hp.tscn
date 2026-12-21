@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug/hp_test.gd" id="1_hpt"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cais_provisorio.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="3_nik"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado.tscn" id="4_rea"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="5_hp"]
+[ext_resource type="Script" path="res://scripts/combat/health_bar.gd" id="6_bar"]
+[ext_resource type="Script" path="res://scripts/combat/hit_reaction.gd" id="7_hit"]
+
+[node name="TesteHP" type="Node2D"]
+script = ExtResource("1_hpt")
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Niketas" parent="." instance=ExtResource("3_nik")]
+position = Vector2(250, 288)
+
+[node name="Health" type="Node" parent="Niketas"]
+script = ExtResource("5_hp")
+max_hp = 100
+invulnerability_time = 0.4
+
+[node name="HitReaction" type="Node" parent="Niketas"]
+script = ExtResource("7_hit")
+
+[node name="Reanimado" parent="." instance=ExtResource("4_rea")]
+position = Vector2(370, 288)
+facing_right = false
+
+[node name="Health" type="Node" parent="Reanimado"]
+script = ExtResource("5_hp")
+max_hp = 80
+
+[node name="HitReaction" type="Node" parent="Reanimado"]
+script = ExtResource("7_hit")
+
+[node name="BarraHP" type="Node2D" parent="Reanimado"]
+position = Vector2(0, -76)
+script = ExtResource("6_bar")
+width = 28
+height = 3
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Nome" type="Label" parent="HUD"]
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 150.0
+offset_bottom = 16.0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8
+text = "NIKETAS"
+
+[node name="BarraNiketas" type="Node2D" parent="HUD"]
+position = Vector2(56, 20)
+script = ExtResource("6_bar")
+health_path = NodePath("../../Niketas/Health")
+width = 92
+height = 4
+
+[node name="Dica" type="Label" parent="HUD"]
+offset_left = 0.0
+offset_top = 344.0
+offset_right = 640.0
+offset_bottom = 356.0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+text = "J golpear   K receber golpe   H curar   R reviver"

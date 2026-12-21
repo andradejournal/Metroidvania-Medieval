@@ -4,6 +4,10 @@ extends Node
 ## Registra as ações de input (feito em código para manter o
 ## project.godot legível) e transmite os toggles F1–F4 / F11 por sinais.
 ## Nenhum outro script lê teclas de função diretamente.
+##
+## Na cena jogável (Beta 0.1) as teclas F1–F9 pertencem às ferramentas de
+## debug (DebugTools): a cena desliga `showcase_hotkeys` e os toggles da
+## vitrine (nomes, luz, hora) deixam de responder.
 
 signal labels_toggled(visible: bool)
 signal debug_toggled(visible: bool)
@@ -39,6 +43,11 @@ const ACTION_KEYS := {
 	"cast_clear_focus": [KEY_ESCAPE],
 	"cast_toggle_equipment": [KEY_SPACE],
 	"cast_flip": [KEY_V],
+	# Teste de HP (scenes/test/teste_hp.tscn)
+	"hp_attack": [KEY_J],
+	"hp_take_hit": [KEY_K],
+	"hp_heal": [KEY_H],
+	"hp_reset": [KEY_R],
 }
 const ACTION_MOUSE := {
 	"zoom_in": MOUSE_BUTTON_WHEEL_UP,
@@ -49,6 +58,8 @@ var labels_visible := false
 var debug_visible := false
 var lighting_enabled := true
 var time_of_day: int = TimeOfDay.DUSK
+## Toggles F1–F4 da vitrine (nomes, debug, luz, hora). A cena jogável desliga.
+var showcase_hotkeys := true
 
 
 func _ready() -> void:
@@ -70,9 +81,27 @@ func _register_inputs() -> void:
 		var mb := InputEventMouseButton.new()
 		mb.button_index = ACTION_MOUSE[action]
 		InputMap.action_add_event(action, mb)
+	for action: String in ACTION_JOY_BUTTONS:
+		for button: JoyButton in ACTION_JOY_BUTTONS[action]:
+			var jb := InputEventJoypadButton.new()
+			jb.button_index = button
+			InputMap.action_add_event(action, jb)
+	for action: String in ACTION_JOY_AXES:
+		var spec: Array = ACTION_JOY_AXES[action]
+		var jm := InputEventJoypadMotion.new()
+		jm.axis = spec[0]
+		jm.axis_value = spec[1]
+		InputMap.action_add_event(action, jm)
+		InputMap.action_set_deadzone(action, JOY_DEADZONE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_fullscreen"):
+		_toggle_fullscreen()
+		get_viewport().set_input_as_handled()
+		return
+	if not showcase_hotkeys:
+		return
 	if event.is_action_pressed("toggle_labels"):
 		labels_visible = not labels_visible
 		labels_toggled.emit(labels_visible)
@@ -85,8 +114,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("cycle_time"):
 		time_of_day = (time_of_day + 1) % TimeOfDay.size()
 		time_of_day_changed.emit(time_of_day)
-	elif event.is_action_pressed("toggle_fullscreen"):
-		_toggle_fullscreen()
 	else:
 		return
 	get_viewport().set_input_as_handled()

@@ -36,6 +36,14 @@ cada (`equipado`/`livre` × `d`/`e`). **Falta animação** para todos.
 |---|---|---|
 | Cais estático 640x360 (pacote V3) | assets/backgrounds/cais_provisorio.png | provisório |
 
+## Interface e efeitos de combate
+
+| Asset | Pasta | Status |
+|---|---|---|
+| Barra de HP (cabeça e HUD), desenhada em código | scripts/combat/health_bar.gd | RASCUNHO |
+| Piscar de dano (shader) | assets/shaders/hit_flash.gdshader | RASCUNHO |
+| Números de dano (fonte padrão 8) | scripts/combat/hit_reaction.gd | RASCUNHO (falta fonte bitmap) |
+
 ## Fundos (parallax)
 
 > Tudo abaixo é do Cais Imperial v1, desenhado para 480x270 e personagens de 44 px.

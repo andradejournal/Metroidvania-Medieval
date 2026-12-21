@@ -135,3 +135,23 @@
 - [ ] Animar o elenco (idle no mínimo). O ChatGPT não gera quadros consistentes; precisa de outro caminho.
 - [ ] Fonte bitmap para os rótulos F1, que se sobrepõem na fila com nomes longos.
 - [ ] Definir a grade de tiles e a linha de chão do cenário novo.
+
+### 2026-12-21: HP básico (primeiro sistema de jogo, a pedido do dono)
+- Sai do escopo "só arte" do protótipo: primeiro passo de combate, ainda sem movimento nem IA.
+- `scripts/combat/health.gd` (`Health`): HP inteiro, `take_damage`, `heal`, `revive`,
+  invulnerabilidade opcional depois do golpe e sinais `changed`, `damaged`, `healed`, `died`, `revived`.
+- `scripts/combat/health_bar.gd` (`HealthBar`): barra em pixel com moldura e rastro âmbar
+  do dano que desce depois de um instante. Serve sobre a cabeça e no HUD; `hide_when_full` opcional.
+- `scripts/combat/hit_reaction.gd` (`HitReaction`) + `assets/shaders/hit_flash.gdshader`:
+  pisca em marfim, treme 2 px, número de dano subindo; na morte o corpo some aos poucos.
+- Cena de teste `scenes/test/teste_hp.tscn` (fundo do cais provisório): Niketas (100 HP, HUD no
+  canto) contra o Soldado Reanimado (80 HP, barra sobre a cabeça). J golpeia (20), K recebe
+  golpe (15), H cura (25), R revive os dois. Ações `hp_*` em `VisualSettings`.
+  Rodar: `godot --path . res://scenes/test/teste_hp.tscn`.
+- Captura: `scripts/debug/capture_hp.gd` → `docs/screenshots/hp_{inicio,golpe,ferido,derrota}_x3.png`.
+- Validado no Godot 4.8 sem erros.
+
+**Pendências:**
+- [ ] Sem botões de toque para a cena de HP (versão web).
+- [ ] A cena principal continua sendo o cais provisório; o teste de HP abre à parte.
+- [ ] Sem animação de golpe ou de morte: o elenco é estático, então o retorno é só piscar e sumir.
