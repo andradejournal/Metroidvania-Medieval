@@ -266,3 +266,28 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - [ ] O céu repete a cada 640 px (o sol aparece duas vezes ao atravessar o mundo).
 - [ ] Mundo com uma tela de altura: a zona morta vertical existe, mas a câmera ainda não sobe.
 - [ ] Fonte padrão em tamanho 8 no HUD, no diálogo e no painel. Falta a fonte bitmap.
+
+### 2026-12-21: Props do cais V3 a partir das pranchas do dono
+- As duas pranchas de props que o dono mandou para a primeira fase (16 + 20 props, arte de IA em
+  alta resolução imitando pixel art) foram copiadas para `assets/source/props_cais/` (com `.gdignore`).
+- `tools/environment/props_cais_v3.py` (Python + Pillow, reproduzível): acha cada prop pelos vãos da
+  grade, usa o alfa da prancha cortando a borda semitransparente (sem halo), reduz bloco a bloco pela
+  **moda** das cores já na paleta (sem média borrada; o traço escuro pesa mais), puxa o tom para a luz
+  do cais (contraste, madeira mais quente, sombras roxas) e contorna a silhueta com o tom escuro da
+  própria cor. Paleta: as cores de `tools/sprites/elenco_v3/cais*.js` mais as das poses do elenco V3
+  (94 cores), mesma exceção do elenco fora de `palette.py`.
+- 36 PNGs em `assets/environment/props/cais_v3/` (barril 24 px, caixa 16–20, barco 104x41, guindaste 96).
+  Barraca: a águia bicéfala do toldo virou uma cruz vermelha (escolha do dono).
+- `cais_jogavel.tscn`: 23 props decorativos sem colisão (nó `Props`): barraca junto da Eirene, caixas,
+  barril e ânfora antes do boneco, carroça e sacos sob os degraus, guindaste na beira do abismo, barco
+  naufragado dentro do abismo, âncora e tábuas antes da passagem baixa, rede, lanterna e roldana sob a
+  passarela, cacos na área do Reanimado.
+- **Escadaria jogável** (escolha do dono): a escadaria de pedra substitui o Degrau 1. Colisão em declive
+  `ConvexPolygonShape2D` de ~43° (x 544→618, y 288→220) com topo emendado no Degrau 2. O F2 desenha
+  polígonos. `movement_test.gd` ganhou 4 verificações (sobe e desce andando e correndo sem cair): 42/42.
+- Screenshots refeitos (`beta01_*`, novo `beta01_escadaria`) e folha `props_cais_v3_folha_x3.png`.
+
+**Pendências:**
+- [ ] Revisão de arte (etapa 7): os props menores (cordas, redes, cestos com 12–16 px) ficam ruidosos.
+- [ ] A lanterna não acende (sem `PointLight2D`); a escadaria é um declive liso sob degraus desenhados.
+- [ ] Não usados ainda: escada de mão, rampa, barco inteiro, cestos, caixa alta, ânfora tampada e com oliveira.

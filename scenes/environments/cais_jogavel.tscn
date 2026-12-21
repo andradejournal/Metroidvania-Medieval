@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://scripts/level/stone_block.gd" id="1_sb"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="2_bg"]
@@ -19,6 +19,33 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/eirene.tscn" id="17_eir"]
 [ext_resource type="PackedScene" path="res://scenes/characters/anselmo.tscn" id="18_ans"]
 [ext_resource type="PackedScene" path="res://scenes/characters/theodoros.tscn" id="19_the"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cabeco_ferro.png" id="p_cabeco_ferro"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/corda_enrolada.png" id="p_corda_enrolada"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barraca.png" id="p_barraca"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_pano.png" id="p_caixa_pano"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="p_barril"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora.png" id="p_anfora"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/carroca_mao.png" id="p_carroca_mao"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="p_sacos_empilhados"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/guindaste.png" id="p_guindaste"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barco_quebrado.png" id="p_barco_quebrado"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/poste_corda.png" id="p_poste_corda"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/corda_solta.png" id="p_corda_solta"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/ancora.png" id="p_ancora"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/pilha_tabuas.png" id="p_pilha_tabuas"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/rede_pendurada.png" id="p_rede_pendurada"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril_deitado.png" id="p_barril_deitado"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco_graos.png" id="p_saco_graos"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/lanterna_parede.png" id="p_lanterna_parede"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/poste_roldana.png" id="p_poste_roldana"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cabeco_madeira.png" id="p_cabeco_madeira"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril_quebrado.png" id="p_barril_quebrado"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora_quebrada.png" id="p_anfora_quebrada"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_quebrada.png" id="p_caixa_quebrada"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/escadaria_pedra.png" id="p_escadaria_pedra"]
+
+[sub_resource type="ConvexPolygonShape2D" id="Shape_escadaria"]
+points = PackedVector2Array(-13, 68, 61, 0, 105, 0, 105, 68)
 
 [sub_resource type="RectangleShape2D" id="Shape_abismo"]
 size = Vector2(140, 40)
@@ -95,10 +122,16 @@ position = Vector2(300, 270)
 script = ExtResource("1_sb")
 size = Vector2i(28, 18)
 
-[node name="Degrau1" type="StaticBody2D" parent="Cenario"]
-position = Vector2(560, 252)
-script = ExtResource("1_sb")
-size = Vector2i(64, 14)
+[node name="Escadaria" type="StaticBody2D" parent="Cenario"]
+position = Vector2(557, 220)
+collision_mask = 0
+
+[node name="Arte" type="Sprite2D" parent="Cenario/Escadaria"]
+texture = ExtResource("p_escadaria_pedra")
+centered = false
+
+[node name="Forma" type="CollisionShape2D" parent="Cenario/Escadaria"]
+shape = SubResource("Shape_escadaria")
 
 [node name="Degrau2" type="StaticBody2D" parent="Cenario"]
 position = Vector2(660, 220)
@@ -133,6 +166,123 @@ one_way = true
 position = Vector2(1680, 216)
 script = ExtResource("1_sb")
 size = Vector2i(90, 72)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="CabecoFerro" type="Sprite2D" parent="Props"]
+position = Vector2(8, 268)
+texture = ExtResource("p_cabeco_ferro")
+centered = false
+
+[node name="CordaEnrolada" type="Sprite2D" parent="Props"]
+position = Vector2(26, 272)
+texture = ExtResource("p_corda_enrolada")
+centered = false
+
+[node name="Barraca" type="Sprite2D" parent="Props"]
+position = Vector2(196, 218)
+texture = ExtResource("p_barraca")
+centered = false
+
+[node name="CaixaPano" type="Sprite2D" parent="Props"]
+position = Vector2(332, 268)
+texture = ExtResource("p_caixa_pano")
+centered = false
+
+[node name="Barril" type="Sprite2D" parent="Props"]
+position = Vector2(361, 264)
+texture = ExtResource("p_barril")
+centered = false
+
+[node name="Anfora" type="Sprite2D" parent="Props"]
+position = Vector2(383, 258)
+texture = ExtResource("p_anfora")
+centered = false
+
+[node name="Carroca" type="Sprite2D" parent="Props"]
+position = Vector2(688, 250)
+texture = ExtResource("p_carroca_mao")
+centered = false
+
+[node name="SacosEmpilhados" type="Sprite2D" parent="Props"]
+position = Vector2(756, 268)
+texture = ExtResource("p_sacos_empilhados")
+centered = false
+
+[node name="Guindaste" type="Sprite2D" parent="Props"]
+position = Vector2(833, 192)
+texture = ExtResource("p_guindaste")
+centered = false
+
+[node name="BarcoNaufragado" type="Sprite2D" parent="Props"]
+position = Vector2(962, 330)
+texture = ExtResource("p_barco_quebrado")
+centered = false
+
+[node name="PosteCorda" type="Sprite2D" parent="Props"]
+position = Vector2(1082, 258)
+texture = ExtResource("p_poste_corda")
+centered = false
+
+[node name="CordaSolta" type="Sprite2D" parent="Props"]
+position = Vector2(1104, 276)
+texture = ExtResource("p_corda_solta")
+centered = false
+
+[node name="Ancora" type="Sprite2D" parent="Props"]
+position = Vector2(1122, 248)
+texture = ExtResource("p_ancora")
+centered = false
+
+[node name="PilhaTabuas" type="Sprite2D" parent="Props"]
+position = Vector2(1150, 261)
+texture = ExtResource("p_pilha_tabuas")
+centered = false
+
+[node name="RedePendurada" type="Sprite2D" parent="Props"]
+position = Vector2(1506, 190)
+texture = ExtResource("p_rede_pendurada")
+centered = false
+
+[node name="BarrilDeitado" type="Sprite2D" parent="Props"]
+position = Vector2(1532, 268)
+texture = ExtResource("p_barril_deitado")
+centered = false
+
+[node name="SacoGraos" type="Sprite2D" parent="Props"]
+position = Vector2(1558, 270)
+texture = ExtResource("p_saco_graos")
+centered = false
+
+[node name="Lanterna" type="Sprite2D" parent="Props"]
+position = Vector2(1584, 198)
+texture = ExtResource("p_lanterna_parede")
+centered = false
+
+[node name="PosteRoldana" type="Sprite2D" parent="Props"]
+position = Vector2(1634, 234)
+texture = ExtResource("p_poste_roldana")
+centered = false
+
+[node name="CabecoMadeira" type="Sprite2D" parent="Props"]
+position = Vector2(1748, 196)
+texture = ExtResource("p_cabeco_madeira")
+centered = false
+
+[node name="BarrilQuebrado" type="Sprite2D" parent="Props"]
+position = Vector2(1786, 266)
+texture = ExtResource("p_barril_quebrado")
+centered = false
+
+[node name="AnforaQuebrada" type="Sprite2D" parent="Props"]
+position = Vector2(1870, 275)
+texture = ExtResource("p_anfora_quebrada")
+centered = false
+
+[node name="CaixaQuebrada" type="Sprite2D" parent="Props"]
+position = Vector2(1893, 271)
+texture = ExtResource("p_caixa_quebrada")
+centered = false
 
 [node name="Escada" type="Area2D" parent="."]
 position = Vector2(1470, 176)

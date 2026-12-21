@@ -125,6 +125,12 @@ func _run() -> void:
 	_tap("debug_collisions")
 
 	# Controles de toque visíveis.
+	# Subindo a escadaria de pedra (declive), com o guindaste e a carroça ao fundo.
+	await _place(Vector2(500, 287))
+	_hold("move_right")
+	await _frames(75)
+	_release("move_right")
+	await _save("beta01_escadaria")
 	# Os botões só são montados no _ready: recria a camada forçando a exibição.
 	var old := scene.get_node("TouchControls")
 	var touch: CanvasLayer = load("res://scripts/ui/touch_controls.gd").new()
@@ -133,7 +139,7 @@ func _run() -> void:
 	old.queue_free()
 	scene.add_child(touch)
 	p.set("debug_invincible", false)
-	await _place(Vector2(600, 287))
+	await _place(Vector2(470, 287))
 	await _frames(10)
 	await _save("beta01_toque")
 	quit()

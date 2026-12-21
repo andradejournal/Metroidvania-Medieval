@@ -36,6 +36,34 @@ cada (`equipado`/`livre` × `d`/`e`). **Falta animação** para todos.
 |---|---|---|
 | Cais estático 640x360 (pacote V3) | assets/backgrounds/cais_provisorio.png | provisório |
 
+## Props do cais V3 (pranchas do dono, convertidas)
+
+Fonte: `assets/source/props_cais/{1,2}.webp` (pranchas enviadas pelo dono, fora do Godot por
+`.gdignore`). Gerador: `python3 tools/environment/props_cais_v3.py [--folha]`, que recorta, reduz
+por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
+`assets/environment/props/cais_v3/`. Folha de revisão: `docs/screenshots/props_cais_v3_folha_x3.png`.
+
+| Asset | Tamanho | No cais jogável | Status |
+|---|---|---|---|
+| cabeco_ferro, cabeco_madeira, poste_corda | 16–26 x 20–30 | sim | RASCUNHO |
+| ancora | 30x40 | sim | RASCUNHO |
+| escada_mao | 25x56 | não (a cena já tem escada funcional) | RASCUNHO |
+| barraca (águia do toldo trocada por cruz, a pedido do dono) | 85x70 | sim | RASCUNHO |
+| carroca_mao | 62x38 | sim | RASCUNHO |
+| rampa_tabuas | 70x50 | não | RASCUNHO |
+| poste_roldana, lanterna_parede, rede_pendurada | 21–39 x 30–54 | sim | RASCUNHO |
+| pilha_tabuas | 50x27 | sim | RASCUNHO |
+| guindaste | 107x96 | sim | RASCUNHO |
+| barco | 104x41 | não | RASCUNHO |
+| barco_quebrado | 100x38 | sim (no abismo) | RASCUNHO |
+| escadaria_pedra (**jogável**, declive de ~43°; tom puxado para a cantaria) | 105x68 | sim, no lugar do Degrau 1 | RASCUNHO |
+| caixa_pequena, caixa_alta, caixa_pano, caixa_quebrada, caixas_empilhadas | 20–31 x 16–34 | pano e quebrada | RASCUNHO |
+| barril, barril_deitado, barril_quebrado | 19–28 x 20–24 | sim | RASCUNHO |
+| anfora, anfora_oliveira, anfora_tampada, anfora_quebrada | 15–22 x 13–30 | anfora e quebrada | RASCUNHO |
+| saco, saco_graos, sacos_empilhados | 19–27 x 18–20 | grãos e empilhados | RASCUNHO |
+| corda_enrolada, corda_solta, rede_enrolada | 18–26 x 12–16 | cordas | RASCUNHO |
+| cesto_peixes, cesto_vazio | 21–23 x 16–18 | não | RASCUNHO |
+
 ## Interface e efeitos de combate
 
 | Asset | Pasta | Status |

@@ -33,8 +33,20 @@ func _walk(node: Node) -> void:
 
 
 func _draw_shape(cs: CollisionShape2D) -> void:
+	if cs.disabled:
+		return
+	var poly := cs.shape as ConvexPolygonShape2D
+	if poly != null:
+		# Declives (escadaria de pedra): cenário em azul.
+		var pts := PackedVector2Array()
+		for v in poly.points:
+			pts.append((cs.global_transform * v).round())
+		draw_colored_polygon(pts, Color(Palette.AZUL_ACINZENTADO, 0.18))
+		pts.append(pts[0])
+		draw_polyline(pts, Palette.AZUL_ACINZENTADO, 1.0)
+		return
 	var rect := cs.shape as RectangleShape2D
-	if rect == null or cs.disabled:
+	if rect == null:
 		return
 	var owner_obj := cs.get_parent()
 	var color := Palette.AZUL_ACINZENTADO

@@ -30,6 +30,7 @@ func _run() -> void:
 	await _test_coyote()
 	await _test_dash()
 	await _test_combo()
+	await _test_stairs()
 	await _test_crouch_passage()
 	await _test_ladder()
 	await _test_ledge()
@@ -187,6 +188,42 @@ func _test_combo() -> void:
 	_release("jump")
 	_check("golpe aéreo acerta o boneco", air and dummy.get("_total") - before > 0.0, "dano %.0f" % (dummy.get("_total") - before))
 	await _frames(40)
+
+
+func _test_stairs() -> void:
+	# Escadaria de pedra: declive de ~43° de x 544 (y 288) a x 618 (y 220), topo até 662.
+	for run in [false, true]:
+		var tag := "correndo" if run else "andando"
+		_place(Vector2(500, 287))
+		await _frames(10)
+		var airborne := false
+		_hold("move_right")
+		if run:
+			_hold("run")
+		for i in 300:
+			await physics_frame
+			if p.global_position.x > 650.0:
+				break
+			if p.state.id in [&"FALL", &"JUMP_RISE", &"JUMP_APEX"]:
+				airborne = true
+		_release("move_right")
+		_release("run")
+		await _frames(20)
+		_check("escadaria: sobe %s até o topo (y=220)" % tag, not airborne and absf(p.global_position.y - 220.0) < 1.0 and p.is_on_floor(), "x=%.1f y=%.1f %s" % [p.global_position.x, p.global_position.y, p.state.id])
+		airborne = false
+		_hold("move_left")
+		if run:
+			_hold("run")
+		for i in 300:
+			await physics_frame
+			if p.global_position.x < 520.0:
+				break
+			if p.state.id in [&"FALL", &"JUMP_RISE", &"JUMP_APEX"]:
+				airborne = true
+		_release("move_left")
+		_release("run")
+		await _frames(20)
+		_check("escadaria: desce %s sem cair (y=288)" % tag, not airborne and absf(p.global_position.y - 288.0) < 1.0, "x=%.1f y=%.1f %s" % [p.global_position.x, p.global_position.y, p.state.id])
 
 
 func _test_crouch_passage() -> void:
