@@ -5,7 +5,7 @@ O `SpriteAnimator` (`scripts/combat/sprite_animator.gd`) lê o manifesto. Se a f
 animação existir, ele a usa sozinho. Se faltar, mostra a pose estática indicada em `placeholder`
 e marca a animação como **PROVISÓRIA** (aparece no painel F1).
 
-**Nenhuma animação abaixo está pronta.** Hoje todas usam a pose estática do elenco V3.
+**Niketas: as 26 animações abaixo têm folha** (2026-12-21; `_e` é espelho por quadro, a retocar). **Reanimado: nenhuma pronta**, ainda usa a pose estática do elenco V3.
 Nada é deformado, esticado, interpolado nem espelhado por código.
 
 ## Convenção das folhas

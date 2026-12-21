@@ -13,7 +13,7 @@ cada (`equipado`/`livre` × `d`/`e`). **Falta animação** para todos.
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Niketas | assets/characters/niketas | 2 | — | OK (estático) |
+| Niketas | assets/characters/niketas | 2 | 26 (anim/) | OK (animado; espelho do lado esquerdo a retocar) |
 | Guillaume | assets/characters/guillaume | 2 | — | OK (estático) |
 | Theodoros | assets/characters/theodoros | 5 | — | OK (estático) |
 | Anselmo | assets/characters/anselmo | 5 | — | OK (estático) |

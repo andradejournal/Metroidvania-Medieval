@@ -257,7 +257,8 @@ desta sessão e deixou de fora as constantes `ACTION_JOY_*`, o que impedia o arq
 constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 
 **Limitações e pendências:**
-- [ ] Todas as animações são provisórias (pose estática). Faltam 26 do Niketas e 7 do Reanimado
+- [x] Niketas: 26 animações entregues (`assets/characters/niketas/anim/`, pacote Niketas_Beta01, 2026-12-21). Os PNGs batem com o manifesto (quadros, 96x80, pés na linha 79) e o teste de movimento passa (38/38). A versão `_e` é espelho por quadro, inclusive monograma e gesto do `pray`; precisa de retoque. `turn`, `death` e `ledge_climb` pedem revisão no cenário. Falta ainda ver tudo rodando em jogo.
+- [ ] Reanimado: 7 animações ainda provisórias
   (`docs/ANIMATION_MANIFEST.md`). Agachado, pendurado e rezando mostram a pose em pé.
 - [ ] Sem áudio: o parry ainda não tem som metálico.
 - [ ] O `Player` tem vida própria e ainda não usa o `Health` nem o `Inventory` da cena de teste de HP. Falta unificar.
