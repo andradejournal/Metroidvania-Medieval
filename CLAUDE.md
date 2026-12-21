@@ -1,8 +1,10 @@
 # IMAGO DEI: guia para sessões do Claude
 
-Metroidvania medieval 2D em Godot 4.4+ / GDScript. Fase atual: **Protótipo
-Visual 01: Castrum Sancti Michaelis** (Apúlia, 1064). O objetivo é **apenas
-validar a arte**: sem combate, IA, movimento do jogador ou HUD.
+Metroidvania medieval 2D em Godot 4.4+ / GDScript. Fase atual: **Beta 0.1,
+movimentação e combate** de Niketas no cais jogável (Apúlia, 1064). Já tem movimento,
+combo, esquiva, defesa e parry, o Reanimado com IA simples, interações (NPCs, oratório,
+escada, bordas), HUD mínimo e debug F1–F9. As animações ainda são **provisórias**
+(poses estáticas): veja `docs/ANIMATION_MANIFEST.md`.
 
 Antes de trabalhar, leia: `docs/PROGRESS.md` (onde estamos),
 `docs/ART_DIRECTION.md` (regras de arte) e `docs/ASSET_LIST.md` (o que falta).
@@ -47,15 +49,37 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 - Depois de mudar a cena, rode a captura de screenshots e olhe `docs/screenshots/*_x3.png`.
 - Godot instalado em `~/.local/bin/godot` (4.8).
 - Origem dos personagens: centro dos pés. Chão do cais provisório: y = 288.
-- Cena principal provisória: `scenes/environments/cais_provisorio.tscn` (fundo estático
-  do pacote V3). O Cais Imperial v1 (480x270) está posto de lado até ser refeito.
-- Animação de personagem: 6–10 FPS, independente dos 60 FPS. O elenco V3 ainda é estático.
+- Cena principal: `scenes/environments/cais_jogavel.tscn` (Beta 0.1, mundo 1920x360,
+  chão em y = 288). As peças vêm de `tools/sprites/elenco_v3/cais_jogavel.js`, com as cores
+  do cais V3. O visualizador do elenco continua em `scenes/environments/cais_provisorio.tscn`.
+  O Cais Imperial v1 (480x270) está posto de lado até ser refeito.
+- Animação de personagem: 8–16 FPS, independente dos 60 FPS. O elenco V3 ainda é estático.
+  O `SpriteAnimator` lê `data/animations/*.json` e usa a folha `<nome>_<anim>_{d,e}.png`
+  quando ela existe; sem ela, mostra a pose estática marcada como PROVISÓRIA. **Nunca
+  deforme, estique nem espelhe imagens estáticas para simular animação.**
+
+## Gameplay (Beta 0.1)
+
+- Jogador: `scenes/player/niketas_jogador.tscn` + `scripts/player/player.gd`. Máquina de
+  estados com um script por estado em `scripts/player/states/`; as transições permitidas
+  estão declaradas em `Player._build_states`.
+- **Todos os parâmetros** ficam em `data/player/niketas_config.tres` (`PlayerConfig`),
+  inclusive os golpes (`AttackData`). O F8 edita durante o jogo.
+- Combate: `Hitbox`, `Hurtbox` e `HitInfo` em `scripts/combat/`. As camadas de física têm nome
+  em `project.godot` (1 mundo, 2 plataforma fina, 3 jogador, 4 inimigo, 5–8 hurtboxes e
+  hitboxes, 9 interação, 10 escada). O autoload `GameTime` faz hitstop, câmera lenta e congelamento.
+- Depois de mexer na física, rode o teste:
+  `godot --headless --path . -s res://scripts/debug/movement_test.gd` (38 verificações).
+- Screenshots da cena jogável: `scripts/debug/capture_gameplay.gd` → `docs/screenshots/beta01_*`.
+- A vida e o inventário da cena `scenes/test/teste_hp.tscn` (`Health`, `HitReaction`,
+  `Inventory`) são um sistema paralelo, ainda não ligado ao `Player`.
 
 ## Convenções de código
 
 - GDScript com tipos estáticos, tabs, `class_name` em componentes reutilizáveis.
 - Input só via ações registradas em `scripts/core/visual_settings.gd`.
-  Toggles F1–F4 chegam por sinais do autoload `VisualSettings`.
+  Toggles F1–F4 da vitrine chegam por sinais do autoload `VisualSettings`. Na cena
+  jogável, o `DebugTools` desliga `showcase_hotkeys`, e as F1–F9 passam a ser do debug.
 - Luzes que reagem a F3 vão no grupo `dynamic_lights`; fogo vai também em `night_lights`.
 - Nomes de nós e pastas de cena em português; código e API em inglês.
 - Cenas `.tscn` podem ser escritas à mão, mas valide abrindo no Godot.
@@ -67,4 +91,6 @@ godot --path .                              # abre o jogo
 godot --path . --editor                     # abre o editor
 python3 tools/build_palette.py              # regenera a paleta
 godot --display-driver x11 --path . -s res://scripts/debug/capture_sectors.gd   # screenshots p/ revisão
+godot --display-driver x11 --path . -s res://scripts/debug/capture_gameplay.gd  # screenshots da Beta 0.1
+godot --headless --path . -s res://scripts/debug/movement_test.gd               # teste de física e combate
 ```
