@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+*.tmp
+export_presets.cfg
+builds/
+
+# Python
+__pycache__/
+*.pyc
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

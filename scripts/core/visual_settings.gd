@@ -1,0 +1,94 @@
+extends Node
+## Autoload "VisualSettings": estado global do protótipo visual.
+##
+## Registra as ações de input (feito em código para manter o
+## project.godot legível) e transmite os toggles F1–F4 / F11 por sinais.
+## Nenhum outro script lê teclas de função diretamente.
+
+signal labels_toggled(visible: bool)
+signal debug_toggled(visible: bool)
+signal lighting_toggled(enabled: bool)
+signal time_of_day_changed(time: int)
+
+enum TimeOfDay { DAY, DUSK, NIGHT }
+
+const TIME_NAMES := {
+	TimeOfDay.DAY: "Dia",
+	TimeOfDay.DUSK: "Entardecer",
+	TimeOfDay.NIGHT: "Noite",
+}
+
+## Mapa ação -> teclas. Botões do mouse ficam em ACTION_MOUSE.
+const ACTION_KEYS := {
+	"cam_left": [KEY_A, KEY_LEFT],
+	"cam_right": [KEY_D, KEY_RIGHT],
+	"cam_up": [KEY_UP],
+	"cam_down": [KEY_DOWN],
+	"cam_reset": [KEY_R],
+	"sector_1": [KEY_1, KEY_KP_1],
+	"sector_2": [KEY_2, KEY_KP_2],
+	"sector_3": [KEY_3, KEY_KP_3],
+	"toggle_labels": [KEY_F1],
+	"toggle_debug": [KEY_F2],
+	"toggle_lighting": [KEY_F3],
+	"cycle_time": [KEY_F4],
+	"toggle_fullscreen": [KEY_F11],
+}
+const ACTION_MOUSE := {
+	"zoom_in": MOUSE_BUTTON_WHEEL_UP,
+	"zoom_out": MOUSE_BUTTON_WHEEL_DOWN,
+}
+
+var labels_visible := false
+var debug_visible := false
+var lighting_enabled := true
+var time_of_day: int = TimeOfDay.DUSK
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_register_inputs()
+
+
+func _register_inputs() -> void:
+	for action: String in ACTION_KEYS:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for key: Key in ACTION_KEYS[action]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = key
+			InputMap.action_add_event(action, ev)
+	for action: String in ACTION_MOUSE:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		var mb := InputEventMouseButton.new()
+		mb.button_index = ACTION_MOUSE[action]
+		InputMap.action_add_event(action, mb)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_labels"):
+		labels_visible = not labels_visible
+		labels_toggled.emit(labels_visible)
+	elif event.is_action_pressed("toggle_debug"):
+		debug_visible = not debug_visible
+		debug_toggled.emit(debug_visible)
+	elif event.is_action_pressed("toggle_lighting"):
+		lighting_enabled = not lighting_enabled
+		lighting_toggled.emit(lighting_enabled)
+	elif event.is_action_pressed("cycle_time"):
+		time_of_day = (time_of_day + 1) % TimeOfDay.size()
+		time_of_day_changed.emit(time_of_day)
+	elif event.is_action_pressed("toggle_fullscreen"):
+		_toggle_fullscreen()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _toggle_fullscreen() -> void:
+	var win := get_window()
+	if win.mode == Window.MODE_FULLSCREEN or win.mode == Window.MODE_EXCLUSIVE_FULLSCREEN:
+		win.mode = Window.MODE_WINDOWED
+	else:
+		win.mode = Window.MODE_FULLSCREEN

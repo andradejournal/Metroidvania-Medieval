@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug/debug_overlay.gd" id="1_dbg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.0627, 0.0824, 0.1137, 0.82)
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+
+[node name="DebugOverlay" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_dbg")
+
+[node name="Panel" type="PanelContainer" parent="."]
+visible = false
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 160.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="Info" type="Label" parent="Panel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.886, 0.835, 0.722, 1)
+theme_override_font_sizes/font_size = 8
+text = "debug"

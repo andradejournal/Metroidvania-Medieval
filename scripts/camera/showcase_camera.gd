@@ -1,0 +1,132 @@
+class_name ShowcaseCamera
+extends Camera2D
+## Câmera livre do protótipo visual.
+##
+## A/D ou ←/→: horizontal · ↑/↓: vertical · roda do mouse: zoom em níveis
+## discretos · R: posição inicial · 1/2/3: centraliza nos setores.
+## A posição é arredondada para pixels inteiros para não "tremer" a arte.
+
+signal sector_changed(index: int, sector_name: String)
+
+## Largura e altura do mundo jogável, em pixels internos.
+@export var world_size := Vector2i(1440, 270)
+## Velocidade em pixels internos por segundo, no zoom 1x.
+@export var pan_speed := 160.0
+## Níveis de zoom permitidos. 1.0 = 480x270 pixels de mundo na tela.
+## Apenas inteiros preservam a densidade de pixels; 0.5 é visão geral.
+@export var zoom_levels: Array[float] = [0.5, 1.0, 2.0, 3.0]
+@export var start_zoom_index := 1
+## Centros horizontais dos setores A, B e C.
+@export var sector_centers: Array[float] = [240.0, 720.0, 1200.0]
+@export var sector_names: Array[String] = [
+	"Cais Imperial", "Caminho das Oliveiras", "Portão da Fortaleza",
+]
+@export var start_position := Vector2(240, 135)
+@export var travel_time := 0.8
+
+var _zoom_index := 1
+var _exact_position := Vector2.ZERO
+var _tween: Tween
+var _current_sector := -1
+
+
+func _ready() -> void:
+	_zoom_index = clampi(start_zoom_index, 0, zoom_levels.size() - 1)
+	_apply_zoom()
+	_exact_position = start_position
+	_commit_position()
+
+
+func _process(delta: float) -> void:
+	var dir := Input.get_vector("cam_left", "cam_right", "cam_up", "cam_down")
+	if dir != Vector2.ZERO:
+		_kill_tween()
+		_exact_position += dir * pan_speed * delta / zoom.x
+		_commit_position()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("zoom_in"):
+		_set_zoom_index(_zoom_index + 1)
+	elif event.is_action_pressed("zoom_out"):
+		_set_zoom_index(_zoom_index - 1)
+	elif event.is_action_pressed("cam_reset"):
+		_set_zoom_index(start_zoom_index)
+		travel_to(start_position)
+	elif event.is_action_pressed("sector_1"):
+		go_to_sector(0)
+	elif event.is_action_pressed("sector_2"):
+		go_to_sector(1)
+	elif event.is_action_pressed("sector_3"):
+		go_to_sector(2)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func go_to_sector(index: int) -> void:
+	if index < 0 or index >= sector_centers.size():
+		return
+	travel_to(Vector2(sector_centers[index], _exact_position.y))
+
+
+func travel_to(target: Vector2) -> void:
+	_kill_tween()
+	_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tween.tween_method(_tween_step, _exact_position, _clamped(target), travel_time)
+
+
+func current_sector() -> int:
+	return _current_sector
+
+
+func zoom_level() -> float:
+	return zoom_levels[_zoom_index]
+
+
+func _tween_step(p: Vector2) -> void:
+	_exact_position = p
+	_commit_position()
+
+
+func _set_zoom_index(i: int) -> void:
+	_zoom_index = clampi(i, 0, zoom_levels.size() - 1)
+	_apply_zoom()
+	_commit_position()
+
+
+func _apply_zoom() -> void:
+	var z := zoom_levels[_zoom_index]
+	zoom = Vector2(z, z)
+
+
+## Limita a câmera ao mundo considerando o tamanho visível no zoom atual.
+func _clamped(p: Vector2) -> Vector2:
+	var half := get_viewport_rect().size / zoom / 2.0
+	var out := p
+	for axis in 2:
+		var lo := half[axis]
+		var hi := float(world_size[axis]) - half[axis]
+		out[axis] = float(world_size[axis]) / 2.0 if lo > hi else clampf(p[axis], lo, hi)
+	return out
+
+
+func _commit_position() -> void:
+	_exact_position = _clamped(_exact_position)
+	global_position = _exact_position.round()
+	_update_sector()
+
+
+func _update_sector() -> void:
+	var best := 0
+	for i in sector_centers.size():
+		if absf(sector_centers[i] - _exact_position.x) < absf(sector_centers[best] - _exact_position.x):
+			best = i
+	if best != _current_sector:
+		_current_sector = best
+		sector_changed.emit(best, sector_names[best])
+
+
+func _kill_tween() -> void:
+	if _tween and _tween.is_valid():
+		_tween.kill()

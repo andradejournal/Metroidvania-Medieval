@@ -1,0 +1,65 @@
+GIMP Palette
+Name: Imago Dei
+Columns: 8
+#
+ 16  21  29	pedra_0
+ 43  47  54	pedra_1
+ 81  74  67	pedra_2
+113 103  90	pedra_3
+146 133 114	pedra_4
+175 152 117	pedra_5
+194 174 138	pedra_6
+226 213 184	pedra_7
+ 16  21  29	mar_0
+ 23  35  49	mar_1
+ 41  63  80	mar_2
+ 62  82  98	mar_3
+ 83 101 116	mar_4
+132 144 151	mar_5
+168 158 137	mar_6
+ 16  21  29	folhagem_0
+ 23  37  42	folhagem_1
+ 41  53  43	folhagem_2
+ 60  68  51	folhagem_3
+ 80  84  59	folhagem_4
+117 107  77	folhagem_5
+154 135  91	folhagem_6
+ 16  21  29	imperial_0
+ 41  26  39	imperial_1
+ 72  27  36	imperial_2
+ 95  35  43	imperial_3
+118  43  50	imperial_4
+139  64  47	imperial_5
+ 16  21  29	purpura_0
+ 45  33  55	purpura_1
+ 81  44  70	purpura_2
+ 97  44  59	purpura_3
+ 81  74  67	terracota_0
+117  82  66	terracota_1
+152  88  63	terracota_2
+189 110  60	terracota_3
+218 137  81	terracota_4
+ 81  74  67	ouro_0
+139 113  73	ouro_1
+196 155  84	ouro_2
+216 183 125	ouro_3
+226 213 184	ouro_4
+ 72  27  36	fogo_0
+152  88  63	fogo_1
+218 137  81	fogo_2
+231 173 118	fogo_3
+226 213 184	fogo_4
+ 79  56  54	pele_0
+120  82  66	pele_1
+153 110  84	pele_2
+172 147 110	pele_3
+ 16  21  29	pele_morta_0
+ 80  88  95	pele_morta_1
+114 117 116	pele_morta_2
+138 140 136	pele_morta_3
+ 16  21  29	metal_0
+ 23  35  49	metal_1
+ 62  69  74	metal_2
+ 83 101 116	metal_3
+132 144 151	metal_4
+188 180 161	metal_5
