@@ -1,0 +1,56 @@
+{
+ "carvalho": {
+  "h": 150
+ },
+ "cipreste": {
+  "h": 112
+ },
+ "arbusto": {
+  "w": 40
+ },
+ "samambaia": {
+  "w": 24
+ },
+ "pedra_m": {
+  "w": 28
+ },
+ "pedra_p": {
+  "w": 18
+ },
+ "pedras_musgo": {
+  "w": 64
+ },
+ "cruz_pedra": {
+  "h": 46
+ },
+ "coluna_quebrada_a": {
+  "h": 74
+ },
+ "coluna_quebrada_b": {
+  "h": 60
+ },
+ "capitel": {
+  "w": 30
+ },
+ "juncal": {
+  "h": 40
+ },
+ "arco_ruina": {
+  "w": 130
+ },
+ "colunata": {
+  "w": 160
+ },
+ "torre_vigia": {
+  "h": 238
+ },
+ "muro_hera": {
+  "w": 96
+ },
+ "tronco_oco": {
+  "w": 120
+ },
+ "entulho": {
+  "w": 40
+ }
+}

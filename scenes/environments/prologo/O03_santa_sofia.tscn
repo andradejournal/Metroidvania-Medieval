@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -7,16 +7,10 @@
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
 [ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/nave_o03.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/nave_o03.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/feixe_o03.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/tapete_o03.png" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/templon_o03.png" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/candelabro.png" id="t4"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/corrente_o03.png" id="t5"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/polykandelon.png" id="t6"]
-[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="t7"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t8"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/proskynetarion.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t3"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -78,97 +72,15 @@ centered = false
 position = Vector2(700, 250)
 modulate = Color(1, 1, 1, 0.1)
 
-[node name="Tapete" type="Sprite2D" parent="Arte"]
-texture_repeat = 2
-texture = ExtResource("t2")
-centered = false
-position = Vector2(528, 701)
-region_enabled = true
-region_rect = Rect2(0, 0, 224, 6)
-
-[node name="Templon" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t3")
-centered = false
-position = Vector2(490, 600)
-
-[node name="Candelabro0" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t4")
-centered = false
-position = Vector2(596, 620)
-
-[node name="Candelabro1" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t4")
-centered = false
-position = Vector2(670, 620)
-
-[node name="Lustres" type="Node2D" parent="Arte"]
-script = ExtResource("ciclo")
-fps = 6.0
-
-[node name="Corrente0" type="Sprite2D" parent="Arte"]
-texture_repeat = 2
-texture = ExtResource("t5")
-centered = false
-position = Vector2(639, 240)
-region_enabled = true
-region_rect = Rect2(0, 0, 3, 152)
-
-[node name="Lustre0" type="Sprite2D" parent="Arte/Lustres"]
-texture = ExtResource("t6")
-centered = false
-position = Vector2(618, 392)
-hframes = 4
-metadata/frame_offset = 0
-
-[node name="Corrente1" type="Sprite2D" parent="Arte"]
-texture_repeat = 2
-texture = ExtResource("t5")
-centered = false
-position = Vector2(464, 240)
-region_enabled = true
-region_rect = Rect2(0, 0, 3, 278)
-
-[node name="Lustre1" type="Sprite2D" parent="Arte/Lustres"]
-texture = ExtResource("t6")
-centered = false
-position = Vector2(443, 518)
-hframes = 4
-metadata/frame_offset = 1
-
-[node name="Corrente2" type="Sprite2D" parent="Arte"]
-texture_repeat = 2
-texture = ExtResource("t5")
-centered = false
-position = Vector2(814, 240)
-region_enabled = true
-region_rect = Rect2(0, 0, 3, 278)
-
-[node name="Lustre2" type="Sprite2D" parent="Arte/Lustres"]
-texture = ExtResource("t6")
-centered = false
-position = Vector2(793, 518)
-hframes = 4
-metadata/frame_offset = 2
-
 [node name="Oratorio" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t7")
+texture = ExtResource("t2")
 centered = false
 position = Vector2(196, 608)
 
 [node name="Banco" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t8")
+texture = ExtResource("t3")
 centered = false
 position = Vector2(250, 694)
-
-[node name="Proskynetarion0" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t9")
-centered = false
-position = Vector2(360, 616)
-
-[node name="Proskynetarion1" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t9")
-centered = false
-position = Vector2(900, 616)
 
 [node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 

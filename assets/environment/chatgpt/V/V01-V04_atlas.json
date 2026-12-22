@@ -4,7 +4,7 @@
  "cores": 32,
  "pecas": [
   {
-   "arquivo": "peca_01.png",
+   "arquivo": "carvalho.png",
    "caixa_origem": [
     36,
     8,
@@ -12,12 +12,12 @@
     172
    ],
    "tamanho": [
-    123,
-    109
+    169,
+    150
    ]
   },
   {
-   "arquivo": "peca_02.png",
+   "arquivo": "cipreste.png",
    "caixa_origem": [
     272,
     8,
@@ -25,12 +25,12 @@
     172
    ],
    "tamanho": [
-    28,
-    109
+    29,
+    112
    ]
   },
   {
-   "arquivo": "peca_03.png",
+   "arquivo": "arbusto.png",
    "caixa_origem": [
     384,
     92,
@@ -38,12 +38,12 @@
     172
    ],
    "tamanho": [
-    84,
-    51
+    40,
+    24
    ]
   },
   {
-   "arquivo": "peca_04.png",
+   "arquivo": "samambaia.png",
    "caixa_origem": [
     552,
     96,
@@ -51,12 +51,12 @@
     172
    ],
    "tamanho": [
-    77,
-    48
+    24,
+    15
    ]
   },
   {
-   "arquivo": "peca_05.png",
+   "arquivo": "capim_a.png",
    "caixa_origem": [
     716,
     116,
@@ -69,7 +69,7 @@
    ]
   },
   {
-   "arquivo": "peca_06.png",
+   "arquivo": "capim_b.png",
    "caixa_origem": [
     804,
     132,
@@ -82,7 +82,7 @@
    ]
   },
   {
-   "arquivo": "peca_07.png",
+   "arquivo": "pedras_musgo.png",
    "caixa_origem": [
     948,
     100,
@@ -90,12 +90,12 @@
     168
    ],
    "tamanho": [
-    77,
-    42
+    64,
+    35
    ]
   },
   {
-   "arquivo": "peca_08.png",
+   "arquivo": "pedra_m.png",
    "caixa_origem": [
     1092,
     116,
@@ -103,12 +103,12 @@
     164
    ],
    "tamanho": [
-    48,
-    30
+    28,
+    17
    ]
   },
   {
-   "arquivo": "peca_09.png",
+   "arquivo": "pedra_p.png",
    "caixa_origem": [
     1188,
     124,
@@ -116,12 +116,12 @@
     160
    ],
    "tamanho": [
-    34,
-    19
+    18,
+    10
    ]
   },
   {
-   "arquivo": "peca_10.png",
+   "arquivo": "tronco_oco.png",
    "caixa_origem": [
     1380,
     84,
@@ -129,12 +129,12 @@
     172
    ],
    "tamanho": [
-    154,
-    57
+    120,
+    44
    ]
   },
   {
-   "arquivo": "peca_11.png",
+   "arquivo": "cruz_pedra.png",
    "caixa_origem": [
     1668,
     32,
@@ -142,12 +142,12 @@
     172
    ],
    "tamanho": [
-    78,
-    94
+    38,
+    46
    ]
   },
   {
-   "arquivo": "peca_12.png",
+   "arquivo": "estrada_trecho.png",
    "caixa_origem": [
     1840,
     88,
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "arquivo": "peca_13.png",
+   "arquivo": "coluna_quebrada_a.png",
    "caixa_origem": [
     20,
     200,
@@ -168,12 +168,12 @@
     328
    ],
    "tamanho": [
-    44,
-    84
+    39,
+    74
    ]
   },
   {
-   "arquivo": "peca_14.png",
+   "arquivo": "coluna_quebrada_b.png",
    "caixa_origem": [
     96,
     244,
@@ -181,12 +181,12 @@
     328
    ],
    "tamanho": [
-    50,
-    53
+    56,
+    60
    ]
   },
   {
-   "arquivo": "peca_15.png",
+   "arquivo": "coluna_baixa.png",
    "caixa_origem": [
     176,
     264,
@@ -199,7 +199,7 @@
    ]
   },
   {
-   "arquivo": "peca_16.png",
+   "arquivo": "base_coluna.png",
    "caixa_origem": [
     256,
     288,
@@ -212,7 +212,7 @@
    ]
   },
   {
-   "arquivo": "peca_17.png",
+   "arquivo": "capitel.png",
    "caixa_origem": [
     364,
     244,
@@ -220,12 +220,12 @@
     324
    ],
    "tamanho": [
-    49,
-    51
+    30,
+    31
    ]
   },
   {
-   "arquivo": "peca_18.png",
+   "arquivo": "muro_hera.png",
    "caixa_origem": [
     456,
     252,
@@ -233,12 +233,12 @@
     328
    ],
    "tamanho": [
-    183,
-    48
+    96,
+    25
    ]
   },
   {
-   "arquivo": "peca_19.png",
+   "arquivo": "colunata.png",
    "caixa_origem": [
     744,
     200,
@@ -246,12 +246,12 @@
     328
    ],
    "tamanho": [
-    311,
-    84
+    160,
+    43
    ]
   },
   {
-   "arquivo": "peca_20.png",
+   "arquivo": "arco_ruina.png",
    "caixa_origem": [
     1216,
     196,
@@ -259,12 +259,12 @@
     328
    ],
    "tamanho": [
-    293,
-    88
+    130,
+    39
    ]
   },
   {
-   "arquivo": "peca_21.png",
+   "arquivo": "bloco_a.png",
    "caixa_origem": [
     1688,
     296,
@@ -277,7 +277,7 @@
    ]
   },
   {
-   "arquivo": "peca_22.png",
+   "arquivo": "bloco_b.png",
    "caixa_origem": [
     1744,
     280,
@@ -290,7 +290,7 @@
    ]
   },
   {
-   "arquivo": "peca_23.png",
+   "arquivo": "degraus_a.png",
    "caixa_origem": [
     1816,
     260,
@@ -303,7 +303,7 @@
    ]
   },
   {
-   "arquivo": "peca_24.png",
+   "arquivo": "degraus_b.png",
    "caixa_origem": [
     1920,
     256,
@@ -316,7 +316,7 @@
    ]
   },
   {
-   "arquivo": "peca_25.png",
+   "arquivo": "escada_ruina.png",
    "caixa_origem": [
     2024,
     208,
@@ -329,7 +329,7 @@
    ]
   },
   {
-   "arquivo": "peca_26.png",
+   "arquivo": "ponte_arco.png",
    "caixa_origem": [
     40,
     348,
@@ -342,7 +342,7 @@
    ]
   },
   {
-   "arquivo": "peca_27.png",
+   "arquivo": "relva_fina.png",
    "caixa_origem": [
     576,
     424,
@@ -355,7 +355,7 @@
    ]
   },
   {
-   "arquivo": "peca_28.png",
+   "arquivo": "aterro_a.png",
    "caixa_origem": [
     704,
     396,
@@ -368,7 +368,7 @@
    ]
   },
   {
-   "arquivo": "peca_29.png",
+   "arquivo": "aterro_b.png",
    "caixa_origem": [
     872,
     380,
@@ -381,7 +381,7 @@
    ]
   },
   {
-   "arquivo": "peca_30.png",
+   "arquivo": "aterro_c.png",
    "caixa_origem": [
     1036,
     352,
@@ -394,7 +394,7 @@
    ]
   },
   {
-   "arquivo": "peca_31.png",
+   "arquivo": "lajes_a.png",
    "caixa_origem": [
     1328,
     388,
@@ -407,7 +407,7 @@
    ]
   },
   {
-   "arquivo": "peca_32.png",
+   "arquivo": "lajes_b.png",
    "caixa_origem": [
     1484,
     388,
@@ -420,7 +420,7 @@
    ]
   },
   {
-   "arquivo": "peca_33.png",
+   "arquivo": "lajes_c.png",
    "caixa_origem": [
     1668,
     396,
@@ -433,7 +433,7 @@
    ]
   },
   {
-   "arquivo": "peca_34.png",
+   "arquivo": "junco_a.png",
    "caixa_origem": [
     1868,
     392,
@@ -446,7 +446,7 @@
    ]
   },
   {
-   "arquivo": "peca_35.png",
+   "arquivo": "junco_b.png",
    "caixa_origem": [
     1932,
     372,
@@ -459,7 +459,7 @@
    ]
   },
   {
-   "arquivo": "peca_36.png",
+   "arquivo": "juncal.png",
    "caixa_origem": [
     2016,
     352,
@@ -467,12 +467,12 @@
     452
    ],
    "tamanho": [
-    72,
-    66
+    43,
+    40
    ]
   },
   {
-   "arquivo": "peca_37.png",
+   "arquivo": "torre_vigia.png",
    "caixa_origem": [
     40,
     472,
@@ -480,12 +480,12 @@
     596
    ],
    "tamanho": [
-    100,
-    81
+    295,
+    238
    ]
   },
   {
-   "arquivo": "peca_38.png",
+   "arquivo": "muro_baixo.png",
    "caixa_origem": [
     216,
     532,
@@ -498,7 +498,7 @@
    ]
   },
   {
-   "arquivo": "peca_39.png",
+   "arquivo": "entulho.png",
    "caixa_origem": [
     388,
     544,
@@ -506,12 +506,12 @@
     596
    ],
    "tamanho": [
-    56,
-    27
+    40,
+    19
    ]
   },
   {
-   "arquivo": "peca_40.png",
+   "arquivo": "bloco_c.png",
    "caixa_origem": [
     508,
     532,
@@ -524,7 +524,7 @@
    ]
   },
   {
-   "arquivo": "peca_41.png",
+   "arquivo": "bloco_d.png",
    "caixa_origem": [
     584,
     560,
@@ -537,7 +537,7 @@
    ]
   },
   {
-   "arquivo": "peca_42.png",
+   "arquivo": "ponte_longa.png",
    "caixa_origem": [
     652,
     472,
@@ -550,7 +550,7 @@
    ]
   },
   {
-   "arquivo": "peca_43.png",
+   "arquivo": "hera_a.png",
    "caixa_origem": [
     1328,
     496,
@@ -563,7 +563,7 @@
    ]
   },
   {
-   "arquivo": "peca_44.png",
+   "arquivo": "hera_b.png",
    "caixa_origem": [
     1568,
     504,
@@ -576,7 +576,7 @@
    ]
   },
   {
-   "arquivo": "peca_45.png",
+   "arquivo": "hera_c.png",
    "caixa_origem": [
     1692,
     504,

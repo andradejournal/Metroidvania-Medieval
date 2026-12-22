@@ -129,24 +129,12 @@ def arte_o03(room: dict):
     P3, CJ = g["P3"], g["CJ"]
     w, h, f = room["w"], room["h"], room["piso"]
     a.node("Arte", "Node2D", ".")
-    a.sprite("Nave", O3 + "nave_o03.png", 0, 0)
+    a.sprite("Nave", CGO + "nave_o03.png", 0, 0)   # prancha do ChatGPT (nave_santa_sofia.py)
     # Feixes da cúpula, descendo para leste (alfa baixo).
     for i, x in enumerate((470, 590, 700)):
         a.sprite(f"Feixe{i}", O3 + "feixe_o03.png", x, 250, extra=("modulate = Color(1, 1, 1, 0.1)",))
-    # Templon diante da abside, passadeira e candelabros.
-    a.sprite("Tapete", O3 + "tapete_o03.png", 528, f - 3, region=(224, 6))
-    a.sprite("Templon", O3 + "templon_o03.png", 490, f - 104)
-    for i, x in enumerate((596, 670)):
-        a.no_chao(f"Candelabro{i}", CGO + "candelabro.png", x, f)
-    # Lustres (4 quadros a 6 FPS) nas correntes.
-    a.node("Lustres", "Node2D", "Arte", 'script = ExtResource("ciclo")', "fps = 6.0")
-    for i, (cx, y) in enumerate(((640, 392), (465, 518), (815, 518))):
-        a.sprite(f"Corrente{i}", O3 + "corrente_o03.png", cx - 1, 240, region=(3, y - 240))
-        a.sprite(f"Lustre{i}", O3 + "polykandelon.png", cx - 22, y, "Arte/Lustres",
-                 extra=("hframes = 4", f"metadata/frame_offset = {i}"))
+    # Templon, passadeira, candelabros, lustres e ícones já vêm pintados na nave do ChatGPT.
     # Descanso (16%B) sob a galeria oeste; ícones para veneração.
     a.no_chao("Oratorio", CJ + "oratorio.png", 196, f)
     a.no_chao("Banco", P3 + "banco.png", 250, f)
-    a.no_chao("Proskynetarion0", CGO + "proskynetarion.png", 360, f)
-    a.no_chao("Proskynetarion1", CGO + "proskynetarion.png", 900, f)
     return a

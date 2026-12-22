@@ -395,6 +395,7 @@ class Arte:
 CJ = "res://assets/environment/cais_jogavel/"
 P1 = "res://assets/environment/cais_p01/"
 V3 = "res://assets/environment/props/cais_v3/"
+CGV = "res://assets/environment/chatgpt/V/"
 CGH = "res://assets/environment/chatgpt/H/"
 CGP = "res://assets/environment/chatgpt/P/"   # peças recortadas do atlas do ChatGPT (tools/sprites/atlas_chatgpt)
 # Props do cais V3 que o atlas do ChatGPT substituiu (mesmo tamanho de arte): nome V3 -> peça do atlas.
@@ -673,6 +674,14 @@ def fundos_vale(a: Arte, room: dict) -> None:
         a.sprite("Faixa", VV + img + ".png", 0, y, nome)
 
 
+# Peças do kit do Vale que o atlas do ChatGPT (V) substituiu na arte solta (árvores, pedras, ruínas miúdas).
+TROCA_VV = {'carvalho': 'carvalho', 'cipreste': 'cipreste', 'arbusto_a': 'arbusto', 'arbusto_b': 'arbusto', 'samambaia': 'samambaia', 'pedra_b': 'pedra_m', 'pedra_a': 'pedra_p', 'pedra_c': 'pedra_p', 'cruz': 'cruz_pedra', 'coluna_quebrada': 'coluna_quebrada_a', 'capitel': 'capitel', 'juncos': 'juncal'}
+
+
+def p_vv(nome: str) -> str:
+    return (CGV + TROCA_VV[nome] if nome in TROCA_VV else VV + nome) + ".png"
+
+
 def arte_v01(room: dict) -> Arte:
     """Estrada florestal. Mesma montagem de tools/sprites/elenco_v3/previa_v01.py, no chão
     do graybox (f = 320). Continua a saída da P04: fim de tarde, estrada de terra, ciprestes.
@@ -686,7 +695,7 @@ def arte_v01(room: dict) -> Arte:
     arvores = [("carvalho", 96, f), ("cipreste", 300, f), ("arvore_b", 600, f - 24), ("cipreste", 930, f),
                ("carvalho", 1040, f), ("arvore_b", 1580, f), ("cipreste", 1736, f), ("cipreste", 1764, f)]
     for i, (nome, x, ch) in enumerate(arvores):
-        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Arvore{i}_{nome}", p_vv(nome), x, ch)
     # Chão: estrada da P04 com sulcos (topo na linha 4) e a terra da P04 no corpo.
     a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
     a.sprite("EstradaTopo", VV + "estrada_topo.png", 0, f - 4, region=(w, 18))
@@ -697,7 +706,7 @@ def arte_v01(room: dict) -> Arte:
               ("cruz", 1160, f), ("flores", 1188, f), ("arbusto_a", 1236, f), ("pedra_c", 1490, f),
               ("tufo_a", 1610, f), ("arbusto_b", 1690, f), ("samambaia", 1840, f), ("pedra_a", 1880, f)]
     for i, (nome, x, ch) in enumerate(miudos):
-        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Miudo{i}_{nome}", p_vv(nome), x, ch)
     # Caixa de suprimento (80%): por enquanto só a caixa do cais V3, sem pickup.
     a.no_chao("CaixaSuprimento", p_v3("caixa_pequena"), round(w * 0.8), f)
     for i, x in enumerate((250, 1000, 1640)):
@@ -755,7 +764,7 @@ def arte_v02(room: dict) -> Arte:
     a.node("Arte", "Node2D", ".")
     for i, (nome, x, ch) in enumerate([("carvalho", 120, f), ("cipreste", 270, f), ("arvore_b", 640, f - 128),
                                        ("cipreste", 830, f - 128), ("carvalho", 1150, f)]):
-        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Arvore{i}_{nome}", p_vv(nome), x, ch)
     a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
     a.sprite("EstradaTopo", VV + "estrada_topo.png", 0, f - 4, region=(w, 18))
     a.sprite("MuroArco", VV + "muro_arco.png", 448, f - 224)
@@ -766,7 +775,7 @@ def arte_v02(room: dict) -> Arte:
               ("capitel", 600, f), ("pedra_b", 760, f), ("tufo_a", 880, f), ("arbusto_b", 470, f - 128),
               ("flores", 820, f - 128), ("tufo_b", 700, f - 224), ("pedra_a", 1230, f), ("tambor", 1100, f)]
     for i, (nome, x, ch) in enumerate(miudos):
-        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Miudo{i}_{nome}", p_vv(nome), x, ch)
     for i, x in enumerate((140, 1010)):
         a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
     return a
@@ -790,7 +799,7 @@ def arte_v03(room: dict) -> Arte:
         a.sprite(f"Faixa{i}", VV + "rio.png", x, f - 36, "Arte/Rio", extra=("hframes = 4",))
     for i, (nome, x, ch) in enumerate([("carvalho", 0, f), ("cipreste", 200, f), ("arvore_b", 300, f),
                                        ("cipreste", 1440, f), ("carvalho", 1560, f), ("cipreste", 1830, f)]):
-        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Arvore{i}_{nome}", p_vv(nome), x, ch)
     a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
     a.sprite("EstradaOeste", VV + "estrada_topo.png", 0, f - 4, region=(512, 18))
     a.sprite("Leito", VV + "cascalho_topo.png", 512, f - 4, region=(896, 18))
@@ -803,7 +812,7 @@ def arte_v03(room: dict) -> Arte:
     miudos = [("arbusto_a", 60, f), ("juncos", 530, f), ("juncos", 1100, f), ("juncos", 1350, f),
               ("tufo_a", 790, f), ("pedra_c", 1000, f), ("arbusto_b", 1810, f), ("pedra_b", 1870, f)]
     for i, (nome, x, ch) in enumerate(miudos):
-        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Miudo{i}_{nome}", p_vv(nome), x, ch)
     # Os três estados da arte sobre a mesma colisão (documento, seção 5.6): carroças A/B e cargas
     # (peças do atlas do ChatGPT, tools/sprites/atlas_chatgpt), fumaça e poeira. Ver ponte_estados.gd.
     a.exts.append(("estados", "Script", "res://scripts/level/ponte_estados.gd"))
@@ -839,7 +848,7 @@ def arte_v04(room: dict) -> Arte:
     a.node("Arte", "Node2D", ".")
     for i, (nome, x, ch) in enumerate([("cipreste", 20, f), ("carvalho", 300, f - 128), ("arvore_b", 690, f),
                                        ("cipreste", 1010, f), ("carvalho", 1090, f), ("cipreste", 1230, f)]):
-        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Arvore{i}_{nome}", p_vv(nome), x, ch)
     a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
     a.sprite("EstradaTopo", VV + "estrada_topo.png", 0, f - 4, region=(w, 18))
     a.sprite("Torre", VV + "torre_vigia.png", 768, f - 234)
@@ -850,7 +859,7 @@ def arte_v04(room: dict) -> Arte:
               ("flores", 420, f - 128), ("tufo_a", 600, f - 128), ("capitel", 800, f - 192), ("tufo_b", 870, f - 192),
               ("pedra_c", 940, f - 192), ("coluna_quebrada", 1040, f), ("arbusto_b", 1150, f), ("pedra_a", 1200, f)]
     for i, (nome, x, ch) in enumerate(miudos):
-        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+        a.no_chao(f"Miudo{i}_{nome}", p_vv(nome), x, ch)
     for i, x in enumerate((200, 1120)):
         a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
     return a
@@ -920,8 +929,8 @@ def arte_m02(room: dict) -> Arte:
     a = Arte()
     w, h, f = room["w"], room["h"], room["piso"]
     fundos_montanha(a, room, pinhal=False)
-    a.node("Paredao", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-    a.sprite("Faixa", MM + "paredao.png", 0, f - 300, "Paredao")
+    a.node("Paredao", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(1280, 0)", "repeat_times = 3")
+    a.sprite("Faixa", CGM + "paredao.png", 0, f - 300, "Paredao")   # faixa do ChatGPT (fundo_paredao.py)
     a.node("Arte", "Node2D", ".")
     for i, (nome, x, ch) in enumerate([("pinheiro_b", 60, f), ("arvore_seca", 300, f), ("pinheiro", 560, f),
                                        ("pinheiro_b", 1190, f)]):
