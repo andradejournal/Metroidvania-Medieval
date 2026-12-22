@@ -96,7 +96,7 @@ def arte_o02(room: dict):
     NV = 4
     a.no_chao("Arcada", CGO + "arcada_4vaos.png", 0, f)
     a.sprite("ArcadaFim", O2 + "arcada_fim_o02.png", NV * 96, f - 152)
-    a.sprite("Nicho", P3 + "nicho.png", 2 * 96 + 55 - 14, f - 5 - 44)
+    a.sprite("Nicho", P3 + "nicho.png", 2 * 96 + 55 - 21, f - 5 - 48)
     a.no_chao("Banco0", P3 + "banco.png", 36, f)
     a.no_chao("Banco1", P3 + "banco.png", 3 * 96 + 36, f)
     for i in (1, 3):

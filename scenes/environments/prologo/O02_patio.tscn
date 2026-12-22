@@ -72,7 +72,7 @@ position = Vector2(384, 168)
 [node name="Nicho" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t4")
 centered = false
-position = Vector2(233, 271)
+position = Vector2(226, 267)
 
 [node name="Banco0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t5")

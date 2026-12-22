@@ -59,3 +59,33 @@ Atenção: os geradores JS/Python de `tools/sprites/` que escreviam os antigos (
 | `environment/ocrida_o03/corrente_o03.png` | (sem peça nova: o atlas já traz isto pintado) |
 | `environment/ocrida_o03/polykandelon.png` | (sem peça nova: o atlas já traz isto pintado) |
 | `environment/ocrida_o03/proskynetarion.png` | (sem peça nova: o atlas já traz isto pintado) |
+
+## Troca direta (mesmo quadro do antigo)
+
+| Oficial | Peça nova | Modo |
+|---|---|---|
+| `environment/catacumbas_a06/argola.png` | `chatgpt/D/argola.png` (encaixada em 14x22) | troca direta |
+| `environment/catacumbas_a06/cranios.png` | `chatgpt/D/cranios.png` (encaixada em 32x10) | troca direta |
+| `environment/catacumbas_a06/palha.png` | `chatgpt/D/palha.png` (encaixada em 40x6) | troca direta |
+| `environment/catacumbas_a06/arco.png` | `chatgpt/D/arco_aberto.png` (encaixada em 96x120) | troca direta |
+| `environment/catacumbas_a06/arcada_fundo.png` | `chatgpt/D/arco_cego.png` (encaixada em 96x144) | troca direta |
+| `environment/catacumbas_a06/nicho.png` | `chatgpt/D/arco_nicho.png` (encaixada em 40x48) | troca direta |
+| `environment/montanha_m/arvore_seca.png` | `chatgpt/M/arvore_seca.png` (encaixada em 60x110) | troca direta |
+| `environment/montanha_m/pinheiro.png` | `chatgpt/M/pinheiro_alto.png` (encaixada em 64x180) | troca direta |
+| `environment/montanha_m/pinheiro_b.png` | `chatgpt/M/pinheiro_medio.png` (encaixada em 44x120) | troca direta |
+| `environment/montanha_m/pedra_fria_a.png` | `chatgpt/M/pedra_p_a.png` (encaixada em 20x11) | troca direta |
+| `environment/montanha_m/pedra_fria_b.png` | `chatgpt/M/pedra_m_a.png` (encaixada em 30x15) | troca direta |
+| `environment/montanha_m/capim_ralo.png` | `chatgpt/M/capim_a.png` (encaixada em 12x8) | troca direta |
+| `environment/montanha_m/zimbro.png` | `chatgpt/M/arbusto.png` (encaixada em 30x16) | troca direta |
+| `environment/vale_v/tambor.png` | `chatgpt/V/base_coluna.png` (encaixada em 32x18) | troca direta |
+| `environment/vale_v/tufo_a.png` | `chatgpt/V/capim_a.png` (encaixada em 12x8) | troca direta |
+| `environment/vale_v/tufo_b.png` | `chatgpt/V/capim_b.png` (encaixada em 8x6) | troca direta |
+| `environment/povoado_h/janela_rural.png` | `chatgpt/H/janela_rural.png` (encaixada em 36x34) | troca direta |
+| `environment/povoado_h/porta_rural.png` | `chatgpt/H/porta_arco.png` (encaixada em 44x68) | troca direta |
+| `environment/praca_p03/fardos.png` | `chatgpt/H/fardos_pano.png` (encaixada em 36x16) | troca direta |
+| `environment/praca_p03/bau.png` | `chatgpt/P/caixa.png` (encaixada em 30x20) | troca direta |
+| `environment/cais_p02/prateleira_a.png` | `chatgpt/P/prateleira_a.png` (encaixada em 64x60) | troca direta |
+| `environment/cais_p02/prateleira_b.png` | `chatgpt/P/prateleira_b.png` (encaixada em 64x60) | troca direta |
+| `environment/cais_p02/janela.png` | `chatgpt/P/janela_armazem.png` (encaixada em 40x64) | troca direta |
+| `environment/cais_p02/portal.png` | `chatgpt/P/arco_armazem.png` (encaixada em 112x136) | troca direta |
+| `environment/props/cais_v3/sacos_empilhados.png` | `chatgpt/V/sacos.png` (encaixada em 27x20) | troca direta |

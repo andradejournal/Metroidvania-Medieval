@@ -143,9 +143,19 @@ def main():
 
     destino = OUT / a.letra
     destino.mkdir(parents=True, exist_ok=True)
-    for velho in list(destino.glob(f"{nome}_*.png")) + [destino / f"{n}.png" for n in nomes]:
-        if velho.exists():
+    # Apaga a saída anterior deste atlas: os numerados, os nomes de agora e os do catálogo anterior
+    # (uma lista de nomes antiga não pode deixar arquivos órfãos para trás).
+    anteriores = []
+    cat_velho = destino / f"{nome}.json"
+    if cat_velho.exists():
+        anteriores = [p["arquivo"] for p in json.loads(cat_velho.read_text(encoding="utf-8"))["pecas"]]
+    for velho in (list(destino.glob(f"{nome}_*.png")) + [destino / f"{n}.png" for n in nomes]
+                  + [destino / n for n in anteriores]):
+        if velho.exists() and not velho.name.endswith("_prancha.png"):
             velho.unlink()
+            imp = velho.with_name(velho.name + ".import")
+            if imp.exists():
+                imp.unlink()
     cat = []
     finais = []
     for i, (c, rgb, alfa) in enumerate(pecas, 1):
