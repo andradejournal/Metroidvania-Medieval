@@ -92,20 +92,26 @@ func _fire(action: String) -> void:
 
 # --- Layout PLAYER (cena jogável) ------------------------------------------------
 
-## [texto, ação, x, y, largura, altura, passby]. Coordenadas da tela 640x360.
+## [texto, ação, x, y, largura, altura, passby]. Coordenadas da tela 640x360 (canto de cima à esquerda).
+## Arranjo de controle de videogame, com 12 px de folga das bordas para o polegar não escorregar
+## para fora da tela:
+## - esquerda: cruz de 44 px com o centro vazio (o polegar desliza entre as setas: passby);
+## - direita: Pular (o mais usado) no canto onde o polegar descansa, Golpe à esquerda dele,
+##   Esquiva e Defesa logo acima, em arco; Usar e Correr menores, acima do arco;
+## - topo: os botões de depuração no meio, longe da vida (esquerda) e do nome da sala (direita).
 const PLAYER_BUTTONS := [
-	["<", "move_left", 4, 300, 36, 34, true],
-	[">", "move_right", 64, 300, 36, 34, true],
-	["^", "move_up", 34, 264, 36, 32, true],
-	["v", "move_down", 34, 324, 36, 32, true],
-	["Pular", "jump", 596, 300, 40, 40, false],
-	["Golpe", "attack", 552, 300, 40, 40, false],
-	["Esquiva", "dash", 596, 256, 40, 40, false],
-	["Defesa", "block", 552, 256, 40, 40, false],
-	["Usar", "interact", 508, 300, 40, 40, false],
-	["Correr", "run_toggle", 508, 256, 40, 40, false],
-	["Painel", "debug_panel", 548, 4, 44, 16, false],
-	["Reinic.", "debug_restart", 594, 4, 42, 16, false],
+	["<", "move_left", 12, 262, 44, 44, true],
+	[">", "move_right", 100, 262, 44, 44, true],
+	["^", "move_up", 56, 218, 44, 44, true],
+	["v", "move_down", 56, 306, 44, 44, true],
+	["Pular", "jump", 572, 290, 56, 56, false],
+	["Golpe", "attack", 508, 298, 56, 48, false],
+	["Esquiva", "dash", 580, 232, 48, 48, false],
+	["Defesa", "block", 520, 242, 48, 48, false],
+	["Usar", "interact", 584, 196, 44, 28, false],
+	["Correr", "run_toggle", 528, 206, 44, 28, false],
+	["Painel", "debug_panel", 248, 4, 44, 16, false],
+	["Reinic.", "debug_restart", 348, 4, 44, 16, false],
 ]
 
 
@@ -139,13 +145,16 @@ func _touch_button(text: String, action: String, pos: Vector2, size: Vector2, pa
 	b.action = action
 	b.passby_press = passby
 	b.position = pos
-	b.texture_normal = _box_texture(size, 0.45)
-	b.texture_pressed = _box_texture(size, 0.85)
+	var seta: Vector2 = SETAS.get(action, Vector2.ZERO)
+	b.texture_normal = _box_texture(size, 0.45, seta)
+	b.texture_pressed = _box_texture(size, 0.85, seta)
 	var shape := RectangleShape2D.new()
 	shape.size = size
 	b.shape = shape
 	b.shape_centered = true
 	b.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+	if seta != Vector2.ZERO:
+		return b   # a seta já está desenhada na textura (a fonte bitmap não tem ^)
 	var l := Label.new()
 	l.text = text
 	l.size = size
@@ -157,7 +166,14 @@ func _touch_button(text: String, action: String, pos: Vector2, size: Vector2, pa
 	return b
 
 
-func _box_texture(size: Vector2, alpha: float) -> ImageTexture:
+## Direção da seta desenhada nos botões da cruz.
+const SETAS := {
+	"move_left": Vector2.LEFT, "move_right": Vector2.RIGHT,
+	"move_up": Vector2.UP, "move_down": Vector2.DOWN,
+}
+
+
+func _box_texture(size: Vector2, alpha: float, seta := Vector2.ZERO) -> ImageTexture:
 	var img := Image.create(int(size.x), int(size.y), false, Image.FORMAT_RGBA8)
 	img.fill(Color(Palette.SOMBRA_PROFUNDA, alpha))
 	var edge := Color(Palette.MARFIM, 0.4)
@@ -167,4 +183,13 @@ func _box_texture(size: Vector2, alpha: float) -> ImageTexture:
 	for y in int(size.y):
 		img.set_pixel(0, y, edge)
 		img.set_pixel(int(size.x) - 1, y, edge)
+	if seta != Vector2.ZERO:
+		# Triângulo cheio de 14 px apontando para `seta`, no centro do botão.
+		var c := Vector2i(int(size.x) / 2, int(size.y) / 2)
+		var cor := Color(Palette.MARFIM, 0.9)
+		for i in 8:
+			for j in range(-i, i + 1):
+				var passo := i - 4   # i: da ponta (0) para a base (7)
+				var p := c + (Vector2i(-int(seta.x) * passo, j) if seta.x != 0 else Vector2i(j, -int(seta.y) * passo))
+				img.set_pixelv(p, cor)
 	return ImageTexture.create_from_image(img)

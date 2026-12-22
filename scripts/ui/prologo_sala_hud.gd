@@ -92,7 +92,6 @@ func _ativa_controle_celular() -> void:
 		toque.layout = TouchControls.Layout.PLAYER
 		toque.force_visible = true
 		sala.add_child.call_deferred(toque)
-	_rotulo.offset_right = -100.0
 	_mini.anchor_left = 0.0
 	_mini.anchor_top = 0.0
 	_mini.anchor_right = 0.0
