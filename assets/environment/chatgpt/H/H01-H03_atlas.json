@@ -1,0 +1,384 @@
+{
+ "origem": "referencias/chatgpt/H/H01-H03_atlas.png",
+ "escala": 0.5,
+ "cores": 32,
+ "pecas": [
+  {
+   "arquivo": "muro_pedra_baixo.png",
+   "caixa_origem": [
+    44,
+    68,
+    312,
+    156
+   ],
+   "tamanho": [
+    96,
+    30
+   ]
+  },
+  {
+   "arquivo": "cerca_trancada.png",
+   "caixa_origem": [
+    356,
+    68,
+    604,
+    160
+   ],
+   "tamanho": [
+    96,
+    33
+   ]
+  },
+  {
+   "arquivo": "cancela.png",
+   "caixa_origem": [
+    672,
+    52,
+    840,
+    160
+   ],
+   "tamanho": [
+    48,
+    30
+   ]
+  },
+  {
+   "arquivo": "laranjeira.png",
+   "caixa_origem": [
+    884,
+    8,
+    1108,
+    168
+   ],
+   "tamanho": [
+    142,
+    100
+   ]
+  },
+  {
+   "arquivo": "feixes_trigo.png",
+   "caixa_origem": [
+    1160,
+    52,
+    1332,
+    156
+   ],
+   "tamanho": [
+    45,
+    26
+   ]
+  },
+  {
+   "arquivo": "palheiro.png",
+   "caixa_origem": [
+    1384,
+    28,
+    1600,
+    160
+   ],
+   "tamanho": [
+    58,
+    34
+   ]
+  },
+  {
+   "arquivo": "horta.png",
+   "caixa_origem": [
+    1644,
+    64,
+    1944,
+    164
+   ],
+   "tamanho": [
+    80,
+    25
+   ]
+  },
+  {
+   "arquivo": "cesto.png",
+   "caixa_origem": [
+    2012,
+    68,
+    2104,
+    156
+   ],
+   "tamanho": [
+    16,
+    16
+   ]
+  },
+  {
+   "arquivo": "pedra_seca_a.png",
+   "caixa_origem": [
+    44,
+    232,
+    216,
+    348
+   ],
+   "tamanho": [
+    80,
+    54
+   ]
+  },
+  {
+   "arquivo": "pedra_seca_b.png",
+   "caixa_origem": [
+    264,
+    228,
+    412,
+    348
+   ],
+   "tamanho": [
+    70,
+    54
+   ]
+  },
+  {
+   "arquivo": "taipa_a.png",
+   "caixa_origem": [
+    460,
+    208,
+    668,
+    364
+   ],
+   "tamanho": [
+    100,
+    72
+   ]
+  },
+  {
+   "arquivo": "taipa_b.png",
+   "caixa_origem": [
+    708,
+    208,
+    924,
+    364
+   ],
+   "tamanho": [
+    102,
+    72
+   ]
+  },
+  {
+   "arquivo": "beiral.png",
+   "caixa_origem": [
+    964,
+    244,
+    1268,
+    316
+   ],
+   "tamanho": [
+    146,
+    29
+   ]
+  },
+  {
+   "arquivo": "janela_rural.png",
+   "caixa_origem": [
+    1304,
+    228,
+    1440,
+    336
+   ],
+   "tamanho": [
+    63,
+    50
+   ]
+  },
+  {
+   "arquivo": "porta_arco.png",
+   "caixa_origem": [
+    1480,
+    204,
+    1604,
+    364
+   ],
+   "tamanho": [
+    57,
+    74
+   ]
+  },
+  {
+   "arquivo": "esteio_curto.png",
+   "caixa_origem": [
+    1648,
+    216,
+    1692,
+    364
+   ],
+   "tamanho": [
+    16,
+    69
+   ]
+  },
+  {
+   "arquivo": "esteio_console.png",
+   "caixa_origem": [
+    1732,
+    216,
+    1836,
+    356
+   ],
+   "tamanho": [
+    46,
+    64
+   ]
+  },
+  {
+   "arquivo": "tesoura.png",
+   "caixa_origem": [
+    1852,
+    216,
+    2148,
+    344
+   ],
+   "tamanho": [
+    144,
+    59
+   ]
+  },
+  {
+   "arquivo": "barraca.png",
+   "caixa_origem": [
+    84,
+    376,
+    348,
+    544
+   ],
+   "tamanho": [
+    80,
+    50
+   ]
+  },
+  {
+   "arquivo": "nicho_virgem.png",
+   "caixa_origem": [
+    768,
+    372,
+    956,
+    564
+   ],
+   "tamanho": [
+    47,
+    48
+   ]
+  },
+  {
+   "arquivo": "anfora_grande.png",
+   "caixa_origem": [
+    1072,
+    408,
+    1168,
+    532
+   ],
+   "tamanho": [
+    20,
+    28
+   ]
+  },
+  {
+   "arquivo": "mesa.png",
+   "caixa_origem": [
+    1280,
+    428,
+    1512,
+    528
+   ],
+   "tamanho": [
+    56,
+    23
+   ]
+  },
+  {
+   "arquivo": "fardos_pano.png",
+   "caixa_origem": [
+    1600,
+    436,
+    1784,
+    512
+   ],
+   "tamanho": [
+    46,
+    18
+   ]
+  },
+  {
+   "arquivo": "escada_madeira.png",
+   "caixa_origem": [
+    76,
+    568,
+    300,
+    716
+   ],
+   "tamanho": [
+    108,
+    68
+   ]
+  },
+  {
+   "arquivo": "banco.png",
+   "caixa_origem": [
+    444,
+    472,
+    668,
+    540
+   ],
+   "tamanho": [
+    48,
+    14
+   ]
+  },
+  {
+   "arquivo": "porao_taberna.png",
+   "caixa_origem": [
+    1164,
+    560,
+    1620,
+    720
+   ],
+   "tamanho": [
+    222,
+    74
+   ]
+  },
+  {
+   "arquivo": "capela.png",
+   "caixa_origem": [
+    1708,
+    484,
+    2120,
+    712
+   ],
+   "tamanho": [
+    140,
+    77
+   ]
+  },
+  {
+   "arquivo": "balaustrada.png",
+   "caixa_origem": [
+    372,
+    620,
+    676,
+    692
+   ],
+   "tamanho": [
+    145,
+    30
+   ]
+  },
+  {
+   "arquivo": "pergola_mesa.png",
+   "caixa_origem": [
+    736,
+    624,
+    1104,
+    708
+   ],
+   "tamanho": [
+    178,
+    36
+   ]
+  }
+ ]
+}

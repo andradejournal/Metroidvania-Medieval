@@ -1,0 +1,306 @@
+{
+ "origem": "referencias/chatgpt/O/O01-O03_atlas.png",
+ "escala": 0.57,
+ "cores": 32,
+ "pecas": [
+  {
+   "arquivo": "muralha.png",
+   "caixa_origem": [
+    72,
+    36,
+    472,
+    256
+   ],
+   "tamanho": [
+    223,
+    120
+   ]
+  },
+  {
+   "arquivo": "torre.png",
+   "caixa_origem": [
+    552,
+    12,
+    716,
+    256
+   ],
+   "tamanho": [
+    113,
+    170
+   ]
+  },
+  {
+   "arquivo": "portao_arco.png",
+   "caixa_origem": [
+    788,
+    32,
+    1028,
+    256
+   ],
+   "tamanho": [
+    133,
+    121
+   ]
+  },
+  {
+   "arquivo": "escadaria_muralha.png",
+   "caixa_origem": [
+    1108,
+    96,
+    1748,
+    256
+   ],
+   "tamanho": [
+    358,
+    89
+   ]
+  },
+  {
+   "arquivo": "pavilhao.png",
+   "caixa_origem": [
+    1836,
+    36,
+    2088,
+    256
+   ],
+   "tamanho": [
+    139,
+    120
+   ]
+  },
+  {
+   "arquivo": "fachada_igreja.png",
+   "caixa_origem": [
+    652,
+    264,
+    1288,
+    528
+   ],
+   "tamanho": [
+    357,
+    145
+   ]
+  },
+  {
+   "arquivo": "arcada_4vaos.png",
+   "caixa_origem": [
+    52,
+    336,
+    584,
+    528
+   ],
+   "tamanho": [
+    384,
+    134
+   ]
+  },
+  {
+   "arquivo": "arcada_telhado.png",
+   "caixa_origem": [
+    1348,
+    340,
+    1688,
+    528
+   ],
+   "tamanho": [
+    189,
+    102
+   ]
+  },
+  {
+   "arquivo": "fiale.png",
+   "caixa_origem": [
+    1772,
+    312,
+    1948,
+    528
+   ],
+   "tamanho": [
+    110,
+    136
+   ]
+  },
+  {
+   "arquivo": "cipreste.png",
+   "caixa_origem": [
+    2044,
+    304,
+    2104,
+    528
+   ],
+   "tamanho": [
+    30,
+    120
+   ]
+  },
+  {
+   "arquivo": "coluna.png",
+   "caixa_origem": [
+    24,
+    572,
+    76,
+    708
+   ],
+   "tamanho": [
+    22,
+    74
+   ]
+  },
+  {
+   "arquivo": "arco_coluna.png",
+   "caixa_origem": [
+    92,
+    572,
+    220,
+    708
+   ],
+   "tamanho": [
+    66,
+    71
+   ]
+  },
+  {
+   "arquivo": "escada_pedra.png",
+   "caixa_origem": [
+    408,
+    592,
+    536,
+    700
+   ],
+   "tamanho": [
+    66,
+    56
+   ]
+  },
+  {
+   "arquivo": "balaustrada_colunas.png",
+   "caixa_origem": [
+    552,
+    576,
+    824,
+    708
+   ],
+   "tamanho": [
+    150,
+    69
+   ]
+  },
+  {
+   "arquivo": "mosaico_virgem.png",
+   "caixa_origem": [
+    844,
+    564,
+    1032,
+    700
+   ],
+   "tamanho": [
+    101,
+    72
+   ]
+  },
+  {
+   "arquivo": "mosaico_ceia.png",
+   "caixa_origem": [
+    1040,
+    596,
+    1260,
+    688
+   ],
+   "tamanho": [
+    119,
+    46
+   ]
+  },
+  {
+   "arquivo": "mosaico_bispos.png",
+   "caixa_origem": [
+    1268,
+    596,
+    1428,
+    688
+   ],
+   "tamanho": [
+    84,
+    46
+   ]
+  },
+  {
+   "arquivo": "lustre.png",
+   "caixa_origem": [
+    1444,
+    564,
+    1556,
+    708
+   ],
+   "tamanho": [
+    57,
+    76
+   ]
+  },
+  {
+   "arquivo": "candelabro.png",
+   "caixa_origem": [
+    1588,
+    580,
+    1644,
+    708
+   ],
+   "tamanho": [
+    30,
+    84
+   ]
+  },
+  {
+   "arquivo": "proskynetarion.png",
+   "caixa_origem": [
+    1664,
+    572,
+    1740,
+    708
+   ],
+   "tamanho": [
+    49,
+    88
+   ]
+  },
+  {
+   "arquivo": "parapeito.png",
+   "caixa_origem": [
+    228,
+    624,
+    392,
+    700
+   ],
+   "tamanho": [
+    87,
+    38
+   ]
+  },
+  {
+   "arquivo": "painel_piso.png",
+   "caixa_origem": [
+    1764,
+    612,
+    1936,
+    684
+   ],
+   "tamanho": [
+    91,
+    35
+   ]
+  },
+  {
+   "arquivo": "tapete.png",
+   "caixa_origem": [
+    1952,
+    612,
+    2152,
+    684
+   ],
+   "tamanho": [
+    108,
+    36
+   ]
+  }
+ ]
+}

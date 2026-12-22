@@ -392,3 +392,55 @@ function canvasVolta(w, h) {
 	z.selout()
 	z.save('porta_rural.png')
 }
+
+// ------------------------------------------------------------------ peças da H01 (referência do Codex: referencias/chatgpt/H/)
+// Trigal: manchão de trigo maduro (espigas em madeira clara, colmos em limo), luz de oeste.
+{
+	const W = 96, H = 30, z = canvas(W, H); seed = 2201
+	z.rect(L[2], 0, H - 3, W, 3)                                                  // torrão
+	for (let x = 1; x < W - 1; x += 1) {
+		const alt = 14 + rand(10) + Math.round(3 * Math.sin(x / 9))
+		const top = H - 3 - alt
+		z.rect(x % 3 ? L[4] : L[3], x, top + 4, 1, alt - 1)                                      // colmo
+		z.rect(rand(3) ? M[5] : M[4], x, top, 1, 5)                               // espiga
+		z.px(M[7], x, top)                                                        // ponta ao sol
+	}
+	for (let x = 0; x < W; x += 2) z.px(L[3], x, H - 4 - rand(4))                 // pé do trigo sombreado
+	z.save('trigal.png')
+}
+
+// Horta: duas fileiras de couves, folhas redondas em três tons, terra revolvida.
+{
+	const W = 80, H = 22, z = canvas(W, H)
+	z.rect(L[2], 0, H - 4, W, 4); z.rect(L[3], 0, H - 4, W, 1)
+	for (let i = 0; i < 6; i++) {
+		const x0 = 3 + i * 13, r = 6 - (i % 2)
+		for (let y = -r; y <= 0; y++) for (let x = -r; x <= r; x++) {
+			if (x * x + y * y * 1.6 > r * r) continue
+			const luz = x < -1 ? FO[5] : x > 2 ? FO[3] : FO[4]
+			z.px(y < -r + 2 && x < 0 ? FO[6] : luz, x0 + x + r, H - 5 + y)
+		}
+		z.line(FO[2], x0 + 2, H - 7, x0 + r, H - 6); z.line(FO[2], x0 + r + 2, H - 6, x0 + 2 * r - 1, H - 8)
+	}
+	z.save('horta.png')
+}
+
+// Palheiro: meda de palha cônica em torno de uma estaca, fios horizontais e topo atado.
+{
+	const W = 44, H = 36, z = canvas(W, H); seed = 2207
+	const cx = W / 2
+	for (let y = 0; y < H; y++) {
+		const t = y / (H - 1), meia = Math.max(1, Math.round((W / 2 - 2) * Math.sqrt(t * (2 - t))))
+		for (let x = Math.round(cx - meia); x <= Math.round(cx + meia - 1); x++) {
+			const rel = (x - (cx - meia)) / (2 * meia)
+			let c = rel < 0.3 ? M[5] : rel < 0.7 ? M[4] : M[3]
+			if ((y + (x >> 1)) % 4 === 0) c = rel < 0.5 ? M[4] : M[3]            // fios de palha
+			z.px(c, x, y)
+		}
+	}
+	z.rect(M[2], cx - 1, 0, 2, 5); z.rect(M[3], cx - 1, 0, 1, 5)                  // estaca
+	z.rect(M[1], cx - 3, 8, 6, 1)                                                 // atilho
+	z.rect(S[2], 2, H - 2, W - 4, 2)                                              // sombra no pé
+	z.selout()
+	z.save('palheiro.png')
+}

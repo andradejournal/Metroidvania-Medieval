@@ -1,0 +1,47 @@
+{
+ "feixes_trigo": {
+  "h": 26
+ },
+ "palheiro": {
+  "h": 34
+ },
+ "horta": {
+  "w": 80
+ },
+ "cesto": {
+  "h": 16
+ },
+ "anfora_grande": {
+  "h": 28
+ },
+ "barraca": {
+  "w": 80
+ },
+ "laranjeira": {
+  "h": 100
+ },
+ "cerca_trancada": {
+  "w": 96
+ },
+ "cancela": {
+  "w": 48
+ },
+ "muro_pedra_baixo": {
+  "w": 96
+ },
+ "nicho_virgem": {
+  "h": 48
+ },
+ "mesa": {
+  "w": 56
+ },
+ "banco": {
+  "w": 48
+ },
+ "fardos_pano": {
+  "w": 46
+ },
+ "capela": {
+  "w": 140
+ }
+}

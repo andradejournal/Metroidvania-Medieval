@@ -1,0 +1,839 @@
+{
+ "origem": "referencias/chatgpt/V/V01-V04_atlas.png",
+ "escala": 0.72,
+ "cores": 32,
+ "pecas": [
+  {
+   "arquivo": "peca_01.png",
+   "caixa_origem": [
+    36,
+    8,
+    216,
+    172
+   ],
+   "tamanho": [
+    123,
+    109
+   ]
+  },
+  {
+   "arquivo": "peca_02.png",
+   "caixa_origem": [
+    272,
+    8,
+    320,
+    172
+   ],
+   "tamanho": [
+    28,
+    109
+   ]
+  },
+  {
+   "arquivo": "peca_03.png",
+   "caixa_origem": [
+    384,
+    92,
+    508,
+    172
+   ],
+   "tamanho": [
+    84,
+    51
+   ]
+  },
+  {
+   "arquivo": "peca_04.png",
+   "caixa_origem": [
+    552,
+    96,
+    672,
+    172
+   ],
+   "tamanho": [
+    77,
+    48
+   ]
+  },
+  {
+   "arquivo": "peca_05.png",
+   "caixa_origem": [
+    716,
+    116,
+    780,
+    172
+   ],
+   "tamanho": [
+    39,
+    32
+   ]
+  },
+  {
+   "arquivo": "peca_06.png",
+   "caixa_origem": [
+    804,
+    132,
+    848,
+    172
+   ],
+   "tamanho": [
+    26,
+    22
+   ]
+  },
+  {
+   "arquivo": "peca_07.png",
+   "caixa_origem": [
+    948,
+    100,
+    1064,
+    168
+   ],
+   "tamanho": [
+    77,
+    42
+   ]
+  },
+  {
+   "arquivo": "peca_08.png",
+   "caixa_origem": [
+    1092,
+    116,
+    1168,
+    164
+   ],
+   "tamanho": [
+    48,
+    30
+   ]
+  },
+  {
+   "arquivo": "peca_09.png",
+   "caixa_origem": [
+    1188,
+    124,
+    1244,
+    160
+   ],
+   "tamanho": [
+    34,
+    19
+   ]
+  },
+  {
+   "arquivo": "peca_10.png",
+   "caixa_origem": [
+    1380,
+    84,
+    1604,
+    172
+   ],
+   "tamanho": [
+    154,
+    57
+   ]
+  },
+  {
+   "arquivo": "peca_11.png",
+   "caixa_origem": [
+    1668,
+    32,
+    1788,
+    172
+   ],
+   "tamanho": [
+    78,
+    94
+   ]
+  },
+  {
+   "arquivo": "peca_12.png",
+   "caixa_origem": [
+    1840,
+    88,
+    2148,
+    172
+   ],
+   "tamanho": [
+    215,
+    52
+   ]
+  },
+  {
+   "arquivo": "peca_13.png",
+   "caixa_origem": [
+    20,
+    200,
+    92,
+    328
+   ],
+   "tamanho": [
+    44,
+    84
+   ]
+  },
+  {
+   "arquivo": "peca_14.png",
+   "caixa_origem": [
+    96,
+    244,
+    172,
+    328
+   ],
+   "tamanho": [
+    50,
+    53
+   ]
+  },
+  {
+   "arquivo": "peca_15.png",
+   "caixa_origem": [
+    176,
+    264,
+    252,
+    328
+   ],
+   "tamanho": [
+    46,
+    39
+   ]
+  },
+  {
+   "arquivo": "peca_16.png",
+   "caixa_origem": [
+    256,
+    288,
+    332,
+    328
+   ],
+   "tamanho": [
+    48,
+    22
+   ]
+  },
+  {
+   "arquivo": "peca_17.png",
+   "caixa_origem": [
+    364,
+    244,
+    444,
+    324
+   ],
+   "tamanho": [
+    49,
+    51
+   ]
+  },
+  {
+   "arquivo": "peca_18.png",
+   "caixa_origem": [
+    456,
+    252,
+    720,
+    328
+   ],
+   "tamanho": [
+    183,
+    48
+   ]
+  },
+  {
+   "arquivo": "peca_19.png",
+   "caixa_origem": [
+    744,
+    200,
+    1188,
+    328
+   ],
+   "tamanho": [
+    311,
+    84
+   ]
+  },
+  {
+   "arquivo": "peca_20.png",
+   "caixa_origem": [
+    1216,
+    196,
+    1636,
+    328
+   ],
+   "tamanho": [
+    293,
+    88
+   ]
+  },
+  {
+   "arquivo": "peca_21.png",
+   "caixa_origem": [
+    1688,
+    296,
+    1736,
+    328
+   ],
+   "tamanho": [
+    27,
+    14
+   ]
+  },
+  {
+   "arquivo": "peca_22.png",
+   "caixa_origem": [
+    1744,
+    280,
+    1808,
+    328
+   ],
+   "tamanho": [
+    40,
+    27
+   ]
+  },
+  {
+   "arquivo": "peca_23.png",
+   "caixa_origem": [
+    1816,
+    260,
+    1912,
+    328
+   ],
+   "tamanho": [
+    61,
+    41
+   ]
+  },
+  {
+   "arquivo": "peca_24.png",
+   "caixa_origem": [
+    1920,
+    256,
+    2020,
+    328
+   ],
+   "tamanho": [
+    65,
+    45
+   ]
+  },
+  {
+   "arquivo": "peca_25.png",
+   "caixa_origem": [
+    2024,
+    208,
+    2148,
+    328
+   ],
+   "tamanho": [
+    81,
+    77
+   ]
+  },
+  {
+   "arquivo": "peca_26.png",
+   "caixa_origem": [
+    40,
+    348,
+    520,
+    456
+   ],
+   "tamanho": [
+    338,
+    71
+   ]
+  },
+  {
+   "arquivo": "peca_27.png",
+   "caixa_origem": [
+    576,
+    424,
+    688,
+    456
+   ],
+   "tamanho": [
+    71,
+    15
+   ]
+  },
+  {
+   "arquivo": "peca_28.png",
+   "caixa_origem": [
+    704,
+    396,
+    852,
+    456
+   ],
+   "tamanho": [
+    99,
+    36
+   ]
+  },
+  {
+   "arquivo": "peca_29.png",
+   "caixa_origem": [
+    872,
+    380,
+    1020,
+    456
+   ],
+   "tamanho": [
+    100,
+    46
+   ]
+  },
+  {
+   "arquivo": "peca_30.png",
+   "caixa_origem": [
+    1036,
+    352,
+    1248,
+    456
+   ],
+   "tamanho": [
+    145,
+    67
+   ]
+  },
+  {
+   "arquivo": "peca_31.png",
+   "caixa_origem": [
+    1328,
+    388,
+    1472,
+    452
+   ],
+   "tamanho": [
+    94,
+    37
+   ]
+  },
+  {
+   "arquivo": "peca_32.png",
+   "caixa_origem": [
+    1484,
+    388,
+    1648,
+    452
+   ],
+   "tamanho": [
+    110,
+    40
+   ]
+  },
+  {
+   "arquivo": "peca_33.png",
+   "caixa_origem": [
+    1668,
+    396,
+    1780,
+    448
+   ],
+   "tamanho": [
+    73,
+    32
+   ]
+  },
+  {
+   "arquivo": "peca_34.png",
+   "caixa_origem": [
+    1868,
+    392,
+    1908,
+    452
+   ],
+   "tamanho": [
+    21,
+    34
+   ]
+  },
+  {
+   "arquivo": "peca_35.png",
+   "caixa_origem": [
+    1932,
+    372,
+    1992,
+    452
+   ],
+   "tamanho": [
+    35,
+    49
+   ]
+  },
+  {
+   "arquivo": "peca_36.png",
+   "caixa_origem": [
+    2016,
+    352,
+    2128,
+    452
+   ],
+   "tamanho": [
+    72,
+    66
+   ]
+  },
+  {
+   "arquivo": "peca_37.png",
+   "caixa_origem": [
+    40,
+    472,
+    188,
+    596
+   ],
+   "tamanho": [
+    100,
+    81
+   ]
+  },
+  {
+   "arquivo": "peca_38.png",
+   "caixa_origem": [
+    216,
+    532,
+    360,
+    596
+   ],
+   "tamanho": [
+    96,
+    39
+   ]
+  },
+  {
+   "arquivo": "peca_39.png",
+   "caixa_origem": [
+    388,
+    544,
+    476,
+    596
+   ],
+   "tamanho": [
+    56,
+    27
+   ]
+  },
+  {
+   "arquivo": "peca_40.png",
+   "caixa_origem": [
+    508,
+    532,
+    564,
+    596
+   ],
+   "tamanho": [
+    32,
+    38
+   ]
+  },
+  {
+   "arquivo": "peca_41.png",
+   "caixa_origem": [
+    584,
+    560,
+    640,
+    596
+   ],
+   "tamanho": [
+    32,
+    17
+   ]
+  },
+  {
+   "arquivo": "peca_42.png",
+   "caixa_origem": [
+    652,
+    472,
+    1264,
+    596
+   ],
+   "tamanho": [
+    432,
+    82
+   ]
+  },
+  {
+   "arquivo": "peca_43.png",
+   "caixa_origem": [
+    1328,
+    496,
+    1508,
+    580
+   ],
+   "tamanho": [
+    123,
+    55
+   ]
+  },
+  {
+   "arquivo": "peca_44.png",
+   "caixa_origem": [
+    1568,
+    504,
+    1632,
+    592
+   ],
+   "tamanho": [
+    39,
+    56
+   ]
+  },
+  {
+   "arquivo": "peca_45.png",
+   "caixa_origem": [
+    1692,
+    504,
+    1748,
+    584
+   ],
+   "tamanho": [
+    32,
+    51
+   ]
+  },
+  {
+   "arquivo": "fumaca_a.png",
+   "caixa_origem": [
+    1736,
+    596,
+    1824,
+    704
+   ],
+   "tamanho": [
+    55,
+    71
+   ]
+  },
+  {
+   "arquivo": "peca_47.png",
+   "caixa_origem": [
+    1788,
+    512,
+    1844,
+    568
+   ],
+   "tamanho": [
+    32,
+    32
+   ]
+  },
+  {
+   "arquivo": "peca_48.png",
+   "caixa_origem": [
+    1896,
+    516,
+    1940,
+    560
+   ],
+   "tamanho": [
+    24,
+    26
+   ]
+  },
+  {
+   "arquivo": "carroca_intacta.png",
+   "caixa_origem": [
+    16,
+    620,
+    168,
+    712
+   ],
+   "tamanho": [
+    103,
+    59
+   ]
+  },
+  {
+   "arquivo": "carroca_dano_a.png",
+   "caixa_origem": [
+    196,
+    620,
+    344,
+    712
+   ],
+   "tamanho": [
+    99,
+    59
+   ]
+  },
+  {
+   "arquivo": "carroca_dano_b.png",
+   "caixa_origem": [
+    376,
+    624,
+    548,
+    712
+   ],
+   "tamanho": [
+    117,
+    57
+   ]
+  },
+  {
+   "arquivo": "carroca_dano_c.png",
+   "caixa_origem": [
+    576,
+    624,
+    740,
+    712
+   ],
+   "tamanho": [
+    111,
+    56
+   ]
+  },
+  {
+   "arquivo": "carroca_queimada_a.png",
+   "caixa_origem": [
+    764,
+    624,
+    936,
+    712
+   ],
+   "tamanho": [
+    116,
+    55
+   ]
+  },
+  {
+   "arquivo": "carroca_queimada_b.png",
+   "caixa_origem": [
+    960,
+    628,
+    1128,
+    712
+   ],
+   "tamanho": [
+    113,
+    54
+   ]
+  },
+  {
+   "arquivo": "barris.png",
+   "caixa_origem": [
+    1164,
+    656,
+    1248,
+    708
+   ],
+   "tamanho": [
+    52,
+    30
+   ]
+  },
+  {
+   "arquivo": "caixas.png",
+   "caixa_origem": [
+    1264,
+    648,
+    1336,
+    708
+   ],
+   "tamanho": [
+    45,
+    34
+   ]
+  },
+  {
+   "arquivo": "caixa_p.png",
+   "caixa_origem": [
+    1344,
+    672,
+    1388,
+    708
+   ],
+   "tamanho": [
+    24,
+    17
+   ]
+  },
+  {
+   "arquivo": "sacos.png",
+   "caixa_origem": [
+    1396,
+    660,
+    1468,
+    708
+   ],
+   "tamanho": [
+    45,
+    26
+   ]
+  },
+  {
+   "arquivo": "saco_p.png",
+   "caixa_origem": [
+    1484,
+    672,
+    1548,
+    704
+   ],
+   "tamanho": [
+    40,
+    17
+   ]
+  },
+  {
+   "arquivo": "estilhacos.png",
+   "caixa_origem": [
+    1560,
+    656,
+    1704,
+    704
+   ],
+   "tamanho": [
+    98,
+    27
+   ]
+  },
+  {
+   "arquivo": "fumaca_b.png",
+   "caixa_origem": [
+    1820,
+    620,
+    1880,
+    704
+   ],
+   "tamanho": [
+    41,
+    58
+   ]
+  },
+  {
+   "arquivo": "fumaca_c.png",
+   "caixa_origem": [
+    1888,
+    652,
+    1940,
+    704
+   ],
+   "tamanho": [
+    28,
+    30
+   ]
+  },
+  {
+   "arquivo": "poeira_a.png",
+   "caixa_origem": [
+    1960,
+    660,
+    2020,
+    704
+   ],
+   "tamanho": [
+    36,
+    24
+   ]
+  },
+  {
+   "arquivo": "poeira_b.png",
+   "caixa_origem": [
+    2032,
+    648,
+    2092,
+    704
+   ],
+   "tamanho": [
+    37,
+    28
+   ]
+  }
+ ]
+}

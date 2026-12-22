@@ -1,0 +1,384 @@
+{
+ "origem": "referencias/chatgpt/P/P01-P04_atlas.png",
+ "escala": 0.3,
+ "cores": 32,
+ "pecas": [
+  {
+   "arquivo": "barco_pequeno.png",
+   "caixa_origem": [
+    40,
+    8,
+    380,
+    256
+   ],
+   "tamanho": [
+    99,
+    71
+   ]
+  },
+  {
+   "arquivo": "pier.png",
+   "caixa_origem": [
+    436,
+    100,
+    660,
+    248
+   ],
+   "tamanho": [
+    63,
+    41
+   ]
+  },
+  {
+   "arquivo": "cesto.png",
+   "caixa_origem": [
+    872,
+    148,
+    984,
+    248
+   ],
+   "tamanho": [
+    18,
+    16
+   ]
+  },
+  {
+   "arquivo": "caixa.png",
+   "caixa_origem": [
+    1212,
+    148,
+    1332,
+    248
+   ],
+   "tamanho": [
+    19,
+    16
+   ]
+  },
+  {
+   "arquivo": "barril.png",
+   "caixa_origem": [
+    1376,
+    136,
+    1476,
+    248
+   ],
+   "tamanho": [
+    21,
+    24
+   ]
+  },
+  {
+   "arquivo": "corda.png",
+   "caixa_origem": [
+    700,
+    180,
+    820,
+    248
+   ],
+   "tamanho": [
+    26,
+    14
+   ]
+  },
+  {
+   "arquivo": "rede.png",
+   "caixa_origem": [
+    1028,
+    152,
+    1164,
+    248
+   ],
+   "tamanho": [
+    23,
+    16
+   ]
+  },
+  {
+   "arquivo": "arco_armazem.png",
+   "caixa_origem": [
+    44,
+    308,
+    204,
+    484
+   ],
+   "tamanho": [
+    45,
+    50
+   ]
+  },
+  {
+   "arquivo": "janela_armazem.png",
+   "caixa_origem": [
+    244,
+    348,
+    312,
+    464
+   ],
+   "tamanho": [
+    16,
+    32
+   ]
+  },
+  {
+   "arquivo": "tesoura.png",
+   "caixa_origem": [
+    340,
+    328,
+    568,
+    432
+   ],
+   "tamanho": [
+    65,
+    28
+   ]
+  },
+  {
+   "arquivo": "mesa.png",
+   "caixa_origem": [
+    588,
+    408,
+    736,
+    480
+   ],
+   "tamanho": [
+    41,
+    18
+   ]
+  },
+  {
+   "arquivo": "esteio_curto.png",
+   "caixa_origem": [
+    748,
+    372,
+    780,
+    480
+   ],
+   "tamanho": [
+    7,
+    30
+   ]
+  },
+  {
+   "arquivo": "esteio_longo.png",
+   "caixa_origem": [
+    816,
+    312,
+    852,
+    480
+   ],
+   "tamanho": [
+    8,
+    48
+   ]
+  },
+  {
+   "arquivo": "guarda_corpo.png",
+   "caixa_origem": [
+    864,
+    416,
+    1000,
+    480
+   ],
+   "tamanho": [
+    38,
+    16
+   ]
+  },
+  {
+   "arquivo": "prateleira_a.png",
+   "caixa_origem": [
+    1020,
+    340,
+    1148,
+    484
+   ],
+   "tamanho": [
+    35,
+    40
+   ]
+  },
+  {
+   "arquivo": "prateleira_b.png",
+   "caixa_origem": [
+    1164,
+    380,
+    1280,
+    484
+   ],
+   "tamanho": [
+    32,
+    28
+   ]
+  },
+  {
+   "arquivo": "talha.png",
+   "caixa_origem": [
+    1304,
+    312,
+    1360,
+    480
+   ],
+   "tamanho": [
+    14,
+    48
+   ]
+  },
+  {
+   "arquivo": "fardo.png",
+   "caixa_origem": [
+    1388,
+    400,
+    1496,
+    480
+   ],
+   "tamanho": [
+    34,
+    23
+   ]
+  },
+  {
+   "arquivo": "arcada_baia.png",
+   "caixa_origem": [
+    64,
+    520,
+    412,
+    732
+   ],
+   "tamanho": [
+    102,
+    61
+   ]
+  },
+  {
+   "arquivo": "estandarte_cruz.png",
+   "caixa_origem": [
+    744,
+    564,
+    836,
+    724
+   ],
+   "tamanho": [
+    25,
+    45
+   ]
+  },
+  {
+   "arquivo": "nicho_mosaico.png",
+   "caixa_origem": [
+    908,
+    548,
+    1068,
+    724
+   ],
+   "tamanho": [
+    43,
+    48
+   ]
+  },
+  {
+   "arquivo": "banco.png",
+   "caixa_origem": [
+    460,
+    656,
+    660,
+    732
+   ],
+   "tamanho": [
+    44,
+    15
+   ]
+  },
+  {
+   "arquivo": "fardos_saco.png",
+   "caixa_origem": [
+    1164,
+    608,
+    1424,
+    732
+   ],
+   "tamanho": [
+    75,
+    34
+   ]
+  },
+  {
+   "arquivo": "torre_portao.png",
+   "caixa_origem": [
+    64,
+    764,
+    244,
+    1004
+   ],
+   "tamanho": [
+    52,
+    69
+   ]
+  },
+  {
+   "arquivo": "folha_portao.png",
+   "caixa_origem": [
+    340,
+    808,
+    424,
+    1000
+   ],
+   "tamanho": [
+    23,
+    55
+   ]
+  },
+  {
+   "arquivo": "porta_arco.png",
+   "caixa_origem": [
+    500,
+    804,
+    624,
+    996
+   ],
+   "tamanho": [
+    34,
+    55
+   ]
+  },
+  {
+   "arquivo": "escada_pedra.png",
+   "caixa_origem": [
+    684,
+    892,
+    888,
+    988
+   ],
+   "tamanho": [
+    58,
+    27
+   ]
+  },
+  {
+   "arquivo": "carroca.png",
+   "caixa_origem": [
+    944,
+    820,
+    1272,
+    1000
+   ],
+   "tamanho": [
+    104,
+    54
+   ]
+  },
+  {
+   "arquivo": "marco.png",
+   "caixa_origem": [
+    1340,
+    824,
+    1464,
+    996
+   ],
+   "tamanho": [
+    23,
+    32
+   ]
+  }
+ ]
+}

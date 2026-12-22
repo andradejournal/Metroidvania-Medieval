@@ -1,0 +1,475 @@
+{
+ "origem": "referencias/chatgpt/D/D01-D08_atlas.png",
+ "escala": 0.565,
+ "cores": 32,
+ "pecas": [
+  {
+   "arquivo": "parede.png",
+   "caixa_origem": [
+    16,
+    68,
+    220,
+    292
+   ],
+   "tamanho": [
+    111,
+    121
+   ]
+  },
+  {
+   "arquivo": "pilastra_a.png",
+   "caixa_origem": [
+    236,
+    68,
+    308,
+    292
+   ],
+   "tamanho": [
+    34,
+    121
+   ]
+  },
+  {
+   "arquivo": "pilastra_b.png",
+   "caixa_origem": [
+    324,
+    68,
+    412,
+    292
+   ],
+   "tamanho": [
+    45,
+    121
+   ]
+  },
+  {
+   "arquivo": "nicho_sarcofago.png",
+   "caixa_origem": [
+    428,
+    68,
+    640,
+    292
+   ],
+   "tamanho": [
+    114,
+    121
+   ]
+  },
+  {
+   "arquivo": "nicho_laje_rachada.png",
+   "caixa_origem": [
+    652,
+    68,
+    864,
+    292
+   ],
+   "tamanho": [
+    114,
+    121
+   ]
+  },
+  {
+   "arquivo": "nicho_sarcofago_duplo.png",
+   "caixa_origem": [
+    880,
+    68,
+    1092,
+    292
+   ],
+   "tamanho": [
+    114,
+    121
+   ]
+  },
+  {
+   "arquivo": "nicho_ossuario.png",
+   "caixa_origem": [
+    1108,
+    68,
+    1344,
+    292
+   ],
+   "tamanho": [
+    128,
+    121
+   ]
+  },
+  {
+   "arquivo": "cornija.png",
+   "caixa_origem": [
+    1376,
+    68,
+    1704,
+    132
+   ],
+   "tamanho": [
+    180,
+    31
+   ]
+  },
+  {
+   "arquivo": "lajes_plataforma.png",
+   "caixa_origem": [
+    1352,
+    220,
+    1548,
+    284
+   ],
+   "tamanho": [
+    104,
+    32
+   ]
+  },
+  {
+   "arquivo": "mureta.png",
+   "caixa_origem": [
+    1552,
+    216,
+    1684,
+    284
+   ],
+   "tamanho": [
+    68,
+    31
+   ]
+  },
+  {
+   "arquivo": "canto.png",
+   "caixa_origem": [
+    1692,
+    216,
+    1764,
+    280
+   ],
+   "tamanho": [
+    36,
+    31
+   ]
+  },
+  {
+   "arquivo": "arco_aberto.png",
+   "caixa_origem": [
+    16,
+    344,
+    160,
+    536
+   ],
+   "tamanho": [
+    77,
+    103
+   ]
+  },
+  {
+   "arquivo": "arco_nicho.png",
+   "caixa_origem": [
+    176,
+    340,
+    332,
+    536
+   ],
+   "tamanho": [
+    82,
+    105
+   ]
+  },
+  {
+   "arquivo": "grade_cela.png",
+   "caixa_origem": [
+    348,
+    340,
+    480,
+    536
+   ],
+   "tamanho": [
+    69,
+    105
+   ]
+  },
+  {
+   "arquivo": "arco_cego.png",
+   "caixa_origem": [
+    496,
+    340,
+    648,
+    536
+   ],
+   "tamanho": [
+    80,
+    105
+   ]
+  },
+  {
+   "arquivo": "porta_cela.png",
+   "caixa_origem": [
+    660,
+    340,
+    792,
+    536
+   ],
+   "tamanho": [
+    70,
+    105
+   ]
+  },
+  {
+   "arquivo": "porta_cela_aberta.png",
+   "caixa_origem": [
+    804,
+    340,
+    952,
+    536
+   ],
+   "tamanho": [
+    78,
+    105
+   ]
+  },
+  {
+   "arquivo": "corrente_parede.png",
+   "caixa_origem": [
+    972,
+    372,
+    1108,
+    524
+   ],
+   "tamanho": [
+    71,
+    80
+   ]
+  },
+  {
+   "arquivo": "argola.png",
+   "caixa_origem": [
+    1124,
+    388,
+    1176,
+    492
+   ],
+   "tamanho": [
+    24,
+    52
+   ]
+  },
+  {
+   "arquivo": "trapo.png",
+   "caixa_origem": [
+    1200,
+    388,
+    1292,
+    496
+   ],
+   "tamanho": [
+    45,
+    54
+   ]
+  },
+  {
+   "arquivo": "palha.png",
+   "caixa_origem": [
+    1296,
+    444,
+    1432,
+    508
+   ],
+   "tamanho": [
+    70,
+    30
+   ]
+  },
+  {
+   "arquivo": "cranios.png",
+   "caixa_origem": [
+    1444,
+    392,
+    1544,
+    448
+   ],
+   "tamanho": [
+    51,
+    24
+   ]
+  },
+  {
+   "arquivo": "nicho_potes.png",
+   "caixa_origem": [
+    1576,
+    344,
+    1756,
+    532
+   ],
+   "tamanho": [
+    96,
+    101
+   ]
+  },
+  {
+   "arquivo": "coluna.png",
+   "caixa_origem": [
+    540,
+    588,
+    624,
+    820
+   ],
+   "tamanho": [
+    41,
+    127
+   ]
+  },
+  {
+   "arquivo": "candelabro.png",
+   "caixa_origem": [
+    844,
+    596,
+    932,
+    820
+   ],
+   "tamanho": [
+    44,
+    122
+   ]
+  },
+  {
+   "arquivo": "ossos.png",
+   "caixa_origem": [
+    1444,
+    452,
+    1552,
+    504
+   ],
+   "tamanho": [
+    55,
+    24
+   ]
+  },
+  {
+   "arquivo": "balcao_arcos.png",
+   "caixa_origem": [
+    1536,
+    584,
+    1748,
+    820
+   ],
+   "tamanho": [
+    116,
+    128
+   ]
+  },
+  {
+   "arquivo": "monge_escala.png",
+   "caixa_origem": [
+    32,
+    688,
+    88,
+    820
+   ],
+   "tamanho": [
+    25,
+    69
+   ]
+  },
+  {
+   "arquivo": "altar_ritual.png",
+   "caixa_origem": [
+    108,
+    644,
+    356,
+    820
+   ],
+   "tamanho": [
+    134,
+    94
+   ]
+  },
+  {
+   "arquivo": "estandarte.png",
+   "caixa_origem": [
+    364,
+    604,
+    512,
+    820
+   ],
+   "tamanho": [
+    79,
+    116
+   ]
+  },
+  {
+   "arquivo": "vela_1.png",
+   "caixa_origem": [
+    648,
+    652,
+    688,
+    708
+   ],
+   "tamanho": [
+    15,
+    27
+   ]
+  },
+  {
+   "arquivo": "vela_2.png",
+   "caixa_origem": [
+    692,
+    652,
+    728,
+    708
+   ],
+   "tamanho": [
+    15,
+    27
+   ]
+  },
+  {
+   "arquivo": "vela_3.png",
+   "caixa_origem": [
+    736,
+    644,
+    772,
+    708
+   ],
+   "tamanho": [
+    15,
+    30
+   ]
+  },
+  {
+   "arquivo": "vela_4.png",
+   "caixa_origem": [
+    780,
+    640,
+    816,
+    708
+   ],
+   "tamanho": [
+    15,
+    31
+   ]
+  },
+  {
+   "arquivo": "piso_arena.png",
+   "caixa_origem": [
+    932,
+    732,
+    1284,
+    820
+   ],
+   "tamanho": [
+    195,
+    42
+   ]
+  },
+  {
+   "arquivo": "portal_grande.png",
+   "caixa_origem": [
+    1296,
+    604,
+    1524,
+    820
+   ],
+   "tamanho": [
+    123,
+    116
+   ]
+  }
+ ]
+}

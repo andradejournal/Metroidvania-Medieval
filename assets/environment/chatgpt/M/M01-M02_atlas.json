@@ -1,0 +1,410 @@
+{
+ "origem": "referencias/chatgpt/M/M01-M02_atlas.png",
+ "escala": 0.64,
+ "cores": 32,
+ "pecas": [
+  {
+   "arquivo": "terracos_m01.png",
+   "caixa_origem": [
+    16,
+    76,
+    476,
+    236
+   ],
+   "tamanho": [
+    286,
+    95
+   ]
+  },
+  {
+   "arquivo": "escadaria_rocha_m02.png",
+   "caixa_origem": [
+    508,
+    36,
+    972,
+    236
+   ],
+   "tamanho": [
+    290,
+    120
+   ]
+  },
+  {
+   "arquivo": "laje_longa.png",
+   "caixa_origem": [
+    1012,
+    32,
+    1448,
+    100
+   ],
+   "tamanho": [
+    273,
+    37
+   ]
+  },
+  {
+   "arquivo": "saliencia_rocha.png",
+   "caixa_origem": [
+    1012,
+    116,
+    1156,
+    244
+   ],
+   "tamanho": [
+    86,
+    75
+   ]
+  },
+  {
+   "arquivo": "rocha_textura.png",
+   "caixa_origem": [
+    1608,
+    116,
+    1740,
+    244
+   ],
+   "tamanho": [
+    79,
+    76
+   ]
+  },
+  {
+   "arquivo": "portal_antigo.png",
+   "caixa_origem": [
+    52,
+    260,
+    260,
+    484
+   ],
+   "tamanho": [
+    127,
+    137
+   ]
+  },
+  {
+   "arquivo": "degraus_curtos.png",
+   "caixa_origem": [
+    1184,
+    152,
+    1332,
+    248
+   ],
+   "tamanho": [
+    89,
+    54
+   ]
+  },
+  {
+   "arquivo": "trilha_borda.png",
+   "caixa_origem": [
+    1376,
+    176,
+    1572,
+    244
+   ],
+   "tamanho": [
+    119,
+    38
+   ]
+  },
+  {
+   "arquivo": "escada_portal.png",
+   "caixa_origem": [
+    324,
+    364,
+    504,
+    484
+   ],
+   "tamanho": [
+    109,
+    70
+   ]
+  },
+  {
+   "arquivo": "monte_rochas.png",
+   "caixa_origem": [
+    564,
+    324,
+    972,
+    484
+   ],
+   "tamanho": [
+    254,
+    95
+   ]
+  },
+  {
+   "arquivo": "pedra_g_a.png",
+   "caixa_origem": [
+    1024,
+    360,
+    1164,
+    484
+   ],
+   "tamanho": [
+    84,
+    72
+   ]
+  },
+  {
+   "arquivo": "pedra_g_b.png",
+   "caixa_origem": [
+    1196,
+    392,
+    1300,
+    484
+   ],
+   "tamanho": [
+    62,
+    52
+   ]
+  },
+  {
+   "arquivo": "pedra_m_a.png",
+   "caixa_origem": [
+    1336,
+    412,
+    1424,
+    484
+   ],
+   "tamanho": [
+    51,
+    38
+   ]
+  },
+  {
+   "arquivo": "pedra_p_a.png",
+   "caixa_origem": [
+    1456,
+    432,
+    1532,
+    484
+   ],
+   "tamanho": [
+    41,
+    25
+   ]
+  },
+  {
+   "arquivo": "pedra_p_b.png",
+   "caixa_origem": [
+    1556,
+    440,
+    1616,
+    484
+   ],
+   "tamanho": [
+    32,
+    20
+   ]
+  },
+  {
+   "arquivo": "pinheiro_alto.png",
+   "caixa_origem": [
+    32,
+    500,
+    156,
+    700
+   ],
+   "tamanho": [
+    71,
+    122
+   ]
+  },
+  {
+   "arquivo": "pinheiro_medio.png",
+   "caixa_origem": [
+    188,
+    556,
+    276,
+    700
+   ],
+   "tamanho": [
+    52,
+    86
+   ]
+  },
+  {
+   "arquivo": "arvore_seca.png",
+   "caixa_origem": [
+    320,
+    548,
+    416,
+    700
+   ],
+   "tamanho": [
+    52,
+    90
+   ]
+  },
+  {
+   "arquivo": "pedregulhos_g.png",
+   "caixa_origem": [
+    1532,
+    592,
+    1752,
+    688
+   ],
+   "tamanho": [
+    134,
+    53
+   ]
+  },
+  {
+   "arquivo": "poste_lanterna.png",
+   "caixa_origem": [
+    36,
+    736,
+    144,
+    864
+   ],
+   "tamanho": [
+    63,
+    76
+   ]
+  },
+  {
+   "arquivo": "arbusto.png",
+   "caixa_origem": [
+    456,
+    628,
+    588,
+    700
+   ],
+   "tamanho": [
+    78,
+    40
+   ]
+  },
+  {
+   "arquivo": "capim_a.png",
+   "caixa_origem": [
+    720,
+    652,
+    784,
+    688
+   ],
+   "tamanho": [
+    35,
+    15
+   ]
+  },
+  {
+   "arquivo": "capim_b.png",
+   "caixa_origem": [
+    828,
+    636,
+    904,
+    688
+   ],
+   "tamanho": [
+    42,
+    27
+   ]
+  },
+  {
+   "arquivo": "capim_c.png",
+   "caixa_origem": [
+    940,
+    640,
+    1112,
+    688
+   ],
+   "tamanho": [
+    104,
+    22
+   ]
+  },
+  {
+   "arquivo": "serra_pinhal.png",
+   "caixa_origem": [
+    1092,
+    736,
+    1760,
+    864
+   ],
+   "tamanho": [
+    423,
+    77
+   ]
+  },
+  {
+   "arquivo": "pedras_baixas_a.png",
+   "caixa_origem": [
+    1172,
+    636,
+    1288,
+    688
+   ],
+   "tamanho": [
+    68,
+    26
+   ]
+  },
+  {
+   "arquivo": "pedras_baixas_b.png",
+   "caixa_origem": [
+    1328,
+    628,
+    1492,
+    688
+   ],
+   "tamanho": [
+    99,
+    32
+   ]
+  },
+  {
+   "arquivo": "pano_caido.png",
+   "caixa_origem": [
+    188,
+    788,
+    352,
+    860
+   ],
+   "tamanho": [
+    100,
+    39
+   ]
+  },
+  {
+   "arquivo": "nuvem_a.png",
+   "caixa_origem": [
+    596,
+    804,
+    684,
+    836
+   ],
+   "tamanho": [
+    49,
+    14
+   ]
+  },
+  {
+   "arquivo": "nuvem_b.png",
+   "caixa_origem": [
+    696,
+    796,
+    852,
+    840
+   ],
+   "tamanho": [
+    92,
+    24
+   ]
+  },
+  {
+   "arquivo": "nuvem_c.png",
+   "caixa_origem": [
+    864,
+    780,
+    1068,
+    844
+   ],
+   "tamanho": [
+    125,
+    33
+   ]
+  }
+ ]
+}

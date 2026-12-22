@@ -1,7 +1,8 @@
 # Referências visuais
 
-Só inspiração abstrata para refazer os assets no gerador. Nada daqui vai direto para `assets/`
-(a pasta tem `.gdignore`). O mapa do level design vence qualquer divergência com a referência.
+Originais do ChatGPT e packs de terceiros (a pasta tem `.gdignore`). Os atlas do ChatGPT viram assets
+por `tools/sprites/atlas_chatgpt/processa_atlas.py` (saída em `assets/environment/chatgpt/<letra>/`); o
+original fica aqui. O mapa do level design vence qualquer divergência com a referência.
 
 - `chatgpt/<letra>/`: imagens do ChatGPT, **uma pasta por área** (P, V, M, D, H, O), cenário e props juntos.
   Ex.: `P/P01-P04_porto.png`, `P/P01-P04_atlas.png`; o kit de Ócrida está em `O/ocrida/`.

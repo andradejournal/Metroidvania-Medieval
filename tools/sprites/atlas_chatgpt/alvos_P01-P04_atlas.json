@@ -1,0 +1,32 @@
+{
+ "cesto": {
+  "h": 16
+ },
+ "caixa": {
+  "h": 16
+ },
+ "barril": {
+  "h": 24
+ },
+ "corda": {
+  "h": 14
+ },
+ "rede": {
+  "h": 16
+ },
+ "nicho_mosaico": {
+  "h": 48
+ },
+ "banco": {
+  "w": 44
+ },
+ "carroca": {
+  "w": 104
+ },
+ "marco": {
+  "h": 32
+ },
+ "fardo": {
+  "w": 34
+ }
+}
