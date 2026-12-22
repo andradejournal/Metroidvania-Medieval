@@ -43,8 +43,11 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   células 96x80, pés na linha 79. Paleta própria, fora de `palette.py` (exceção
   aceita pelo dono). A fonte está em `tools/sprites/elenco_v3/` (Node.js +
   ImageMagick 7); não edite os PNGs à mão sem pedido.
-- **Cenário: toda cor vem de `tools/lib/palette.py`.** Nunca escreva hex soltos.
-  Mudou a paleta? Rode `python3 tools/build_palette.py`.
+- **Cenário, paleta:** famílias legadas e catacumbas usam `tools/lib/palette.py` (nunca hex soltos;
+  mudou? `python3 tools/build_palette.py`). As famílias V3 (porto, vale, montanha, povoado, Ócrida)
+  usam rampas próprias dentro do gerador JS (`tools/sprites/elenco_v3/`), exceção aceita pelo dono.
+  Não misture as duas fontes numa peça.
+- **Reforma estética de cenário:** use a skill `imago-dei-reforma-assets` (`.claude/skills/`).
 - Cenário é **mapa de pixel em ASCII** dentro de scripts Python em
   `tools/environment/`. Cada caractere é uma cor de rampa. O script gera PNGs
   em `assets/...`. O PNG é a saída e o `.py` é a fonte editável.

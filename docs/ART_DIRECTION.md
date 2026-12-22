@@ -67,7 +67,7 @@ Elenco V3 (promovido em 2026-12-21; células de 96x80, pés na linha 79):
 - Cada personagem tem 4 variantes: `equipado`/`livre` × `d` (olha à direita)/`e` (à esquerda).
   A variante `e` é desenhada espelhada: **não use `flip_h`**.
 - Cores: o elenco tem **paleta própria** (até ~50 cores por sprite), fora de
-  `tools/lib/palette.py`. É exceção aceita pelo dono; cenários continuam na paleta mestre.
+  `tools/lib/palette.py`. É exceção aceita pelo dono. Cenário legado e catacumbas seguem a paleta mestre; as famílias V3 (porto, vale, montanha, povoado, Ócrida) usam rampas próprias no gerador JS.
 - A altura inclui o elmo e exclui armas erguidas.
 - Origem do sprite: **centro dos pés** (`offset` vertical negativo), para que a posição
   do nó seja o ponto de contato com o chão.
