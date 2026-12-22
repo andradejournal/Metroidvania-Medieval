@@ -83,6 +83,7 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   `godot --headless --path . -s res://scripts/debug/movement_test.gd` (42 verificações) e
   `.../fase_beta1_test.gd` (16 verificações). Capturas da fase: `capture_fase_beta1.gd` → `beta1_*`.
 - Screenshots das salas do Prólogo: `scripts/debug/capture_prologo.gd [-- p01 d02 ...]`, vistas em `data/captures/prologo_views.json`.
+- Sala inteira em 1:1 (sem Niketas e HUD): `scripts/debug/capture_salas_inteiras.gd [-- p01 ...]` → `docs/screenshots/salas/` (+ `_area_<L>.png`).
 - Screenshots da cena jogável: `scripts/debug/capture_gameplay.gd` → `docs/screenshots/beta01_*`.
 - Vida e inventário **unificados**: o `Player` cria um nó `Health` (`player.vitals`) em `_ready`,
   `player.health` é só um atalho em float, e o `Inventory` filho do jogador aponta para esse `Health`
