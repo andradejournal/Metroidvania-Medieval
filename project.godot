@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Imago Dei — Visual Prototype 01"
 config/description="Protótipo visual: Castrum Sancti Michaelis, Apúlia, 1064."
-run/main_scene="res://scenes/environments/cais_jogavel.tscn"
+run/main_scene="res://scenes/environments/prologo/P01_cais.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
 config/icon="res://icon.svg"
@@ -27,6 +27,8 @@ VisualSettings="*res://scripts/core/visual_settings.gd"
 GameTime="*res://scripts/core/game_time.gd"
 SceneTransition="*res://scripts/core/scene_transition.gd"
 Music="*res://scripts/core/music_player.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+MetSys="*res://addons/MetroidvaniaSystem/Nodes/Singleton.tscn"
 
 [display]
 
@@ -37,12 +39,20 @@ window/size/window_height_override=1080
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
+[dotnet]
+
+project/assembly_name="Imago Dei — Visual Prototype 01"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/MetroidvaniaSystem/EditorExtension/plugin.cfg", "res://addons/MetroidvaniaSystem/plugin.cfg", "res://addons/godot_ai/plugin.cfg")
+
 [gui]
 
-theme/custom_font="res://assets/fonts/imago_pixel.fnt"
 theme/default_font_antialiasing=0
 theme/default_font_hinting=2
 theme/default_font_subpixel_positioning=0
+theme/custom_font="res://assets/fonts/imago_pixel.fnt"
 
 [layer_names]
 

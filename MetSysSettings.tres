@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://dae2bk6hi8kf6"]
+
+[ext_resource type="Script" uid="uid://orxlanqpgccv" path="res://addons/MetroidvaniaSystem/Scripts/Settings.gd" id="1_ui0vk"]
+[ext_resource type="Resource" path="res://data/level/MinimapaTema.tres" id="2_3kt0x"]
+[ext_resource type="Script" uid="uid://by74becqvdofg" path="res://scripts/level/metsys_elements.gd" id="3_elem"]
+
+[resource]
+script = ExtResource("1_ui0vk")
+theme = ExtResource("2_3kt0x")
+map_data_file = "res://data/level/MapData.txt"
+in_game_cell_size = Vector2(640, 384)
+custom_element_script = ExtResource("3_elem")
