@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
 [ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/nave_o03.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/nave_o03.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/feixe_o03.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t3"]
@@ -80,7 +80,7 @@ position = Vector2(196, 608)
 [node name="Banco" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t3")
 centered = false
-position = Vector2(250, 694)
+position = Vector2(250, 689)
 
 [node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 

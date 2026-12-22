@@ -134,7 +134,7 @@ position = Vector2(572, 686)
 [node name="Prop2_banco" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t11")
 centered = false
-position = Vector2(700, 694)
+position = Vector2(700, 689)
 
 [node name="Prop3_anfora_tampada" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t12")

@@ -23,12 +23,12 @@
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p02/prateleira_b.png" id="t13"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/lanterna_parede.png" id="t14"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="t15"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/barril.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="t16"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_alta.png" id="t17"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora_tampada.png" id="t18"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco_graos.png" id="t19"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril_deitado.png" id="t20"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/cesto.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_vazio.png" id="t21"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixas_empilhadas.png" id="t22"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco.png" id="t23"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora_oliveira.png" id="t24"]
@@ -39,7 +39,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barraca.png" id="t29"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_peixes.png" id="t30"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p02/guarda_corpo.png" id="t31"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/marco.png" id="t32"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/marco.png" id="t32"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -639,7 +639,7 @@ region_rect = Rect2(0, 0, 384, 12)
 [node name="Barraca" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t29")
 centered = false
-position = Vector2(450, 634)
+position = Vector2(450, 654)
 
 [node name="BarracaCesto" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t30")

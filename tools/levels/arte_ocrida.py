@@ -109,7 +109,7 @@ def arte_o02(room: dict):
     a.sprite("ChaoCorpo", CJ + "cantaria.png", 0, f + 14, region=(w, h - f - 14))
     # Fonte sobre o bloco do graybox: sol(448, f - 32, 128, 32).
     a.sprite("FialeBase", g["CJ"] + "cantaria.png", 448, f - 32, region=(128, 32))
-    a.no_chao("Fiale", CGO + "fiale.png", 448 + 64 - round(_tam(CGO + "fiale.png")[0] / 2), f - 32)
+    a.no_chao("Fiale", O2 + "fiale_o02.png", 448 + 64 - round(_tam(O2 + "fiale_o02.png")[0] / 2), f - 32)
     # Ciprestes e canteiros; banco junto à igreja.
     for i, x in enumerate((640, 730, 812)):
         a.no_chao(f"Cipreste{i}", CGO + "cipreste.png", x, f)
@@ -129,7 +129,7 @@ def arte_o03(room: dict):
     P3, CJ = g["P3"], g["CJ"]
     w, h, f = room["w"], room["h"], room["piso"]
     a.node("Arte", "Node2D", ".")
-    a.sprite("Nave", CGO + "nave_o03.png", 0, 0)   # prancha do ChatGPT (nave_santa_sofia.py)
+    a.sprite("Nave", O3 + "nave_o03.png", 0, 0)   # prancha do ChatGPT (nave_santa_sofia.py)
     # Feixes da cúpula, descendo para leste (alfa baixo).
     for i, x in enumerate((470, 590, 700)):
         a.sprite(f"Feixe{i}", O3 + "feixe_o03.png", x, 250, extra=("modulate = Color(1, 1, 1, 0.1)",))

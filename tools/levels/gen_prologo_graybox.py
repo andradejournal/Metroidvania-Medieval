@@ -398,13 +398,8 @@ V3 = "res://assets/environment/props/cais_v3/"
 CGV = "res://assets/environment/chatgpt/V/"
 CGH = "res://assets/environment/chatgpt/H/"
 CGP = "res://assets/environment/chatgpt/P/"   # peças recortadas do atlas do ChatGPT (tools/sprites/atlas_chatgpt)
-# Props do cais V3 que o atlas do ChatGPT substituiu (mesmo tamanho de arte): nome V3 -> peça do atlas.
-TROCA_V3 = {"barril": "barril", "cesto_vazio": "cesto", "caixa_pequena": "caixa", "corda_enrolada": "corda",
-            "rede_enrolada": "rede"}
-
-
 def p_v3(nome: str) -> str:
-    return (CGP + TROCA_V3[nome] if nome in TROCA_V3 else V3 + nome) + ".png"
+    return V3 + nome + ".png"
 
 
 def arte_p01(room: dict) -> Arte:
@@ -595,7 +590,7 @@ def arte_p03(room: dict) -> Arte:
     a.no_chao("LanternaPortal", p_v3("lanterna_parede"), 116, f - 84)
     # Descanso (20%): oratório e banco; sacos do armazém junto ao muro.
     a.no_chao("Oratorio", CJ + "oratorio.png", 232, f)
-    a.no_chao("BancoOratorio", CGP + "banco.png", 296, f)
+    a.no_chao("BancoOratorio", P3 + "banco.png", 296, f)
     a.no_chao("Sacos", p_v3("sacos_empilhados"), 140, f)
     # Patamar do graybox: sol(448, f - 32, 128, 32).
     a.sprite("Patamar", P3 + "patamar.png", 448, f - 32)
@@ -605,9 +600,9 @@ def arte_p03(room: dict) -> Arte:
     a.sprite("ArcadaFim", P3 + "arcada_fim.png", AX1, f - 152)
     # Nichos no fundo do 2º e do 4º vão (no meio do vão: pilar de 14 + 41).
     for i in (1, 3):
-        a.sprite(f"Nicho{i}", CGP + "nicho_mosaico.png", AX0 + i * 96 + 55 - 21, f - 5 - 48)
-    a.no_chao("BancoArcada0", CGP + "banco.png", AX0 + 36, f)
-    a.no_chao("BancoArcada1", CGP + "banco.png", AX0 + 2 * 96 + 36, f)
+        a.sprite(f"Nicho{i}", P3 + "nicho.png", AX0 + i * 96 + 55 - 21, f - 5 - 48)
+    a.no_chao("BancoArcada0", P3 + "banco.png", AX0 + 36, f)
+    a.no_chao("BancoArcada1", P3 + "banco.png", AX0 + 2 * 96 + 36, f)
     for i in (2, 4):
         a.no_chao(f"Lanterna{i}", p_v3("lanterna_parede"), AX0 + i * 96 - 6, f - 92)
     # Estandartes (8 quadros, 8 FPS) pendurados da cornija, sobre os pilares de dentro.
@@ -651,8 +646,8 @@ def arte_p04(room: dict) -> Arte:
     a.sprite("TerraCorpo", P4 + "terra.png", MX, f + 14, region=(w - MX, h - f - 14))
     a.sprite("TerraTopo", P4 + "terra_topo.png", MX, f - 4, region=(w - MX, 18))
     # Comboio do EV03 (carroça) e carga; marco miliário da Via Egnatia fora do portão.
-    for i, (path, x) in enumerate(((CGP + "carroca.png", 0), (p_v3("barril"), 300),
-                                   (p_v3("saco_graos"), 322), (CGP + "marco.png", 598))):
+    for i, (path, x) in enumerate(((P4 + "carroca.png", 0), (p_v3("barril"), 300),
+                                   (p_v3("saco_graos"), 322), (P4 + "marco.png", 598))):
         a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, f)
     return a
 
@@ -674,12 +669,8 @@ def fundos_vale(a: Arte, room: dict) -> None:
         a.sprite("Faixa", VV + img + ".png", 0, y, nome)
 
 
-# Peças do kit do Vale que o atlas do ChatGPT (V) substituiu na arte solta (árvores, pedras, ruínas miúdas).
-TROCA_VV = {'carvalho': 'carvalho', 'cipreste': 'cipreste', 'arbusto_a': 'arbusto', 'arbusto_b': 'arbusto', 'samambaia': 'samambaia', 'pedra_b': 'pedra_m', 'pedra_a': 'pedra_p', 'pedra_c': 'pedra_p', 'cruz': 'cruz_pedra', 'coluna_quebrada': 'coluna_quebrada_a', 'capitel': 'capitel', 'juncos': 'juncal'}
-
-
 def p_vv(nome: str) -> str:
-    return (CGV + TROCA_VV[nome] if nome in TROCA_VV else VV + nome) + ".png"
+    return VV + nome + ".png"
 
 
 def arte_v01(room: dict) -> Arte:
@@ -909,7 +900,7 @@ def arte_m01(room: dict) -> Arte:
     a.node("Rastros", "Node2D", "Arte")
     for i, x in enumerate((900, 964, 1028, 1092, 1156)):
         a.sprite(f"Pegadas{i}", MM + "pegadas.png", x, f + 1, "Arte/Rastros")
-    a.sprite("Terracos", CGM + "terracos_m01.png", 128, f - 93)   # atlas do ChatGPT (286x95, casa com os 3 degraus do graybox)
+    a.sprite("Terracos", MM + "terracos.png", 128, f - 93)   # atlas do ChatGPT (286x95, casa com os 3 degraus do graybox)
     a.sprite("Rochedo", MM + "rochedo.png", 512, f - 160)
     miudos = [("zimbro", 20, f), ("pedra_fria_b", 420, f), ("capim_ralo", 480, f), ("zimbro", 760, f - 160),
               ("capim_ralo", 860, f - 160), ("pedra_fria_a", 960, f), ("capim_ralo", 1080, f), ("zimbro", 1180, f)]
@@ -930,7 +921,7 @@ def arte_m02(room: dict) -> Arte:
     w, h, f = room["w"], room["h"], room["piso"]
     fundos_montanha(a, room, pinhal=False)
     a.node("Paredao", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(1280, 0)", "repeat_times = 3")
-    a.sprite("Faixa", CGM + "paredao.png", 0, f - 300, "Paredao")   # faixa do ChatGPT (fundo_paredao.py)
+    a.sprite("Faixa", MM + "paredao.png", 0, f - 300, "Paredao")   # faixa do ChatGPT (fundo_paredao.py)
     a.node("Arte", "Node2D", ".")
     for i, (nome, x, ch) in enumerate([("pinheiro_b", 60, f), ("arvore_seca", 300, f), ("pinheiro", 560, f),
                                        ("pinheiro_b", 1190, f)]):
@@ -939,14 +930,14 @@ def arte_m02(room: dict) -> Arte:
     a.node("Rastros", "Node2D", "Arte")
     for i, x in enumerate((640, 704, 768)):
         a.sprite(f"Pegadas{i}", MM + "pegadas.png", x, f + 1, "Arte/Rastros")
-    a.sprite("Portal", CGM + "portal_antigo.png", 940, f - 128 - 137)   # atlas do ChatGPT, sobre a plataforma
+    a.sprite("Portal", MM + "portal.png", 940, f - 128 - 137)   # atlas do ChatGPT, sobre a plataforma
     a.no_chao("PosteLanterna", CGM + "poste_lanterna.png", 640, f)
     a.sprite("Escadaria", MM + "escadaria_rocha.png", 768, f - 128)
     miudos = [("pedra_fria_a", 200, f), ("zimbro", 400, f), ("capim_ralo", 650, f), ("lanterna_caida", 880, f),
               ("capim_ralo", 1240, f)]
     for i, (nome, x, ch) in enumerate(miudos):
         a.no_chao(f"Miudo{i}_{nome}", MM + nome + ".png", x, ch)
-    a.no_chao("PedregulhosCG", CGM + "pedregulhos_g.png", 1120, f)
+    a.no_chao("PedregulhosCG", MM + "pedregulhos.png", 1120, f)
     return a
 
 
@@ -967,10 +958,10 @@ def arte_h01(room: dict) -> Arte:
     cerca(a, "Cerca0", 120, 352, f)
     cerca(a, "Cerca1", 672, 928, f)
     cerca(a, "Cerca2", 1040, 1216, f)
-    props = [(CGP + "marco.png", 24, f), (p_v3("poste_corda"), 92, f), (CGH + "feixes_trigo.png", 108, f), (CGH + "feixes_trigo.png", 150, f),
+    props = [(P4 + "marco.png", 24, f), (p_v3("poste_corda"), 92, f), (PH + "trigal.png", 108, f), (PH + "trigal.png", 150, f),
              (p_v3("saco"), 380, f), (p_v3("cesto_vazio"), 420, f - 24), (V3 + "sacos_empilhados", 590, f - 24),
-             (CGP + "carroca.png", 720, f), (p_v3("cesto_peixes"), 840, f), (p_v3("barril"), 868, f),
-             (CGH + "horta.png", 930, f), (CGH + "palheiro.png", 1030, f), (CGH + "anfora_grande.png", 1110, f),
+             (P4 + "carroca.png", 720, f), (p_v3("cesto_peixes"), 840, f), (p_v3("barril"), 868, f),
+             (PH + "horta.png", 930, f), (PH + "palheiro.png", 1030, f), (V3 + "anfora.png", 1110, f),
              (CGH + "cesto.png", 1160, f), (CGH + "laranjeira.png", 300, f), (VV + "cipreste.png", 56, f), (VV + "cipreste.png", 1238, f)]
     for i, (path, x, chao) in enumerate(props):
         path = path if path.endswith(".png") else path + ".png"
@@ -1003,7 +994,7 @@ def arte_h02(room: dict) -> Arte:
         a.sprite(f"Janela{i}", PH + "janela_rural.png", cx - 18, HY + 44)
     a.no_chao("Porta", PH + "porta_rural.png", 600, f)
     a.no_chao("LanternaPorta", p_v3("lanterna_parede"), 652, f - 70)
-    a.sprite("Nicho", CGP + "nicho_mosaico.png", 833, f - 5 - 48)
+    a.sprite("Nicho", P3 + "nicho.png", 833, f - 5 - 48)
     a.no_chao("Cacos0", p_v3("anfora_quebrada"), 806, f)
     a.no_chao("Cacos1", p_v3("caixa_quebrada"), 872, f)
     # Escada de pedra da P04 (mesma geometria: 3 degraus de 96 x 32).
@@ -1013,10 +1004,10 @@ def arte_h02(room: dict) -> Arte:
     a.sprite("GuardaVaranda", P2 + "guarda_corpo.png", 480, f - 128 - 20, region=(480, 20))
     tablados(a, room, plats, desenhar=lambda s: s[0] >= 352)
     # Mercado a leste: duas barracas, bancos e cestos.
-    a.no_chao("Barraca0", CGH + "barraca.png", 1000, f)
-    a.no_chao("Barraca1", CGH + "barraca.png", 1176, f)
-    props = [(CGP + "banco.png", 12), (p_v3("saco_graos"), 1090), (p_v3("cesto_peixes"), 1112),
-             (p_v3("anfora_oliveira"), 1140), (p_v3("caixa_pano"), 1262 - 26), (CGP + "banco.png", 400)]
+    a.no_chao("Barraca0", V3 + "barraca.png", 1000, f)
+    a.no_chao("Barraca1", V3 + "barraca.png", 1176, f)
+    props = [(P3 + "banco.png", 12), (p_v3("saco_graos"), 1090), (p_v3("cesto_peixes"), 1112),
+             (p_v3("anfora_oliveira"), 1140), (p_v3("caixa_pano"), 1262 - 26), (P3 + "banco.png", 400)]
     for i, (path, x) in enumerate(props):
         a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, f)
     return a
@@ -1074,7 +1065,7 @@ def arte_h03(room: dict) -> Arte:
     a.no_chao("BarracaCesto", p_v3("cesto_peixes"), 540, f)
     a.no_chao("BarracaSacos", p_v3("sacos_empilhados"), 566, f)
     cerca(a, "Cerca", 1180, 1232, f)
-    a.no_chao("Marco", CGP + "marco.png", 1246, f)
+    a.no_chao("Marco", P4 + "marco.png", 1246, f)
     return a
 
 

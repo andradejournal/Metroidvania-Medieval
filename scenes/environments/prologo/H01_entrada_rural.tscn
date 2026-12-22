@@ -12,18 +12,18 @@
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra_topo.png" id="t3"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p02/guarda_corpo.png" id="t4"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/marco.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/marco.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/poste_corda.png" id="t6"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/feixes_trigo.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/environment/povoado_h/trigal.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco.png" id="t8"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/cesto.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_vazio.png" id="t9"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="t10"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/carroca.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/carroca.png" id="t11"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_peixes.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/barril.png" id="t13"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/horta.png" id="t14"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/palheiro.png" id="t15"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/anfora_grande.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/povoado_h/horta.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/environment/povoado_h/palheiro.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora.png" id="t16"]
 [ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/cesto.png" id="t17"]
 [ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/laranjeira.png" id="t18"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/cipreste.png" id="t19"]
@@ -133,12 +133,12 @@ texture = ExtResource("t6")
 centered = false
 position = Vector2(92, 290)
 
-[node name="Prop2_feixes_trigo" type="Sprite2D" parent="Arte"]
+[node name="Prop2_trigal" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t7")
 centered = false
 position = Vector2(108, 294)
 
-[node name="Prop3_feixes_trigo" type="Sprite2D" parent="Arte"]
+[node name="Prop3_trigal" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t7")
 centered = false
 position = Vector2(150, 294)
@@ -148,7 +148,7 @@ texture = ExtResource("t8")
 centered = false
 position = Vector2(380, 300)
 
-[node name="Prop5_cesto" type="Sprite2D" parent="Arte"]
+[node name="Prop5_cesto_vazio" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t9")
 centered = false
 position = Vector2(420, 280)
@@ -183,7 +183,7 @@ texture = ExtResource("t15")
 centered = false
 position = Vector2(1030, 286)
 
-[node name="Prop12_anfora_grande" type="Sprite2D" parent="Arte"]
+[node name="Prop12_anfora" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t16")
 centered = false
 position = Vector2(1110, 292)

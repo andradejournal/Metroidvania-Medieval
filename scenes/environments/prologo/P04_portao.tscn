@@ -17,10 +17,10 @@
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/cantaria.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra.png" id="t8"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra_topo.png" id="t9"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/carroca.png" id="t10"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/barril.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/carroca.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="t11"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco_graos.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/marco.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/marco.png" id="t13"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(640, 32)

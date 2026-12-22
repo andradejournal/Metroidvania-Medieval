@@ -41,6 +41,9 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 - **Atlas do ChatGPT:** fluxo do dono: o ChatGPT gera (`referencias/chatgpt/<letra>/`), o Claude analisa, edita e aplica no asset.
   `tools/sprites/atlas_chatgpt/processa_atlas.py` recorta as peças para `assets/environment/chatgpt/<letra>/`
   (32 cores por atlas); as cenas as usam por `arte_catacumbas.py` e `gen_prologo_graybox.py`. A escala se calibra pela colisão.
+  Peça nova que substitui um asset vai para o **mesmo caminho oficial** (`tools/sprites/atlas_chatgpt/promove.py`) e o antigo
+  vai para `assets/assets_antigos/` (com `.gdignore`; lista em `LEIA-ME.md`). Não rode os geradores JS antigos (`vale_v.js`,
+  `povoado_h.js`, `montanha_m.js`): sobrescrevem as peças novas. Fundos: `nave_santa_sofia.py` (O03) e `fundo_paredao.py` (M02).
 - **Reforma estética de cenário:** use a skill `imago-dei-reforma-assets` (`.claude/skills/`).
 - Cenário é **mapa de pixel em ASCII** dentro de scripts Python em
   `tools/environment/`. Cada caractere é uma cor de rampa. O script gera PNGs

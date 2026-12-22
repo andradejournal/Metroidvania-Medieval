@@ -310,7 +310,7 @@ def arte_d06(room: dict) -> Arte:
     def extra(a, r):
         for i, (x, porta) in enumerate(((80, False), (208, True), (336, False), (560, True),
                                          (832, False), (1136, True))):
-            a.sprite(f"Cela{i}", CG + ("porta_cela.png" if porta else "grade_cela.png"), x, f - 105)
+            a.sprite(f"Cela{i}", A6 + ("cela_porta.png" if porta else "cela.png"), x, f - 105)
         for i, x in enumerate((176, 300, 650, 940, 1110)):
             a.sprite(f"Argola{i}", A6 + "argola.png", x, f - 60)
         for i, x in enumerate((150, 760, 960)):
@@ -341,7 +341,7 @@ def arte_d07(room: dict) -> Arte:
         correntes=[(640, 34, 230), (800, 34, 260)],
         extra=lambda a, r: ([a.sprite(f"Estandarte{i}", A6 + "estandarte.png", x, 160)
                              for i, x in enumerate((240, 620, 1060))]
-                            + [a.sprite("AltarCG", CG + "altar_ritual.png", 730, f - 94)]),
+                            + [a.sprite("AltarCG", A6 + "mesa_ritual.png", 730, f - 94)]),
     )
 
 

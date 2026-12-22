@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -10,8 +10,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/fundo_vale.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/colinas.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/bosque.png" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/cipreste.png" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/carvalho.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/cipreste.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/carvalho.png" id="t4"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/arvore_b.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra.png" id="t6"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/estrada_topo.png" id="t7"]
@@ -19,17 +19,19 @@
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/muro_passagem.png" id="t9"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/arco_ligacao.png" id="t10"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/escada_sobe.png" id="t11"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/arbusto.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/pedra_m.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/arbusto_a.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/pedra_b.png" id="t13"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/tambor.png" id="t14"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/samambaia.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/samambaia.png" id="t15"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/flores.png" id="t16"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/tufo_a.png" id="t17"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/capitel.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/capitel.png" id="t18"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/tufo_b.png" id="t19"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/pedra_p.png" id="t20"]
-[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/V/coluna_quebrada_a.png" id="t21"]
-[ext_resource type="Texture2D" path="res://assets/environment/vale_v/moita_frente.png" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/pedra_c.png" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/coluna_quebrada.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/arbusto_b.png" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/pedra_a.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/moita_frente.png" id="t24"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
@@ -207,12 +209,12 @@ centered = false
 position = Vector2(1040, 630)
 
 [node name="Miudo10_arbusto_b" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t12")
+texture = ExtResource("t22")
 centered = false
 position = Vector2(1150, 680)
 
 [node name="Miudo11_pedra_a" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t20")
+texture = ExtResource("t23")
 centered = false
 position = Vector2(1200, 694)
 
@@ -328,12 +330,12 @@ position = Vector2(96, 704)
 [node name="Frente" type="Node2D" parent="."]
 
 [node name="Moita0" type="Sprite2D" parent="Frente"]
-texture = ExtResource("t22")
+texture = ExtResource("t24")
 centered = false
 position = Vector2(200, 712)
 
 [node name="Moita1" type="Sprite2D" parent="Frente"]
-texture = ExtResource("t22")
+texture = ExtResource("t24")
 centered = false
 position = Vector2(1120, 712)
 
