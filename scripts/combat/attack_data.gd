@@ -20,6 +20,8 @@ extends Resource
 @export var knockback := Vector2(110, -40)
 @export_range(0.0, 120.0, 1.0) var hitstop_ms := 45.0
 @export_range(0.0, 6.0, 0.5) var shake := 0.0
+## Quebra a guarda do inimigo (desequilibra como um parry).
+@export var guard_break := false
 @export_group("Avanço")
 ## Velocidade do passo à frente durante a preparação e o ativo.
 @export var advance_speed := 60.0
@@ -39,6 +41,7 @@ func make_hit(attacker: Node, damage_mult := 1.0) -> HitInfo:
 	h.knockback = knockback
 	h.hitstop_ms = hitstop_ms
 	h.shake = shake
+	h.guard_break = guard_break
 	h.attacker = attacker
 	h.attack_name = display_name
 	return h

@@ -60,7 +60,75 @@ advance_speed = 70.0
 advance_time = 0.2
 hitbox = Rect2(8, -54, 38, 54)
 
+[sub_resource type="Resource" id="Resource_up"]
+script = ExtResource("2_atk")
+id = &"up_attack"
+display_name = "Corte de arrombar"
+animation = &"up_attack"
+startup = 0.16
+active = 0.10
+recovery = 0.30
+cancel_delay = 0.12
+damage = 14.0
+knockback = Vector2(40, -150)
+hitstop_ms = 60.0
+shake = 1.0
+advance_speed = 0.0
+advance_time = 0.0
+hitbox = Rect2(-16, -106, 32, 58)
+
+[sub_resource type="Resource" id="Resource_heavy"]
+script = ExtResource("2_atk")
+id = &"heavy_attack"
+display_name = "Golpe de peso"
+animation = &"heavy_attack"
+startup = 0.22
+active = 0.10
+recovery = 0.46
+cancel_delay = 0.28
+damage = 28.0
+knockback = Vector2(260, -110)
+hitstop_ms = 110.0
+shake = 3.5
+guard_break = true
+advance_speed = 90.0
+advance_time = 0.2
+hitbox = Rect2(6, -62, 54, 56)
+
+[sub_resource type="Resource" id="Resource_plunge"]
+script = ExtResource("2_atk")
+id = &"plunge_attack"
+display_name = "Queda sagrada"
+animation = &"plunge"
+startup = 0.0
+active = 1.5
+recovery = 0.0
+damage = 16.0
+knockback = Vector2(60, -60)
+hitstop_ms = 70.0
+shake = 2.0
+advance_speed = 0.0
+advance_time = 0.0
+hitbox = Rect2(-11, -8, 22, 32)
+
+[sub_resource type="Resource" id="Resource_exec"]
+script = ExtResource("2_atk")
+id = &"execution"
+display_name = "Golpe de misericórdia"
+animation = &"execute"
+startup = 0.34
+active = 0.10
+recovery = 0.38
+damage = 999.0
+advance_speed = 0.0
+advance_time = 0.0
+hitbox = Rect2(6, -52, 40, 40)
+
 [resource]
 script = ExtResource("1_cfg")
 attacks = Array[ExtResource("2_atk")]([SubResource("Resource_atk01"), SubResource("Resource_atk02"), SubResource("Resource_atk03")])
 air_attack = SubResource("Resource_air")
+up_attack = SubResource("Resource_up")
+heavy_attack = SubResource("Resource_heavy")
+plunge_attack = SubResource("Resource_plunge")
+execution = SubResource("Resource_exec")

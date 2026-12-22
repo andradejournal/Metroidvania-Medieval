@@ -64,7 +64,13 @@ func _load_manifest() -> void:
 		_anims[StringName(anim_name)] = entry
 
 
+## Inimigos sem folha própria (perseguição, dor, queda) usam a pose mais próxima.
+const ANIM_FALLBACK := {&"chase": &"walk", &"hurt": &"idle", &"stagger": &"idle", &"death": &"idle"}
+
+
 func play(anim: StringName, restart := false) -> void:
+	if not _anims.has(anim) and ANIM_FALLBACK.has(anim) and _anims.has(ANIM_FALLBACK[anim]):
+		anim = ANIM_FALLBACK[anim]
 	if not _anims.has(anim):
 		push_warning("SpriteAnimator: animação ausente no manifesto: %s" % anim)
 		return

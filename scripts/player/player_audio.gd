@@ -15,6 +15,8 @@ const SWINGS := {
 	&"ATTACK_02": "golpe_2",
 	&"ATTACK_03": "golpe_3",
 	&"AIR_ATTACK": "golpe_aereo",
+	&"UP_ATTACK": "golpe_2",
+	&"HEAVY_ATTACK": "golpe_3",
 }
 const STEP_FRAMES: Array[int] = [0, 4]
 const VOICES := 6
@@ -49,7 +51,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	var active := player.hitbox.active
 	if active and not _hitbox_was_active and SWINGS.has(player.state.id):
-		play(SWINGS[player.state.id], -1.0 if player.state.id == Player.ATTACK_03 else -3.0, 0.06)
+		play(SWINGS[player.state.id], -1.0 if player.state.id in [Player.ATTACK_03, Player.HEAVY_ATTACK] else -3.0, 0.06)
 	_hitbox_was_active = active
 	_footsteps()
 

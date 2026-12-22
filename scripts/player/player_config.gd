@@ -62,6 +62,29 @@ extends Resource
 @export var attacks: Array[AttackData] = []
 @export var air_attack: AttackData
 
+@export_group("Golpes especiais")
+## Golpe de peso: segurar o botão `heavy` por este tempo antes de soltar.
+@export_range(0.1, 1.5, 0.01) var charge_time := 0.55
+## Fração da velocidade horizontal mantida enquanto carrega.
+@export_range(0.0, 1.0, 0.05) var charge_move_factor := 0.0
+@export var heavy_attack: AttackData
+## Corte de arrombar: para cima, com a direção para cima apertada.
+@export var up_attack: AttackData
+## Queda sagrada: estocada vertical no ar (baixo + ataque). `active` é o
+## teto de duração; o golpe vale até acertar ou tocar o chão.
+@export var plunge_attack: AttackData
+@export var plunge_speed := 430.0
+## Impulso para cima ao acertar um inimigo com a queda (px/s).
+@export var plunge_bounce := 250.0
+
+@export_group("Execução")
+## Golpe de misericórdia em inimigo desequilibrado (STAGGER). As fases vêm
+## de `execution` (startup = preparação, active = golpe, recovery = fim).
+@export var execution: AttackData
+@export var execute_range := 46.0
+@export var execute_heal := 10
+@export_range(0.0, 400.0, 1.0) var execute_hitstop_ms := 150.0
+
 @export_group("Dano e vida")
 @export var max_health := 100.0
 @export_range(0.0, 1.0, 0.01) var hurt_time := 0.3

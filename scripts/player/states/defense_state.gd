@@ -34,6 +34,8 @@ func physics(delta: float) -> void:
 	if id == Player.PARRY:
 		if p.parry_success_time >= 0.0:
 			if p.buffered(&"attack"):
+				if p.try_execute():
+					return
 				p.consume(&"attack")
 				p.combo_timer = 0.0
 				p.change_state(Player.ATTACK_01)

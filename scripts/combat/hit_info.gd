@@ -12,6 +12,8 @@ var hitstop_ms := 0.0
 var shake := 0.0
 ## Golpes aparáveis podem sofrer parry.
 var parryable := true
+## Golpe pesado: quebra a guarda do alvo e o deixa desequilibrado (STAGGER).
+var guard_break := false
 ## Posição global do atacante no momento do contato (decide o lado do golpe).
 var source_position := Vector2.ZERO
 ## Ponto aproximado do contato, para o efeito de impacto.
@@ -27,6 +29,7 @@ func duplicate_info() -> HitInfo:
 	h.hitstop_ms = hitstop_ms
 	h.shake = shake
 	h.parryable = parryable
+	h.guard_break = guard_break
 	h.source_position = source_position
 	h.contact_point = contact_point
 	h.attacker = attacker

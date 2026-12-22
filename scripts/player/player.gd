@@ -38,6 +38,11 @@ const PRAY := &"PRAY"
 const CLIMB := &"CLIMB"
 const LEDGE_HANG := &"LEDGE_HANG"
 const LEDGE_CLIMB := &"LEDGE_CLIMB"
+const UP_ATTACK := &"UP_ATTACK"
+const CHARGE := &"CHARGE"
+const HEAVY_ATTACK := &"HEAVY_ATTACK"
+const PLUNGE := &"PLUNGE"
+const EXECUTE := &"EXECUTE"
 
 const ATTACK_STATES: Array[StringName] = [ATTACK_01, ATTACK_02, ATTACK_03]
 const AIR_STATES: Array[StringName] = [JUMP_START, JUMP_RISE, JUMP_APEX, FALL]
@@ -104,6 +109,10 @@ var run_latched := false
 var debug_invincible := false
 var landing_speed := 0.0
 var parry_success_time := -1.0
+## Inimigo escolhido para a execução (definido antes de entrar em EXECUTE).
+var execute_target: Executable
+## A queda sagrada acertou um inimigo (o PlungeState faz o quique).
+var plunge_hit := false
 var checkpoint := Vector2.ZERO
 var last_hit: HitInfo
 var ladder: Ladder
@@ -114,6 +123,7 @@ var rest_target: Interactable
 var _crouch_shape := false
 var _buffers: Dictionary = {
 	&"jump": 0.0, &"attack": 0.0, &"dash": 0.0, &"block": 0.0, &"interact": 0.0, &"move_up": 0.0,
+	&"heavy": 0.0,
 }
 
 
@@ -149,9 +159,10 @@ func _ready() -> void:
 
 func _build_states() -> void:
 	var ground: Array[StringName] = [IDLE, WALK, RUN, TURN, LAND, JUMP_START, FALL, CROUCH,
-		ATTACK_01, ATTACK_02, ATTACK_03, DASH, PARRY, BLOCK, INTERACT, KNEEL, CLIMB]
+		ATTACK_01, ATTACK_02, ATTACK_03, DASH, PARRY, BLOCK, INTERACT, KNEEL, CLIMB,
+		UP_ATTACK, CHARGE, HEAVY_ATTACK, EXECUTE]
 	var air: Array[StringName] = [JUMP_START, JUMP_RISE, JUMP_APEX, FALL, LAND, AIR_ATTACK,
-		LEDGE_HANG, CLIMB]
+		LEDGE_HANG, CLIMB, PLUNGE]
 	var after_action: Array[StringName] = [IDLE, WALK, RUN, TURN, FALL, CROUCH]
 	for id: StringName in [IDLE, WALK, RUN, TURN]:
 		states[id] = LocomotionState.new(self, id, String(id).to_lower(), ground)
@@ -162,7 +173,7 @@ func _build_states() -> void:
 	states[LAND] = LandState.new(self, LAND, &"land", ground)
 	states[CROUCH] = CrouchState.new(self, CROUCH, &"crouch",
 		_ids([IDLE, WALK, RUN, FALL, DASH, JUMP_START]))
-	var attack_exits: Array[StringName] = _ids(after_action + [DASH, PARRY, BLOCK])
+	var attack_exits: Array[StringName] = _ids(after_action + [DASH, PARRY, BLOCK, EXECUTE])
 	for i in ATTACK_STATES.size():
 		var exits: Array[StringName] = attack_exits.duplicate()
 		if i + 1 < ATTACK_STATES.size():
@@ -170,9 +181,14 @@ func _build_states() -> void:
 		states[ATTACK_STATES[i]] = AttackState.new(self, ATTACK_STATES[i],
 			StringName("attack_%02d" % (i + 1)), exits, i)
 	states[AIR_ATTACK] = AirAttackState.new(self, AIR_ATTACK, &"air_attack",
-		_ids([JUMP_RISE, JUMP_APEX, FALL, LAND, JUMP_START]))
+		_ids([JUMP_RISE, JUMP_APEX, FALL, LAND, JUMP_START, PLUNGE]))
+	states[UP_ATTACK] = SingleAttackState.new(self, UP_ATTACK, &"up_attack", attack_exits, &"up_attack")
+	states[HEAVY_ATTACK] = SingleAttackState.new(self, HEAVY_ATTACK, &"heavy_attack", attack_exits, &"heavy_attack")
+	states[CHARGE] = ChargeState.new(self, CHARGE, &"charge", _ids(after_action + [HEAVY_ATTACK, DASH, PARRY, BLOCK]))
+	states[PLUNGE] = PlungeState.new(self, PLUNGE, &"plunge", _ids([JUMP_RISE, FALL, LAND]))
+	states[EXECUTE] = ExecuteState.new(self, EXECUTE, &"execute", _ids(after_action))
 	states[DASH] = DashState.new(self, DASH, &"dash", _ids(after_action + [JUMP_START]))
-	states[PARRY] = DefenseState.new(self, PARRY, &"parry", _ids(after_action + [BLOCK, ATTACK_01, DASH]))
+	states[PARRY] = DefenseState.new(self, PARRY, &"parry", _ids(after_action + [BLOCK, ATTACK_01, DASH, EXECUTE]))
 	states[BLOCK] = DefenseState.new(self, BLOCK, &"block", _ids(after_action + [DASH]))
 	states[HURT] = HurtState.new(self, HURT, &"hurt", _ids(after_action + [LAND]))
 	states[DEATH] = DeathState.new(self, DEATH, &"death", _ids([IDLE]))
@@ -291,6 +307,10 @@ func jump_held() -> bool:
 	return input_enabled and Input.is_action_pressed("jump")
 
 
+func heavy_held() -> bool:
+	return input_enabled and Input.is_action_pressed("heavy")
+
+
 func block_held() -> bool:
 	return input_enabled and Input.is_action_pressed("block")
 
@@ -365,11 +385,47 @@ func land(fall_speed: float) -> void:
 
 
 func start_attack() -> void:
+	if try_execute():
+		return
 	consume(&"attack")
+	if input_y() < 0:
+		change_state(UP_ATTACK)
+		return
 	var step := 0
 	if combo_timer > 0.0 and combo_step < ATTACK_STATES.size():
 		step = combo_step
 	change_state(ATTACK_STATES[step])
+
+
+## Inimigo desequilibrado ao alcance, à frente, que pode sofrer a execução.
+func find_execution_target() -> Executable:
+	var best: Executable
+	var best_d := INF
+	for node in get_tree().get_nodes_in_group(&"executable"):
+		var comp := node as Executable
+		if comp == null or comp.body() == null or not comp.can_be_executed():
+			continue
+		var d := comp.body().global_position - global_position
+		if absf(d.x) > config.execute_range or absf(d.y) > 30.0:
+			continue
+		if absf(d.x) > 4.0 and int(signf(d.x)) != facing:
+			continue
+		if absf(d.x) < best_d:
+			best_d = absf(d.x)
+			best = comp
+	return best
+
+
+## Começa a execução se houver alvo. Devolve true se trocou de estado.
+func try_execute() -> bool:
+	if config.execution == null or not is_on_floor():
+		return false
+	var target := find_execution_target()
+	if target == null:
+		return false
+	consume(&"attack")
+	execute_target = target
+	return change_state(EXECUTE)
 
 
 ## Ações a partir do chão, por prioridade. Devolve true se trocou de estado.
@@ -384,6 +440,9 @@ func try_ground_actions() -> bool:
 	if buffered(&"attack"):
 		start_attack()
 		return true
+	if buffered(&"heavy") and config.heavy_attack != null:
+		consume(&"heavy")
+		return change_state(CHARGE)
 	if buffered(&"dash") and dash_cooldown_timer <= 0.0:
 		consume(&"dash")
 		return change_state(DASH)
@@ -405,6 +464,8 @@ func try_air_actions() -> bool:
 	if buffered(&"jump") and coyote_timer > 0.0:
 		start_jump()
 		return true
+	if buffered(&"attack") and input_y() > 0 and config.plunge_attack != null:
+		return change_state(PLUNGE)
 	if buffered(&"attack") and not air_attack_used:
 		consume(&"attack")
 		return change_state(AIR_ATTACK)
@@ -676,6 +737,8 @@ func _update_blink() -> void:
 # --- Golpes dados ---------------------------------------------------------------
 
 func _on_hit_landed(result: int, _target: Hurtbox, hit: HitInfo) -> void:
+	if result == HitInfo.Result.HIT and state.id == PLUNGE:
+		plunge_hit = true
 	match result:
 		HitInfo.Result.HIT:
 			GameTime.hitstop(hit.hitstop_ms)

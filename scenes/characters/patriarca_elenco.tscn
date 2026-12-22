@@ -1,0 +1,32 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/pixel_character.gd" id="1_pc"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/patriarca_equipado_d.png" id="2_eq_d"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/patriarca_livre_d.png" id="3_lv_d"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/patriarca_equipado_e.png" id="4_eq_e"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/patriarca_livre_e.png" id="5_lv_e"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/anim/patriarca_idle_d.png" id="6_id_d"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/anim/patriarca_idle_e.png" id="7_id_e"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/anim/patriarca_walk_d.png" id="8_wk_d"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/anim/patriarca_walk_e.png" id="9_wk_e"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/anim/patriarca_bless_d.png" id="10_bl_d"]
+[ext_resource type="Texture2D" path="res://assets/characters/patriarca/anim/patriarca_bless_e.png" id="11_bl_e"]
+
+[node name="Patriarca" type="Node2D"]
+script = ExtResource("1_pc")
+sheet = ExtResource("2_eq_d")
+sheet_free = ExtResource("3_lv_d")
+sheet_left = ExtResource("4_eq_e")
+sheet_free_left = ExtResource("5_lv_e")
+walk_sheet = ExtResource("8_wk_d")
+walk_sheet_left = ExtResource("9_wk_e")
+idle_sheet = ExtResource("6_id_d")
+idle_sheet_left = ExtResource("7_id_e")
+attack_sheet = ExtResource("10_bl_d")
+attack_sheet_left = ExtResource("11_bl_e")
+frame_count = 1
+fps = 6.0
+anchor_x = 48
+feet_row = 79
+display_name = "Patriarca"
+random_start = true

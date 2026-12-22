@@ -7,14 +7,16 @@ extends CharacterBody2D
 ## legível, ativo curto, recuperação longa) -> volta a CHASE.
 ## HURT: golpe recebido (empurrão, interrompe a preparação).
 ## STAGGER: sofreu parry, guarda aberta (janela de contra-ataque).
+## EXECUTED: preso pela execução do jogador (golpe de misericórdia).
 ## DEATH: some aos poucos e é removido. Não para à beira de abismos por
 ## engano: verifica o chão à frente.
 
-enum State { IDLE, PATROL, CHASE, ATTACK, HURT, STAGGER, DEATH }
+enum State { IDLE, PATROL, CHASE, ATTACK, HURT, STAGGER, DEATH, EXECUTED }
 
 const STATE_ANIM := {
 	State.IDLE: &"idle", State.PATROL: &"walk", State.CHASE: &"chase", State.ATTACK: &"attack",
 	State.HURT: &"hurt", State.STAGGER: &"stagger", State.DEATH: &"death",
+	State.EXECUTED: &"stagger",
 }
 
 @export var max_health := 40.0
@@ -59,11 +61,23 @@ func _ready() -> void:
 	hurtbox.handler = _on_hit
 	hitbox.team = Hurtbox.Team.ENEMY
 	hitbox.landed.connect(_on_hit_landed)
+	_setup_executable()
 	if patrol_right <= patrol_left:
 		patrol_left = global_position.x - 50.0
 		patrol_right = global_position.x + 50.0
 	_home_y = global_position.y
 	_set_state(State.IDLE)
+
+
+## Desequilibrado (parry ou golpe de peso): pode sofrer a execução.
+func _setup_executable() -> void:
+	var ex := Executable.new()
+	ex.name = "Executable"
+	ex.is_vulnerable = func() -> bool: return state == State.STAGGER and health > 0.0
+	ex.began.connect(_on_execution_began)
+	ex.released.connect(_on_execution_released)
+	ex.struck.connect(_on_execution_struck)
+	add_child(ex)
 
 
 func _set_state(s: State) -> void:
@@ -99,6 +113,11 @@ func _physics_process(delta: float) -> void:
 		State.STAGGER:
 			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 			if state_time >= stagger_time:
+				_set_state(State.CHASE)
+		State.EXECUTED:
+			velocity.x = 0.0
+			# Rede de segurança: se o jogador sumiu, volta à luta.
+			if state_time > 3.0:
 				_set_state(State.CHASE)
 		State.DEATH:
 			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
@@ -175,7 +194,7 @@ func _ground_ahead() -> bool:
 
 
 func _on_hit(hit: HitInfo) -> int:
-	if state == State.DEATH:
+	if state == State.DEATH or state == State.EXECUTED:
 		return HitInfo.Result.IGNORED
 	health -= hit.damage
 	FloatingNumber.spawn(self, global_position + Vector2(0, -74), hit.damage)
@@ -187,8 +206,12 @@ func _on_hit(hit: HitInfo) -> int:
 		hurtbox.set_deferred(&"monitorable", false)
 		return HitInfo.Result.HIT
 	facing = -int(dir)
+	# Golpe de peso quebra a guarda: desequilibra como um parry.
+	if hit.guard_break:
+		hitbox.deactivate()
+		_set_state(State.STAGGER)
 	# Golpes leves não interrompem o desequilíbrio (janela de contra-ataque).
-	if state != State.STAGGER:
+	elif state != State.STAGGER:
 		_set_state(State.HURT)
 	return HitInfo.Result.HIT
 
@@ -198,6 +221,25 @@ func _on_hit_landed(result: int, _target_box: Hurtbox, _hit: HitInfo) -> void:
 		hitbox.deactivate()
 		velocity.x = -facing * 60.0
 		_set_state(State.STAGGER)
+
+
+func _on_execution_began(executor: Node2D) -> void:
+	facing = 1 if executor.global_position.x >= global_position.x else -1
+	velocity = Vector2.ZERO
+	_set_state(State.EXECUTED)
+
+
+## O jogador cancelou a execução antes do golpe.
+func _on_execution_released() -> void:
+	if state == State.EXECUTED:
+		_set_state(State.STAGGER)
+
+
+func _on_execution_struck(_executor: Node2D) -> void:
+	health = 0.0
+	FloatingNumber.spawn(self, global_position + Vector2(0, -74), max_health)
+	_set_state(State.DEATH)
+	hurtbox.set_deferred(&"monitorable", false)
 
 
 func die_in_abyss() -> void:
