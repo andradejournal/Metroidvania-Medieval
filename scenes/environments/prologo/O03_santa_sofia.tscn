@@ -1,10 +1,21 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/nave_o03.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/feixe_o03.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/tapete_o03.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/templon_o03.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/candelabro.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/corrente_o03.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/polykandelon.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/proskynetarion.png" id="t9"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -41,25 +52,134 @@ size = Vector2(32, 768)
 metadata/room_id = "O03"
 metadata/camera_bounds = Rect2(0, 0, 1280, 768)
 
+[node name="Arte" type="Node2D" parent="."]
+
+[node name="Nave" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t0")
+centered = false
+position = Vector2(0, 0)
+
+[node name="Feixe0" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t1")
+centered = false
+position = Vector2(470, 250)
+modulate = Color(1, 1, 1, 0.1)
+
+[node name="Feixe1" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t1")
+centered = false
+position = Vector2(590, 250)
+modulate = Color(1, 1, 1, 0.1)
+
+[node name="Feixe2" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t1")
+centered = false
+position = Vector2(700, 250)
+modulate = Color(1, 1, 1, 0.1)
+
+[node name="Tapete" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t2")
+centered = false
+position = Vector2(528, 701)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 6)
+
+[node name="Templon" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t3")
+centered = false
+position = Vector2(490, 600)
+
+[node name="Candelabro0" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(596, 646)
+
+[node name="Candelabro1" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(670, 646)
+
+[node name="Lustres" type="Node2D" parent="Arte"]
+script = ExtResource("ciclo")
+fps = 6.0
+
+[node name="Corrente0" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t5")
+centered = false
+position = Vector2(639, 240)
+region_enabled = true
+region_rect = Rect2(0, 0, 3, 152)
+
+[node name="Lustre0" type="Sprite2D" parent="Arte/Lustres"]
+texture = ExtResource("t6")
+centered = false
+position = Vector2(618, 392)
+hframes = 4
+metadata/frame_offset = 0
+
+[node name="Corrente1" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t5")
+centered = false
+position = Vector2(464, 240)
+region_enabled = true
+region_rect = Rect2(0, 0, 3, 278)
+
+[node name="Lustre1" type="Sprite2D" parent="Arte/Lustres"]
+texture = ExtResource("t6")
+centered = false
+position = Vector2(443, 518)
+hframes = 4
+metadata/frame_offset = 1
+
+[node name="Corrente2" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t5")
+centered = false
+position = Vector2(814, 240)
+region_enabled = true
+region_rect = Rect2(0, 0, 3, 278)
+
+[node name="Lustre2" type="Sprite2D" parent="Arte/Lustres"]
+texture = ExtResource("t6")
+centered = false
+position = Vector2(793, 518)
+hframes = 4
+metadata/frame_offset = 2
+
+[node name="Oratorio" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t7")
+centered = false
+position = Vector2(196, 608)
+
+[node name="Banco" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t8")
+centered = false
+position = Vector2(250, 694)
+
+[node name="Proskynetarion0" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t9")
+centered = false
+position = Vector2(360, 652)
+
+[node name="Proskynetarion1" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t9")
+centered = false
+position = Vector2(900, 652)
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_0"]
 shape = SubResource("Shape_0")
 
-[node name="Visual" type="Polygon2D" parent="Solido_0"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-640, -16, 640, -16, 640, 16, -640, 16)
-
 [node name="Solido_1" type="StaticBody2D" parent="."]
 position = Vector2(640, 736)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_1"]
 shape = SubResource("Shape_1")
-
-[node name="Visual" type="Polygon2D" parent="Solido_1"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-640, -32, 640, -32, 640, 32, -640, 32)
 
 [node name="Solido_2" type="StaticBody2D" parent="."]
 position = Vector2(48, 688)
@@ -68,20 +188,12 @@ position = Vector2(48, 688)
 shape = SubResource("Shape_2")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_2"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
 [node name="Solido_3" type="StaticBody2D" parent="."]
 position = Vector2(80, 656)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_3"]
 shape = SubResource("Shape_3")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_3"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [node name="Solido_4" type="StaticBody2D" parent="."]
 position = Vector2(112, 624)
@@ -90,20 +202,12 @@ position = Vector2(112, 624)
 shape = SubResource("Shape_4")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_4"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
 [node name="Solido_5" type="StaticBody2D" parent="."]
 position = Vector2(144, 592)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_5"]
 shape = SubResource("Shape_5")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_5"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [node name="Solido_6" type="StaticBody2D" parent="."]
 position = Vector2(176, 560)
@@ -112,20 +216,12 @@ position = Vector2(176, 560)
 shape = SubResource("Shape_6")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_6"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
 [node name="Solido_7" type="StaticBody2D" parent="."]
 position = Vector2(304, 560)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_7"]
 shape = SubResource("Shape_7")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_7"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-112, -16, 112, -16, 112, 16, -112, 16)
 
 [node name="Solido_8" type="StaticBody2D" parent="."]
 position = Vector2(976, 560)
@@ -134,20 +230,12 @@ position = Vector2(976, 560)
 shape = SubResource("Shape_8")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_8"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-112, -16, 112, -16, 112, 16, -112, 16)
-
 [node name="Solido_9" type="StaticBody2D" parent="."]
 position = Vector2(1104, 560)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_9"]
 shape = SubResource("Shape_9")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_9"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [node name="Solido_10" type="StaticBody2D" parent="."]
 position = Vector2(1136, 592)
@@ -156,20 +244,12 @@ position = Vector2(1136, 592)
 shape = SubResource("Shape_10")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_10"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
 [node name="Solido_11" type="StaticBody2D" parent="."]
 position = Vector2(1168, 624)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_11"]
 shape = SubResource("Shape_11")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_11"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [node name="Solido_12" type="StaticBody2D" parent="."]
 position = Vector2(1200, 656)
@@ -178,10 +258,6 @@ position = Vector2(1200, 656)
 shape = SubResource("Shape_12")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_12"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
 [node name="Solido_13" type="StaticBody2D" parent="."]
 position = Vector2(1232, 688)
 
@@ -189,19 +265,11 @@ position = Vector2(1232, 688)
 shape = SubResource("Shape_13")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_13"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
 [node name="Solido_14" type="StaticBody2D" parent="."]
 position = Vector2(1296, 384)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_14"]
 shape = SubResource("Shape_14")
-
-[node name="Visual" type="Polygon2D" parent="Solido_14"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-16, -384, 16, -384, 16, 384, -16, 384)
 
 [node name="EntradaOeste" type="Marker2D" parent="."]
 position = Vector2(64, 704)

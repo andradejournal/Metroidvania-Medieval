@@ -545,3 +545,62 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Guillaume, Rurik, Eirene, Anselmo e Theodoros têm `idle` e `idle_free` a 6 FPS, seis quadros de três poses de respiração, nas duas direções. Matrizes `idle_*.png` em `tools/sprites/elenco_v3/Matrizes/`, rasterizadas por `gen_idle.py`.
 - As cenas dos cinco personagens passam a reproduzir a animação de repouso por padrão, com início aleatório; `walking` mantém a caminhada equipada e o retorno ao idle. O gerador de caminhada preserva as animações de repouso nos manifestos.
 - Validação no Godot 4.8: seis quadros em ciclo, equipamento, direção, caminhada e retorno ao repouso; todos os manifestos carregaram sem fallback para idle, idle_free e walk. Prévia animada em `docs/screenshots/elenco_idle.gif` (equipados acima, livres abaixo).
+
+### O01 (Portão urbano de Ócrida) com arte na cena (2026-12-21)
+
+- Pesquisa histórica de Santa Sofia e lista de peças de O01–O03 em `docs/ARTE_OCRIDA.md`, aprovada pelo dono. Ordem: O01 → O02 → O03.
+- Gerador novo `tools/sprites/elenco_v3/ocrida_o01.js` (4 peças, cores do cais V3) e montagem em `tools/levels/arte_ocrida.py`,
+  ligada ao `gen_prologo_graybox.py` por `instala(globals())`. Fica fora do gerador principal para não disputá-lo com as outras salas.
+  A colisão é a do graybox.
+- Leitura da sala: a oeste, a face de dentro da muralha. O jogador chega pelo arco da torre do portão; os quatro degraus do graybox
+  viram a escadaria pública até a porta da escada da muralha. A guarita fica ao pé da escadaria, onde ficará o guarda (32%B). A leste,
+  a rua em nível com o casario na colina (fortaleza no alto, igreja com cúpula) e o lago à vista. No fim, dois vãos da arcada da P03
+  anunciam o pórtico do pátio (O02).
+- Alvenaria mista (pedra e faixas de tijolo) como marca de Ócrida, sem cor nova. O lago e o céu são o `ceu_mar` da H03, com as
+  cúpulas da cidade do cais ao fundo.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_o01.gd` → `docs/screenshots/o01_cena_*_x3.png`.
+- Testes: `movement_test` 42/0, `prologo_travessia_test` OK, `prologo_caminhada_test` OK. Com `--fixed-fps 60`, o
+  `movement_test` dá 5 falhas de combate e da escadaria no cais jogável; sem a flag (como no CLAUDE.md), passa.
+- Só a cena O01 foi regravada (as outras salas estavam sendo mexidas em paralelo). Rodar o gerador inteiro também produz a mesma O01.
+- Pendente na O01: guarda e NPC da delegação (EV18), luz/`CanvasModulate`. A pedra continua no tom do cais V3; se o dono quiser
+  Ócrida mais clara, é a pergunta 2 do `ARTE_OCRIDA.md`.
+
+### O02 (Pátio de Santa Sofia) com arte na cena (2026-12-21)
+
+- Gerador `tools/sprites/elenco_v3/ocrida_o02.js` (2 peças) e `arte_o02()` em `tools/levels/arte_ocrida.py`. A colisão é a do graybox.
+- Leitura da sala: a oeste, o pórtico (4 vãos da arcada da P03) continua o que começa no fim da O01, com nicho e bancos. No meio,
+  a fiale sobre o bloco do graybox (448..576): o jogador pisa na borda da bacia, sob o cupulim. Ciprestes no pátio. A leste, o flanco
+  sul da catedral (x 880..1280) com alvenaria mista, arcadas cegas, bíforas das galerias (bate com as galerias da O03), tambor e cúpula
+  de chumbo, e o portal do nártex aberto, com velas lá dentro e a Virgem com o Menino em mosaico no tímpano, junto à saída para a O03.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_o02.gd` → `docs/screenshots/o02_cena_*_x3.png`.
+- Testes: `movement_test` 42/0, `prologo_travessia_test` OK, `prologo_caminhada_test` OK. Só a cena O02 foi regravada.
+- Pendente na O02: NPC a 55%B, luz/`CanvasModulate`. As cúpulas grandes do `ceu_mar` (o horizonte de Dirráquio, reaproveitado
+  em H e O) aparecem atrás da catedral e competem com ela. Vale um fundo próprio de Ócrida, sem essas cúpulas.
+
+### Fundo próprio de Ócrida (2026-12-21)
+
+- `fundo_ocrida.png` (640x360, no gerador `ocrida_o01.js`) substitui o `ceu_mar` do cais em O01 e O02. Ele não tem as cúpulas grandes de
+  Dirráquio, que competiam com Santa Sofia: as mesmas faixas de céu, a serra da Galičica na outra margem do lago, o sol no vale entre
+  os montes, o reflexo, barcos de pesca e um mosteiro pequeno. O horizonte fica na mesma linha (205) e a montagem é a mesma
+  (`fundo_ocrida()` em `arte_ocrida.py`, parallax 0.4).
+- A catedral da O02 passa a ser a única cúpula do horizonte. Capturas `o01_cena_*` e `o02_cena_*` refeitas; travessia e caminhada OK.
+- A H01–H03 continua com o `ceu_mar`: trocar lá também é decisão do dono (o povoado é de outra sessão).
+
+### O03 (Santa Sofia) com arte na cena (2026-12-21)
+
+- Gerador `tools/sprites/elenco_v3/ocrida_o03.js` e `arte_o03()` em `tools/levels/arte_ocrida.py`. A colisão é a do graybox.
+  Com isso as três salas de Ócrida têm arte (rascunho).
+- A igreja é uma peça só (`nave_o03.png`, 1280x768) alinhada com a colisão, porque a câmera mostra quase só a faixa de y 360..768
+  e o detalhe ficou ali. No centro, a abside: a Virgem entronizada com o Menino num medalhão, a Comunhão dos Apóstolos (Cristo duas
+  vezes junto ao altar sob o cibório) e uma fila de santos bispos, como no programa do arcebispo Leão. Dos lados, São Basílio e
+  São João Crisóstomo (no lugar dos arcanjos, que não couberam; ligam-se à Missa de São Basílio). Nas galerias, a Hospitalidade de
+  Abraão e os Três Jovens na fornalha. Acima das escadas, santos guerreiros com escudo e lança. Por cima de tudo, o arco triunfal com
+  medalhões e uma Ascensão leve (quase sempre fora da tela).
+- Na frente: templon baixo (ainda não é a iconóstase alta), passadeira, candelabros, três lustres (polykandela, 4 quadros a 6 FPS),
+  feixes de luz da cúpula com alfa baixo, dois suportes de ícone. O descanso a 16%B é o oratório do cais, com um banco, sob a galeria oeste.
+- Os afrescos usam uma função `figura()` paramétrica (santo de frente, bispo com omofório de cruzes, asas, orante, livro). Rostos
+  com olhos, nariz e barba a partir de cabeças de 4 px de raio.
+- Testes: `movement_test` 42/0, `prologo_travessia_test` OK, `prologo_caminhada_test` OK. Só a cena O03 foi regravada.
+- Pendente na O03: autoridades e delegações (EV19), gatilho de encerramento a 50%B, checkpoint `CP_O03`, descanso de verdade
+  (hoje é só decoração), luz/`CanvasModulate` de interior (a cena está clara para um interior ao entardecer), ambiência reverberante.
+  A existência de papas entre os bispos segue sem confirmação.

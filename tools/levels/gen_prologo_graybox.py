@@ -620,6 +620,9 @@ def arte_p04(room: dict) -> Arte:
 
 
 ARTE = {"P01": arte_p01, "P02": arte_p02, "P03": arte_p03, "P04": arte_p04}
+# Ócrida O01–O03: tools/levels/arte_ocrida.py.
+import arte_ocrida  # noqa: E402
+ARTE.update(arte_ocrida.instala(globals()))
 
 
 # --- Personagens ---------------------------------------------------------------

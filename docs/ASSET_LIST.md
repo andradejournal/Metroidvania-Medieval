@@ -231,3 +231,56 @@ Na cena: `arte_p04()` em `gen_prologo_graybox.py`. Capturas: `docs/screenshots/p
 | portao_aberto (folha de frente, ferragens e dobradiças); portao_fechado (de lado, reserva para o EV02) | 56x92; 18x96 | O | RASCUNHO (fechado ainda fora da cena) |
 | carroca (duas rodas, carga e lona; comboio do EV03) | 104x58 | O | RASCUNHO |
 | marco (marco miliário da Via Egnatia) | 14x30 | O | RASCUNHO |
+
+### O01: Portão urbano de Ócrida (lista aprovada pelo dono em 2026-12-21)
+
+Pesquisa e lista das três salas de Ócrida: `docs/ARTE_OCRIDA.md`. Mesmas cores do cais V3 (nenhuma cor nova);
+Ócrida se distingue pela **alvenaria mista** (fiadas de pedra com faixas de tijolo da rampa `casco`) e pelos
+arcos de aduelas alternadas. Gerador: `node tools/sprites/elenco_v3/ocrida_o01.js` → `assets/environment/ocrida_o01/`.
+Na cena: `arte_o01()` em `tools/levels/arte_ocrida.py` (ligado por `instala`, como as catacumbas).
+Capturas: `scripts/debug/capture_prologo_o01.gd` → `docs/screenshots/o01_cena_{portao,escadaria,guarita,rua,saida}_x3.png`.
+Reuso: céu e lago da H03 (`ceu_mar`), calçada da P04, cantaria, estandarte, banco, fardos e dois vãos da arcada
+da P03 (começo do pórtico do pátio), lanternas e props do cais V3.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| muralha_o01 (face de dentro: torre do portão com o arco da entrada e janela acesa, cortina com ameias e seteiras, porta da escada da muralha, quina) | 480x300 | O | RASCUNHO |
+| escadaria_o01 (quatro lances com faixas de tijolo, mureta no patamar) | 384x128 | O | RASCUNHO |
+| casario_o01 (colina com a fortaleza, casas em socalcos, igreja com cúpula, ciprestes; abre para o lago a leste; parallax, repete) | 640x220 | O | RASCUNHO |
+| guarita (telheiro, banco, escudo, lanças, lanterna) | 64x76 | O | RASCUNHO |
+
+### O02: Pátio de Santa Sofia (2026-12-21)
+
+Gerador: `node tools/sprites/elenco_v3/ocrida_o02.js` → `assets/environment/ocrida_o02/` (cores do cais V3 + `azul` e `pele`
+de raster.js para o mosaico). Na cena: `arte_o02()` em `tools/levels/arte_ocrida.py`.
+Capturas: `scripts/debug/capture_prologo_o02.gd` → `docs/screenshots/o02_cena_{portico,fonte,ciprestes,catedral,portal}_x3.png`.
+Reuso: arcada, nicho, banco e lajes da P03; cipreste e flores do Vale; casario da O01; céu e lago da H03.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| fachada_o02 (flanco sul da catedral: arcadas cegas de tijolo em dois registros, bíforas das galerias, tambor e cúpula de chumbo, nártex com o portal aberto e a Virgem em mosaico no tímpano) | 400x280 | O | RASCUNHO |
+| fiale_o02 (fonte de ablução: bacia de mármore com cruzes no bloco do graybox, colunas, cupulim, dois jorros) | 128x136 | O | RASCUNHO |
+
+### Fundo de Ócrida (2026-12-21)
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| fundo_ocrida (céu do fim da tarde, serra da Galičica na outra margem, sol no vale entre os montes, lago com reflexo, barcos de pesca, mosteiro pequeno; repete em x; horizonte na linha 205, como o ceu_mar) | 640x360 | O | RASCUNHO |
+
+Gerado em `tools/sprites/elenco_v3/ocrida_o01.js` → `assets/environment/ocrida_o01/fundo_ocrida.png`. Substitui o `ceu_mar` do cais
+nas salas O (função `fundo_ocrida()` em `tools/levels/arte_ocrida.py`).
+
+### O03: Santa Sofia por dentro, kit A07 (2026-12-21)
+
+Gerador: `node tools/sprites/elenco_v3/ocrida_o03.js` → `assets/environment/ocrida_o03/` (cores do cais V3 e do elenco). Releitura
+autoral do programa de afrescos do arcebispo Leão: afresco com fundo azul, não mosaico. Na cena: `arte_o03()` em
+`tools/levels/arte_ocrida.py`. Capturas: `scripts/debug/capture_prologo_o03.gd` →
+`docs/screenshots/o03_cena_{entrada,descanso,galeria,abside,galeria_leste,leste}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| nave_o03 (a igreja inteira alinhada com a colisão: abside com a Virgem entronizada e o Menino no medalhão, Comunhão dos Apóstolos, nove santos bispos e sintrono; São Basílio e São João Crisóstomo dos lados; pilares; galerias com parapeito, colunas e arcos; escadas; Hospitalidade de Abraão; Três Jovens na fornalha; santos guerreiros; arco triunfal com medalhões; chão de opus sectile) | 1280x768 | O | RASCUNHO |
+| templon_o03 (placas com cruzes, colunelos, epistílio com ícones, porta aberta) | 300x104 | O | RASCUNHO |
+| polykandelon (4 quadros de chama) + corrente_o03 | 4× 44x30; 3x8 | O | RASCUNHO |
+| candelabro; proskynetarion | 14x58; 26x52 | O | RASCUNHO |
+| feixe_o03 (luz da cúpula, alfa 0.1); tapete_o03 (repete em x) | 120x340; 64x6 | O | RASCUNHO |
