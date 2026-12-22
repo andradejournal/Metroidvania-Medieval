@@ -426,7 +426,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 
 - `tools/levels/gen_prologo_graybox.py` ganhou a camada `ARTE` (hoje só `arte_p01`). A colisão da sala é a mesma do graybox; o cinza some e entram os sprites, na mesma montagem da prévia: fundo `ceu_mar` em `Parallax2D` (0.4, descido `f - 288` px para o pé escuro do abismo não aparecer acima do cais, com a faixa de cima na cor do topo do céu), muralhas em outro `Parallax2D` (0.45), navio atrás do tablado, água animada, cantaria em `Sprite2D` com `region` repetida, degrau sobre o sólido do graybox (384..640), muro com o arco e props do cais V3. Continua: edite o gerador, não a cena.
 - `scripts/level/frame_cycler.gd` (`FrameCycler`): avança o `frame` dos `Sprite2D` filhos a `fps` (água a 6 FPS).
-- Capturas no Godot: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p01.gd` → `docs/screenshots/p01_cena_{chegada,degrau,guindaste,arco}_x3.png`.
+- Capturas no Godot: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- p01` → `docs/screenshots/p01_cena_{chegada,degrau,guindaste,arco}_x3.png`.
 - Testes depois da troca: `movement_test` 42/0, `passage_test` OK, `prologo_travessia_test` OK.
 - Pendente na P01: marinheiro e guarda (NPCs), luz/`CanvasModulate`, o pé da prancha cai atrás do Niketas no nascimento.
 - O dono jogou a P01 e aprovou como está (2026-12-21); quer dar retoques mais adiante. Próxima sala com arte: P02 (Armazéns), primeiro interior.
@@ -447,7 +447,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Mesmo padrão da P01: gerador Node `tools/sprites/elenco_v3/portao_p04.js` → `assets/environment/portao_p04/` (11 peças, cores do cais V3, mais as faixas do céu do `ceu_mar` e a rampa de ferro do elenco), montagem de teste `previa_p04.py` e `arte_p04()` no `gen_prologo_graybox.py`. A colisão é a do graybox; nada mudou na geometria.
 - Leitura da sala: a muralha em corte. Os três degraus do graybox (96..384) viram a escada de cantaria encostada na face de dentro (um tom mais escura, fica atrás do jogador); a plataforma alta (384..576, y 576) é o adarve sobre o túnel do portão, com parapeito na borda de fora e a torre do portão atrás (ameias, seteiras, janela da guarda acesa, estandarte). No túnel: grade levadiça erguida, lanterna do cais V3 e a folha do portão aberta encostada. Fora (576..640): estrada de terra, marco miliário da Via Egnatia, colina com ciprestes. Fundo numa peça só (640x768, a sala tem a largura da tela, então sem parallax): fim da tarde, sol baixo atrás da cidade (cúpula, torre sineira, casas com janelas acesas), serras da Candávia subindo a leste.
 - Props: carroça nova (comboio do EV03) a oeste; barril e saco de grãos do cais V3 ao pé da escada. `portao_fechado.png` (folha de lado) existe para o estado fechado do EV02, ainda fora da cena.
-- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p04.gd` → `docs/screenshots/p04_cena_{chegada,escada,adarve,tunel,saida}_x3.png`. Teste: `prologo_travessia_test` OK.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- p04` → `docs/screenshots/p04_cena_{chegada,escada,adarve,tunel,saida}_x3.png`. Teste: `prologo_travessia_test` OK.
 - Com isso a P04 deixa de estar "sem o muro" (ver a comparação acima).
 - Pendente na P04: guardas (NPCs), portão fechado até o EV02, luz/`CanvasModulate`. A carroça encosta no primeiro degrau por trás.
 
@@ -456,7 +456,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Lista de peças aprovada pelo dono. Gerador novo `tools/sprites/elenco_v3/cais_p02.js` (mesmo padrão de `cais_p01.js`: rampas do cais V3, `selout`, nenhuma cor fora das rampas; acrescenta a rampa `ceu` com as faixas do ceu_mar) → 16 PNGs em `assets/environment/cais_p02/`. Lista e tamanhos em `ASSET_LIST.md`.
 - `arte_p02()` em `tools/levels/gen_prologo_graybox.py`. A colisão continua a do graybox e o tamanho da sala não mudou (1280x768, piso em y = 704). Leitura: interior de armazém com o telhado no alto (forro e tesouras, linha em y = 300, pendurais em 64 + 192k), parede de cascalho, três janelas altas (x 160, 544, 928) com feixes de luz que descem 0.42 px por linha e param na primeira superfície (o gerador calcula a altura e corta com `region`; `modulate` alfa 0.3). Os patamares, o mezanino e o recesso viram tablados sobre esteios (esteio na ponta oeste de cada tablado e na leste quando nada continua dali; a cada ~128 px no mezanino, com escoras), guarda-corpo de ripas no fundo do mezanino e do recesso. Paredes de cantaria nas pontas com o portal de arco: só a metade de dentro aparece, com o céu do entardecer no vão.
 - Props: estantes sob o mezanino e uma em cima; caixas do cais V3 em 30%B (só decoração, a passagem fica livre); talha pendurada na tesoura do meio; duas lanternas de parede. O recesso (75%U, x ≈ 960) fica livre para o item opcional, que ainda não existe.
-- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p02.gd` → `docs/screenshots/p02_cena_{entrada,caixas,mezanino,recesso,saida}_x3.png`.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- p02` → `docs/screenshots/p02_cena_{entrada,caixas,mezanino,recesso,saida}_x3.png`.
 - Testes depois da troca: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
 - Pendente na P02: item opcional no recesso, luz/`CanvasModulate` de interior, a parede ainda mostra a repetição dos remendos de reboco (peça de 256 px).
 
@@ -467,7 +467,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - `gen_prologo_graybox.py` ganhou `arte_p03`. A colisão não mudou. Oeste: portal da saída para a P02 e o descanso (oratório do cais e banco, 20%). Meio: o patamar (448..576) virou tribuna de pedra. Leste: arcada de 5 vãos (640..1134) com dois nichos, estandartes e as bagagens das delegações (55–75%), e a carroça de mão junto à saída para a P04. O marco miliário ficou só na P04 (fora do portão), que chegou junto pelo merge com o `main`. Céu e mar do cais V3 ao fundo, como na P01.
 - Os **nichos** do documento entraram só como arte, no fundo da arcada. A rota e a geometria são as mesmas.
 - `FrameCycler` aceita `metadata/frame_offset` por sprite, para os estandartes não balançarem juntos.
-- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_p03.gd` → `docs/screenshots/p03_cena_{portal,oratorio,patamar,arcada,leste}_x3.png`.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- p03` → `docs/screenshots/p03_cena_{portal,oratorio,patamar,arcada,leste}_x3.png`.
 - Testes: `movement_test` 42/0, `passage_test` OK, `prologo_travessia_test` OK, `prologo_caminhada_test` OK (atravessa a P03 nos dois sentidos).
 - Pendente na P03: NPCs (delegações, capelão), o gatilho do EV02 e o checkpoint `CP_P03`; luz/`CanvasModulate`; o oratório é só decoração (não é o descanso de verdade); os bancos somem um pouco na sombra da arcada; os fardos leem mal em 1x; o casario está chapado (sem textura de reboco).
 
@@ -543,7 +543,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   do Niketas (capim escuro preso à borda de baixo). Caixa de suprimento a 80% é só a `caixa_pequena` do cais V3.
 - Copas sombreadas pela forma da copa inteira (`global` em `copa()`), com contraluz de oeste; sem isso cada disco vira uma bolha.
 - Prévia `previa_v01.py` → `docs/screenshots/v01_montagem_*.png` e `v01_pecas_x3.png`. Capturas no Godot:
-  `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_v01.gd` → `v01_cena_*_x3.png`.
+  `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- v01` → `v01_cena_*_x3.png`.
 - Testes: `movement_test` 42/0 (rodar **sem** `--fixed-fps`: com ele dá 6 falhas falsas no combate), `passage_test`,
   `prologo_travessia_test` e `prologo_caminhada_test` OK.
 - Pendente na V01: E01 (sem sprite) a 43%, caixa de suprimento sem pickup, cruz pequena demais, chão abaixo da estrada
@@ -571,7 +571,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - H03: duas casas em corte (as "reentrâncias"): parede de cascalho, forro e tesouras, escadinha interna e sobrado
   (oeste 0..400, leste 632..1168), prateleiras e mantimentos; o lugar do item opcional (80%U) fica livre. Barraca do
   comerciante entre as casas e o marco da estrada para Ócrida.
-- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_h.gd` →
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- h01 h02 h03` →
   `docs/screenshots/h0{1,2,3}_cena_*_x3.png`. Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`
   e `prologo_caminhada_test` (atravessa H01–H03 nos dois sentidos) OK.
 - Pendente: sprites de civis (morador, civil que reage, comerciante e os civis da H01), a imagem danificada, o
@@ -604,7 +604,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - `arte_v02()` em `gen_prologo_graybox.py`; a colisão não mudou. A plataforma U é o entablamento de um pórtico (passa-se
   por baixo, entre as colunas); os degraus e o recesso no alto são o topo de um muro em ruína com um arco; os degraus que
   descem viram escadaria. Fundos da V01 descidos `f - 320` px, com `ColorRect` da cor do topo do céu atrás.
-- Prévia `previa_v02.py`; capturas `capture_prologo_v02.gd` → `v02_cena_*_x3.png`.
+- Prévia `previa_v02.py`; capturas `capture_prologo.gd -- v02` → `v02_cena_*_x3.png`.
 - Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
 - Pendente na V02: E01 (35%) e E02 (72%U) sem sprite, item opcional (90%U); a parte de cima da sala é só céu
   (vista do recesso); a escadaria e o muro são maciços, mas o jogador passa por trás deles no piso (degraus atravessáveis,
@@ -616,7 +616,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   maciça, a plataforma 352..672 é o topo de um muro com dois arcos no pé, o degrau 672..768 é um arco de ligação e a
   plataforma alta é o topo da torre: o mirante (78%), com um capitel caído que lê como braseiro.
 - Os fundos do Vale passaram para `fundos_vale()` (V01, V02 e V04); as cenas da V01 e da V02 saíram idênticas.
-- Prévia `previa_v04.py`; capturas `capture_prologo_v04.gd` → `v04_cena_*_x3.png`.
+- Prévia `previa_v04.py`; capturas `capture_prologo.gd -- v04` → `v04_cena_*_x3.png`.
 - Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
 - Pendente na V04: E02 (40%) e E01 (68%U) sem sprite; gatilho do EV05 no mirante (82%U) e o volume E fechado até a defesa;
   a torre é uma parede grande e lisa (pede mais variação); acima do mirante, só céu. Falta no Vale só a V03 (ponte, três estados).
@@ -637,7 +637,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   arco para a D05 no 1º giro), D04 (parede de ossos e galerias recuadas), D05 (fissura, esconderijo, vela de indício),
   D06 (celas com grade ou porta, argolas, trapos, palha), D07 (colunas, panos e mesa ritual com símbolo fictício).
   A D08 fica cinza até o B01.
-- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_catacumbas.gd [-- d02]` →
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd [-- d02]` →
   `docs/screenshots/d0X_*_x3.png`. Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test` e
   `prologo_dungeon_test` OK.
 - Pendente: inimigos, itens e o B01; os estandartes da D07 ficam altos e quase não aparecem; a repetição da parede
@@ -666,7 +666,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Comboio no tabuleiro: duas carroças da P04 e carga do cais V3 (20–65%), no nó `Arte/Comboio` (para trocar pelas variantes
   depois). NPCs em `NPCS["V03"]` com falas do EV04: Anselmo (36%), Theodoros (56%) e Guillaume como comandante (65%).
   `NPCS` aceita um 6º elemento opcional, o chão (aqui y = 576), porque `chao_em()` só olha até 100 px acima do piso.
-- Prévia `previa_v03.py`; capturas `capture_prologo_v03.gd` → `v03_cena_*_x3.png`.
+- Prévia `previa_v03.py`; capturas `capture_prologo.gd -- v03` → `v03_cena_*_x3.png`.
 - Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
 - Pendente na V03: estados ATAQUE e APÓS (variantes de arte e lógica), animais do comboio, checkpoint `CP_V03`, item
   opcional do ramal L (50%), gatilhos do EV04/EV06. Com isso as quatro salas do Vale têm arte (rascunho).
@@ -684,7 +684,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - M02: paredão da garganta em parallax 0.7 cobrindo o céu; escadaria talhada na rocha sobre os degraus e a plataforma; portal
   antigo de pedras toscas, verga rachada, sem símbolos, na face do penhasco (1056..1120, entrada do poço da D01, soleira no
   nível da plataforma). A 70%, as pegadas terminam junto a uma lanterna caída. Pedregulhos ao lado da saída leste, sem bloquear.
-- Prévia `previa_m.py` → `m01_/m02_montagem_*` e `m_pecas_x3.png`; capturas `capture_prologo_m01.gd`/`m02.gd` →
+- Prévia `previa_m.py` → `m01_/m02_montagem_*` e `m_pecas_x3.png`; capturas `capture_prologo.gd -- m01 m02` →
   `docs/screenshots/m0{1,2}_cena_*_x3.png`.
 - Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
 - Pendente nas Montanhas: o desmoronamento que bloqueia a saída leste da M02 (estado do evento), inimigos, gatilho do
@@ -708,7 +708,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   anunciam o pórtico do pátio (O02).
 - Alvenaria mista (pedra e faixas de tijolo) como marca de Ócrida, sem cor nova. O lago e o céu são o `ceu_mar` da H03, com as
   cúpulas da cidade do cais ao fundo.
-- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_o01.gd` → `docs/screenshots/o01_cena_*_x3.png`.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- o01` → `docs/screenshots/o01_cena_*_x3.png`.
 - Testes: `movement_test` 42/0, `prologo_travessia_test` OK, `prologo_caminhada_test` OK. Com `--fixed-fps 60`, o
   `movement_test` dá 5 falhas de combate e da escadaria no cais jogável; sem a flag (como no CLAUDE.md), passa.
 - Só a cena O01 foi regravada (as outras salas estavam sendo mexidas em paralelo). Rodar o gerador inteiro também produz a mesma O01.
@@ -723,7 +723,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   a fiale sobre o bloco do graybox (448..576): o jogador pisa na borda da bacia, sob o cupulim. Ciprestes no pátio. A leste, o flanco
   sul da catedral (x 880..1280) com alvenaria mista, arcadas cegas, bíforas das galerias (bate com as galerias da O03), tambor e cúpula
   de chumbo, e o portal do nártex aberto, com velas lá dentro e a Virgem com o Menino em mosaico no tímpano, junto à saída para a O03.
-- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_o02.gd` → `docs/screenshots/o02_cena_*_x3.png`.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo.gd -- o02` → `docs/screenshots/o02_cena_*_x3.png`.
 - Testes: `movement_test` 42/0, `prologo_travessia_test` OK, `prologo_caminhada_test` OK. Só a cena O02 foi regravada.
 - Pendente na O02: NPC a 55%B, luz/`CanvasModulate`. As cúpulas grandes do `ceu_mar` (o horizonte de Dirráquio, reaproveitado
   em H e O) aparecem atrás da catedral e competem com ela. Vale um fundo próprio de Ócrida, sem essas cúpulas.
@@ -769,3 +769,19 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Pendente na O03: autoridades e delegações (EV19), gatilho de encerramento a 50%B, checkpoint `CP_O03`, descanso de verdade
   (hoje é só decoração), luz/`CanvasModulate` de interior (a cena está clara para um interior ao entardecer), ambiência reverberante.
   A existência de papas entre os bispos segue sem confirmação.
+
+### 2026-12-21: Executáveis para PC e cena do cais provisório jogável
+- Presets "Windows Desktop" e "Linux" em `export_presets.cfg` (x86_64, `.pck` embutido). Templates do Godot 4.8 instalados em
+  `~/.local/share/godot/export_templates/4.8.stable` (Web, Linux e Windows x86_64). Saída em `builds/` (fora do git):
+  `builds/windows/ImagoDei.exe`, `builds/linux/ImagoDei.x86_64`, e os `.zip` de cada um. Comando:
+  `godot --headless --path . --export-release "Windows Desktop" builds/windows/ImagoDei.exe` (idem `"Linux"`).
+- A cena principal do projeto agora é `prologo/P01_cais.tscn`: o jogo abre no Prólogo. O binário de Linux abre a P01 sem erro
+  de carga; o `.exe` do Windows não foi rodado.
+- `scenes/environments/cais_provisorio_jogavel.tscn`: fundo do cais provisório (1280x360, duas faixas) com o Niketas jogável,
+  7 aliados com conversa, 3 inimigos parados (Devotano, Kenosiano, Almanasiano, sem IA) e o Reanimado com IA.
+
+### 2026-12-21: Controle de celular no Prólogo
+- `TouchControls.is_mobile()` (toque, `mobile`, `web_ios`, `web_android`). O `prologo_sala_hud.gd` põe, em cada sala, os botões de toque
+  (layout PLAYER) quando é celular; o mini mapa vai para o alto à esquerda e o nome da sala sai de cima de Painel/Reinic.
+- Botão **Controle** (alto, no centro) liga e desliga os botões na tela. No PC nada aparece. Testado só por captura com a função
+  forçada; falta testar num iPhone de verdade. Versão web reexportada em `web/`.

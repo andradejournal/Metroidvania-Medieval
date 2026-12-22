@@ -1,0 +1,660 @@
+[
+ {
+  "scene": "D01_vestibulo.tscn",
+  "prefix": "d01",
+  "views": [
+   [
+    "descanso",
+    220,
+    704
+   ],
+   [
+    "patamar",
+    400,
+    512
+   ],
+   [
+    "atalho",
+    560,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "D02_cripta.tscn",
+  "prefix": "d02",
+  "views": [
+   [
+    "entrada",
+    120,
+    320
+   ],
+   [
+    "patamares",
+    560,
+    256
+   ],
+   [
+    "poco",
+    880,
+    320
+   ],
+   [
+    "fundo",
+    1200,
+    320
+   ]
+  ]
+ },
+ {
+  "scene": "D03_poco.tscn",
+  "prefix": "d03",
+  "views": [
+   [
+    "topo",
+    80,
+    192
+   ],
+   [
+    "giro",
+    576,
+    352
+   ],
+   [
+    "meio",
+    320,
+    640
+   ],
+   [
+    "fundo",
+    450,
+    1088
+   ]
+  ]
+ },
+ {
+  "scene": "D04_ossuario.tscn",
+  "prefix": "d04",
+  "views": [
+   [
+    "saida",
+    120,
+    704
+   ],
+   [
+    "patamar",
+    500,
+    576
+   ],
+   [
+    "meio",
+    800,
+    704
+   ],
+   [
+    "leste",
+    1120,
+    576
+   ]
+  ]
+ },
+ {
+  "scene": "D05_fosso_lateral.tscn",
+  "prefix": "d05",
+  "views": [
+   [
+    "entrada",
+    100,
+    704
+   ],
+   [
+    "patamar",
+    320,
+    576
+   ],
+   [
+    "deposito",
+    520,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "D06_celas.tscn",
+  "prefix": "d06",
+  "views": [
+   [
+    "oeste",
+    150,
+    320
+   ],
+   [
+    "meio",
+    600,
+    320
+   ],
+   [
+    "leste",
+    1180,
+    320
+   ]
+  ]
+ },
+ {
+  "scene": "D07_camara_ritual.tscn",
+  "prefix": "d07",
+  "views": [
+   [
+    "oeste",
+    150,
+    704
+   ],
+   [
+    "mirante",
+    700,
+    512
+   ],
+   [
+    "mesa",
+    800,
+    704
+   ],
+   [
+    "leste",
+    1180,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "H01_entrada_rural.tscn",
+  "prefix": "h01",
+  "views": [
+   [
+    "cena_entrada",
+    96,
+    320
+   ],
+   [
+    "cena_barranco",
+    512,
+    296
+   ],
+   [
+    "cena_carroca",
+    820,
+    320
+   ],
+   [
+    "cena_leste",
+    1200,
+    320
+   ]
+  ]
+ },
+ {
+  "scene": "H02_praca_povoado.tscn",
+  "prefix": "h02",
+  "views": [
+   [
+    "cena_escada",
+    200,
+    704
+   ],
+   [
+    "cena_pregador",
+    680,
+    704
+   ],
+   [
+    "cena_varanda",
+    720,
+    576
+   ],
+   [
+    "cena_mercado",
+    1120,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "H03_casas_saida.tscn",
+  "prefix": "h03",
+  "views": [
+   [
+    "cena_casa_oeste",
+    220,
+    704
+   ],
+   [
+    "cena_sobrado_oeste",
+    256,
+    576
+   ],
+   [
+    "cena_barraca",
+    500,
+    704
+   ],
+   [
+    "cena_sobrado_leste",
+    1000,
+    576
+   ],
+   [
+    "cena_saida",
+    1200,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "M01_subida.tscn",
+  "prefix": "m01",
+  "views": [
+   [
+    "cena_entrada",
+    40,
+    704
+   ],
+   [
+    "cena_terracos",
+    300,
+    608
+   ],
+   [
+    "cena_laje",
+    800,
+    544
+   ],
+   [
+    "cena_sob_laje",
+    760,
+    704
+   ],
+   [
+    "cena_rastros",
+    1200,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "M02_desfiladeiro.tscn",
+  "prefix": "m02",
+  "views": [
+   [
+    "cena_entrada",
+    40,
+    704
+   ],
+   [
+    "cena_garganta",
+    500,
+    704
+   ],
+   [
+    "cena_lanterna",
+    880,
+    704
+   ],
+   [
+    "cena_portal",
+    1000,
+    576
+   ],
+   [
+    "cena_saida",
+    1220,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "O01_portao_urbano.tscn",
+  "prefix": "o01",
+  "views": [
+   [
+    "cena_portao",
+    110,
+    704
+   ],
+   [
+    "cena_escadaria",
+    400,
+    576
+   ],
+   [
+    "cena_guarita",
+    560,
+    704
+   ],
+   [
+    "cena_rua",
+    860,
+    704
+   ],
+   [
+    "cena_saida",
+    1200,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "O02_patio.tscn",
+  "prefix": "o02",
+  "views": [
+   [
+    "cena_portico",
+    150,
+    320
+   ],
+   [
+    "cena_fonte",
+    512,
+    288
+   ],
+   [
+    "cena_ciprestes",
+    760,
+    320
+   ],
+   [
+    "cena_catedral",
+    1000,
+    320
+   ],
+   [
+    "cena_portal",
+    1190,
+    320
+   ]
+  ]
+ },
+ {
+  "scene": "O03_santa_sofia.tscn",
+  "prefix": "o03",
+  "views": [
+   [
+    "cena_entrada",
+    80,
+    704
+   ],
+   [
+    "cena_descanso",
+    260,
+    704
+   ],
+   [
+    "cena_galeria",
+    320,
+    544
+   ],
+   [
+    "cena_abside",
+    640,
+    704
+   ],
+   [
+    "cena_galeria_leste",
+    960,
+    544
+   ],
+   [
+    "cena_leste",
+    1150,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "P01_cais.tscn",
+  "prefix": "p01",
+  "views": [
+   [
+    "cena_chegada",
+    96,
+    320
+   ],
+   [
+    "cena_degrau",
+    520,
+    296
+   ],
+   [
+    "cena_guindaste",
+    820,
+    320
+   ],
+   [
+    "cena_arco",
+    1150,
+    320
+   ]
+  ]
+ },
+ {
+  "scene": "P02_armazens.tscn",
+  "prefix": "p02",
+  "views": [
+   [
+    "cena_entrada",
+    96,
+    704
+   ],
+   [
+    "cena_caixas",
+    420,
+    704
+   ],
+   [
+    "cena_mezanino",
+    560,
+    576
+   ],
+   [
+    "cena_recesso",
+    1100,
+    480
+   ],
+   [
+    "cena_saida",
+    1180,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "P03_praca.tscn",
+  "prefix": "p03",
+  "views": [
+   [
+    "cena_portal",
+    96,
+    320
+   ],
+   [
+    "cena_oratorio",
+    330,
+    320
+   ],
+   [
+    "cena_patamar",
+    512,
+    288
+   ],
+   [
+    "cena_arcada",
+    860,
+    320
+   ],
+   [
+    "cena_leste",
+    1180,
+    320
+   ]
+  ]
+ },
+ {
+  "scene": "P04_portao.tscn",
+  "prefix": "p04",
+  "views": [
+   [
+    "cena_chegada",
+    96,
+    704
+   ],
+   [
+    "cena_escada",
+    330,
+    608
+   ],
+   [
+    "cena_adarve",
+    480,
+    576
+   ],
+   [
+    "cena_tunel",
+    470,
+    704
+   ],
+   [
+    "cena_saida",
+    600,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "V01_estrada.tscn",
+  "prefix": "v01",
+  "views": [
+   [
+    "cena_entrada",
+    120,
+    320
+   ],
+   [
+    "cena_outeiro",
+    640,
+    296
+   ],
+   [
+    "cena_cruz",
+    1120,
+    320
+   ],
+   [
+    "cena_tronco",
+    1380,
+    296
+   ],
+   [
+    "cena_saida",
+    1800,
+    320
+   ]
+  ]
+ },
+ {
+  "scene": "V02_ruinas_baixas.tscn",
+  "prefix": "v02",
+  "views": [
+   [
+    "cena_entrada",
+    120,
+    704
+   ],
+   [
+    "cena_portico",
+    600,
+    704
+   ],
+   [
+    "cena_terraco",
+    500,
+    576
+   ],
+   [
+    "cena_recesso",
+    700,
+    480
+   ],
+   [
+    "cena_escadaria",
+    1100,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "V03_ponte.tscn",
+  "prefix": "v03",
+  "views": [
+   [
+    "cena_entrada",
+    60,
+    704
+   ],
+   [
+    "cena_aterro",
+    380,
+    608
+   ],
+   [
+    "cena_comboio",
+    800,
+    576
+   ],
+   [
+    "cena_leito",
+    700,
+    672
+   ],
+   [
+    "cena_comandante",
+    1200,
+    576
+   ],
+   [
+    "cena_saida",
+    1860,
+    704
+   ]
+  ]
+ },
+ {
+  "scene": "V04_ruinas_elevadas.tscn",
+  "prefix": "v04",
+  "views": [
+   [
+    "cena_entrada",
+    40,
+    704
+   ],
+   [
+    "cena_escada",
+    300,
+    608
+   ],
+   [
+    "cena_muro",
+    500,
+    576
+   ],
+   [
+    "cena_mirante",
+    900,
+    512
+   ],
+   [
+    "cena_saida",
+    1200,
+    704
+   ]
+  ]
+ }
+]

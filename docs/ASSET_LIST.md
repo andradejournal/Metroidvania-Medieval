@@ -333,7 +333,7 @@ balaustrada, prateleiras, parede de cascalho, forro e tesouras); fachadas da P03
 parallax, trocadas pelo casario rural) e a faixa de telhas do alto da `arcada_vao` como
 telhado; terra, escada, porta e carroça da P04; props do cais V3 (barracas, cestos, cacos).
 Pregador: sprite do Devotano. Capturas: `docs/screenshots/h0{1,2,3}_cena_*_x3.png`
-(`scripts/debug/capture_prologo_h.gd`).
+(`scripts/debug/capture_prologo.gd -- h01 h02 h03`).
 
 | Asset | Tamanho | Modelo | Status |
 |---|---|---|---|
@@ -356,7 +356,7 @@ Gerador `python3 tools/environment/catacumbas_a06.py [--folha]` → `assets/envi
 `scripts/level/flicker_light.gd`), luz fraca e fria seguindo o Niketas (`scripts/level/follow_node.gd`).
 Montagem em `tools/levels/arte_catacumbas.py` (ligado ao `gen_prologo_graybox.py` por `instala`): uma
 função veste a sala a partir da colisão; cada sala só lista faixas e props. Prancha: `docs/screenshots/a06_kit_x3.png`.
-Capturas: `scripts/debug/capture_prologo_catacumbas.gd` → `docs/screenshots/d0{1..7}_*_x3.png`.
+Capturas: `scripts/debug/capture_prologo.gd [-- d02]` → `docs/screenshots/d0{1..7}_*_x3.png`.
 A **D08 (arena) continua graybox** até existir o guardião B01.
 
 | Asset | Tamanho | Modelo | Status |
@@ -386,7 +386,7 @@ Pesquisa e lista das três salas de Ócrida: `docs/ARTE_OCRIDA.md`. Mesmas cores
 Ócrida se distingue pela **alvenaria mista** (fiadas de pedra com faixas de tijolo da rampa `casco`) e pelos
 arcos de aduelas alternadas. Gerador: `node tools/sprites/elenco_v3/ocrida_o01.js` → `assets/environment/ocrida_o01/`.
 Na cena: `arte_o01()` em `tools/levels/arte_ocrida.py` (ligado por `instala`, como as catacumbas).
-Capturas: `scripts/debug/capture_prologo_o01.gd` → `docs/screenshots/o01_cena_{portao,escadaria,guarita,rua,saida}_x3.png`.
+Capturas: `scripts/debug/capture_prologo.gd -- o01` → `docs/screenshots/o01_cena_{portao,escadaria,guarita,rua,saida}_x3.png`.
 Reuso: céu e lago da H03 (`ceu_mar`), calçada da P04, cantaria, estandarte, banco, fardos e dois vãos da arcada
 da P03 (começo do pórtico do pátio), lanternas e props do cais V3.
 
@@ -402,7 +402,7 @@ da P03 (começo do pórtico do pátio), lanternas e props do cais V3.
 
 Gerador: `node tools/sprites/elenco_v3/ocrida_o02.js` → `assets/environment/ocrida_o02/` (cores do cais V3 + `azul` e `pele`
 de raster.js para o mosaico). Na cena: `arte_o02()` em `tools/levels/arte_ocrida.py`.
-Capturas: `scripts/debug/capture_prologo_o02.gd` → `docs/screenshots/o02_cena_{portico,fonte,ciprestes,catedral,portal}_x3.png`.
+Capturas: `scripts/debug/capture_prologo.gd -- o02` → `docs/screenshots/o02_cena_{portico,fonte,ciprestes,catedral,portal}_x3.png`.
 Reuso: arcada, nicho, banco e lajes da P03; cipreste e flores do Vale; casario da O01; céu e lago da H03.
 
 | Asset | Tamanho | Modelo | Status |
@@ -425,7 +425,7 @@ nas salas O (função `fundo_ocrida()` em `tools/levels/arte_ocrida.py`).
 
 Gerador: `node tools/sprites/elenco_v3/ocrida_o03.js` → `assets/environment/ocrida_o03/` (cores do cais V3 e do elenco). Releitura
 autoral do programa de afrescos do arcebispo Leão: afresco com fundo azul, não mosaico. Na cena: `arte_o03()` em
-`tools/levels/arte_ocrida.py`. Capturas: `scripts/debug/capture_prologo_o03.gd` →
+`tools/levels/arte_ocrida.py`. Capturas: `scripts/debug/capture_prologo.gd -- o03` →
 `docs/screenshots/o03_cena_{entrada,descanso,galeria,abside,galeria_leste,leste}_x3.png`.
 
 | Asset | Tamanho | Modelo | Status |

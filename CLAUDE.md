@@ -6,6 +6,9 @@ combo, esquiva, defesa e parry, o Reanimado com IA simples, interações (NPCs, 
 escada, bordas), HUD mínimo e debug F1–F9. Niketas tem 26 animações; o Reanimado ainda é
 provisório: veja `docs/ANIMATION_MANIFEST.md`.
 
+**O jogo principal começa no Prólogo** (`run/main_scene` = `scenes/environments/prologo/P01_cais.tscn`).
+Cais jogável, Fase Beta 1 e demais mapas são só de teste.
+
 Antes de trabalhar, leia: `docs/PROGRESS.md` (onde estamos),
 `docs/ART_DIRECTION.md` (regras de arte) e `docs/ASSET_LIST.md` (o que falta).
 Ao terminar, atualize `PROGRESS.md` e o status em `ASSET_LIST.md`.
@@ -78,6 +81,7 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 - Depois de mexer na física, rode os testes:
   `godot --headless --path . -s res://scripts/debug/movement_test.gd` (42 verificações) e
   `.../fase_beta1_test.gd` (16 verificações). Capturas da fase: `capture_fase_beta1.gd` → `beta1_*`.
+- Screenshots das salas do Prólogo: `scripts/debug/capture_prologo.gd [-- p01 d02 ...]`, vistas em `data/captures/prologo_views.json`.
 - Screenshots da cena jogável: `scripts/debug/capture_gameplay.gd` → `docs/screenshots/beta01_*`.
 - Vida e inventário **unificados**: o `Player` cria um nó `Health` (`player.vitals`) em `_ready`,
   `player.health` é só um atalho em float, e o `Inventory` filho do jogador aponta para esse `Health`
