@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -17,13 +17,14 @@
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/rocha_corpo.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/trilha_topo.png" id="t8"]
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/pegadas.png" id="t9"]
-[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/portal.png" id="t10"]
-[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/escadaria_rocha.png" id="t11"]
-[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/pedra_fria_a.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/zimbro.png" id="t13"]
-[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/capim_ralo.png" id="t14"]
-[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/lanterna_caida.png" id="t15"]
-[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/pedregulhos.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/M/portal_antigo.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/M/poste_lanterna.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/escadaria_rocha.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/pedra_fria_a.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/zimbro.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/capim_ralo.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/montanha_m/lanterna_caida.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/M/pedregulhos_g.png" id="t17"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
@@ -149,42 +150,47 @@ position = Vector2(768, 705)
 [node name="Portal" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t10")
 centered = false
-position = Vector2(1028, 446)
+position = Vector2(940, 439)
+
+[node name="PosteLanterna" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t11")
+centered = false
+position = Vector2(640, 628)
 
 [node name="Escadaria" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t11")
+texture = ExtResource("t12")
 centered = false
 position = Vector2(768, 576)
 
 [node name="Miudo0_pedra_fria_a" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t12")
+texture = ExtResource("t13")
 centered = false
 position = Vector2(200, 693)
 
 [node name="Miudo1_zimbro" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t13")
+texture = ExtResource("t14")
 centered = false
 position = Vector2(400, 688)
 
 [node name="Miudo2_capim_ralo" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t14")
+texture = ExtResource("t15")
 centered = false
 position = Vector2(650, 696)
 
 [node name="Miudo3_lanterna_caida" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t15")
+texture = ExtResource("t16")
 centered = false
 position = Vector2(880, 689)
 
-[node name="Miudo4_pedregulhos" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t16")
-centered = false
-position = Vector2(1150, 674)
-
-[node name="Miudo5_capim_ralo" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t14")
+[node name="Miudo4_capim_ralo" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t15")
 centered = false
 position = Vector2(1240, 696)
+
+[node name="PedregulhosCG" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t17")
+centered = false
+position = Vector2(1120, 651)
 
 [node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 

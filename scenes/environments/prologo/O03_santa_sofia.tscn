@@ -11,12 +11,12 @@
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/feixe_o03.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/tapete_o03.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/templon_o03.png" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/candelabro.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/candelabro.png" id="t4"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/corrente_o03.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/polykandelon.png" id="t6"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t8"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/proskynetarion.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/proskynetarion.png" id="t9"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -94,12 +94,12 @@ position = Vector2(490, 600)
 [node name="Candelabro0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t4")
 centered = false
-position = Vector2(596, 646)
+position = Vector2(596, 620)
 
 [node name="Candelabro1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t4")
 centered = false
-position = Vector2(670, 646)
+position = Vector2(670, 620)
 
 [node name="Lustres" type="Node2D" parent="Arte"]
 script = ExtResource("ciclo")
@@ -163,12 +163,12 @@ position = Vector2(250, 694)
 [node name="Proskynetarion0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t9")
 centered = false
-position = Vector2(360, 652)
+position = Vector2(360, 616)
 
 [node name="Proskynetarion1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t9")
 centered = false
-position = Vector2(900, 652)
+position = Vector2(900, 616)
 
 [node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 

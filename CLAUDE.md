@@ -38,6 +38,9 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   mudou? `python3 tools/build_palette.py`). As famílias V3 (porto, vale, montanha, povoado, Ócrida)
   usam rampas próprias dentro do gerador JS (`tools/sprites/elenco_v3/`), exceção aceita pelo dono.
   Não misture as duas fontes numa peça.
+- **Atlas do ChatGPT:** fluxo do dono: o ChatGPT gera (`referencias/chatgpt/<letra>/`), o Claude analisa, edita e aplica no asset.
+  `tools/sprites/atlas_chatgpt/processa_atlas.py` recorta as peças para `assets/environment/chatgpt/<letra>/`
+  (32 cores por atlas); as cenas as usam por `arte_catacumbas.py` e `gen_prologo_graybox.py`. A escala se calibra pela colisão.
 - **Reforma estética de cenário:** use a skill `imago-dei-reforma-assets` (`.claude/skills/`).
 - Cenário é **mapa de pixel em ASCII** dentro de scripts Python em
   `tools/environment/`. Cada caractere é uma cor de rampa. O script gera PNGs

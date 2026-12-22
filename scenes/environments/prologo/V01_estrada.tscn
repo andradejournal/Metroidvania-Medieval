@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/tufo_b.png" id="t17"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/cruz.png" id="t18"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/pedra_c.png" id="t19"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_pequena.png" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/caixa.png" id="t20"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/moita_frente.png" id="t21"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 

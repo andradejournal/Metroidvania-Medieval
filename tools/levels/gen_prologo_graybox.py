@@ -395,6 +395,15 @@ class Arte:
 CJ = "res://assets/environment/cais_jogavel/"
 P1 = "res://assets/environment/cais_p01/"
 V3 = "res://assets/environment/props/cais_v3/"
+CGH = "res://assets/environment/chatgpt/H/"
+CGP = "res://assets/environment/chatgpt/P/"   # peças recortadas do atlas do ChatGPT (tools/sprites/atlas_chatgpt)
+# Props do cais V3 que o atlas do ChatGPT substituiu (mesmo tamanho de arte): nome V3 -> peça do atlas.
+TROCA_V3 = {"barril": "barril", "cesto_vazio": "cesto", "caixa_pequena": "caixa", "corda_enrolada": "corda",
+            "rede_enrolada": "rede"}
+
+
+def p_v3(nome: str) -> str:
+    return (CGP + TROCA_V3[nome] if nome in TROCA_V3 else V3 + nome) + ".png"
 
 
 def arte_p01(room: dict) -> Arte:
@@ -447,7 +456,7 @@ def arte_p01(room: dict) -> Arte:
              ("caixas_empilhadas", 420), ("sacos_empilhados", 470), ("anfora", 520), ("guindaste", 700),
              ("caixa_pano", 830), ("barril", 860), ("saco_graos", 1000), ("cabeco_madeira", 1100)]
     for i, (nome, x) in enumerate(props):
-        a.no_chao(f"Prop{i}_{nome}", V3 + nome + ".png", x, chao(x))
+        a.no_chao(f"Prop{i}_{nome}", p_v3(nome), x, chao(x))
     a.sprite("Amarra", P1 + "amarra.png", 150, f - 32)
     return a
 
@@ -538,13 +547,13 @@ def arte_p02(room: dict) -> Arte:
              ("anfora_tampada", 640), ("anfora", 660), ("carroca_mao", 780), ("sacos_empilhados", 880),
              ("escada_mao", 1070), ("saco_graos", 1104), ("caixa_pano", 1132), ("corda_enrolada", 1176)]
     for i, (nome, x) in enumerate(props):
-        a.no_chao(f"Prop{i}_{nome}", V3 + nome + ".png", x, f)
+        a.no_chao(f"Prop{i}_{nome}", p_v3(nome), x, f)
     no_alto = [("caixa_alta", 392, 576), ("sacos_empilhados", 420, 576), ("anfora_oliveira", 712, 576),
                ("barril", 736, 576), ("cesto_vazio", 1168, 480)]
     for i, (nome, x, chao) in enumerate(no_alto):
-        a.no_chao(f"PropAlto{i}_{nome}", V3 + nome + ".png", x, chao)
-    a.sprite("Lanterna0", V3 + "lanterna_parede.png", 806, 600)
-    a.sprite("Lanterna1", V3 + "lanterna_parede.png", 300, 520)
+        a.no_chao(f"PropAlto{i}_{nome}", p_v3(nome), x, chao)
+    a.sprite("Lanterna0", p_v3("lanterna_parede"), 806, 600)
+    a.sprite("Lanterna1", p_v3("lanterna_parede"), 300, 520)
     a.sprite("Talha", P2 + "talha.png", 832 - 16, LINHA - 2)
     tablados(a, room, plats)
     a.sprite("Piso", P2 + "piso.png", 0, f, region=(w, room["h"] - f))
@@ -582,11 +591,11 @@ def arte_p03(room: dict) -> Arte:
     # Muro do armazém com o portal da saída oeste; o muro sobe até o teto.
     a.sprite("MuroOeste", P3 + "muro_oeste.png", 0, f - 144 - 224, region=(120, 224))
     a.sprite("Portal", P3 + "portal_oeste.png", 0, f - 144)
-    a.no_chao("LanternaPortal", V3 + "lanterna_parede.png", 116, f - 84)
+    a.no_chao("LanternaPortal", p_v3("lanterna_parede"), 116, f - 84)
     # Descanso (20%): oratório e banco; sacos do armazém junto ao muro.
     a.no_chao("Oratorio", CJ + "oratorio.png", 232, f)
-    a.no_chao("BancoOratorio", P3 + "banco.png", 296, f)
-    a.no_chao("Sacos", V3 + "sacos_empilhados.png", 140, f)
+    a.no_chao("BancoOratorio", CGP + "banco.png", 296, f)
+    a.no_chao("Sacos", p_v3("sacos_empilhados"), 140, f)
     # Patamar do graybox: sol(448, f - 32, 128, 32).
     a.sprite("Patamar", P3 + "patamar.png", 448, f - 32)
     # Arcada: vãos de 96 a partir de AX0 e o pilar que fecha a leste.
@@ -595,11 +604,11 @@ def arte_p03(room: dict) -> Arte:
     a.sprite("ArcadaFim", P3 + "arcada_fim.png", AX1, f - 152)
     # Nichos no fundo do 2º e do 4º vão (no meio do vão: pilar de 14 + 41).
     for i in (1, 3):
-        a.sprite(f"Nicho{i}", P3 + "nicho.png", AX0 + i * 96 + 55 - 14, f - 5 - 44)
-    a.no_chao("BancoArcada0", P3 + "banco.png", AX0 + 36, f)
-    a.no_chao("BancoArcada1", P3 + "banco.png", AX0 + 2 * 96 + 36, f)
+        a.sprite(f"Nicho{i}", CGP + "nicho_mosaico.png", AX0 + i * 96 + 55 - 21, f - 5 - 48)
+    a.no_chao("BancoArcada0", CGP + "banco.png", AX0 + 36, f)
+    a.no_chao("BancoArcada1", CGP + "banco.png", AX0 + 2 * 96 + 36, f)
     for i in (2, 4):
-        a.no_chao(f"Lanterna{i}", V3 + "lanterna_parede.png", AX0 + i * 96 - 6, f - 92)
+        a.no_chao(f"Lanterna{i}", p_v3("lanterna_parede"), AX0 + i * 96 - 6, f - 92)
     # Estandartes (8 quadros, 8 FPS) pendurados da cornija, sobre os pilares de dentro.
     a.node("Estandartes", "Node2D", "Arte", 'script = ExtResource("ciclo")', "fps = 8.0")
     for i in (1, 3, 5):
@@ -609,8 +618,8 @@ def arte_p03(room: dict) -> Arte:
     a.no_chao("Bau0", P3 + "bau.png", 596, f)
     a.no_chao("Fardos0", P3 + "fardos.png", 1000, f)
     a.no_chao("Bau1", P3 + "bau.png", 1040, f)
-    a.no_chao("CaixaPano", V3 + "caixa_pano.png", 1072, f)
-    a.no_chao("Carroca", V3 + "carroca_mao.png", 1146, f)
+    a.no_chao("CaixaPano", p_v3("caixa_pano"), 1072, f)
+    a.no_chao("Carroca", p_v3("carroca_mao"), 1146, f)
     return a
 
 
@@ -634,15 +643,15 @@ def arte_p04(room: dict) -> Arte:
     a.sprite("Escada", P4 + "escada.png", 96, f - 96)
     a.sprite("Muralha", P4 + "muralha_portao.png", 384, f - 160)
     a.sprite("FolhaPortao", P4 + "portao_aberto.png", 508, f - 92)
-    a.sprite("Lanterna", V3 + "lanterna_parede.png", 440, f - 90)
+    a.sprite("Lanterna", p_v3("lanterna_parede"), 440, f - 90)
     # Chão: calçamento e cantaria dentro da cidade e no túnel; terra fora.
     a.sprite("RuaTopo", P4 + "calcada_topo.png", 0, f, region=(MX, 14))
     a.sprite("RuaCorpo", CJ + "cantaria.png", 0, f + 14, region=(MX, h - f - 14))
     a.sprite("TerraCorpo", P4 + "terra.png", MX, f + 14, region=(w - MX, h - f - 14))
     a.sprite("TerraTopo", P4 + "terra_topo.png", MX, f - 4, region=(w - MX, 18))
     # Comboio do EV03 (carroça) e carga; marco miliário da Via Egnatia fora do portão.
-    for i, (path, x) in enumerate(((P4 + "carroca.png", 0), (V3 + "barril.png", 300),
-                                   (V3 + "saco_graos.png", 322), (P4 + "marco.png", 598))):
+    for i, (path, x) in enumerate(((CGP + "carroca.png", 0), (p_v3("barril"), 300),
+                                   (p_v3("saco_graos"), 322), (CGP + "marco.png", 598))):
         a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, f)
     return a
 
@@ -690,7 +699,7 @@ def arte_v01(room: dict) -> Arte:
     for i, (nome, x, ch) in enumerate(miudos):
         a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
     # Caixa de suprimento (80%): por enquanto só a caixa do cais V3, sem pickup.
-    a.no_chao("CaixaSuprimento", V3 + "caixa_pequena.png", round(w * 0.8), f)
+    a.no_chao("CaixaSuprimento", p_v3("caixa_pequena"), round(w * 0.8), f)
     for i, x in enumerate((250, 1000, 1640)):
         a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
     return a
@@ -704,14 +713,17 @@ def arte_v01(room: dict) -> Arte:
 # tesouras), telhado da P03, terra, escada e carroça da P04, props do cais V3.
 
 PH = "res://assets/environment/povoado_h/"
+CGM = "res://assets/environment/chatgpt/M/"   # peças recortadas do atlas do ChatGPT (tools/sprites/atlas_chatgpt)
+LAGO_H = "res://assets/environment/ocrida_o01/fundo_ocrida.png"   # céu e lago sem as cúpulas de Dirráquio
 
-def fundo_lago(a: Arte, f: float) -> None:
-    """Céu e lago em parallax, como na P01 (o ceu_mar foi feito para o chão em y = 288)."""
+def fundo_lago(a: Arte, f: float, png: str = None) -> None:
+    """Céu e lago em parallax, como na P01 (o ceu_mar foi feito para o chão em y = 288).
+    png: outro fundo de 640x360 no mesmo formato (o povoado usa o lago de Ócrida, sem as cúpulas)."""
     dy = f - 288
     a.node("Fundo", "Parallax2D", ".", "scroll_scale = Vector2(0.4, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
     a.node("CeuTopo", "ColorRect", "Fundo", "offset_right = 640.0", f"offset_bottom = {fmt(dy)}.0",
            "color = Color(0.203922, 0.196078, 0.329412, 1)")
-    a.sprite("CeuMar", CJ + "ceu_mar.png", 0, dy, "Fundo")
+    a.sprite("CeuMar", png or (CJ + "ceu_mar.png"), 0, dy, "Fundo")
 
 
 def chao_terra(a: Arte, room: dict, x0: float, x1: float, nome="Terra") -> None:
@@ -792,11 +804,24 @@ def arte_v03(room: dict) -> Arte:
               ("tufo_a", 790, f), ("pedra_c", 1000, f), ("arbusto_b", 1810, f), ("pedra_b", 1870, f)]
     for i, (nome, x, ch) in enumerate(miudos):
         a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
-    a.node("Comboio", "Node2D", "Arte")
-    comboio = [(P4 + "carroca.png", 560), (V3 + "barril.png", 680), (V3 + "saco_graos.png", 702),
-               (P4 + "carroca.png", 930), (V3 + "sacos_empilhados.png", 1050), (V3 + "caixa_pano.png", 1150)]
-    for i, (path, x) in enumerate(comboio):
-        a.no_chao(f"Carga{i}_{Path(path).stem}", path, x, T, "Arte/Comboio")
+    # Os três estados da arte sobre a mesma colisão (documento, seção 5.6): carroças A/B e cargas
+    # (peças do atlas do ChatGPT, tools/sprites/atlas_chatgpt), fumaça e poeira. Ver ponte_estados.gd.
+    a.exts.append(("estados", "Script", "res://scripts/level/ponte_estados.gd"))
+    a.node("Estados", "Node2D", "Arte", 'script = ExtResource("estados")')
+    CGV = "res://assets/environment/chatgpt/V/"
+    estados = {
+        "Ida": [("carroca_intacta", 556, 0), ("barris", 676, 0), ("sacos", 700, 0),
+                ("carroca_intacta", 926, 0), ("caixas", 1050, 0), ("caixa_p", 1150, 0)],
+        "Emboscada": [("carroca_dano_a", 556, 0), ("barris", 686, 0), ("estilhacos", 640, 0),
+                      ("carroca_dano_b", 922, 0), ("caixas", 1070, 0), ("caixa_p", 1010, 0),
+                      ("fumaca_a", 940, -60), ("poeira_a", 600, -6), ("poeira_b", 1000, -6)],
+        "Apos": [("carroca_dano_c", 556, 0), ("carroca_queimada_a", 922, 0), ("estilhacos", 700, 0),
+                 ("caixa_p", 1010, 0), ("sacos", 1090, 0), ("fumaca_b", 950, -60)],
+    }
+    for estado, itens in estados.items():
+        a.node(estado, "Node2D", "Arte/Estados")
+        for i, (peca, x, dy) in enumerate(itens):
+            a.no_chao(f"{estado}{i}_{peca}", CGV + peca + ".png", x, T + dy, f"Arte/Estados/{estado}")
     for i, x in enumerate((60, 1660)):
         a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
     return a
@@ -875,7 +900,7 @@ def arte_m01(room: dict) -> Arte:
     a.node("Rastros", "Node2D", "Arte")
     for i, x in enumerate((900, 964, 1028, 1092, 1156)):
         a.sprite(f"Pegadas{i}", MM + "pegadas.png", x, f + 1, "Arte/Rastros")
-    a.sprite("Terracos", MM + "terracos.png", 128, f - 96)
+    a.sprite("Terracos", CGM + "terracos_m01.png", 128, f - 93)   # atlas do ChatGPT (286x95, casa com os 3 degraus do graybox)
     a.sprite("Rochedo", MM + "rochedo.png", 512, f - 160)
     miudos = [("zimbro", 20, f), ("pedra_fria_b", 420, f), ("capim_ralo", 480, f), ("zimbro", 760, f - 160),
               ("capim_ralo", 860, f - 160), ("pedra_fria_a", 960, f), ("capim_ralo", 1080, f), ("zimbro", 1180, f)]
@@ -905,12 +930,14 @@ def arte_m02(room: dict) -> Arte:
     a.node("Rastros", "Node2D", "Arte")
     for i, x in enumerate((640, 704, 768)):
         a.sprite(f"Pegadas{i}", MM + "pegadas.png", x, f + 1, "Arte/Rastros")
-    a.sprite("Portal", MM + "portal.png", 1028, f - 258)
+    a.sprite("Portal", CGM + "portal_antigo.png", 940, f - 128 - 137)   # atlas do ChatGPT, sobre a plataforma
+    a.no_chao("PosteLanterna", CGM + "poste_lanterna.png", 640, f)
     a.sprite("Escadaria", MM + "escadaria_rocha.png", 768, f - 128)
     miudos = [("pedra_fria_a", 200, f), ("zimbro", 400, f), ("capim_ralo", 650, f), ("lanterna_caida", 880, f),
-              ("pedregulhos", 1150, f), ("capim_ralo", 1240, f)]
+              ("capim_ralo", 1240, f)]
     for i, (nome, x, ch) in enumerate(miudos):
         a.no_chao(f"Miudo{i}_{nome}", MM + nome + ".png", x, ch)
+    a.no_chao("PedregulhosCG", CGM + "pedregulhos_g.png", 1120, f)
     return a
 
 
@@ -919,7 +946,7 @@ def arte_h01(room: dict) -> Arte:
     graybox (384..640, 24 px) e, a leste, as primeiras casas do povoado em parallax."""
     a = Arte()
     w, f = room["w"], room["piso"]
-    fundo_lago(a, f)
+    fundo_lago(a, f, LAGO_H)
     # Casas ao longe só no fim leste (três casas e a torre das fachadas da P03).
     a.node("Casas", "Parallax2D", ".", "scroll_scale = Vector2(0.8, 1)")
     a.sprite("Casario", PH + "casario_rural.png", 810, f - 140, "Casas", region=(340, 144), src=(300, 0))
@@ -931,10 +958,11 @@ def arte_h01(room: dict) -> Arte:
     cerca(a, "Cerca0", 120, 352, f)
     cerca(a, "Cerca1", 672, 928, f)
     cerca(a, "Cerca2", 1040, 1216, f)
-    props = [(P4 + "marco.png", 24, f), (V3 + "poste_corda.png", 92, f), (V3 + "pilha_tabuas.png", 200, f),
-             (V3 + "saco.png", 300, f), (V3 + "cesto_vazio.png", 420, f - 24), (V3 + "sacos_empilhados", 590, f - 24),
-             (P4 + "carroca.png", 720, f), (V3 + "cesto_peixes.png", 840, f), (V3 + "barril.png", 868, f),
-             (V3 + "rede_enrolada.png", 960, f), (V3 + "anfora.png", 1100, f), (V3 + "cesto_vazio.png", 1150, f)]
+    props = [(CGP + "marco.png", 24, f), (p_v3("poste_corda"), 92, f), (CGH + "feixes_trigo.png", 108, f), (CGH + "feixes_trigo.png", 150, f),
+             (p_v3("saco"), 380, f), (p_v3("cesto_vazio"), 420, f - 24), (V3 + "sacos_empilhados", 590, f - 24),
+             (CGP + "carroca.png", 720, f), (p_v3("cesto_peixes"), 840, f), (p_v3("barril"), 868, f),
+             (CGH + "horta.png", 930, f), (CGH + "palheiro.png", 1030, f), (CGH + "anfora_grande.png", 1110, f),
+             (CGH + "cesto.png", 1160, f), (CGH + "laranjeira.png", 300, f), (VV + "cipreste.png", 56, f), (VV + "cipreste.png", 1238, f)]
     for i, (path, x, chao) in enumerate(props):
         path = path if path.endswith(".png") else path + ".png"
         a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, chao)
@@ -949,7 +977,7 @@ def arte_h02(room: dict) -> Arte:
     a = Arte()
     w, h, f = room["w"], room["h"], room["piso"]
     HX0, HX1, HY = 464, 976, f - 272          # casa da varanda
-    fundo_lago(a, f)
+    fundo_lago(a, f, LAGO_H)
     a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
     a.sprite("Casas", PH + "casario_rural.png", 0, f - 144, "Casario")
     a.node("Arte", "Node2D", ".")
@@ -965,10 +993,10 @@ def arte_h02(room: dict) -> Arte:
     for i, cx in enumerate((560, 752, 880)):               # no meio dos vãos, longe dos esteios
         a.sprite(f"Janela{i}", PH + "janela_rural.png", cx - 18, HY + 44)
     a.no_chao("Porta", PH + "porta_rural.png", 600, f)
-    a.no_chao("LanternaPorta", V3 + "lanterna_parede.png", 652, f - 70)
-    a.sprite("Nicho", P3 + "nicho.png", 840, f - 5 - 44)
-    a.no_chao("Cacos0", V3 + "anfora_quebrada.png", 806, f)
-    a.no_chao("Cacos1", V3 + "caixa_quebrada.png", 872, f)
+    a.no_chao("LanternaPorta", p_v3("lanterna_parede"), 652, f - 70)
+    a.sprite("Nicho", CGP + "nicho_mosaico.png", 833, f - 5 - 48)
+    a.no_chao("Cacos0", p_v3("anfora_quebrada"), 806, f)
+    a.no_chao("Cacos1", p_v3("caixa_quebrada"), 872, f)
     # Escada de pedra da P04 (mesma geometria: 3 degraus de 96 x 32).
     a.sprite("Escada", P4 + "escada.png", 64, f - 96)
     # Varanda e escadinha: tablados da P02; guarda-corpo no fundo da varanda.
@@ -976,10 +1004,10 @@ def arte_h02(room: dict) -> Arte:
     a.sprite("GuardaVaranda", P2 + "guarda_corpo.png", 480, f - 128 - 20, region=(480, 20))
     tablados(a, room, plats, desenhar=lambda s: s[0] >= 352)
     # Mercado a leste: duas barracas, bancos e cestos.
-    a.no_chao("Barraca0", V3 + "barraca.png", 1000, f)
-    a.no_chao("Barraca1", V3 + "barraca.png", 1176, f)
-    props = [(P3 + "banco.png", 12), (V3 + "saco_graos.png", 1090), (V3 + "cesto_peixes.png", 1112),
-             (V3 + "anfora_oliveira.png", 1140), (V3 + "caixa_pano.png", 1262 - 26), (P3 + "banco.png", 400)]
+    a.no_chao("Barraca0", CGH + "barraca.png", 1000, f)
+    a.no_chao("Barraca1", CGH + "barraca.png", 1176, f)
+    props = [(CGP + "banco.png", 12), (p_v3("saco_graos"), 1090), (p_v3("cesto_peixes"), 1112),
+             (p_v3("anfora_oliveira"), 1140), (p_v3("caixa_pano"), 1262 - 26), (CGP + "banco.png", 400)]
     for i, (path, x) in enumerate(props):
         a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, f)
     return a
@@ -1007,7 +1035,7 @@ def arte_h03(room: dict) -> Arte:
     a = Arte()
     w, h, f = room["w"], room["h"], room["piso"]
     CASAS = (("CasaOeste", 0, 400), ("CasaLeste", 632, 1168))
-    fundo_lago(a, f)
+    fundo_lago(a, f, LAGO_H)
     a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
     a.sprite("Casas", PH + "casario_rural.png", 0, f - 144, "Casario")
     a.node("Arte", "Node2D", ".")
@@ -1022,22 +1050,22 @@ def arte_h03(room: dict) -> Arte:
     a.no_chao("Estante1", P2 + "prateleira_b.png", 790, f)
     a.no_chao("Estante2", P2 + "prateleira_a.png", 1060, f)
     a.no_chao("EstanteAlta", P2 + "prateleira_b.png", 280, f - 128)
-    a.sprite("Lanterna0", V3 + "lanterna_parede.png", 150, f - 96)
-    a.sprite("Lanterna1", V3 + "lanterna_parede.png", 960, f - 96)
+    a.sprite("Lanterna0", p_v3("lanterna_parede"), 150, f - 96)
+    a.sprite("Lanterna1", p_v3("lanterna_parede"), 960, f - 96)
     dentro = [("sacos_empilhados", 290, f), ("barril", 340, f), ("caixa_alta", 366, f),
               ("anfora_tampada", 880, f), ("saco_graos", 904, f), ("barril_deitado", 1000, f),
               ("cesto_vazio", 160, f - 128), ("caixas_empilhadas", 800, f - 128), ("saco", 840, f - 128),
               ("anfora_oliveira", 1110, f - 128)]
     for i, (nome, x, chao) in enumerate(dentro):
-        a.no_chao(f"Prop{i}_{nome}", V3 + nome + ".png", x, chao)
+        a.no_chao(f"Prop{i}_{nome}", p_v3(nome), x, chao)
     plats = [s for s in room["solidos"] if s[4]]
     tablados(a, room, plats)
     # Fora: barraca do comerciante (38%) e a estrada para Ócrida.
-    a.no_chao("Barraca", V3 + "barraca.png", 450, f)
-    a.no_chao("BarracaCesto", V3 + "cesto_peixes.png", 540, f)
-    a.no_chao("BarracaSacos", V3 + "sacos_empilhados.png", 566, f)
+    a.no_chao("Barraca", p_v3("barraca"), 450, f)
+    a.no_chao("BarracaCesto", p_v3("cesto_peixes"), 540, f)
+    a.no_chao("BarracaSacos", p_v3("sacos_empilhados"), 566, f)
     cerca(a, "Cerca", 1180, 1232, f)
-    a.no_chao("Marco", P4 + "marco.png", 1246, f)
+    a.no_chao("Marco", CGP + "marco.png", 1246, f)
     return a
 
 

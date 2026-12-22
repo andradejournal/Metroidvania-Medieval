@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o01/fundo_ocrida.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o01/casario_o01.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o02/arcada_vao_o02.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/arcada_4vaos.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o02/arcada_fim_o02.png" id="t3"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/nicho.png" id="t4"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t5"]
@@ -17,8 +17,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o02/fachada_o02.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/lajes_topo.png" id="t8"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/cantaria.png" id="t9"]
-[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o02/fiale_o02.png" id="t10"]
-[ext_resource type="Texture2D" path="res://assets/environment/vale_v/cipreste.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/fiale.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/O/cipreste.png" id="t11"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/flores.png" id="t12"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
@@ -59,25 +59,10 @@ position = Vector2(0, 100)
 
 [node name="Arte" type="Node2D" parent="."]
 
-[node name="Vao0" type="Sprite2D" parent="Arte"]
+[node name="Arcada" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t2")
 centered = false
-position = Vector2(0, 168)
-
-[node name="Vao1" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t2")
-centered = false
-position = Vector2(96, 168)
-
-[node name="Vao2" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t2")
-centered = false
-position = Vector2(192, 168)
-
-[node name="Vao3" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t2")
-centered = false
-position = Vector2(288, 168)
+position = Vector2(0, 186)
 
 [node name="ArcadaFim" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t3")
@@ -135,15 +120,23 @@ position = Vector2(0, 334)
 region_enabled = true
 region_rect = Rect2(0, 0, 1280, 50)
 
+[node name="FialeBase" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t9")
+centered = false
+position = Vector2(448, 288)
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
 [node name="Fiale" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t10")
 centered = false
-position = Vector2(448, 184)
+position = Vector2(457, 152)
 
 [node name="Cipreste0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t11")
 centered = false
-position = Vector2(640, 208)
+position = Vector2(640, 200)
 
 [node name="Flores0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t12")
@@ -153,7 +146,7 @@ position = Vector2(662, 311)
 [node name="Cipreste1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t11")
 centered = false
-position = Vector2(730, 208)
+position = Vector2(730, 200)
 
 [node name="Flores1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t12")
@@ -163,7 +156,7 @@ position = Vector2(752, 311)
 [node name="Cipreste2" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t11")
 centered = false
-position = Vector2(812, 208)
+position = Vector2(812, 200)
 
 [node name="Flores2" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t12")

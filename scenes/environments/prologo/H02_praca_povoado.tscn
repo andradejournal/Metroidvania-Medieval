@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
 [ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
-[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o01/fundo_ocrida.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/povoado_h/casario_rural.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/calcada_topo.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/cantaria.png" id="t3"]
@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/povoado_h/janela_rural.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/environment/povoado_h/porta_rural.png" id="t8"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/lanterna_parede.png" id="t9"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/nicho.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/nicho_mosaico.png" id="t10"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora_quebrada.png" id="t11"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_quebrada.png" id="t12"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/escada.png" id="t13"]
@@ -27,8 +27,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p01/escora.png" id="t17"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p02/escora_e.png" id="t18"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p02/plataforma.png" id="t19"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barraca.png" id="t20"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/barraca.png" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/banco.png" id="t21"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco_graos.png" id="t22"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_peixes.png" id="t23"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora_oliveira.png" id="t24"]
@@ -165,7 +165,7 @@ position = Vector2(652, 604)
 [node name="Nicho" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t10")
 centered = false
-position = Vector2(840, 655)
+position = Vector2(833, 651)
 
 [node name="Cacos0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t11")
@@ -380,17 +380,17 @@ region_rect = Rect2(0, 0, 480, 12)
 [node name="Barraca0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t20")
 centered = false
-position = Vector2(1000, 634)
+position = Vector2(1000, 654)
 
 [node name="Barraca1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t20")
 centered = false
-position = Vector2(1176, 634)
+position = Vector2(1176, 654)
 
 [node name="Prop0_banco" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t21")
 centered = false
-position = Vector2(12, 694)
+position = Vector2(12, 689)
 
 [node name="Prop1_saco_graos" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t22")
@@ -415,7 +415,7 @@ position = Vector2(1236, 684)
 [node name="Prop5_banco" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t21")
 centered = false
-position = Vector2(400, 694)
+position = Vector2(400, 689)
 
 [node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 

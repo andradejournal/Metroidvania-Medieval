@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3]
+[gd_scene load_steps=43 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -12,22 +12,24 @@
 [ext_resource type="Script" path="res://scripts/level/follow_node.gd" id="seguir"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/luz_vela.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/parede.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/nichos.png" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/teto.png" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/arco.png" id="t4"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilastra.png" id="t5"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/corrente.png" id="t6"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/degrau.png" id="t7"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilar_baixo.png" id="t8"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma.png" id="t9"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma_d.png" id="t10"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso.png" id="t11"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso_topo.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/buraco.png" id="t13"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/cranios.png" id="t14"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/ossario.png" id="t15"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t16"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/teto.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/D/nicho_sarcofago.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/D/nicho_sarcofago_duplo.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/D/nicho_laje_rachada.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/arco.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilastra.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/corrente.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/degrau.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilar_baixo.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma_d.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso_topo.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/buraco.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/cranios.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/ossario.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t19"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
@@ -67,17 +69,9 @@ position = Vector2(0, 0)
 region_enabled = true
 region_rect = Rect2(0, 0, 1280, 320)
 
-[node name="Faixa0" type="Sprite2D" parent="Arte"]
-texture_repeat = 2
-texture = ExtResource("t2")
-centered = false
-position = Vector2(0, 120)
-region_enabled = true
-region_rect = Rect2(0, 0, 1256, 112)
-
 [node name="Teto" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t3")
+texture = ExtResource("t2")
 centered = false
 position = Vector2(-116, 0)
 region_enabled = true
@@ -171,14 +165,59 @@ energy = 0.55
 texture = ExtResource("t0")
 texture_scale = 2.5
 
-[node name="ArcoW" type="Sprite2D" parent="Arte"]
+[node name="NichoCG0" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t3")
+centered = false
+position = Vector2(8, 111)
+
+[node name="NichoCG1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t4")
+centered = false
+position = Vector2(136, 111)
+
+[node name="NichoCG2" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t5")
+centered = false
+position = Vector2(264, 111)
+
+[node name="NichoCG3" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(392, 111)
+
+[node name="NichoCG4" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t3")
+centered = false
+position = Vector2(520, 111)
+
+[node name="NichoCG5" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(648, 111)
+
+[node name="NichoCG6" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t5")
+centered = false
+position = Vector2(776, 111)
+
+[node name="NichoCG7" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(904, 111)
+
+[node name="NichoCG8" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t3")
+centered = false
+position = Vector2(1032, 111)
+
+[node name="ArcoW" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t6")
 centered = false
 position = Vector2(-48, 200)
 
 [node name="PilastraE" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t5")
+texture = ExtResource("t7")
 centered = false
 position = Vector2(1256, 0)
 region_enabled = true
@@ -186,7 +225,7 @@ region_rect = Rect2(0, 0, 24, 320)
 
 [node name="Corrente0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t6")
+texture = ExtResource("t8")
 centered = false
 position = Vector2(820, 34)
 region_enabled = true
@@ -194,7 +233,7 @@ region_rect = Rect2(0, 0, 6, 86)
 
 [node name="Corrente1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t6")
+texture = ExtResource("t8")
 centered = false
 position = Vector2(1000, 34)
 region_enabled = true
@@ -202,7 +241,7 @@ region_rect = Rect2(0, 0, 6, 56)
 
 [node name="Degrau0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t7")
+texture = ExtResource("t9")
 centered = false
 position = Vector2(128, 288)
 region_enabled = true
@@ -210,7 +249,7 @@ region_rect = Rect2(0, 0, 32, 32)
 
 [node name="Degrau1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t7")
+texture = ExtResource("t9")
 centered = false
 position = Vector2(160, 256)
 region_enabled = true
@@ -218,7 +257,7 @@ region_rect = Rect2(0, 0, 32, 64)
 
 [node name="Degrau2" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t7")
+texture = ExtResource("t9")
 centered = false
 position = Vector2(192, 224)
 region_enabled = true
@@ -226,7 +265,7 @@ region_rect = Rect2(0, 0, 32, 72)
 
 [node name="Pilar3_0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t8")
+texture = ExtResource("t10")
 centered = false
 position = Vector2(234, 234)
 region_enabled = true
@@ -234,7 +273,7 @@ region_rect = Rect2(0, 0, 16, 86)
 
 [node name="Pilar3_1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t8")
+texture = ExtResource("t10")
 centered = false
 position = Vector2(358, 234)
 region_enabled = true
@@ -242,20 +281,20 @@ region_rect = Rect2(0, 0, 16, 86)
 
 [node name="Laje3" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t9")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(224, 224)
 region_enabled = true
 region_rect = Rect2(0, 0, 154, 16)
 
 [node name="LajeD3" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t10")
+texture = ExtResource("t12")
 centered = false
 position = Vector2(378, 224)
 
 [node name="Degrau4" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t7")
+texture = ExtResource("t9")
 centered = false
 position = Vector2(416, 288)
 region_enabled = true
@@ -263,7 +302,7 @@ region_rect = Rect2(0, 0, 32, 32)
 
 [node name="Degrau5" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t7")
+texture = ExtResource("t9")
 centered = false
 position = Vector2(448, 256)
 region_enabled = true
@@ -271,7 +310,7 @@ region_rect = Rect2(0, 0, 32, 64)
 
 [node name="Pilar6_0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t8")
+texture = ExtResource("t10")
 centered = false
 position = Vector2(490, 266)
 region_enabled = true
@@ -279,7 +318,7 @@ region_rect = Rect2(0, 0, 16, 54)
 
 [node name="Pilar6_1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t8")
+texture = ExtResource("t10")
 centered = false
 position = Vector2(614, 266)
 region_enabled = true
@@ -287,20 +326,20 @@ region_rect = Rect2(0, 0, 16, 54)
 
 [node name="Laje6" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t9")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(480, 256)
 region_enabled = true
 region_rect = Rect2(0, 0, 154, 16)
 
 [node name="LajeD6" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t10")
+texture = ExtResource("t12")
 centered = false
 position = Vector2(634, 256)
 
 [node name="PisoCorpo0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t11")
+texture = ExtResource("t13")
 centered = false
 position = Vector2(0, 332)
 region_enabled = true
@@ -308,7 +347,7 @@ region_rect = Rect2(0, 0, 960, 52)
 
 [node name="PisoTopo0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t12")
+texture = ExtResource("t14")
 centered = false
 position = Vector2(0, 320)
 region_enabled = true
@@ -316,7 +355,7 @@ region_rect = Rect2(0, 0, 960, 12)
 
 [node name="PisoCorpo1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t11")
+texture = ExtResource("t13")
 centered = false
 position = Vector2(1024, 332)
 region_enabled = true
@@ -324,7 +363,7 @@ region_rect = Rect2(0, 0, 256, 52)
 
 [node name="PisoTopo1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t12")
+texture = ExtResource("t14")
 centered = false
 position = Vector2(1024, 320)
 region_enabled = true
@@ -332,24 +371,24 @@ region_rect = Rect2(0, 0, 256, 12)
 
 [node name="Buraco0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t13")
+texture = ExtResource("t15")
 centered = false
 position = Vector2(960, 320)
 region_enabled = true
 region_rect = Rect2(0, 0, 64, 64)
 
 [node name="Prop0_cranios" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t14")
+texture = ExtResource("t16")
 centered = false
 position = Vector2(520, 246)
 
 [node name="Prop1_ossario" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t15")
+texture = ExtResource("t17")
 centered = false
 position = Vector2(720, 292)
 
 [node name="Prop2_cranios" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t14")
+texture = ExtResource("t16")
 centered = false
 position = Vector2(1150, 310)
 
@@ -358,56 +397,56 @@ script = ExtResource("ciclo")
 fps = 8.0
 
 [node name="Vela0" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t16")
+texture = ExtResource("t18")
 centered = false
 position = Vector2(60, 306)
 hframes = 4
 metadata/frame_offset = 3
 
 [node name="Vela1" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t16")
+texture = ExtResource("t18")
 centered = false
 position = Vector2(580, 242)
 hframes = 4
 metadata/frame_offset = 0
 
 [node name="Vela2" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t16")
+texture = ExtResource("t18")
 centered = false
 position = Vector2(900, 306)
 hframes = 4
 metadata/frame_offset = 2
 
 [node name="Vela3" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t16")
+texture = ExtResource("t18")
 centered = false
 position = Vector2(1060, 306)
 hframes = 4
 metadata/frame_offset = 1
 
 [node name="Vela4" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t16")
+texture = ExtResource("t18")
 centered = false
 position = Vector2(1220, 306)
 hframes = 4
 metadata/frame_offset = 0
 
 [node name="Candela0" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t17")
+texture = ExtResource("t19")
 centered = false
 position = Vector2(300, 170)
 hframes = 4
 metadata/frame_offset = 0
 
 [node name="Candela1" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t17")
+texture = ExtResource("t19")
 centered = false
 position = Vector2(680, 170)
 hframes = 4
 metadata/frame_offset = 1
 
 [node name="Candela2" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t17")
+texture = ExtResource("t19")
 centered = false
 position = Vector2(1120, 170)
 hframes = 4

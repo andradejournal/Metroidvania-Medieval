@@ -24,8 +24,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p01/arco_leste.png" id="t14"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p01/muro_quina.png" id="t15"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cabeco_ferro.png" id="t16"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/corda_enrolada.png" id="t17"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/corda.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/barril.png" id="t18"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril_deitado.png" id="t19"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixas_empilhadas.png" id="t20"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="t21"]
@@ -212,7 +212,7 @@ position = Vector2(176, 300)
 [node name="Prop1_corda_enrolada" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t17")
 centered = false
-position = Vector2(206, 304)
+position = Vector2(206, 306)
 
 [node name="Prop2_barril" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t18")

@@ -152,6 +152,8 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 
 ## Prólogo: Via Egnatia (graybox)
 
+**Peças do ChatGPT (2026-12-22):** recortadas dos atlas por `tools/sprites/atlas_chatgpt/processa_atlas.py` em `assets/environment/chatgpt/<letra>/` (prancha de conferência em cada pasta). Usadas em D02, D06, D07, D08, M01 e M02; P, V, H e O recortadas e à espera de montagem. Status: RASCUNHO.
+
 **Referências para reforma (2026-12-22):** pranchas e atlas de P, V, M, D, H e O disponíveis em `referencias/chatgpt/`, com índice em `referencias/chatgpt/INDICE_PROLOGO.md`. Status da referência: gerada, em revisão. Os assets integrados conservam seus status individuais até a reforma e validação no Godot.
 
 | Asset | Pasta | Modelo | Status |

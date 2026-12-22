@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -7,22 +7,26 @@
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
 [ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
-[ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o01/fundo_ocrida.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/povoado_h/casario_rural.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra_topo.png" id="t3"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_p02/guarda_corpo.png" id="t4"]
-[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/marco.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/marco.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/poste_corda.png" id="t6"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/pilha_tabuas.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/feixes_trigo.png" id="t7"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/saco.png" id="t8"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_vazio.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/cesto.png" id="t9"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="t10"]
-[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/carroca.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/carroca.png" id="t11"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_peixes.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/barril.png" id="t13"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/rede_enrolada.png" id="t14"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/anfora.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/barril.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/horta.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/palheiro.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/anfora_grande.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/cesto.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/H/laranjeira.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/cipreste.png" id="t19"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -122,62 +126,87 @@ region_rect = Rect2(0, 0, 176, 20)
 [node name="Prop0_marco" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t5")
 centered = false
-position = Vector2(24, 290)
+position = Vector2(24, 288)
 
 [node name="Prop1_poste_corda" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t6")
 centered = false
 position = Vector2(92, 290)
 
-[node name="Prop2_pilha_tabuas" type="Sprite2D" parent="Arte"]
+[node name="Prop2_feixes_trigo" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t7")
 centered = false
-position = Vector2(200, 293)
+position = Vector2(108, 294)
 
-[node name="Prop3_saco" type="Sprite2D" parent="Arte"]
+[node name="Prop3_feixes_trigo" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t7")
+centered = false
+position = Vector2(150, 294)
+
+[node name="Prop4_saco" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t8")
 centered = false
-position = Vector2(300, 300)
+position = Vector2(380, 300)
 
-[node name="Prop4_cesto_vazio" type="Sprite2D" parent="Arte"]
+[node name="Prop5_cesto" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t9")
 centered = false
 position = Vector2(420, 280)
 
-[node name="Prop5_sacos_empilhados" type="Sprite2D" parent="Arte"]
+[node name="Prop6_sacos_empilhados" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t10")
 centered = false
 position = Vector2(590, 276)
 
-[node name="Prop6_carroca" type="Sprite2D" parent="Arte"]
+[node name="Prop7_carroca" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t11")
 centered = false
-position = Vector2(720, 262)
+position = Vector2(720, 266)
 
-[node name="Prop7_cesto_peixes" type="Sprite2D" parent="Arte"]
+[node name="Prop8_cesto_peixes" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t12")
 centered = false
 position = Vector2(840, 302)
 
-[node name="Prop8_barril" type="Sprite2D" parent="Arte"]
+[node name="Prop9_barril" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t13")
 centered = false
 position = Vector2(868, 296)
 
-[node name="Prop9_rede_enrolada" type="Sprite2D" parent="Arte"]
+[node name="Prop10_horta" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t14")
 centered = false
-position = Vector2(960, 304)
+position = Vector2(930, 295)
 
-[node name="Prop10_anfora" type="Sprite2D" parent="Arte"]
+[node name="Prop11_palheiro" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t15")
 centered = false
-position = Vector2(1100, 290)
+position = Vector2(1030, 286)
 
-[node name="Prop11_cesto_vazio" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t9")
+[node name="Prop12_anfora_grande" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t16")
 centered = false
-position = Vector2(1150, 304)
+position = Vector2(1110, 292)
+
+[node name="Prop13_cesto" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t17")
+centered = false
+position = Vector2(1160, 304)
+
+[node name="Prop14_laranjeira" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t18")
+centered = false
+position = Vector2(300, 220)
+
+[node name="Prop15_cipreste" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t19")
+centered = false
+position = Vector2(56, 208)
+
+[node name="Prop16_cipreste" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t19")
+centered = false
+position = Vector2(1238, 208)
 
 [node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 

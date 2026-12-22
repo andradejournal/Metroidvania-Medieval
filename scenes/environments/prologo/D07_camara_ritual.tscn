@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -18,20 +18,19 @@
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/base_coluna.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/teto.png" id="t6"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/estandarte.png" id="t7"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilastra.png" id="t8"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/corrente.png" id="t9"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/degrau.png" id="t10"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilar_baixo.png" id="t11"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma_d.png" id="t13"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso.png" id="t14"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso_topo.png" id="t15"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/buraco.png" id="t16"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/mesa_ritual.png" id="t17"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/manuscritos.png" id="t18"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/ossario.png" id="t19"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t20"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/D/altar_ritual.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilastra.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/corrente.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/degrau.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilar_baixo.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/plataforma_d.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/piso_topo.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/buraco.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/ossario.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t20"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
@@ -171,24 +170,6 @@ color = Color(0.1333, 0.1647, 0.1373, 1)
 [node name="Luzes" type="Node2D" parent="."]
 
 [node name="Vela0" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
-position = Vector2(818, 662)
-color = Color(0.8549, 0.5373, 0.3176, 1)
-energy = 1.5
-texture = ExtResource("t0")
-texture_scale = 1.5
-script = ExtResource("tremula")
-base_energy = 1.5
-
-[node name="Vela1" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
-position = Vector2(838, 662)
-color = Color(0.8549, 0.5373, 0.3176, 1)
-energy = 1.5
-texture = ExtResource("t0")
-texture_scale = 1.5
-script = ExtResource("tremula")
-base_energy = 1.5
-
-[node name="Vela2" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(708, 692)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.5
@@ -197,8 +178,8 @@ texture_scale = 1.5
 script = ExtResource("tremula")
 base_energy = 1.5
 
-[node name="Vela3" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
-position = Vector2(888, 692)
+[node name="Vela1" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+position = Vector2(908, 692)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.5
 texture = ExtResource("t0")
@@ -206,7 +187,7 @@ texture_scale = 1.5
 script = ExtResource("tremula")
 base_energy = 1.5
 
-[node name="Vela4" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela2" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(48, 692)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.5
@@ -215,7 +196,7 @@ texture_scale = 1.5
 script = ExtResource("tremula")
 base_energy = 1.5
 
-[node name="Vela5" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela3" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(608, 500)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.5
@@ -224,7 +205,7 @@ texture_scale = 1.5
 script = ExtResource("tremula")
 base_energy = 1.5
 
-[node name="Vela6" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela4" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(878, 500)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.5
@@ -233,7 +214,7 @@ texture_scale = 1.5
 script = ExtResource("tremula")
 base_energy = 1.5
 
-[node name="Vela7" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela5" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(1158, 692)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.5
@@ -242,7 +223,7 @@ texture_scale = 1.5
 script = ExtResource("tremula")
 base_energy = 1.5
 
-[node name="Vela8" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela6" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(146, 304)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.3
@@ -251,7 +232,7 @@ texture_scale = 1.25
 script = ExtResource("tremula")
 base_energy = 1.3
 
-[node name="Vela9" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela7" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(466, 304)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.3
@@ -260,7 +241,7 @@ texture_scale = 1.25
 script = ExtResource("tremula")
 base_energy = 1.3
 
-[node name="Vela10" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela8" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(978, 304)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.3
@@ -269,7 +250,7 @@ texture_scale = 1.25
 script = ExtResource("tremula")
 base_energy = 1.3
 
-[node name="Vela11" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela9" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(1202, 304)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.3
@@ -278,7 +259,7 @@ texture_scale = 1.25
 script = ExtResource("tremula")
 base_energy = 1.3
 
-[node name="Vela12" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+[node name="Vela10" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
 position = Vector2(426, 578)
 color = Color(0.8549, 0.5373, 0.3176, 1)
 energy = 1.3
@@ -286,6 +267,24 @@ texture = ExtResource("t0")
 texture_scale = 1.25
 script = ExtResource("tremula")
 base_energy = 1.3
+
+[node name="Vela11" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+position = Vector2(750, 624)
+color = Color(0.8549, 0.5373, 0.3176, 1)
+energy = 1.5
+texture = ExtResource("t0")
+texture_scale = 1.5
+script = ExtResource("tremula")
+base_energy = 1.5
+
+[node name="Vela12" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]
+position = Vector2(844, 624)
+color = Color(0.8549, 0.5373, 0.3176, 1)
+energy = 1.5
+texture = ExtResource("t0")
+texture_scale = 1.5
+script = ExtResource("tremula")
+base_energy = 1.5
 
 [node name="LuzNiketas" type="Node2D" parent="Luzes"]
 script = ExtResource("seguir")
@@ -313,9 +312,14 @@ texture = ExtResource("t7")
 centered = false
 position = Vector2(1060, 160)
 
+[node name="AltarCG" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t8")
+centered = false
+position = Vector2(730, 610)
+
 [node name="PilastraW" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t8")
+texture = ExtResource("t9")
 centered = false
 position = Vector2(0, 0)
 region_enabled = true
@@ -323,7 +327,7 @@ region_rect = Rect2(0, 0, 24, 704)
 
 [node name="PilastraE" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t8")
+texture = ExtResource("t9")
 centered = false
 position = Vector2(1256, 0)
 region_enabled = true
@@ -331,7 +335,7 @@ region_rect = Rect2(0, 0, 24, 704)
 
 [node name="Corrente0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t9")
+texture = ExtResource("t10")
 centered = false
 position = Vector2(640, 34)
 region_enabled = true
@@ -339,7 +343,7 @@ region_rect = Rect2(0, 0, 6, 196)
 
 [node name="Corrente1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t9")
+texture = ExtResource("t10")
 centered = false
 position = Vector2(800, 34)
 region_enabled = true
@@ -347,7 +351,7 @@ region_rect = Rect2(0, 0, 6, 226)
 
 [node name="Degrau0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t10")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(384, 672)
 region_enabled = true
@@ -355,7 +359,7 @@ region_rect = Rect2(0, 0, 32, 32)
 
 [node name="Degrau1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t10")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(416, 640)
 region_enabled = true
@@ -363,7 +367,7 @@ region_rect = Rect2(0, 0, 32, 64)
 
 [node name="Degrau2" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t10")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(448, 608)
 region_enabled = true
@@ -371,7 +375,7 @@ region_rect = Rect2(0, 0, 32, 72)
 
 [node name="Degrau3" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t10")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(480, 576)
 region_enabled = true
@@ -379,7 +383,7 @@ region_rect = Rect2(0, 0, 32, 72)
 
 [node name="Degrau4" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t10")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(512, 544)
 region_enabled = true
@@ -387,7 +391,7 @@ region_rect = Rect2(0, 0, 32, 72)
 
 [node name="Degrau5" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t10")
+texture = ExtResource("t11")
 centered = false
 position = Vector2(544, 512)
 region_enabled = true
@@ -395,7 +399,7 @@ region_rect = Rect2(0, 0, 32, 72)
 
 [node name="Pilar6_0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t11")
+texture = ExtResource("t12")
 centered = false
 position = Vector2(586, 522)
 region_enabled = true
@@ -403,7 +407,7 @@ region_rect = Rect2(0, 0, 16, 182)
 
 [node name="Pilar6_1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t11")
+texture = ExtResource("t12")
 centered = false
 position = Vector2(870, 522)
 region_enabled = true
@@ -411,20 +415,20 @@ region_rect = Rect2(0, 0, 16, 182)
 
 [node name="Laje6" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t12")
+texture = ExtResource("t13")
 centered = false
 position = Vector2(576, 512)
 region_enabled = true
 region_rect = Rect2(0, 0, 314, 16)
 
 [node name="LajeD6" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t13")
+texture = ExtResource("t14")
 centered = false
 position = Vector2(890, 512)
 
 [node name="PisoCorpo0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t14")
+texture = ExtResource("t15")
 centered = false
 position = Vector2(0, 716)
 region_enabled = true
@@ -432,7 +436,7 @@ region_rect = Rect2(0, 0, 256, 52)
 
 [node name="PisoTopo0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t15")
+texture = ExtResource("t16")
 centered = false
 position = Vector2(0, 704)
 region_enabled = true
@@ -440,7 +444,7 @@ region_rect = Rect2(0, 0, 256, 12)
 
 [node name="PisoCorpo1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t14")
+texture = ExtResource("t15")
 centered = false
 position = Vector2(320, 716)
 region_enabled = true
@@ -448,7 +452,7 @@ region_rect = Rect2(0, 0, 704, 52)
 
 [node name="PisoTopo1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t15")
+texture = ExtResource("t16")
 centered = false
 position = Vector2(320, 704)
 region_enabled = true
@@ -456,7 +460,7 @@ region_rect = Rect2(0, 0, 704, 12)
 
 [node name="PisoCorpo2" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t14")
+texture = ExtResource("t15")
 centered = false
 position = Vector2(1088, 716)
 region_enabled = true
@@ -464,7 +468,7 @@ region_rect = Rect2(0, 0, 192, 52)
 
 [node name="PisoTopo2" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t15")
+texture = ExtResource("t16")
 centered = false
 position = Vector2(1088, 704)
 region_enabled = true
@@ -472,7 +476,7 @@ region_rect = Rect2(0, 0, 192, 12)
 
 [node name="Buraco0" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t16")
+texture = ExtResource("t17")
 centered = false
 position = Vector2(256, 704)
 region_enabled = true
@@ -480,24 +484,14 @@ region_rect = Rect2(0, 0, 64, 64)
 
 [node name="Buraco1" type="Sprite2D" parent="Arte"]
 texture_repeat = 2
-texture = ExtResource("t16")
+texture = ExtResource("t17")
 centered = false
 position = Vector2(1024, 704)
 region_enabled = true
 region_rect = Rect2(0, 0, 64, 64)
 
-[node name="Prop0_mesa_ritual" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t17")
-centered = false
-position = Vector2(746, 668)
-
-[node name="Prop1_manuscritos" type="Sprite2D" parent="Arte"]
+[node name="Prop0_ossario" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t18")
-centered = false
-position = Vector2(760, 664)
-
-[node name="Prop2_ossario" type="Sprite2D" parent="Arte"]
-texture = ExtResource("t19")
 centered = false
 position = Vector2(180, 676)
 
@@ -506,91 +500,77 @@ script = ExtResource("ciclo")
 fps = 8.0
 
 [node name="Vela0" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
-centered = false
-position = Vector2(810, 660)
-hframes = 4
-metadata/frame_offset = 0
-
-[node name="Vela1" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
-centered = false
-position = Vector2(830, 660)
-hframes = 4
-metadata/frame_offset = 3
-
-[node name="Vela2" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
+texture = ExtResource("t19")
 centered = false
 position = Vector2(700, 690)
 hframes = 4
 metadata/frame_offset = 0
 
-[node name="Vela3" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
+[node name="Vela1" type="Sprite2D" parent="Arte/Chamas"]
+texture = ExtResource("t19")
 centered = false
-position = Vector2(880, 690)
+position = Vector2(900, 690)
+hframes = 4
+metadata/frame_offset = 3
+
+[node name="Vela2" type="Sprite2D" parent="Arte/Chamas"]
+texture = ExtResource("t19")
+centered = false
+position = Vector2(40, 690)
+hframes = 4
+metadata/frame_offset = 0
+
+[node name="Vela3" type="Sprite2D" parent="Arte/Chamas"]
+texture = ExtResource("t19")
+centered = false
+position = Vector2(600, 498)
 hframes = 4
 metadata/frame_offset = 1
 
 [node name="Vela4" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
+texture = ExtResource("t19")
 centered = false
-position = Vector2(40, 690)
+position = Vector2(870, 498)
 hframes = 4
 metadata/frame_offset = 1
 
 [node name="Vela5" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
-centered = false
-position = Vector2(600, 498)
-hframes = 4
-metadata/frame_offset = 2
-
-[node name="Vela6" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
-centered = false
-position = Vector2(870, 498)
-hframes = 4
-metadata/frame_offset = 3
-
-[node name="Vela7" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t20")
+texture = ExtResource("t19")
 centered = false
 position = Vector2(1150, 690)
 hframes = 4
-metadata/frame_offset = 1
+metadata/frame_offset = 2
 
 [node name="Candela0" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t21")
+texture = ExtResource("t20")
 centered = false
 position = Vector2(140, 300)
 hframes = 4
-metadata/frame_offset = 1
+metadata/frame_offset = 3
 
 [node name="Candela1" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t21")
+texture = ExtResource("t20")
 centered = false
 position = Vector2(460, 300)
 hframes = 4
 metadata/frame_offset = 1
 
 [node name="Candela2" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t21")
+texture = ExtResource("t20")
 centered = false
 position = Vector2(972, 300)
 hframes = 4
-metadata/frame_offset = 2
+metadata/frame_offset = 1
 
 [node name="Candela3" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t21")
+texture = ExtResource("t20")
 centered = false
 position = Vector2(1196, 300)
 hframes = 4
 metadata/frame_offset = 1
 
 [node name="Candela4" type="Sprite2D" parent="Arte/Chamas"]
-texture = ExtResource("t21")
+texture = ExtResource("t20")
 centered = false
 position = Vector2(420, 574)
 hframes = 4

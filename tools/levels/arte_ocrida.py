@@ -10,6 +10,10 @@ arquivo à parte para não disputar o gerador com as outras salas.
 _G: dict = {}
 
 
+def _tam(png: str) -> tuple:
+    return _G["png_size"](png)
+
+
 def instala(g: dict) -> dict:
     global _G
     _G = g
@@ -20,6 +24,7 @@ O1 = "res://assets/environment/ocrida_o01/"
 O2 = "res://assets/environment/ocrida_o02/"
 O3 = "res://assets/environment/ocrida_o03/"
 VV = "res://assets/environment/vale_v/"
+CGO = "res://assets/environment/chatgpt/O/"   # peças do atlas do ChatGPT (tools/sprites/atlas_chatgpt)
 
 
 def fundo_ocrida(a, f: float) -> None:
@@ -89,8 +94,7 @@ def arte_o02(room: dict):
     a.node("Arte", "Node2D", ".")
     # Pórtico: quatro vãos a partir da borda oeste e o pilar que fecha.
     NV = 4
-    for i in range(NV):
-        a.sprite(f"Vao{i}", O2 + "arcada_vao_o02.png", i * 96, f - 152)
+    a.no_chao("Arcada", CGO + "arcada_4vaos.png", 0, f)
     a.sprite("ArcadaFim", O2 + "arcada_fim_o02.png", NV * 96, f - 152)
     a.sprite("Nicho", P3 + "nicho.png", 2 * 96 + 55 - 14, f - 5 - 44)
     a.no_chao("Banco0", P3 + "banco.png", 36, f)
@@ -104,10 +108,11 @@ def arte_o02(room: dict):
     a.sprite("Lajes", P3 + "lajes_topo.png", 0, f, region=(w, 14))
     a.sprite("ChaoCorpo", CJ + "cantaria.png", 0, f + 14, region=(w, h - f - 14))
     # Fonte sobre o bloco do graybox: sol(448, f - 32, 128, 32).
-    a.sprite("Fiale", O2 + "fiale_o02.png", 448, f - 136)
+    a.sprite("FialeBase", g["CJ"] + "cantaria.png", 448, f - 32, region=(128, 32))
+    a.no_chao("Fiale", CGO + "fiale.png", 448 + 64 - round(_tam(CGO + "fiale.png")[0] / 2), f - 32)
     # Ciprestes e canteiros; banco junto à igreja.
     for i, x in enumerate((640, 730, 812)):
-        a.no_chao(f"Cipreste{i}", VV + "cipreste.png", x, f)
+        a.no_chao(f"Cipreste{i}", CGO + "cipreste.png", x, f)
         a.no_chao(f"Flores{i}", VV + "flores.png", x + 22, f)
     a.no_chao("BancoIgreja", P3 + "banco.png", 1000, f)
     return a
@@ -132,7 +137,7 @@ def arte_o03(room: dict):
     a.sprite("Tapete", O3 + "tapete_o03.png", 528, f - 3, region=(224, 6))
     a.sprite("Templon", O3 + "templon_o03.png", 490, f - 104)
     for i, x in enumerate((596, 670)):
-        a.no_chao(f"Candelabro{i}", O3 + "candelabro.png", x, f)
+        a.no_chao(f"Candelabro{i}", CGO + "candelabro.png", x, f)
     # Lustres (4 quadros a 6 FPS) nas correntes.
     a.node("Lustres", "Node2D", "Arte", 'script = ExtResource("ciclo")', "fps = 6.0")
     for i, (cx, y) in enumerate(((640, 392), (465, 518), (815, 518))):
@@ -142,6 +147,6 @@ def arte_o03(room: dict):
     # Descanso (16%B) sob a galeria oeste; ícones para veneração.
     a.no_chao("Oratorio", CJ + "oratorio.png", 196, f)
     a.no_chao("Banco", P3 + "banco.png", 250, f)
-    a.no_chao("Proskynetarion0", O3 + "proskynetarion.png", 360, f)
-    a.no_chao("Proskynetarion1", O3 + "proskynetarion.png", 900, f)
+    a.no_chao("Proskynetarion0", CGO + "proskynetarion.png", 360, f)
+    a.no_chao("Proskynetarion1", CGO + "proskynetarion.png", 900, f)
     return a

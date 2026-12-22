@@ -15,12 +15,12 @@
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/portal_oeste.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/lanterna_parede.png" id="t6"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="t7"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/banco.png" id="t8"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/sacos_empilhados.png" id="t9"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/patamar.png" id="t10"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/arcada_vao.png" id="t11"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/arcada_fim.png" id="t12"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/nicho.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/P/nicho_mosaico.png" id="t13"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/estandarte.png" id="t14"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/bau.png" id="t15"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/fardos.png" id="t16"]
@@ -111,7 +111,7 @@ position = Vector2(232, 224)
 [node name="BancoOratorio" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t8")
 centered = false
-position = Vector2(296, 310)
+position = Vector2(296, 305)
 
 [node name="Sacos" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t9")
@@ -156,22 +156,22 @@ position = Vector2(1120, 168)
 [node name="Nicho1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t13")
 centered = false
-position = Vector2(777, 271)
+position = Vector2(770, 267)
 
 [node name="Nicho3" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t13")
 centered = false
-position = Vector2(969, 271)
+position = Vector2(962, 267)
 
 [node name="BancoArcada0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t8")
 centered = false
-position = Vector2(676, 310)
+position = Vector2(676, 305)
 
 [node name="BancoArcada1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t8")
 centered = false
-position = Vector2(868, 310)
+position = Vector2(868, 305)
 
 [node name="Lanterna2" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t6")

@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/luz_vela.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/parede.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/teto.png" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/cela.png" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/cela_porta.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/D/grade_cela.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/environment/chatgpt/D/porta_cela.png" id="t4"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/argola.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/trapo.png" id="t6"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/pilastra.png" id="t7"]
@@ -128,32 +128,32 @@ texture_scale = 2.5
 [node name="Cela0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t3")
 centered = false
-position = Vector2(80, 248)
+position = Vector2(80, 215)
 
 [node name="Cela1" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t4")
 centered = false
-position = Vector2(208, 248)
+position = Vector2(208, 215)
 
 [node name="Cela2" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t3")
 centered = false
-position = Vector2(336, 248)
+position = Vector2(336, 215)
 
 [node name="Cela3" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t4")
 centered = false
-position = Vector2(560, 248)
+position = Vector2(560, 215)
 
 [node name="Cela4" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t3")
 centered = false
-position = Vector2(832, 248)
+position = Vector2(832, 215)
 
 [node name="Cela5" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t4")
 centered = false
-position = Vector2(1136, 248)
+position = Vector2(1136, 215)
 
 [node name="Argola0" type="Sprite2D" parent="Arte"]
 texture = ExtResource("t5")

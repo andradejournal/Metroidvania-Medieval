@@ -41,6 +41,7 @@ def _cfg(nome):
     return _G_ref[nome]
 
 
+CG = "res://assets/environment/chatgpt/D/"   # peças recortadas dos atlas do ChatGPT (tools/sprites/atlas_chatgpt)
 A6 = "res://assets/environment/catacumbas_a06/"
 
 
@@ -76,7 +77,7 @@ def _degraus(plats: list) -> set:
 
 
 def arte_catacumba(room: dict, faixas=(), arcadas=(), colunas=(), props=(), velas=(), candelas=(),
-                   correntes=(), feixes=(), extra=None, lajes=False, frias=()) -> Arte:
+                   correntes=(), feixes=(), extra=None, lajes=False, frias=(), luzes=()) -> Arte:
     """Veste uma sala D.
     faixas:   (peça, x0, x1, y0, y1) por cima da parede (nichos, ossos)
     arcadas:  (x, y_base) arcos cegos do fundo
@@ -88,6 +89,7 @@ def arte_catacumba(room: dict, faixas=(), arcadas=(), colunas=(), props=(), vela
     feixes:   (x, y0, y1) feixe de luz vindo de cima
     extra:    função (a, room) para peças próprias da sala, chamada antes dos props.
     frias:    (x, y, escala, energia) luz fria (superfície, fissura)
+    luzes:    (x, y) luz de vela sem sprite (peças com a chama já desenhada)
     lajes:    True = todas as plataformas são lajes salientes (nada de escada de blocos; D03)."""
     a = Arte()
     sid, w, h, f = room["id"], room["w"], room["h"], room["piso"]
@@ -127,6 +129,7 @@ def arte_catacumba(room: dict, faixas=(), arcadas=(), colunas=(), props=(), vela
     a.node("Luzes", "Node2D", ".")
     fontes = [(x + 8, (yb if yb is not None else chao_em(room, x)) - 12, LUZ_VELA) for x, yb in velas]
     fontes += [(x + 6, y + 4, LUZ_CANDELA) for x, y in candelas]
+    fontes += [(x, y, LUZ_VELA) for x, y in luzes]
     for i, (cx, cy, cfg) in enumerate(fontes):
         a.lines += ["", f'[node name="Vela{i}" type="PointLight2D" parent="Luzes" groups=["dynamic_lights", "night_lights"]]',
                     f"position = Vector2({cx}, {cy})", f"color = {COR_VELA}", f"energy = {cfg['energia']}",
@@ -234,9 +237,14 @@ def arte_d02(room: dict) -> Arte:
     """Cripta. Parede de lóculos de ponta a ponta, dois patamares de laje, ossário e velas;
     o buraco para a D03 a 75% (ponto de revelação) com velas de aviso dos dois lados."""
     f, w = room["piso"], room["w"]
+
+    def extra(a, r):
+        # Lóculos recortados do atlas do ChatGPT (sarcófago, laje rachada, duplo), um a cada 128 px.
+        ciclo = ("nicho_sarcofago", "nicho_sarcofago_duplo", "nicho_laje_rachada", "nicho_sarcofago_duplo")
+        for i, x in enumerate(range(8, w - 24 - 114, 128)):
+            a.sprite(f"NichoCG{i}", CG + ciclo[i % 4] + ".png", x, f - 88 - 121)
     return arte_catacumba(
-        room,
-        faixas=[("nichos.png", 0, w - 24, f - 200, f - 88)],
+        room, extra=extra,
         props=[("cranios.png", 520, f - 64), ("ossario.png", 720, None), ("cranios.png", 1150, None)],
         velas=[(60, None), (580, f - 64), (900, None), (1060, None), (1220, None)],
         candelas=[(300, f - 150), (680, f - 150), (1120, f - 150)],
@@ -302,7 +310,7 @@ def arte_d06(room: dict) -> Arte:
     def extra(a, r):
         for i, (x, porta) in enumerate(((80, False), (208, True), (336, False), (560, True),
                                          (832, False), (1136, True))):
-            a.sprite(f"Cela{i}", A6 + ("cela_porta.png" if porta else "cela.png"), x, f - 72)
+            a.sprite(f"Cela{i}", CG + ("porta_cela.png" if porta else "grade_cela.png"), x, f - 105)
         for i, x in enumerate((176, 300, 650, 940, 1110)):
             a.sprite(f"Argola{i}", A6 + "argola.png", x, f - 60)
         for i, x in enumerate((150, 760, 960)):
@@ -325,28 +333,38 @@ def arte_d07(room: dict) -> Arte:
         colunas=[(x, 120) for x in (112, 432, 944, 1168)],
         arcadas=[(208, f - 40), (1040, f - 40)],
         faixas=[],
-        props=[("mesa_ritual.png", 746, None), ("manuscritos.png", 760, f - 30), ("ossario.png", 180, None)],
-        velas=[(810, f - 30), (830, f - 30), (700, None), (880, None), (40, None),
+        props=[("ossario.png", 180, None)],
+        luzes=[(750, f - 80), (844, f - 80)],
+        velas=[(700, None), (900, None), (40, None),
                (600, f - 192), (870, f - 192), (1150, None)],
         candelas=[(140, 300), (460, 300), (972, 300), (1196, 300), (420, f - 130)],
         correntes=[(640, 34, 230), (800, 34, 260)],
-        extra=lambda a, r: [a.sprite(f"Estandarte{i}", A6 + "estandarte.png", x, 160)
-                            for i, x in enumerate((240, 620, 1060))],
+        extra=lambda a, r: ([a.sprite(f"Estandarte{i}", A6 + "estandarte.png", x, 160)
+                             for i, x in enumerate((240, 620, 1060))]
+                            + [a.sprite("AltarCG", CG + "altar_ritual.png", 730, f - 94)]),
     )
 
 
 def arte_d08(room: dict) -> Arte:
-    """Arena. Referência: referencias/chatgpt/D/D01-D08_catacumbas.png (só forma e luz). Salão largo
-    de pé-direito alto, quatro colunas de fuste liso, arcos cegos no fundo, candelas entre as
-    colunas (luz baixa e fria no centro, para o guardião se destacar) e velas nas duas pontas.
+    """Arena. Referência e peças: atlas do ChatGPT (referencias/chatgpt/D/D01-D08_atlas.png, recortado por
+    tools/sprites/atlas_chatgpt). Salão largo de pé-direito alto, quatro colunas e arcos cegos do kit, portal
+    grande na ponta oeste, estandartes rituais entre as colunas e candelabros de chão que acendem a arena.
     A subida de D07 chega por baixo à esquerda; a plataforma alta à direita leva ao atalho D01."""
     f = room["piso"]
+    cand = (296, 520, 744)
+
+    def extra(a, r):
+        a.sprite("PortalCG", CG + "portal_grande.png", 8, f - 116)
+        for i, x in enumerate((240, 464, 688)):
+            a.sprite(f"EstandarteCG{i}", CG + "estandarte.png", x, f - 330)
+        for i, x in enumerate(cand):
+            a.sprite(f"CandelabroCG{i}", CG + "candelabro.png", x, f - 122)
     return arte_catacumba(
-        room,
+        room, extra=extra,
         colunas=[(x, f - 300) for x in (176, 400, 624, 848)],
-        arcadas=[(48, f - 40), (1136, f - 40)],
-        velas=[(40, None), (96, None), (1210, f - 192), (1232, f - 192)],
+        arcadas=[(1136, f - 40)],
+        luzes=[(x + 22, f - 100) for x in cand] + [(x, f - 70) for x in (150, 380)],
+        velas=[(1210, f - 192), (1232, f - 192)],
         candelas=[(x, f - 190) for x in (146, 370, 594, 818, 1000)],
         correntes=[(300, 34, 200), (950, 34, 160)],
     )
-
