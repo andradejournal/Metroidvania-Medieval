@@ -105,17 +105,19 @@ func _abertura() -> void:
 
 
 func _cinematica() -> void:
-	_stage_figure("res://data/animations/papa.json", &"bless", true, Palette.PURPURA_BIZANTINA)
+	var papa := _stage_figure("res://scenes/characters/papa.tscn", true, Palette.PURPURA_BIZANTINA)
 	_band("ROMA", "o Papa")
 	_set_caption("1064. Dez anos depois do Cisma...")
 	await _fade_in(12)
-	await _hold(2.6)
+	await _walk_figure(papa)
+	await _hold(1.6)
 	await _fade_out(10)
-	_stage_figure("res://data/animations/patriarca.json", &"bless", false, Palette.AZUL_MARITIMO)
+	var patriarca := _stage_figure("res://scenes/characters/patriarca.tscn", false, Palette.AZUL_MARITIMO)
 	_band("CONSTANTINOPLA", "o Patriarca")
 	_set_caption("...Oriente e Ocidente tentam um novo diálogo.")
 	await _fade_in(10)
-	await _hold(2.8)
+	await _walk_figure(patriarca)
+	await _hold(1.8)
 	await _fade_out(12)
 
 
@@ -320,17 +322,26 @@ func _stage_backdrop(cor: Color) -> Node2D:
 	return n
 
 
-## Figura com animação do manifesto, ampliada 3x (inteiro, sem deformar).
-func _stage_figure(manifest: String, anim: StringName, right: bool, cor: Color) -> void:
+## Figura do clero, ampliada 3x (inteiro, sem deformar).
+func _stage_figure(path: String, right: bool, cor: Color) -> Sprite2D:
 	var n := _stage_backdrop(cor)
-	var s := Sprite2D.new()
-	s.set_script(load("res://scripts/combat/sprite_animator.gd"))
-	s.set("manifest_path", manifest)
-	s.position = Vector2(G / 2.0, 318)
+	var s := (load(path) as PackedScene).instantiate() as Sprite2D
+	var side := -1 if right else 1
+	s.position = Vector2(G / 2.0 + side * 72, 318)
 	s.scale = Vector2(3, 3)
 	n.add_child(s)
 	s.set("facing_right", right)
-	s.call("play", anim, true)
+	return s
+
+
+## Um ciclo completo de marcha (8 quadros a 8 FPS), seguido da bênção.
+func _walk_figure(figure: Sprite2D) -> void:
+	figure.call("play", &"walk", true)
+	var origin := figure.position.x
+	for i in FPS:
+		figure.position.x = roundf(lerpf(origin, G / 2.0, float(i + 1) / FPS))
+		await process_frame
+	figure.call("play", &"bless", true)
 
 
 ## Personagem estático do elenco (PixelCharacter), ampliado 3x.

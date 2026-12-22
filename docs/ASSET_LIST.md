@@ -9,18 +9,18 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 ## Personagens
 
 Elenco V3 (ChatGPT, promovido em 2026-12-21): poses estáticas de perfil, 4 variantes
-cada (`equipado`/`livre` × `d`/`e`). **Falta animação** para todos.
+cada (`equipado`/`livre` × `d`/`e`). Caminhadas equipadas dos personagens principais disponíveis.
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
 | Niketas | assets/characters/niketas | 2 | 26 (anim/) | OK (animado; espelho do lado esquerdo a retocar) |
-| Guillaume | assets/characters/guillaume | 2 | — | OK (estático) |
-| Theodoros | assets/characters/theodoros | 5 | — | OK (estático) |
-| Anselmo | assets/characters/anselmo | 5 | — | OK (estático) |
-| Eirene | assets/characters/eirene | 5 | — | OK (estático) |
-| Rurik | assets/characters/rurik | 5 | — | OK (estático) |
-| Papa (base) | assets/characters/papa | 5 | idle, walk, bless (anim/) | RASCUNHO (desenhado por código, `tools/sprites/clero/gen_clero.py`; abaixo do acabamento do elenco V3) |
-| Patriarca (base) | assets/characters/patriarca | 5 | idle, walk, bless (anim/) | RASCUNHO (idem) |
+| Guillaume | assets/characters/guillaume | 2 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
+| Theodoros | assets/characters/theodoros | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
+| Anselmo | assets/characters/anselmo | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
+| Eirene | assets/characters/eirene | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
+| Rurik | assets/characters/rurik | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
+| Papa (base) | assets/characters/papa | 5 | idle, walk, bless (anim/) | OK (visual e caminhada aprovados; cena reutilizável e integração no trailer conceitual) |
+| Patriarca (base) | assets/characters/patriarca | 5 | idle, walk, bless (anim/) | OK (visual e caminhada aprovados; cena reutilizável e integração no trailer conceitual) |
 | Soldados imperiais secundários | assets/characters/niketas (variante) | 5 | — | — |
 
 ## Inimigos

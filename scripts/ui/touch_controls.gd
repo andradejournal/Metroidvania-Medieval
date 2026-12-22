@@ -31,6 +31,7 @@ const CAST_BOTTOM := [
 	[">", "cast_next"],
 	["Equip.", "cast_toggle_equipment"],
 	["Virar", "cast_flip"],
+	["Andar", "cast_toggle_walk"],
 ]
 
 

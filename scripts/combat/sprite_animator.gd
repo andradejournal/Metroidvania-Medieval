@@ -9,6 +9,7 @@ extends Sprite2D
 ## O tempo da animação é independente da física (só usa o delta do quadro).
 
 @export_file("*.json") var manifest_path := ""
+@export var autoplay: StringName = &""
 
 var current := &""
 var frame_index := 0
@@ -29,6 +30,8 @@ func _ready() -> void:
 	centered = false
 	_load_manifest()
 	offset = -Vector2(_pivot.x, _pivot.y + 1)
+	if autoplay != &"":
+		play(autoplay)
 
 
 func _load_manifest() -> void:

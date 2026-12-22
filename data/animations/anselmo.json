@@ -1,0 +1,39 @@
+{
+	"character": "Frei Anselmo",
+	"cell": [
+		96,
+		80
+	],
+	"pivot": [
+		48,
+		79
+	],
+	"sheet_pattern": "res://assets/characters/anselmo/anim/anselmo_{anim}_{dir}.png",
+	"layout": "Faixa horizontal, células 96x80. Gerado por tools/sprites/elenco_v3/gen_walk.py.",
+	"placeholders": {
+		"equipado": [
+			"res://assets/characters/anselmo/anselmo_equipado_d.png",
+			"res://assets/characters/anselmo/anselmo_equipado_e.png"
+		],
+		"livre": [
+			"res://assets/characters/anselmo/anselmo_livre_d.png",
+			"res://assets/characters/anselmo/anselmo_livre_e.png"
+		]
+	},
+	"animations": {
+		"idle": {
+			"frames": 1,
+			"fps": 1,
+			"loop": true,
+			"placeholder": "equipado",
+			"notes": "Pose de repouso estática do elenco V3."
+		},
+		"walk": {
+			"frames": 8,
+			"fps": 8,
+			"loop": true,
+			"placeholder": "equipado",
+			"notes": "Oito poses de caminhada equipada, com apoio alternado dos pés."
+		}
+	}
+}

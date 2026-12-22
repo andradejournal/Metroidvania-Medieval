@@ -519,3 +519,24 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Notas: em script `-s` não dá para tipar `Player` (compila antes dos autoloads); a entrada do buffer precisa de
   `SubViewport.push_input`; `_walk_to` para (ou pula) quando o Niketas encosta numa parede, em vez de andar no lugar.
   Os números de dano não aparecem (vão para a cena atual, fora da SubViewport).
+
+### 2026-12-21: Redesenho do Papa e do Patriarca
+- Novas matrizes ilustradas em `tools/sprites/clero/Matrizes/`, com anatomia adulta, vestes volumosas, rostos e mãos definidos. Papa com casula bordô e férula; Patriarca com felônio índigo, barba longa, Evangeliário e báculo em tau.
+- O gerador `tools/sprites/clero/gen_clero.py` rasteriza cada pose na paleta V3, em células 96x80 com pés na linha 79. Alturas de repouso: 74 px (Papa) e 69 px (Patriarca).
+- 20 PNGs substituídos: poses livres/equipadas e folhas idle (3 poses originais, 6 quadros), walk (4 poses originais, 8 quadros) e bless (3 poses originais, 8 quadros), para ambas as direções. Manifestos preservam contagem, FPS e pivô.
+- Prévias ampliadas atualizadas em `docs/screenshots/clero_estatico_x6.png` e `clero_base_x3.png`; dimensões, transparência, apoio no chão e espelhamento verificados em todos os quadros. Revisão visual do dono pendente.
+
+### 2026-12-21: Caminhada do clero
+- Papa e Patriarca receberam novo ciclo `walk` com oito poses distintas a 8 FPS (contato, apoio, passagem e elevação), com balanço das vestes e do báculo. Matrizes novas `papa_walk.png` e `patriarca_walk.png`.
+- Quatro folhas de animação atualizadas, mantendo células 96x80 e pivô (48,79). Verificadas transparência, apoio no chão, oito poses únicas e reprodução do ciclo em ambas as direções pelo `SpriteAnimator` no Godot 4.8 headless.
+- Prévia animada em `docs/screenshots/clero_walk.gif`.
+
+### 2026-12-21: Integração do clero no Godot
+- Cenas reutilizáveis `scenes/characters/papa.tscn` e `patriarca.tscn`, com `SpriteAnimator` e `idle` automático. A configuração `autoplay` é opcional; os animadores existentes continuam usando suas máquinas de estados.
+- No trecho de Roma e Constantinopla de `scripts/debug/trailer_prologo.gd`, as cenas entram por lados opostos, caminham até o centro durante um ciclo completo e executam a bênção. A duração do trecho foi preservada.
+- Verificado no projeto com Godot 4.8 headless: cena real, oito quadros percorridos durante o deslocamento e transição para bless, sem placeholders; a sequência completa de Roma e Constantinopla executou.
+
+### 2026-12-21: Caminhada dos cinco personagens restantes
+- Guillaume, Rurik, Eirene, Anselmo e Theodoros têm oito poses de caminhada equipada a 8 FPS nas duas direções. Matrizes ilustradas em `tools/sprites/elenco_v3/Matrizes/walk_*.png`, rasterizadas por `gen_walk.py` na paleta V3, mantendo células 96x80 e pés na linha 79.
+- Folhas em `assets/characters/<nome>/anim/` e manifestos em `data/animations/`. As cenas dos cinco personagens usam a propriedade opcional `walking` de `PixelCharacter`; a vitrine do cais (`cais_provisorio.tscn`) alterna a caminhada com W ou botão Andar, com equipamento ativo.
+- Validação no Godot 4.8: oito quadros em ciclo, troca de direção e retorno às poses estáticas para os cinco personagens. Prévia em `docs/screenshots/elenco_walk.gif` e `elenco_walk_x3.png`.

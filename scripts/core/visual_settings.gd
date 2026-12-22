@@ -43,6 +43,7 @@ const ACTION_KEYS := {
 	"cast_clear_focus": [KEY_ESCAPE],
 	"cast_toggle_equipment": [KEY_SPACE],
 	"cast_flip": [KEY_V],
+	"cast_toggle_walk": [KEY_W],
 	# Teste de HP (scenes/test/teste_hp.tscn)
 	"hp_attack": [KEY_J],
 	"hp_take_hit": [KEY_K],

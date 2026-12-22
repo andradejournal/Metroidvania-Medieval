@@ -1,7 +1,7 @@
 @tool
 class_name PixelCharacter
 extends Node2D
-## Personagem ou inimigo em idle, para o protótipo visual.
+## Personagem ou inimigo do protótipo visual, com idle e caminhada opcionais.
 ##
 ## A posição do nó é o ponto de contato dos pés com o chão.
 ## A animação roda em FPS próprio (6–10), independente dos 60 FPS da engine.
@@ -30,6 +30,21 @@ extends Node2D
 	set(v):
 		sheet_free_left = v
 		_rebuild()
+## Folhas de caminhada equipada, em células 96x80 (8 quadros a 8 FPS).
+@export var walk_sheet: Texture2D:
+	set(v):
+		walk_sheet = v
+		_rebuild()
+@export var walk_sheet_left: Texture2D:
+	set(v):
+		walk_sheet_left = v
+		_rebuild()
+@export var walking := false:
+	set(v):
+		if walking != v:
+			walking = v
+			_time = 0.0
+			_rebuild()
 @export var equipped := true:
 	set(v):
 		equipped = v
@@ -84,10 +99,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _sprite == null or frame_count <= 1:
+	if _sprite == null or _sprite.hframes <= 1:
 		return
 	_time += delta
-	_sprite.frame = int(_time * fps) % frame_count
+	var active_fps := 8.0 if _current_walk_sheet() != null else fps
+	_sprite.frame = int(_time * active_fps) % _sprite.hframes
 
 
 func _rebuild() -> void:
@@ -97,9 +113,17 @@ func _rebuild() -> void:
 		_sprite = Sprite2D.new()
 		_sprite.centered = false
 		add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
-	_sprite.texture = _current_sheet()
-	_sprite.hframes = maxi(1, frame_count)
+	var walk := _current_walk_sheet()
+	_sprite.texture = walk if walk != null else _current_sheet()
+	_sprite.hframes = 8 if walk != null else maxi(1, frame_count)
+	_sprite.frame = 0
 	_sprite.offset = Vector2(-anchor_x, -(feet_row + 1))
+
+
+func _current_walk_sheet() -> Texture2D:
+	if not walking or not equipped:
+		return null
+	return walk_sheet if facing_right else walk_sheet_left
 
 
 ## Textura da variante atual; cai para `sheet` se a variante não existir.

@@ -3,7 +3,7 @@ extends Node2D
 ## Mostra o elenco V3 sobre o fundo provisório do cais (tela 640x360).
 ##
 ## ←/→: foca um personagem em 3x · Esc: volta ao grupo ·
-## Espaço: equipado/livre · V: vira todos de lado.
+## Espaço: equipado/livre · V: vira todos de lado · W: caminhada.
 ## Aliados olham para a direita e inimigos para a esquerda; V inverte.
 
 ## Nó que contém os PixelCharacter, na ordem do elenco.
@@ -22,6 +22,10 @@ var focus := -1:
 var equipped := true:
 	set(v):
 		equipped = v
+		_refresh()
+var walking := false:
+	set(v):
+		walking = v
 		_refresh()
 var flipped := false:
 	set(v):
@@ -51,6 +55,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		focus = -1
 	elif event.is_action_pressed("cast_toggle_equipment"):
 		equipped = not equipped
+	elif event.is_action_pressed("cast_toggle_walk"):
+		walking = not walking
 	elif event.is_action_pressed("cast_flip"):
 		flipped = not flipped
 	else:
@@ -62,6 +68,7 @@ func _refresh() -> void:
 	for i in _cast.size():
 		var member := _cast[i]
 		member.equipped = equipped
+		member.walking = walking
 		member.facing_right = (i < allies_count) != flipped
 		member.visible = focus == -1 or focus == i
 		if focus == i:

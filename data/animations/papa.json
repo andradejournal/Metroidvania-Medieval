@@ -26,21 +26,21 @@
 			"fps": 6,
 			"loop": true,
 			"placeholder": "equipado",
-			"notes": "Respiração de 1 px; a barra acompanha com 1 quadro de atraso."
+			"notes": "Três poses de respiração com pés apoiados e báculo."
 		},
 		"walk": {
 			"frames": 8,
 			"fps": 8,
 			"loop": true,
 			"placeholder": "equipado",
-			"notes": "Passo curto e solene: só as pontas dos pés saem da barra; corpo baixa 1 px no passo."
+			"notes": "Oito poses de marcha: contato, apoio, passagem e elevação em cada passo."
 		},
 		"bless": {
 			"frames": 8,
 			"fps": 8,
 			"loop": false,
 			"placeholder": "equipado",
-			"notes": "Bênção: mãos juntas, ergue a mão, traça a cruz (vertical, horizontal) e volta."
+			"notes": "Ergue a mão, estende-a e retorna à pose livre."
 		}
 	}
 }

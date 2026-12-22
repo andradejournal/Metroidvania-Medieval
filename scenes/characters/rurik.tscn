@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/pixel_character.gd" id="1_pc"]
 [ext_resource type="Texture2D" path="res://assets/characters/rurik/rurik_equipado_d.png" id="2_eq_d"]
@@ -6,12 +6,17 @@
 [ext_resource type="Texture2D" path="res://assets/characters/rurik/rurik_equipado_e.png" id="4_eq_e"]
 [ext_resource type="Texture2D" path="res://assets/characters/rurik/rurik_livre_e.png" id="5_lv_e"]
 
+[ext_resource type="Texture2D" path="res://assets/characters/rurik/anim/rurik_walk_d.png" id="6_walk_d"]
+[ext_resource type="Texture2D" path="res://assets/characters/rurik/anim/rurik_walk_e.png" id="7_walk_e"]
+
 [node name="Rurik" type="Node2D"]
 script = ExtResource("1_pc")
 sheet = ExtResource("2_eq_d")
 sheet_free = ExtResource("3_lv_d")
 sheet_left = ExtResource("4_eq_e")
 sheet_free_left = ExtResource("5_lv_e")
+walk_sheet = ExtResource("6_walk_d")
+walk_sheet_left = ExtResource("7_walk_e")
 frame_count = 1
 fps = 1.0
 anchor_x = 48
