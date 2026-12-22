@@ -217,6 +217,52 @@
 			"loop": false,
 			"active_1_based": [],
 			"placeholder": "equipado"
+		},
+		"up_attack": {
+			"frames": 6,
+			"fps": 15,
+			"loop": false,
+			"active_1_based": [
+				3,
+				4
+			],
+			"placeholder": "equipado"
+		},
+		"charge": {
+			"frames": 4,
+			"fps": 8,
+			"loop": false,
+			"active_1_based": [],
+			"placeholder": "equipado"
+		},
+		"heavy_attack": {
+			"frames": 8,
+			"fps": 14,
+			"loop": false,
+			"active_1_based": [
+				4,
+				5
+			],
+			"placeholder": "equipado"
+		},
+		"plunge": {
+			"frames": 2,
+			"fps": 10,
+			"loop": true,
+			"active_1_based": [
+				1,
+				2
+			],
+			"placeholder": "equipado"
+		},
+		"execute": {
+			"frames": 8,
+			"fps": 14,
+			"loop": false,
+			"active_1_based": [
+				4
+			],
+			"placeholder": "equipado"
 		}
 	}
 }
