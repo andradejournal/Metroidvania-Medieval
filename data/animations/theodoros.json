@@ -9,7 +9,7 @@
 		79
 	],
 	"sheet_pattern": "res://assets/characters/theodoros/anim/theodoros_{anim}_{dir}.png",
-	"layout": "Faixa horizontal, células 96x80. Gerado por tools/sprites/elenco_v3/gen_walk.py.",
+	"layout": "Faixa horizontal, células 96x80. Gerado por tools/sprites/elenco_v3/gen_walk.py e gen_idle.py.",
 	"placeholders": {
 		"equipado": [
 			"res://assets/characters/theodoros/theodoros_equipado_d.png",
@@ -22,11 +22,11 @@
 	},
 	"animations": {
 		"idle": {
-			"frames": 1,
-			"fps": 1,
+			"frames": 6,
+			"fps": 6,
 			"loop": true,
 			"placeholder": "equipado",
-			"notes": "Pose de repouso estática do elenco V3."
+			"notes": "Três poses de respiração (repouso, inspiração, expiração), com os pés apoiados."
 		},
 		"walk": {
 			"frames": 8,
@@ -34,6 +34,13 @@
 			"loop": true,
 			"placeholder": "equipado",
 			"notes": "Oito poses de caminhada equipada, com apoio alternado dos pés."
+		},
+		"idle_free": {
+			"frames": 6,
+			"fps": 6,
+			"loop": true,
+			"placeholder": "livre",
+			"notes": "Três poses de respiração (repouso, inspiração, expiração), com os pés apoiados."
 		}
 	}
 }

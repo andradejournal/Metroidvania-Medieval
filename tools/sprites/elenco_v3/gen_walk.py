@@ -56,7 +56,15 @@ def save_walk(key, title, frames):
                      'notes': 'Oito poses de caminhada equipada, com apoio alternado dos pés.'},
         },
     }
-    (ROOT / 'data/animations' / f'{key}.json').write_text(json.dumps(manifest, ensure_ascii=False, indent='\t') + '\n')
+    manifest_path = ROOT / 'data/animations' / f'{key}.json'
+    if manifest_path.exists():
+        previous = json.loads(manifest_path.read_text())
+        for name, spec in previous['animations'].items():
+            if name != 'walk':
+                manifest['animations'][name] = spec
+        if 'idle_free' in manifest['animations']:
+            manifest['layout'] = previous['layout']
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent='\t') + '\n')
 
 
 def preview(walks):

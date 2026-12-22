@@ -9,16 +9,16 @@ Coluna **Modelo**: quem deve produzir (ver `CLAUDE.md`).
 ## Personagens
 
 Elenco V3 (ChatGPT, promovido em 2026-12-21): poses estáticas de perfil, 4 variantes
-cada (`equipado`/`livre` × `d`/`e`). Caminhadas equipadas dos personagens principais disponíveis.
+cada (`equipado`/`livre` × `d`/`e`). Idle equipado/livre e caminhadas equipadas dos personagens principais disponíveis.
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
 | Niketas | assets/characters/niketas | 2 | 26 (anim/) | OK (animado; espelho do lado esquerdo a retocar) |
-| Guillaume | assets/characters/guillaume | 2 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
-| Theodoros | assets/characters/theodoros | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
-| Anselmo | assets/characters/anselmo | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
-| Eirene | assets/characters/eirene | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
-| Rurik | assets/characters/rurik | 5 | walk (8 poses) | OK (estático); caminhada equipada em revisão |
+| Guillaume | assets/characters/guillaume | 2 | idle, idle_free, walk (anim/) | REVISÃO (idle em 6 quadros; caminhada equipada em 8) |
+| Theodoros | assets/characters/theodoros | 5 | idle, idle_free, walk (anim/) | REVISÃO (idle em 6 quadros; caminhada equipada em 8) |
+| Anselmo | assets/characters/anselmo | 5 | idle, idle_free, walk (anim/) | REVISÃO (idle em 6 quadros; caminhada equipada em 8) |
+| Eirene | assets/characters/eirene | 5 | idle, idle_free, walk (anim/) | REVISÃO (idle em 6 quadros; caminhada equipada em 8) |
+| Rurik | assets/characters/rurik | 5 | idle, idle_free, walk (anim/) | REVISÃO (idle em 6 quadros; caminhada equipada em 8) |
 | Papa (base) | assets/characters/papa | 5 | idle, walk, bless (anim/) | OK (visual e caminhada aprovados; cena reutilizável e integração no trailer conceitual) |
 | Patriarca (base) | assets/characters/patriarca | 5 | idle, walk, bless (anim/) | OK (visual e caminhada aprovados; cena reutilizável e integração no trailer conceitual) |
 | Soldados imperiais secundários | assets/characters/niketas (variante) | 5 | — | — |

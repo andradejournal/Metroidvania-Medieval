@@ -540,3 +540,8 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Guillaume, Rurik, Eirene, Anselmo e Theodoros têm oito poses de caminhada equipada a 8 FPS nas duas direções. Matrizes ilustradas em `tools/sprites/elenco_v3/Matrizes/walk_*.png`, rasterizadas por `gen_walk.py` na paleta V3, mantendo células 96x80 e pés na linha 79.
 - Folhas em `assets/characters/<nome>/anim/` e manifestos em `data/animations/`. As cenas dos cinco personagens usam a propriedade opcional `walking` de `PixelCharacter`; a vitrine do cais (`cais_provisorio.tscn`) alterna a caminhada com W ou botão Andar, com equipamento ativo.
 - Validação no Godot 4.8: oito quadros em ciclo, troca de direção e retorno às poses estáticas para os cinco personagens. Prévia em `docs/screenshots/elenco_walk.gif` e `elenco_walk_x3.png`.
+
+### 2026-12-21: Repouso animado dos cinco personagens
+- Guillaume, Rurik, Eirene, Anselmo e Theodoros têm `idle` e `idle_free` a 6 FPS, seis quadros de três poses de respiração, nas duas direções. Matrizes `idle_*.png` em `tools/sprites/elenco_v3/Matrizes/`, rasterizadas por `gen_idle.py`.
+- As cenas dos cinco personagens passam a reproduzir a animação de repouso por padrão, com início aleatório; `walking` mantém a caminhada equipada e o retorno ao idle. O gerador de caminhada preserva as animações de repouso nos manifestos.
+- Validação no Godot 4.8: seis quadros em ciclo, equipamento, direção, caminhada e retorno ao repouso; todos os manifestos carregaram sem fallback para idle, idle_free e walk. Prévia animada em `docs/screenshots/elenco_idle.gif` (equipados acima, livres abaixo).
