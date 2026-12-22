@@ -785,3 +785,26 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   (layout PLAYER) quando é celular; o mini mapa vai para o alto à esquerda e o nome da sala sai de cima de Painel/Reinic.
 - Botão **Controle** (alto, no centro) liga e desliga os botões na tela. No PC nada aparece. Testado só por captura com a função
   forçada; falta testar num iPhone de verdade. Versão web reexportada em `web/`.
+
+### 2026-12-21: Reforma de assets, piloto da cantaria do cais (EM REVISÃO)
+- Skill `imago-dei-reforma-assets` (módulo alvenaria). Peça compartilhada escolhida por alcance: `cantaria.png` e
+  `cantaria_topo.png` (cais V3), usadas no chão de P01–P04, H02, O01 e O02.
+- Gerador: `tools/sprites/elenco_v3/cais_jogavel.js`. Antes: tijolos chapados de mesma altura. Agora: fiadas de alturas
+  diferentes, blocos irregulares com aresta de luz, sombra, manchas em grupos, lascas, rachaduras e fios de umidade.
+  Mesmas cores do cais V3, mesmo tamanho (256x56 e 256x14), emenda em x e y conferida. Só esses dois PNGs mudaram.
+- Visto em `p01_cena_chegada_x3.png` e `p03_cena_portal_x3.png` (recapturadas). Falta ver as demais salas, a torre de P03
+  (outra peça) e a plataforma elevada de P01, e a aprovação estética do dono. Testes de física não rodados (só visual, mesmas dimensões).
+
+### 2026-12-21: Inimigos postos no Prólogo (teste)
+
+- Posições da §4.3 de `Metroidvania_Medieval_Prologo_Level_Design.md` aplicadas em `tools/levels/gen_prologo_graybox.py` (`INIMIGOS`, `TIPOS_INIMIGO`): V01, V02, V04, M01, M02, D02, D04, D06, D07 e D08 (B01). Cada sala ganha o nó `Inimigos` com instâncias de `reanimado_ia.tscn`, patrulha de ±64 px e chão achado pelo gerador (B = piso, U = plataforma mais alta sob o ponto).
+- Todos usam a IA do Reanimado; E01/E02 trocam só o visual (Devotano), E03 (Kenosiano), E04 (Almanasiano), E05/E06/B01 (Reanimado; B01 com 120 de vida e 22 de dano, como na Beta 1).
+- `SpriteAnimator.play` agora cai em pose próxima quando o manifesto não tem a animação (chase→walk; hurt, stagger e death→idle), porque os três visuais novos só têm idle, walk e attack.
+- Fora: V03 (emboscada depende do estado do evento), D03 e D05. Na M01 o E03 de 82% está no piso: não há plataforma ali.
+- Pendente: ouvir/jogar e ajustar patrulha, vida e dano; checkpoints e gatilhos; IA própria do Devotano/Almanasiano.
+- **Propagação (mesmo dia):** novo módulo `tools/sprites/elenco_v3/pedra.js` (bloco com face, luz, sombra, manchas, lascas,
+  rachaduras e umidade, com gerador de números próprio, então não altera o `rand` das outras peças). Ligado a `portao_p04.js`
+  (torre, muralha, escada), `praca_p03.js` (`muro`, patamar, portal, arcada) e `cais_p01.js` (degrau). Mantido o passo de 14 px
+  das fiadas para alinhar com a cantaria. Regenerados `cais_p01`, `praca_p03`, `portao_p04`; só os PNGs de pedra mudaram.
+  Visto em P01 (degrau), P03 (portal) e P04 (chegada, adarve). Pendentes: H02, O01, O02 (usam a cantaria nova, não olhei),
+  muralhas de parallax, vale V, montanha M, catacumbas D, e a aprovação estética do dono.

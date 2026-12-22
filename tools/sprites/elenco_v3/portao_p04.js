@@ -21,6 +21,7 @@
 //   carroca.png         104x58   carroça de duas rodas carregada (comboio do EV03)
 //   marco.png            14x30   marco miliário da Via Egnatia, fora do portão
 // Uso: node tools/sprites/elenco_v3/portao_p04.js
+const { fiadasPedra } = require('./pedra')
 const fs = require('fs'), zip = require('zlib'), path = require('path')
 const OUT = path.join(__dirname, '../../../assets/environment/portao_p04/')
 fs.mkdirSync(OUT, { recursive: true })
@@ -113,15 +114,7 @@ const JAN = RAMPAS.janela[0], SOL = RAMPAS.sol[0]
 
 // Alvenaria em fiadas de 14 px (12 de pedra + junta), como cantaria.png.
 function fiadas(z, x0, y0, w, h, tons = [K[3], K[2], K[2]], junta = K[0], luz = K[4]) {
-	z.rect(junta, x0, y0, w, h)
-	for (let y = y0; y < y0 + h; y += 14) {
-		let x = x0 - rand(20)
-		while (x < x0 + w) {
-			const bw = 14 + rand(16), a = Math.max(x, x0), b = Math.min(x + bw, x0 + w)
-			if (b > a) { z.rect(tons[rand(tons.length)], a, y, b - a, Math.min(12, y0 + h - y)); if (luz >= 0) z.rect(luz, a, y, b - a, 1) }
-			x += bw + 2
-		}
-	}
+	fiadasPedra(z, K, x0, x0 + w, y0, y0 + h, tons, luz >= 0 ? luz : K[3])
 }
 
 // ------------------------------------------------------------------ fundo

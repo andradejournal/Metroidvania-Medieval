@@ -80,23 +80,65 @@ const TAU = Math.PI * 2
 }
 
 // ---------------------------------------------------------------- cantaria
-function bricks(z, rows, top) {
-	z.wrap = true
-	z.rect(0x171525, 0, 0, z.w, z.h)
-	for (let r = 0; r < rows; r++) {
-		let y = r * 14, x = rand(40)
-		const end = x + z.w
-		while (x < end) {
-			let w = Math.min(27 + rand(32), end - x - 2)
-			if (end - x - 2 < 27) w = end - x - 2
-			z.rect([0x39293b, 0x302539, 0x282236][rand(3)], x, y, w, 12)
-			z.rect(top && r === 0 ? 0xf1ad74 : 0x553749, x, y, w, 2)
-			x += w + 2
-		}
+// Pedra construída por planos (reforma 2026-12-21): cada bloco tem face, aresta de luz em cima,
+// sombra embaixo, manchas em grupos de 2–5 px e, às vezes, lasca, rachadura ou mancha de umidade.
+// Fiadas de alturas diferentes (14/10/12/12 + junta de 2) e blocos de larguras irregulares,
+// com emenda estável em x (256) e em y (56). Só cores já usadas no cais V3.
+// Usa gerador próprio (nada depois consome `rand`), então as outras peças não mudam.
+function rngLocal(seedIni) {
+	let t = seedIni
+	return n => Math.floor((t = t * 16807 % 2147483647) / 2147483647 * n)
+}
+const PEDRA = { junta: 0x171525, sombra: 0x282236, base: [0x302539, 0x39293b, 0x302539], luz: 0x553749, umido: 0x323032, limo: 0x464036 }
+function bloco(z, r, x, y, w, h, top, ouro) {
+	const f = PEDRA.base[r(3)]
+	z.rect(f, x, y, w, h)
+	// manchas agrupadas (tom vizinho), longe das arestas
+	for (let i = 0, n = 3 + r(4); i < n && w > 8; i++) {
+		const mw = 2 + r(4), mh = 1 + r(2)
+		z.rect([0x39293b, 0x282236][r(2)], x + 2 + r(Math.max(1, w - mw - 3)), y + 2 + r(Math.max(1, h - mh - 4)), mw, mh)
+	}
+	// sombra embaixo e à direita, luz em cima e à esquerda
+	z.rect(PEDRA.sombra, x, y + h - 2, w, 2)
+	z.rect(PEDRA.sombra, x + w - 1, y + 1, 1, h - 1)
+	z.rect(ouro ? 0xf1ad74 : PEDRA.luz, x, y, w - 1, ouro ? 2 : 1)
+	z.rect(0x39293b, x, y + (ouro ? 2 : 1), 1, h - 3)
+	// lasca no canto (cor da junta), às vezes
+	if (r(4) === 0 && w > 14) {
+		const lx = r(2) ? x + w - 3 : x, ly = r(2) ? y : y + h - 3
+		z.rect(PEDRA.junta, lx, ly, 3, 1); z.rect(PEDRA.junta, lx + (lx === x ? 0 : 1), ly + (ly === y ? 1 : -1), 2, 1)
+	}
+	// rachadura fina em diagonal, rara
+	if (!top && r(8) === 0 && h > 10 && w > 20) {
+		let cx = x + 6 + r(w - 14), cy = y + 3
+		for (let k = 0; k < 6; k++) { z.px(PEDRA.junta, cx + (k >> 1), cy + k) }
+	}
+	// umidade: fio vertical sob a aresta de cima, raro
+	if (!top && r(9) === 0 && h > 10) {
+		const ux = x + 3 + r(Math.max(1, w - 6)), len = 4 + r(5)
+		for (let k = 0; k < len; k++) z.px(k > len - 3 ? PEDRA.limo : PEDRA.umido, ux, y + 1 + k)
 	}
 }
-{ const z = canvas(256, 14); bricks(z, 1, true); z.save('cantaria_topo.png') }
-{ const z = canvas(256, 56); bricks(z, 4, false); z.save('cantaria.png') }
+function fiada(z, r, y, h, top, ouro) {
+	z.wrap = true
+	let x = r(30)
+	const fim = x + z.w
+	while (x < fim) {
+		let w = 24 + r(36)
+		if (fim - x - 2 < 56) w = fim - x - 2          // fecha a fiada sem sobra pequena
+		bloco(z, r, x, y, w, h - 2, top, ouro)
+		x += w + 2
+	}
+}
+function muro(z, alturas, top) {
+	const r = rngLocal(top ? 9101 : 7331)
+	z.wrap = true
+	z.rect(PEDRA.junta, 0, 0, z.w, z.h)
+	let y = 0
+	for (const h of alturas) { fiada(z, r, y, h, top, top); y += h }
+}
+{ const z = canvas(256, 14); muro(z, [14], true); z.save('cantaria_topo.png') }
+{ const z = canvas(256, 56); muro(z, [16, 12, 14, 14], false); z.save('cantaria.png') }
 
 // ---------------------------------------------------------------- escada
 {

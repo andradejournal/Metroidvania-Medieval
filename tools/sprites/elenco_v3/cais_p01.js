@@ -19,6 +19,7 @@
 //   muralhas.png        640x64   muralhas de Dirráquio na linha do horizonte (parallax L3,
 //                                repete em x; pé na linha 63 = horizonte do ceu_mar, y 205)
 // Uso: node tools/sprites/elenco_v3/cais_p01.js
+const { blocoPedra, rngLocal } = require('./pedra')
 const fs = require('fs'), zip = require('zlib'), path = require('path')
 const OUT = path.join(__dirname, '../../../assets/environment/cais_p01/')
 fs.mkdirSync(OUT, { recursive: true })
@@ -322,15 +323,15 @@ const K = RAMPAS.cantaria, MAR = RAMPAS.mar, REF = RAMPAS.reflexo
 // dourado), mais uma fiada baixa de 10 px até o chão. Ponta oeste recebe o sol; a leste
 // fica na sombra. Fiadas desencontradas para o meio repetir sem emenda.
 function fiadas(z, x0, x1, comFace) {
+	const r = rngLocal(2401 + x0 * 13 + x1)
 	z.rect(K[0], x0, 0, x1 - x0, 24)
 	for (const [y, h, topo] of [[0, 12, true], [14, 10, false]]) {
 		let x = x0 + (topo ? 0 : -9)
 		while (x < x1) {
-			const w = 18 + rand(16)
-			const a = Math.max(x, x0), b = Math.min(x + w, x1)
-			if (b - a > 1) {
-				z.rect([K[3], K[2]][rand(2)], a, y, b - a, h)
-				z.rect(topo ? K[5] : K[4], a, y, b - a, topo ? 2 : 1)
+			const w = 18 + r(16)
+			if (Math.min(x + w, x1) - Math.max(x, x0) > 1) {
+				blocoPedra(z, r, K, x, y, w, h, [K[3], K[2]][r(2)], topo ? K[5] : K[4], x0, x1, !topo)
+				if (topo) z.rect(K[5], Math.max(x, x0), y + 1, Math.min(x + w, x1) - Math.max(x, x0) - 1, 1)   // friso dourado de 2 px
 			}
 			x += w + 2
 		}

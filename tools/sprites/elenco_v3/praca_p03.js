@@ -18,6 +18,7 @@
 //   fachadas.png       640x144  casario da cidade (parallax L4, repete em x), com uma
 //                               abertura para o porto: mastros atrás de um parapeito
 // Uso: node tools/sprites/elenco_v3/praca_p03.js
+const { fiadasPedra, blocoPedra, rngLocal } = require('./pedra')
 const fs = require('fs'), zip = require('zlib'), path = require('path')
 const OUT = path.join(__dirname, '../../../assets/environment/praca_p03/')
 fs.mkdirSync(OUT, { recursive: true })
@@ -102,15 +103,7 @@ const rand = n => Math.floor((seed = seed * 16807 % 2147483647) / 2147483647 * n
 
 // Muro em fiadas de 14 px (12 de pedra + 2 de junta), como cantaria.png e arco_leste.png.
 function muro(z, x0, x1, y0, y1, tons = [K[3], K[2], K[2]]) {
-	z.rect(K[0], x0, y0, x1 - x0, y1 - y0)
-	for (let y = y0; y < y1; y += 14) {
-		let x = x0 - rand(20)
-		while (x < x1) {
-			const w = 14 + rand(14), a = Math.max(x, x0), b = Math.min(x + w, x1)
-			if (b - a > 0) { z.rect(tons[rand(tons.length)], a, y, b - a, Math.min(12, y1 - y)); z.rect(K[4], a, y, b - a, 1) }
-			x += w + 2
-		}
-	}
+	fiadasPedra(z, K, x0, x1, y0, y1, tons, K[4])
 }
 
 // Aduelas de um arco pleno (anel de `esp` px a partir do raio r), como o arco_leste da P01:
@@ -342,11 +335,12 @@ function pilar(z, x0, sombraLeste) {
 	const W = 128, H = 32, z = canvas(W, H); seed = 3106
 	z.rect(K[0], 0, 0, W, H)
 	z.rect(K[5], 0, 0, W, 1); z.rect(K[4], 0, 1, W, 2); z.rect(K[3], 0, 3, W, 1); z.rect(K[1], 0, 4, W, 1)
+	const rp = rngLocal(3106)
 	for (const [y, h, off] of [[5, 12, 0], [19, 12, -11]]) {
 		let x = off
 		while (x < W) {
-			const w = 18 + rand(16), a = Math.max(x, 1), b = Math.min(x + w, W - 1)
-			if (b > a) { z.rect([K[3], K[2]][rand(2)], a, y, b - a, h); z.rect(K[4], a, y, b - a, 1) }
+			const w = 18 + rp(16)
+			if (Math.min(x + w, W - 1) > Math.max(x, 1)) blocoPedra(z, rp, K, x, y, w, h, [K[3], K[2]][rp(2)], K[4], 1, W - 1)
 			x += w + 2
 		}
 	}
