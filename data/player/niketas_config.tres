@@ -60,22 +60,18 @@ advance_speed = 70.0
 advance_time = 0.2
 hitbox = Rect2(8, -54, 38, 54)
 
-[sub_resource type="Resource" id="Resource_up"]
+[sub_resource type="Resource" id="Resource_exec"]
 script = ExtResource("2_atk")
-id = &"up_attack"
-display_name = "Corte de arrombar"
-animation = &"up_attack"
-startup = 0.16
-active = 0.10
-recovery = 0.30
-cancel_delay = 0.12
-damage = 14.0
-knockback = Vector2(40, -150)
-hitstop_ms = 60.0
-shake = 1.0
+id = &"execution"
+display_name = "Golpe de misericórdia"
+animation = &"execute"
+startup = 0.34
+active = 0.1
+recovery = 0.38
+damage = 999.0
 advance_speed = 0.0
 advance_time = 0.0
-hitbox = Rect2(-16, -106, 32, 58)
+hitbox = Rect2(6, -52, 40, 40)
 
 [sub_resource type="Resource" id="Resource_heavy"]
 script = ExtResource("2_atk")
@@ -83,7 +79,7 @@ id = &"heavy_attack"
 display_name = "Golpe de peso"
 animation = &"heavy_attack"
 startup = 0.22
-active = 0.10
+active = 0.1
 recovery = 0.46
 cancel_delay = 0.28
 damage = 28.0
@@ -111,24 +107,28 @@ advance_speed = 0.0
 advance_time = 0.0
 hitbox = Rect2(-11, -8, 22, 32)
 
-[sub_resource type="Resource" id="Resource_exec"]
+[sub_resource type="Resource" id="Resource_up"]
 script = ExtResource("2_atk")
-id = &"execution"
-display_name = "Golpe de misericórdia"
-animation = &"execute"
-startup = 0.34
-active = 0.10
-recovery = 0.38
-damage = 999.0
+id = &"up_attack"
+display_name = "Corte de arrombar"
+animation = &"up_attack"
+startup = 0.16
+active = 0.1
+recovery = 0.3
+cancel_delay = 0.12
+damage = 14.0
+knockback = Vector2(40, -150)
+hitstop_ms = 60.0
+shake = 1.0
 advance_speed = 0.0
 advance_time = 0.0
-hitbox = Rect2(6, -52, 40, 40)
+hitbox = Rect2(-16, -106, 32, 58)
 
 [resource]
 script = ExtResource("1_cfg")
 attacks = Array[ExtResource("2_atk")]([SubResource("Resource_atk01"), SubResource("Resource_atk02"), SubResource("Resource_atk03")])
 air_attack = SubResource("Resource_air")
-up_attack = SubResource("Resource_up")
 heavy_attack = SubResource("Resource_heavy")
+up_attack = SubResource("Resource_up")
 plunge_attack = SubResource("Resource_plunge")
 execution = SubResource("Resource_exec")
