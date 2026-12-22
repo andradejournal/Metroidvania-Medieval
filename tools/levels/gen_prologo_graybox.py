@@ -15,13 +15,14 @@ Ligações:
 
 ARTE: salas que já têm arte. A colisão continua a mesma do graybox; o cinza
 some e entram os sprites (P01: peças de tools/sprites/elenco_v3/cais_p01.js e
-props do cais V3; P02: cais_p02.js; P03: praca_p03.js; P04: portao_p04.js). Ver
-arte_p01(), arte_p02(), arte_p03() e arte_p04().
+props do cais V3; P02: cais_p02.js; P03: praca_p03.js; P04: portao_p04.js; V01–V04: kit do
+Vale em vale_v.js). Ver arte_p01() ... arte_p04() e arte_v01() ... arte_v04().
 
 Coordenadas locais: origem no canto superior esquerdo, Y para baixo.
     python3 tools/levels/gen_prologo_graybox.py
 """
 import json
+import random
 import struct
 from pathlib import Path
 
@@ -354,6 +355,7 @@ class Arte:
     def __init__(self):
         self.exts: list[tuple[str, str, str]] = []
         self.lines: list[str] = []
+        self.frente: list[str] = []        # nós escritos depois do Niketas (PROPS_FRONT)
         self._ids: dict[str, str] = {}
 
     def tex(self, path: str) -> str:
@@ -366,14 +368,24 @@ class Arte:
     def node(self, nome, tipo, parent, *props):
         self.lines += ["", f'[node name="{nome}" type="{tipo}" parent="{parent}"]', *props]
 
-    def sprite(self, nome, path, x, y, parent="Arte", region=None, extra=()):
-        """Sprite2D com o canto superior esquerdo em (x, y). `region` (w, h) repete a textura."""
+    def sprite(self, nome, path, x, y, parent="Arte", region=None, extra=(), src=(0, 0)):
+        """Sprite2D com o canto superior esquerdo em (x, y). `region` (w, h) repete a textura;
+        `src` é o canto da região dentro da textura (para recortar um pedaço)."""
         props = [f'texture = ExtResource("{self.tex(path)}")', "centered = false",
                  f"position = Vector2({fmt(x)}, {fmt(y)})"]
         if region:
             props = ["texture_repeat = 2"] + props + ["region_enabled = true",
-                                                      f"region_rect = Rect2(0, 0, {fmt(region[0])}, {fmt(region[1])})"]
+                                                      f"region_rect = Rect2({fmt(src[0])}, {fmt(src[1])}, "
+                                                      f"{fmt(region[0])}, {fmt(region[1])})"]
         self.node(nome, "Sprite2D", parent, *props, *extra)
+
+    def na_frente(self, nome, path, x, y):
+        """Sprite na frente do jogador (nó Frente, escrito depois do Niketas)."""
+        if not self.frente:
+            self.frente += ["", '[node name="Frente" type="Node2D" parent="."]']
+        self.frente += ["", f'[node name="{nome}" type="Sprite2D" parent="Frente"]',
+                        f'texture = ExtResource("{self.tex(path)}")', "centered = false",
+                        f"position = Vector2({fmt(x)}, {fmt(y)})"]
 
     def no_chao(self, nome, path, x, chao, parent="Arte"):
         """Prop apoiado no chão: base do PNG em y = chao."""
@@ -443,6 +455,39 @@ def arte_p01(room: dict) -> Arte:
 P2 = "res://assets/environment/cais_p02/"
 
 
+def tablados(a: Arte, room: dict, plats: list, desenhar=None) -> None:
+    """Tablados de tábua da P02 sobre esteios, para as plataformas `plats` (atravessáveis).
+
+    Esteio na ponta oeste de cada tablado, na ponta leste quando nada continua dali e a
+    cada ~128 px nos longos, com escoras nos do meio; cada esteio desce até a primeira
+    superfície abaixo. `desenhar` (filtro) escolhe quais recebem tábua e esteio; as outras
+    só servem de apoio.
+    """
+    f, w = room["piso"], room["w"]
+    topos = [(s[1], s[0], s[0] + s[2]) for s in plats] + [(f, 0, w)]
+
+    def apoio(x: float, y: float) -> float:
+        return min(t for t, x0, x1 in topos if t > y and x0 <= x < x1)
+
+    alvo = [s for s in plats if desenhar is None or desenhar(s)]
+    n = 0
+    for x, y, pw, _ph, *_ in alvo:
+        xs = [x + 2] + [x + k for k in range(128, int(pw) - 64, 128)]
+        if not any(abs(o[0] - (x + pw)) < 1 for o in plats):   # o tablado seguinte já tem esteio ali
+            xs.append(x + pw - 12)
+        for k, px in enumerate(xs):
+            pe = apoio(px + 5, y)
+            a.sprite(f"Esteio{n}", P2 + "esteio.png", px, y + 12, region=(10, pe - y - 12))
+            if pe == f:
+                a.sprite(f"Sapata{n}", P2 + "sapata.png", px - 2, f - 6)
+            if 0 < k < len(xs) - 1:
+                a.sprite(f"EscoraD{n}", P1 + "escora.png", px + 10, y + 12)
+                a.sprite(f"EscoraE{n}", P2 + "escora_e.png", px - 32, y + 12)
+            n += 1
+    for i, (x, y, pw, _ph, *_) in enumerate(alvo):
+        a.sprite(f"Tablado{i}", P2 + "plataforma.png", x, y, region=(pw, 12))
+
+
 def arte_p02(room: dict) -> Arte:
     """Armazéns do porto. Interior: forro e tesouras no alto (linha em y = 300), parede de
     cascalho, três janelas altas com feixes de luz que param na primeira superfície, paredes
@@ -501,24 +546,7 @@ def arte_p02(room: dict) -> Arte:
     a.sprite("Lanterna0", V3 + "lanterna_parede.png", 806, 600)
     a.sprite("Lanterna1", V3 + "lanterna_parede.png", 300, 520)
     a.sprite("Talha", P2 + "talha.png", 832 - 16, LINHA - 2)
-    # Esteios: na ponta oeste de cada tablado, na ponta leste quando nada continua dali,
-    # e a cada ~128 px nos tablados longos; escoras nos esteios do meio.
-    n = 0
-    for x, y, pw, _ph, *_ in plats:
-        xs = [x + 2] + [x + k for k in range(128, int(pw) - 64, 128)]
-        if not any(abs(o[0] - (x + pw)) < 1 for o in plats):   # o tablado seguinte já tem esteio ali
-            xs.append(x + pw - 12)
-        for k, px in enumerate(xs):
-            pe = apoio(px + 5, y)
-            a.sprite(f"Esteio{n}", P2 + "esteio.png", px, y + 12, region=(10, pe - y - 12))
-            if pe == f:
-                a.sprite(f"Sapata{n}", P2 + "sapata.png", px - 2, f - 6)
-            if 0 < k < len(xs) - 1:
-                a.sprite(f"EscoraD{n}", P1 + "escora.png", px + 10, y + 12)
-                a.sprite(f"EscoraE{n}", P2 + "escora_e.png", px - 32, y + 12)
-            n += 1
-    for i, (x, y, pw, _ph, *_) in enumerate(plats):
-        a.sprite(f"Tablado{i}", P2 + "plataforma.png", x, y, region=(pw, 12))
+    tablados(a, room, plats)
     a.sprite("Piso", P2 + "piso.png", 0, f, region=(w, room["h"] - f))
     return a
 
@@ -619,7 +647,405 @@ def arte_p04(room: dict) -> Arte:
     return a
 
 
-ARTE = {"P01": arte_p01, "P02": arte_p02, "P03": arte_p03, "P04": arte_p04}
+VV = "res://assets/environment/vale_v/"
+
+
+def fundos_vale(a: Arte, room: dict) -> None:
+    """Céu, colinas e linha de copas do kit do Vale, feitos para o chão em y = 320; em salas
+    mais altas descem f - 320 px, com a cor do topo do céu atrás de tudo."""
+    w, h, f = room["w"], room["h"], room["piso"]
+    dy = f - 320
+    if dy:
+        a.node("CeuTopo", "ColorRect", ".", f"offset_right = {fmt(w)}.0", f"offset_bottom = {fmt(h)}.0",
+               "color = Color(0.203922, 0.196078, 0.329412, 1)")
+    for nome, img, escala, y in (("Fundo", "fundo_vale", 0.3, dy), ("Colinas", "colinas", 0.5, 180 + dy),
+                                 ("Bosque", "bosque", 0.75, f - 130)):
+        a.node(nome, "Parallax2D", ".", f"scroll_scale = Vector2({escala}, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+        a.sprite("Faixa", VV + img + ".png", 0, y, nome)
+
+
+def arte_v01(room: dict) -> Arte:
+    """Estrada florestal. Mesma montagem de tools/sprites/elenco_v3/previa_v01.py, no chão
+    do graybox (f = 320). Continua a saída da P04: fim de tarde, estrada de terra, ciprestes.
+    Três camadas de fundo em parallax (céu e serras, colinas, linha de copas); o outeiro do
+    graybox (400..880, 24 px) e o tronco caído (1280..1472, 24 px) cobrem os sólidos; árvores
+    e miúdos atrás do jogador; capim escuro na frente, preso à borda de baixo."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    fundos_vale(a, room)
+    a.node("Arte", "Node2D", ".")
+    arvores = [("carvalho", 96, f), ("cipreste", 300, f), ("arvore_b", 600, f - 24), ("cipreste", 930, f),
+               ("carvalho", 1040, f), ("arvore_b", 1580, f), ("cipreste", 1736, f), ("cipreste", 1764, f)]
+    for i, (nome, x, ch) in enumerate(arvores):
+        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+    # Chão: estrada da P04 com sulcos (topo na linha 4) e a terra da P04 no corpo.
+    a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
+    a.sprite("EstradaTopo", VV + "estrada_topo.png", 0, f - 4, region=(w, 18))
+    a.sprite("Outeiro", VV + "outeiro.png", 400, f - 28)
+    a.sprite("Tronco", VV + "tronco.png", 1276, f - 30)
+    miudos = [("arbusto_a", 20, f), ("pedra_b", 232, f), ("tufo_a", 360, f), ("samambaia", 384, f),
+              ("flores", 640, f - 24), ("arbusto_b", 700, f - 24), ("pedra_a", 900, f), ("tufo_b", 960, f),
+              ("cruz", 1160, f), ("flores", 1188, f), ("arbusto_a", 1236, f), ("pedra_c", 1490, f),
+              ("tufo_a", 1610, f), ("arbusto_b", 1690, f), ("samambaia", 1840, f), ("pedra_a", 1880, f)]
+    for i, (nome, x, ch) in enumerate(miudos):
+        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+    # Caixa de suprimento (80%): por enquanto só a caixa do cais V3, sem pickup.
+    a.no_chao("CaixaSuprimento", V3 + "caixa_pequena.png", round(w * 0.8), f)
+    for i, x in enumerate((250, 1000, 1640)):
+        a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
+    return a
+
+
+
+# --- Povoado (H01–H03) ----------------------------------------------------------
+# Uma peça própria: o casario rural (tools/sprites/elenco_v3/povoado_h.js), em parallax.
+# O resto é reaproveitado: céu e lago do cais V3 (o lago de Ócrida, com a cidade do outro
+# lado), madeira da P02 (tablados, esteios, guarda-corpo, prateleiras, parede de cascalho,
+# tesouras), telhado da P03, terra, escada e carroça da P04, props do cais V3.
+
+PH = "res://assets/environment/povoado_h/"
+
+def fundo_lago(a: Arte, f: float) -> None:
+    """Céu e lago em parallax, como na P01 (o ceu_mar foi feito para o chão em y = 288)."""
+    dy = f - 288
+    a.node("Fundo", "Parallax2D", ".", "scroll_scale = Vector2(0.4, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+    a.node("CeuTopo", "ColorRect", "Fundo", "offset_right = 640.0", f"offset_bottom = {fmt(dy)}.0",
+           "color = Color(0.203922, 0.196078, 0.329412, 1)")
+    a.sprite("CeuMar", CJ + "ceu_mar.png", 0, dy, "Fundo")
+
+
+def chao_terra(a: Arte, room: dict, x0: float, x1: float, nome="Terra") -> None:
+    f, h = room["piso"], room["h"]
+    a.sprite(f"{nome}Corpo", P4 + "terra.png", x0, f + 14, region=(x1 - x0, h - f - 14))
+    a.sprite(f"{nome}Topo", P4 + "terra_topo.png", x0, f - 4, region=(x1 - x0, 18))
+
+
+def telhado(a: Arte, nome: str, x0: float, x1: float, y: float) -> None:
+    """Faixa de telhas e cornija do alto da arcada da P03 (16 px), repetida."""
+    a.sprite(nome, P3 + "arcada_vao.png", x0, y, region=(x1 - x0, 16))
+
+
+def cerca(a: Arte, nome: str, x0: float, x1: float, chao: float) -> None:
+    """Cerca de ripas: o guarda-corpo da P02 no chão."""
+    a.sprite(nome, P2 + "guarda_corpo.png", x0, chao - 20, region=(x1 - x0, 20))
+
+
+def arte_v02(room: dict) -> Arte:
+    """Ruínas da estrada. Mesma montagem de tools/sprites/elenco_v3/previa_v02.py, no chão do
+    graybox (f = 704). Kit do Vale (vale_v.js) com as peças de ruína em calcário antigo: o bloco
+    do graybox (320..416) é uma mureta; a plataforma U (416..928, f - 128) é o entablamento de um
+    pórtico, com passagem por baixo entre as colunas; os degraus 448/496/544 e o recesso
+    (592..784) são o topo de um muro em ruína com um arco; os degraus que descem (928..1216)
+    são uma escadaria. Os fundos da V01 descem f - 320 px; acima deles, a cor do topo do céu."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    fundos_vale(a, room)
+    a.node("Arte", "Node2D", ".")
+    for i, (nome, x, ch) in enumerate([("carvalho", 120, f), ("cipreste", 270, f), ("arvore_b", 640, f - 128),
+                                       ("cipreste", 830, f - 128), ("carvalho", 1150, f)]):
+        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+    a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
+    a.sprite("EstradaTopo", VV + "estrada_topo.png", 0, f - 4, region=(w, 18))
+    a.sprite("MuroArco", VV + "muro_arco.png", 448, f - 224)
+    a.sprite("Portico", VV + "portico.png", 416, f - 128)
+    a.sprite("Escadaria", VV + "escadaria.png", 928, f - 96)
+    a.sprite("Mureta", VV + "mureta.png", 320, f - 34)
+    miudos = [("arbusto_a", 30, f), ("coluna_quebrada", 210, f), ("tambor", 250, f), ("samambaia", 300, f),
+              ("capitel", 600, f), ("pedra_b", 760, f), ("tufo_a", 880, f), ("arbusto_b", 470, f - 128),
+              ("flores", 820, f - 128), ("tufo_b", 700, f - 224), ("pedra_a", 1230, f), ("tambor", 1100, f)]
+    for i, (nome, x, ch) in enumerate(miudos):
+        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+    for i, x in enumerate((140, 1010)):
+        a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
+    return a
+
+
+def arte_v03(room: dict) -> Arte:
+    """Ponte do Genuso, estado da ida (V03_ANTES; os outros dois estados ainda não existem).
+    Mesma montagem de tools/sprites/elenco_v3/previa_v03.py, no chão do graybox (f = 704).
+    O piso é o leito seco do rio (camada L); a estrada sobe por aterros com degraus de pedra
+    (128..512 e 1408..1792) ao tabuleiro (512..1408, f - 128) da ponte romana de dois arcos, com
+    o pilar central (832..1088) sobre o sólido de estrutura. O rio, estreito na seca, corre ao
+    fundo sob os arcos; pedras secas sobre os blocos 640..736 e 1184..1280. No tabuleiro, as
+    carroças do comboio da P04 (20–65%) e os NPCs de NPCS["V03"]."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    T = f - 128
+    fundos_vale(a, room)
+    a.node("Arte", "Node2D", ".")
+    a.node("Rio", "Node2D", "Arte", 'script = ExtResource("ciclo")', "fps = 4.0")
+    for i, x in enumerate(range(512, 1408, 64)):
+        a.sprite(f"Faixa{i}", VV + "rio.png", x, f - 36, "Arte/Rio", extra=("hframes = 4",))
+    for i, (nome, x, ch) in enumerate([("carvalho", 0, f), ("cipreste", 200, f), ("arvore_b", 300, f),
+                                       ("cipreste", 1440, f), ("carvalho", 1560, f), ("cipreste", 1830, f)]):
+        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+    a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
+    a.sprite("EstradaOeste", VV + "estrada_topo.png", 0, f - 4, region=(512, 18))
+    a.sprite("Leito", VV + "cascalho_topo.png", 512, f - 4, region=(896, 18))
+    a.sprite("EstradaLeste", VV + "estrada_topo.png", 1408, f - 4, region=(w - 1408, 18))
+    a.sprite("Ponte", VV + "ponte.png", 512, T - 12)
+    a.sprite("AterroOeste", VV + "aterro_oeste.png", 128, T)
+    a.sprite("AterroLeste", VV + "aterro_leste.png", 1408, T)
+    for i, x in enumerate((640, 1184)):
+        a.sprite(f"PedrasSecas{i}", VV + "pedras_secas.png", x, f - 36)
+    miudos = [("arbusto_a", 60, f), ("juncos", 530, f), ("juncos", 1100, f), ("juncos", 1350, f),
+              ("tufo_a", 790, f), ("pedra_c", 1000, f), ("arbusto_b", 1810, f), ("pedra_b", 1870, f)]
+    for i, (nome, x, ch) in enumerate(miudos):
+        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+    a.node("Comboio", "Node2D", "Arte")
+    comboio = [(P4 + "carroca.png", 560), (V3 + "barril.png", 680), (V3 + "saco_graos.png", 702),
+               (P4 + "carroca.png", 930), (V3 + "sacos_empilhados.png", 1050), (V3 + "caixa_pano.png", 1150)]
+    for i, (path, x) in enumerate(comboio):
+        a.no_chao(f"Carga{i}_{Path(path).stem}", path, x, T, "Arte/Comboio")
+    for i, x in enumerate((60, 1660)):
+        a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
+    return a
+
+
+def arte_v04(room: dict) -> Arte:
+    """Ruínas da encosta. Mesma montagem de tools/sprites/elenco_v3/previa_v04.py, no chão do
+    graybox (f = 704): posto de vigia em ruína do kit do Vale. Os degraus (64..352) são uma
+    escada maciça; a plataforma 352..672 (f - 128) é o topo de um muro com dois arcos no pé; o
+    degrau 672..768 é um arco de ligação; a plataforma 768..992 (f - 192) é o topo da torre, o
+    mirante (78%), com um capitel caído que lê como braseiro."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    fundos_vale(a, room)
+    a.node("Arte", "Node2D", ".")
+    for i, (nome, x, ch) in enumerate([("cipreste", 20, f), ("carvalho", 300, f - 128), ("arvore_b", 690, f),
+                                       ("cipreste", 1010, f), ("carvalho", 1090, f), ("cipreste", 1230, f)]):
+        a.no_chao(f"Arvore{i}_{nome}", VV + nome + ".png", x, ch)
+    a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
+    a.sprite("EstradaTopo", VV + "estrada_topo.png", 0, f - 4, region=(w, 18))
+    a.sprite("Torre", VV + "torre_vigia.png", 768, f - 234)
+    a.sprite("Muro", VV + "muro_passagem.png", 352, f - 128)
+    a.sprite("ArcoLigacao", VV + "arco_ligacao.png", 672, f - 160)
+    a.sprite("Escada", VV + "escada_sobe.png", 64, f - 96)
+    miudos = [("arbusto_a", 0, f), ("pedra_b", 40, f), ("tambor", 380, f), ("samambaia", 560, f),
+              ("flores", 420, f - 128), ("tufo_a", 600, f - 128), ("capitel", 800, f - 192), ("tufo_b", 870, f - 192),
+              ("pedra_c", 940, f - 192), ("coluna_quebrada", 1040, f), ("arbusto_b", 1150, f), ("pedra_a", 1200, f)]
+    for i, (nome, x, ch) in enumerate(miudos):
+        a.no_chao(f"Miudo{i}_{nome}", VV + nome + ".png", x, ch)
+    for i, x in enumerate((200, 1120)):
+        a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
+    return a
+
+
+# --- Montanhas da Candávia (M01–M02) ---------------------------------------------
+# Kit próprio (tools/sprites/elenco_v3/montanha_m.js): hora azul, rocha fria na rampa ferro.
+
+MM = "res://assets/environment/montanha_m/"
+
+def fundos_montanha(a: Arte, room: dict, pinhal: bool = True) -> None:
+    """Céu da hora azul e serras (0.3), encosta com pinheiros (0.5), névoa translúcida (0.6) e,
+    se `pinhal`, a linha de pinheiros atrás da trilha (0.8). Feitos para o chão em y = 320; em
+    salas mais altas descem f - 320 px, com a cor do topo do céu atrás de tudo."""
+    w, h, f = room["w"], room["h"], room["piso"]
+    a.node("CeuTopo", "ColorRect", ".", f"offset_right = {fmt(w)}.0", f"offset_bottom = {fmt(h)}.0",
+           "color = Color(0.203922, 0.196078, 0.329412, 1)")
+    camadas = [("Fundo", "fundo_montanha", 0.3, f - 320, ()), ("Serras", "serras", 0.5, f - 250, ()),
+               ("Nevoa", "nevoa", 0.6, f - 160, ("modulate = Color(1, 1, 1, 0.35)",))]
+    if pinhal:
+        camadas.append(("Pinhal", "pinhal", 0.8, f - 150, ()))
+    for nome, img, escala, y, extra in camadas:
+        a.node(nome, "Parallax2D", ".", f"scroll_scale = Vector2({escala}, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+        a.sprite("Faixa", MM + img + ".png", 0, y, nome, extra=extra)
+
+
+def chao_trilha(a: Arte, room: dict) -> None:
+    w, h, f = room["w"], room["h"], room["piso"]
+    a.sprite("RochaCorpo", MM + "rocha_corpo.png", 0, f + 14, region=(w, h - f - 14))
+    a.sprite("TrilhaTopo", MM + "trilha_topo.png", 0, f - 4, region=(w, 18))
+
+
+def arte_m01(room: dict) -> Arte:
+    """Subida. Mesma montagem de tools/sprites/elenco_v3/previa_m.py, no chão do graybox
+    (f = 704). Os degraus 128..416 são terraços de rocha natural; os degraus de 32 (512..672)
+    são blocos empilhados que sobem à laje saliente do platô (672..928, f - 160), com a rota de
+    baixo passando sob ela. Rastros do EV08 a leste: pegadas na trilha e um farrapo de pano
+    vermelho num galho da árvore seca junto à saída."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    fundos_montanha(a, room)
+    a.node("Arte", "Node2D", ".")
+    for i, (nome, x, ch) in enumerate([("pinheiro", 30, f), ("arvore_seca", 440, f), ("pinheiro_b", 700, f - 160),
+                                       ("pinheiro", 1000, f), ("pinheiro_b", 1140, f), ("arvore_seca", 1200, f)]):
+        a.no_chao(f"Arvore{i}_{nome}", MM + nome + ".png", x, ch)
+    chao_trilha(a, room)
+    a.node("Rastros", "Node2D", "Arte")
+    for i, x in enumerate((900, 964, 1028, 1092, 1156)):
+        a.sprite(f"Pegadas{i}", MM + "pegadas.png", x, f + 1, "Arte/Rastros")
+    a.sprite("Terracos", MM + "terracos.png", 128, f - 96)
+    a.sprite("Rochedo", MM + "rochedo.png", 512, f - 160)
+    miudos = [("zimbro", 20, f), ("pedra_fria_b", 420, f), ("capim_ralo", 480, f), ("zimbro", 760, f - 160),
+              ("capim_ralo", 860, f - 160), ("pedra_fria_a", 960, f), ("capim_ralo", 1080, f), ("zimbro", 1180, f)]
+    for i, (nome, x, ch) in enumerate(miudos):
+        a.no_chao(f"Miudo{i}_{nome}", MM + nome + ".png", x, ch)
+    a.sprite("Farrapo", MM + "farrapo.png", 1214, f - 78, "Arte/Rastros")
+    return a
+
+
+def arte_m02(room: dict) -> Arte:
+    """Desfiladeiro. Mesma montagem de tools/sprites/elenco_v3/previa_m.py, no chão do graybox
+    (f = 704). A parede do outro lado da garganta (parallax 0.7) cobre o céu; os degraus de 48
+    (768..960) e a plataforma (960..1056, f - 128) são uma escadaria talhada na rocha que leva ao
+    portal antigo na face do penhasco (1056..1120), a entrada do poço da D01. Ponto de
+    investigação a 70%: as pegadas terminam junto a uma lanterna caída. Pedregulhos ao lado da
+    saída leste, sem bloqueá-la (o desmoronamento fica para depois)."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    fundos_montanha(a, room, pinhal=False)
+    a.node("Paredao", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+    a.sprite("Faixa", MM + "paredao.png", 0, f - 300, "Paredao")
+    a.node("Arte", "Node2D", ".")
+    for i, (nome, x, ch) in enumerate([("pinheiro_b", 60, f), ("arvore_seca", 300, f), ("pinheiro", 560, f),
+                                       ("pinheiro_b", 1190, f)]):
+        a.no_chao(f"Arvore{i}_{nome}", MM + nome + ".png", x, ch)
+    chao_trilha(a, room)
+    a.node("Rastros", "Node2D", "Arte")
+    for i, x in enumerate((640, 704, 768)):
+        a.sprite(f"Pegadas{i}", MM + "pegadas.png", x, f + 1, "Arte/Rastros")
+    a.sprite("Portal", MM + "portal.png", 1028, f - 258)
+    a.sprite("Escadaria", MM + "escadaria_rocha.png", 768, f - 128)
+    miudos = [("pedra_fria_a", 200, f), ("zimbro", 400, f), ("capim_ralo", 650, f), ("lanterna_caida", 880, f),
+              ("pedregulhos", 1150, f), ("capim_ralo", 1240, f)]
+    for i, (nome, x, ch) in enumerate(miudos):
+        a.no_chao(f"Miudo{i}_{nome}", MM + nome + ".png", x, ch)
+    return a
+
+
+def arte_h01(room: dict) -> Arte:
+    """Entrada rural. Estrada de terra vinda das montanhas, cercas de ripas, o barranco do
+    graybox (384..640, 24 px) e, a leste, as primeiras casas do povoado em parallax."""
+    a = Arte()
+    w, f = room["w"], room["piso"]
+    fundo_lago(a, f)
+    # Casas ao longe só no fim leste (três casas e a torre das fachadas da P03).
+    a.node("Casas", "Parallax2D", ".", "scroll_scale = Vector2(0.8, 1)")
+    a.sprite("Casario", PH + "casario_rural.png", 810, f - 140, "Casas", region=(340, 144), src=(300, 0))
+    a.node("Arte", "Node2D", ".")
+    chao_terra(a, room, 0, w)
+    # Barranco do graybox: sol(384, f - 24, 256, 24).
+    a.sprite("BarrancoCorpo", P4 + "terra.png", 384, f - 10, region=(256, 10))
+    a.sprite("BarrancoTopo", P4 + "terra_topo.png", 384, f - 28, region=(256, 18))
+    cerca(a, "Cerca0", 120, 352, f)
+    cerca(a, "Cerca1", 672, 928, f)
+    cerca(a, "Cerca2", 1040, 1216, f)
+    props = [(P4 + "marco.png", 24, f), (V3 + "poste_corda.png", 92, f), (V3 + "pilha_tabuas.png", 200, f),
+             (V3 + "saco.png", 300, f), (V3 + "cesto_vazio.png", 420, f - 24), (V3 + "sacos_empilhados", 590, f - 24),
+             (P4 + "carroca.png", 720, f), (V3 + "cesto_peixes.png", 840, f), (V3 + "barril.png", 868, f),
+             (V3 + "rede_enrolada.png", 960, f), (V3 + "anfora.png", 1100, f), (V3 + "cesto_vazio.png", 1150, f)]
+    for i, (path, x, chao) in enumerate(props):
+        path = path if path.endswith(".png") else path + ".png"
+        a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, chao)
+    return a
+
+
+def arte_h02(room: dict) -> Arte:
+    """Praça do povoado. Escada de pedra (64..352), escadinha de madeira (352..480) e a
+    varanda (480..960, f - 128) de uma casa rural (térreo de pedra seca, sobrado de taipa
+    com enxaimel, beiral de telha canal); sob a varanda, a porta,
+    o nicho com a imagem que o pregador quer quebrar e cacos no chão; mercado a leste."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    HX0, HX1, HY = 464, 976, f - 272          # casa da varanda
+    fundo_lago(a, f)
+    a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+    a.sprite("Casas", PH + "casario_rural.png", 0, f - 144, "Casario")
+    a.node("Arte", "Node2D", ".")
+    # Chão: calçada da P04 por cima, cantaria no corpo.
+    a.sprite("Calcada", P4 + "calcada_topo.png", 0, f, region=(w, 14))
+    a.sprite("ChaoCorpo", CJ + "cantaria.png", 0, f + 14, region=(w, h - f - 14))
+    # Casa rural (povoado_h.js): térreo de pedra seca sob a varanda, sobrado de taipa com
+    # enxaimel (esteios a cada 64 a partir de HX0, mais o último em HX1 - 6), beiral de telha.
+    a.sprite("CasaTerreo", PH + "pedra_seca.png", HX0, f - 128, region=(HX1 - HX0, 128))
+    a.sprite("CasaSobrado", PH + "sobrado.png", HX0, HY, region=(HX1 - HX0, f - 128 - HY))
+    a.sprite("CasaEsteioFim", PH + "sobrado.png", HX1 - 6, HY, region=(6, f - 128 - HY))
+    a.sprite("CasaBeiral", PH + "beiral.png", HX0 - 16, HY - 22, region=(HX1 - HX0 + 32, 28))
+    for i, cx in enumerate((560, 752, 880)):               # no meio dos vãos, longe dos esteios
+        a.sprite(f"Janela{i}", PH + "janela_rural.png", cx - 18, HY + 44)
+    a.no_chao("Porta", PH + "porta_rural.png", 600, f)
+    a.no_chao("LanternaPorta", V3 + "lanterna_parede.png", 652, f - 70)
+    a.sprite("Nicho", P3 + "nicho.png", 840, f - 5 - 44)
+    a.no_chao("Cacos0", V3 + "anfora_quebrada.png", 806, f)
+    a.no_chao("Cacos1", V3 + "caixa_quebrada.png", 872, f)
+    # Escada de pedra da P04 (mesma geometria: 3 degraus de 96 x 32).
+    a.sprite("Escada", P4 + "escada.png", 64, f - 96)
+    # Varanda e escadinha: tablados da P02; guarda-corpo no fundo da varanda.
+    plats = [s for s in room["solidos"] if s[4]]
+    a.sprite("GuardaVaranda", P2 + "guarda_corpo.png", 480, f - 128 - 20, region=(480, 20))
+    tablados(a, room, plats, desenhar=lambda s: s[0] >= 352)
+    # Mercado a leste: duas barracas, bancos e cestos.
+    a.no_chao("Barraca0", V3 + "barraca.png", 1000, f)
+    a.no_chao("Barraca1", V3 + "barraca.png", 1176, f)
+    props = [(P3 + "banco.png", 12), (V3 + "saco_graos.png", 1090), (V3 + "cesto_peixes.png", 1112),
+             (V3 + "anfora_oliveira.png", 1140), (V3 + "caixa_pano.png", 1262 - 26), (P3 + "banco.png", 400)]
+    for i, (path, x) in enumerate(props):
+        a.no_chao(f"Prop{i}_{Path(path).stem}", path, x, f)
+    return a
+
+
+def casa_aberta(a: Arte, nome: str, x0: float, x1: float, f: float) -> None:
+    """Casa em corte (reentrância explorável): parede de cascalho da P02, forro e tesouras
+    no alto, telhado da P03, esteios nos cantos e uma janela no andar de cima."""
+    L = f - 128 - 120                         # linha do teto (acima do andar de cima)
+    a.sprite(f"{nome}Forro", P2 + "forro.png", x0, L - 112, region=(x1 - x0, 112))
+    a.sprite(f"{nome}Tesouras", P2 + "tesoura.png", x0, L - 112, region=(x1 - x0, 112))
+    telhado(a, f"{nome}Telhado", x0 - 8, x1 + 8, L - 128)
+    a.sprite(f"{nome}Parede", P2 + "parede.png", x0, L, region=(x1 - x0, f - L))
+    a.sprite(f"{nome}ParedeBase", P2 + "parede_base.png", x0, f - 24, region=(x1 - x0, 24))
+    a.sprite(f"{nome}Janela", P2 + "janela.png", (x0 + x1) / 2 + 40, f - 128 - 84)
+    for lado, x in (("O", x0), ("L", x1 - 10)):
+        a.sprite(f"{nome}Canto{lado}", P2 + "esteio.png", x, L - 112, region=(10, f - L + 112))
+
+
+def arte_h03(room: dict) -> Arte:
+    """Casas e saída. Duas casas em corte: a oeste (0..400, escadinha interna e sobrado
+    128..384) e a leste (632..1168, escadinha 640..768 e sobrado 768..1152, o item
+    opcional a 80%U fica livre). Entre elas a barraca do comerciante; a leste, a estrada
+    para Ócrida."""
+    a = Arte()
+    w, h, f = room["w"], room["h"], room["piso"]
+    CASAS = (("CasaOeste", 0, 400), ("CasaLeste", 632, 1168))
+    fundo_lago(a, f)
+    a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
+    a.sprite("Casas", PH + "casario_rural.png", 0, f - 144, "Casario")
+    a.node("Arte", "Node2D", ".")
+    for nome, x0, x1 in CASAS:
+        casa_aberta(a, nome, x0, x1, f)
+    # Chão: terra fora, tábuas da P02 dentro das casas.
+    chao_terra(a, room, 0, w)
+    for nome, x0, x1 in CASAS:
+        a.sprite(f"{nome}Piso", P2 + "piso.png", x0, f, region=(x1 - x0, h - f))
+    # Dentro: prateleiras, mantimentos, lanternas.
+    a.no_chao("Estante0", P2 + "prateleira_a.png", 200, f)
+    a.no_chao("Estante1", P2 + "prateleira_b.png", 790, f)
+    a.no_chao("Estante2", P2 + "prateleira_a.png", 1060, f)
+    a.no_chao("EstanteAlta", P2 + "prateleira_b.png", 280, f - 128)
+    a.sprite("Lanterna0", V3 + "lanterna_parede.png", 150, f - 96)
+    a.sprite("Lanterna1", V3 + "lanterna_parede.png", 960, f - 96)
+    dentro = [("sacos_empilhados", 290, f), ("barril", 340, f), ("caixa_alta", 366, f),
+              ("anfora_tampada", 880, f), ("saco_graos", 904, f), ("barril_deitado", 1000, f),
+              ("cesto_vazio", 160, f - 128), ("caixas_empilhadas", 800, f - 128), ("saco", 840, f - 128),
+              ("anfora_oliveira", 1110, f - 128)]
+    for i, (nome, x, chao) in enumerate(dentro):
+        a.no_chao(f"Prop{i}_{nome}", V3 + nome + ".png", x, chao)
+    plats = [s for s in room["solidos"] if s[4]]
+    tablados(a, room, plats)
+    # Fora: barraca do comerciante (38%) e a estrada para Ócrida.
+    a.no_chao("Barraca", V3 + "barraca.png", 450, f)
+    a.no_chao("BarracaCesto", V3 + "cesto_peixes.png", 540, f)
+    a.no_chao("BarracaSacos", V3 + "sacos_empilhados.png", 566, f)
+    cerca(a, "Cerca", 1180, 1232, f)
+    a.no_chao("Marco", P4 + "marco.png", 1246, f)
+    return a
+
+
+ARTE = {"P01": arte_p01, "P02": arte_p02, "P03": arte_p03, "P04": arte_p04, "V01": arte_v01, "V02": arte_v02, "V03": arte_v03, "V04": arte_v04, "M01": arte_m01, "M02": arte_m02,
+        "H01": arte_h01, "H02": arte_h02, "H03": arte_h03}
+# Catacumbas D01–D07 (kit A06): tools/levels/arte_catacumbas.py.
+import arte_catacumbas  # noqa: E402
+ARTE.update(arte_catacumbas.instala(globals()))
 # Ócrida O01–O03: tools/levels/arte_ocrida.py.
 import arte_ocrida  # noqa: E402
 ARTE.update(arte_ocrida.instala(globals()))
@@ -629,7 +1055,7 @@ ARTE.update(arte_ocrida.instala(globals()))
 # NPCs do elenco V3 nas posições da tabela da seção 5 do documento (X% da largura,
 # no piso B). As falas são rascunhos a partir do roteiro da seção 6 (EV01, EV02);
 # nomes e papéis dos acompanhantes ainda dependem de aprovação do dono.
-# (cena, nome do nó, X%, olha para a direita, falas)
+# (cena, nome do nó, X%, olha para a direita, falas[, chão]); sem chão, usa chao_em().
 NPCS = {
     "P01": [
         ("eirene", "Eirene", 0.35, False, (
@@ -653,7 +1079,40 @@ NPCS = {
             "O caminho para Ócrida exige cautela. Seguiremos juntos.",
             "Rezemos antes de partir. As montanhas de Candávia não perdoam o descuido.")),
     ],
+    # EV17: o pregador devotano (sprite do Devotano) e o companheiro de Niketas. O morador
+    # (22%) e o civil que reage (74%) ainda não têm sprite: a fala do morador vai na conversa.
+    # V03, estado da ida (EV04): o comboio parado no tabuleiro da ponte (y = 576).
+    "V03": [
+        ("anselmo", "Anselmo", 0.36, False, (
+            "Os animais precisavam de água. E nós, de silêncio.",
+            "Anoto o nome desta ponte. Os antigos a fizeram para durar mais que as nossas querelas."), 576),
+        ("theodoros", "Theodoros", 0.56, False, (
+            "Nós permaneceremos aqui. Vai com Deus, e volta antes do escuro.",), 576),
+        ("guillaume", "Guillaume", 0.65, False, (
+            "Vamos dar descanso aos animais junto à ponte.",
+            "Há uma construção na encosta, a leste. Confere se a estrada adiante está livre.",
+            "Se vires alguma coisa, não te demores. Volta e avisa."), 576),
+    ],
+    "H02": [
+        ("enemies/devotano", "Pregador", 0.58, False, (
+            "Dizem que estas imagens conduzem os homens à piedade. Eu digo que devem ser quebradas.",
+            "Um morador, da porta: \"Minhas crianças cresceram olhando para elas. Não vejo pecado nisso.\"",
+            "Pedra pintada não salva ninguém. Quem se curva diante dela já se perdeu.")),
+        ("guillaume", "Guillaume", 0.45, True, (
+            "Esse homem fala como os que vimos na estrada. Já não parecem ser casos isolados.",
+            "Ouvi dizer que há um grupo nas montanhas que reza de um jeito que ninguém conhece. Talvez não seja nada.",
+            "Ócrida fica a leste, depois das casas. A delegação não deve esperar.")),
+    ],
 }
+
+
+def npc_cena(cena: str) -> str:
+    """"eirene" -> scenes/characters/eirene.tscn; "enemies/devotano" -> scenes/enemies/devotano.tscn."""
+    return f"res://scenes/{cena if '/' in cena else 'characters/' + cena}.tscn"
+
+
+def npc_id(cena: str) -> str:
+    return "npc_" + cena.split("/")[-1]
 
 
 def chao_em(room: dict, x: float) -> float:
@@ -701,8 +1160,8 @@ def build_room(room: dict) -> str:
     npcs = NPCS.get(room["id"], [])
     if npcs:
         exts.append(("int", "Script", "res://scripts/level/interactable.gd"))
-        for cena, *_ in npcs:
-            exts.append((f"npc_{cena}", "PackedScene", f"res://scenes/characters/{cena}.tscn"))
+        for cena in dict.fromkeys(c for c, *_ in npcs):
+            exts.append((npc_id(cena), "PackedScene", npc_cena(cena)))
     lines.append(f"[gd_scene load_steps={1 + len(exts) + len(subs)} format=3]")
     lines.append("")
     for key, typ, path in exts:
@@ -766,11 +1225,12 @@ def build_room(room: dict) -> str:
     if npcs:
         lines.append("")
         lines.append('[node name="Personagens" type="Node2D" parent="."]')
-    for cena, nome, frac, direita, falas in npcs:
+    for cena, nome, frac, direita, falas, *chao in npcs:
         x = round(room["w"] * frac)
+        y = chao[0] if chao else chao_em(room, x)
         lines.append("")
-        lines.append(f'[node name="{nome}" parent="Personagens" instance=ExtResource("npc_{cena}")]')
-        lines.append(f"position = Vector2({fmt(x)}, {fmt(chao_em(room, x))})")
+        lines.append(f'[node name="{nome}" parent="Personagens" instance=ExtResource("{npc_id(cena)}")]')
+        lines.append(f"position = Vector2({fmt(x)}, {fmt(y)})")
         lines.append(f"facing_right = {'true' if direita else 'false'}")
         lines.append("")
         # Propriedades do script depois da linha script = (antes, o Godot as descarta).
@@ -786,6 +1246,8 @@ def build_room(room: dict) -> str:
     lines.append("")
     lines.append('[node name="Niketas" parent="." instance=ExtResource("nik")]')
     lines.append(f"position = Vector2({fmt(room['spawn_x'])}, {fmt(room['piso'])})")
+    if arte and arte.frente:
+        lines.extend(arte.frente)
     lines.append("")
     lines.append('[node name="Camera" type="Camera2D" parent="."]')
     lines.append('script = ExtResource("cam")')

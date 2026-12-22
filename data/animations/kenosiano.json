@@ -1,0 +1,46 @@
+{
+	"character": "Kenosiano Contemplativo",
+	"cell": [
+		96,
+		80
+	],
+	"pivot": [
+		48,
+		79
+	],
+	"sheet_pattern": "res://assets/enemies/kenosianos/anim/kenosiano_{anim}_{dir}.png",
+	"layout": "Faixa horizontal, células 96x80, pivô (48,79).",
+	"placeholders": {
+		"equipado": [
+			"res://assets/enemies/kenosianos/kenosiano_equipado_d.png",
+			"res://assets/enemies/kenosianos/kenosiano_equipado_e.png"
+		],
+		"livre": [
+			"res://assets/enemies/kenosianos/kenosiano_livre_d.png",
+			"res://assets/enemies/kenosianos/kenosiano_livre_e.png"
+		]
+	},
+	"animations": {
+		"idle": {
+			"frames": 6,
+			"fps": 6,
+			"loop": true,
+			"placeholder": "equipado",
+			"notes": "Respiração e movimento do tecido."
+		},
+		"walk": {
+			"frames": 8,
+			"fps": 8,
+			"loop": true,
+			"placeholder": "equipado",
+			"notes": "Ciclo de caminhada de oito poses."
+		},
+		"attack": {
+			"frames": 9,
+			"fps": 10,
+			"loop": false,
+			"placeholder": "equipado",
+			"notes": "Balanço do incensário."
+		}
+	}
+}

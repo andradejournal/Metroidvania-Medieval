@@ -1,0 +1,197 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cais_provisorio.png" id="bg"]
+[ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="pl"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
+[ext_resource type="Script" path="res://scripts/camera/showcase_camera.gd" id="free"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/debug/debug_tools.gd" id="dbg"]
+[ext_resource type="Script" path="res://scripts/debug/collision_overlay.gd" id="ovl"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="tch"]
+[ext_resource type="Script" path="res://scripts/level/interactable.gd" id="int"]
+[ext_resource type="Script" path="res://scripts/level/kill_zone.gd" id="kz"]
+[ext_resource type="PackedScene" path="res://scenes/characters/guillaume.tscn" id="gui"]
+[ext_resource type="PackedScene" path="res://scenes/characters/theodoros.tscn" id="the"]
+[ext_resource type="PackedScene" path="res://scenes/characters/anselmo.tscn" id="ans"]
+[ext_resource type="PackedScene" path="res://scenes/characters/eirene.tscn" id="eir"]
+[ext_resource type="PackedScene" path="res://scenes/characters/rurik.tscn" id="rur"]
+[ext_resource type="PackedScene" path="res://scenes/characters/papa.tscn" id="pap"]
+[ext_resource type="PackedScene" path="res://scenes/characters/patriarca.tscn" id="pat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/devotano.tscn" id="dev"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kenosiano.tscn" id="ken"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/almanasiano.tscn" id="alm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="rea"]
+
+[sub_resource type="RectangleShape2D" id="Shape_abismo"]
+size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_Piso"]
+size = Vector2(1280, 72)
+
+[sub_resource type="RectangleShape2D" id="Shape_ParedeEsquerda"]
+size = Vector2(32, 360)
+
+[sub_resource type="RectangleShape2D" id="Shape_ParedeDireita"]
+size = Vector2(32, 360)
+
+[node name="CaisProvisorioJogavel" type="Node2D"]
+
+[node name="Fundo" type="Node2D" parent="."]
+
+[node name="Faixa1" type="Sprite2D" parent="Fundo"]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Faixa2" type="Sprite2D" parent="Fundo"]
+position = Vector2(640, 0)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Cenario" type="Node2D" parent="."]
+[node name="Piso" type="StaticBody2D" parent="Cenario"]
+position = Vector2(0, 288)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Cenario/Piso"]
+position = Vector2(640.0, 36.0)
+shape = SubResource("Shape_Piso")
+
+[node name="ParedeEsquerda" type="StaticBody2D" parent="Cenario"]
+position = Vector2(-32, 0)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Cenario/ParedeEsquerda"]
+position = Vector2(16.0, 180.0)
+shape = SubResource("Shape_ParedeEsquerda")
+
+[node name="ParedeDireita" type="StaticBody2D" parent="Cenario"]
+position = Vector2(1280, 0)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Cenario/ParedeDireita"]
+position = Vector2(16.0, 180.0)
+shape = SubResource("Shape_ParedeDireita")
+
+[node name="Aliados" type="Node2D" parent="."]
+
+[node name="Guillaume" parent="Aliados" instance=ExtResource("gui")]
+position = Vector2(150, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Guillaume"]
+script = ExtResource("int")
+speaker = "Guillaume"
+lines = PackedStringArray("Sou Guillaume. Mantenho a escolta em ordem, e tu, Niketas, mantém a cabeça fria.", "Se os mortos voltarem a andar, o escudo vai à frente.")
+
+[node name="Theodoros" parent="Aliados" instance=ExtResource("the")]
+position = Vector2(215, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Theodoros"]
+script = ExtResource("int")
+speaker = "Theodoros"
+lines = PackedStringArray("ajoelha-te diante do ícone e descansa um pouco.", "Quem vigia o cais à noite precisa de mais que uma espada.")
+
+[node name="Anselmo" parent="Aliados" instance=ExtResource("ans")]
+position = Vector2(280, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Anselmo"]
+script = ExtResource("int")
+speaker = "Anselmo"
+lines = PackedStringArray("Anoto tudo neste códice: o dia, a maré, os nomes dos que caíram.")
+
+[node name="Eirene" parent="Aliados" instance=ExtResource("eir")]
+position = Vector2(345, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Eirene"]
+script = ExtResource("int")
+speaker = "Eirene"
+lines = PackedStringArray("Os sinos de São Miguel calaram ontem à noite.", "Vai com Deus, Niketas. E não te afastes da luz das velas.")
+
+[node name="Rurik" parent="Aliados" instance=ExtResource("rur")]
+position = Vector2(410, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Rurik"]
+script = ExtResource("int")
+speaker = "Rurik"
+lines = PackedStringArray("Vim do norte por prata e fiquei por dever. Ainda não decidi se foi boa troca.")
+
+[node name="Papa" parent="Aliados" instance=ExtResource("pap")]
+position = Vector2(480, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Papa"]
+script = ExtResource("int")
+speaker = "Legado de Roma"
+lines = PackedStringArray("A paz da Igreja é frágil, filho. Leva-a contigo.")
+
+[node name="Patriarca" parent="Aliados" instance=ExtResource("pat")]
+position = Vector2(550, 288)
+
+[node name="Conversa" type="Area2D" parent="Aliados/Patriarca"]
+script = ExtResource("int")
+speaker = "Patriarca"
+lines = PackedStringArray("Que o Senhor guarde teus passos nesta estrada.")
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="Devotano" parent="Inimigos" instance=ExtResource("dev")]
+position = Vector2(760, 288)
+facing_right = false
+
+[node name="Kenosiano" parent="Inimigos" instance=ExtResource("ken")]
+position = Vector2(830, 288)
+facing_right = false
+
+[node name="Almanasiano" parent="Inimigos" instance=ExtResource("alm")]
+position = Vector2(900, 288)
+facing_right = false
+
+[node name="Reanimado" parent="Inimigos" instance=ExtResource("rea")]
+position = Vector2(1090, 288)
+facing_right = false
+patrol_left = 1030.0
+patrol_right = 1200.0
+
+[node name="Abismo" type="Area2D" parent="."]
+position = Vector2(640, 420)
+script = ExtResource("kz")
+respawn_point = NodePath("../RetornoAbismo")
+
+[node name="Forma" type="CollisionShape2D" parent="Abismo"]
+shape = SubResource("Shape_abismo")
+
+[node name="RetornoAbismo" type="Marker2D" parent="."]
+position = Vector2(60, 288)
+
+[node name="Niketas" parent="." instance=ExtResource("pl")]
+position = Vector2(60, 288)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("cam")
+target_path = NodePath("../Niketas")
+world_rect = Rect2(0, 0, 1280, 360)
+
+[node name="CameraLivre" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("free")
+world_size = Vector2i(1280, 360)
+sector_centers = Array[float]([320.0, 960.0])
+sector_names = Array[String](["Aliados", "Inimigos"])
+start_position = Vector2(320, 180)
+
+[node name="Colisoes" type="Node2D" parent="."]
+script = ExtResource("ovl")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("hud")
+player_path = NodePath("../Niketas")
+
+[node name="Debug" type="CanvasLayer" parent="."]
+script = ExtResource("dbg")
+player_path = NodePath("../Niketas")
+overlay_path = NodePath("../Colisoes")
+follow_camera_path = NodePath("../Camera")
+free_camera_path = NodePath("../CameraLivre")
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("tch")
+layout = 2

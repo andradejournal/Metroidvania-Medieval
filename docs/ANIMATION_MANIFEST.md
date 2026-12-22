@@ -5,7 +5,7 @@ O `SpriteAnimator` (`scripts/combat/sprite_animator.gd`) lê o manifesto. Se a f
 animação existir, ele a usa sozinho. Se faltar, mostra a pose estática indicada em `placeholder`
 e marca a animação como **PROVISÓRIA** (aparece no painel F1).
 
-**Niketas: as 26 animações têm folha no pacote V4** (`Niketas_70px_Arte_V4`, 2026-12-21). **Reanimado: nenhuma pronta**, ainda usa a pose estática do elenco V3.
+**Niketas: as 26 animações têm folha no pacote V4** (`Niketas_70px_Arte_V4`, 2026-12-21). **Reanimado: idle, walk, chase e attack prontos**, com hurt, stagger e death ainda provisórios.
 Nada é deformado, esticado, interpolado nem espelhado por código. As folhas `_e` vêm espelhadas pelo pacote.
 
 ## Convenção das folhas
@@ -76,10 +76,14 @@ Caminho: `assets/enemies/reanimated/anim/reanimado_<anim>_<d/e>.png`, mesma conv
 | idle | 6 | 6 | sim | equipado | espasmos |
 | walk | 8 | 8 | sim | equipado | patrulha arrastada |
 | chase | 8 | 10 | sim | equipado | perseguição |
-| attack | 9 | 10 | não | equipado | prep. 0,55 (legível) · ativo 0,12 · rec. 0,7 s |
+| attack | 9 | 10 | não | equipado | prep. 0,55 (legível) · ativo 0,12 · rec. 0,7 s; extensão nos quadros 4 e 5 |
 | hurt | 3 | 10 | não | equipado | 0,35 s |
 | stagger | 4 | 8 | sim | livre | depois do parry, 1 s |
 | death | 10 | 10 | não | livre | 1 s, some aos poucos |
+
+## Devotano, Kenosiano e Almanasiano
+
+Cada inimigo tem folhas `idle` (6 quadros, 6 FPS, loop), `walk` (8 quadros, 8 FPS, loop) e `attack` (9 quadros, 10 FPS, sem loop) nas pastas `assets/enemies/<grupo>/anim/`. As matrizes de poses fazem parte do gerador `tools/sprites/elenco_v3/gen_enemy_animations.py`. A variante equipada é animada; as folhas `_e` são pré-espelhadas.
 
 ## Outros assets ausentes
 

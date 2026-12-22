@@ -57,6 +57,21 @@ Columns: 8
  80  88  95	pele_morta_1
 114 117 116	pele_morta_2
 138 140 136	pele_morta_3
+ 11  18  16	cripta_0
+ 34  42  35	cripta_1
+ 48  59  51	cripta_2
+ 62  74  64	cripta_3
+102 102  81	cripta_4
+137 126  95	cripta_5
+171 152 113	cripta_6
+215 192 151	cripta_7
+ 11  18  16	cripta_fria_0
+ 20  32  30	cripta_fria_1
+ 35  48  45	cripta_fria_2
+ 52  67  60	cripta_fria_3
+ 79  95  93	cripta_fria_4
+103 115 115	cripta_fria_5
+168 158 137	cripta_fria_6
  16  21  29	metal_0
  23  35  49	metal_1
  62  69  74	metal_2

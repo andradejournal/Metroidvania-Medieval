@@ -117,13 +117,61 @@ function bricks(z, rows, top) {
 	// Cruz no alto.
 	z.rect(0x553749, 27, -8, 3, 10); z.rect(0x553749, 23, -5, 11, 2)
 	z.rect(0xf1ad74, 28, -8, 1, 9); z.rect(0xf1ad74, 24, -5, 4, 1)
-	// Ícone: painel dourado, auréola e figura escura (sóbrio, sem brilho mágico).
-	z.rect(0xb67547, 17, 22, 22, 30); z.rect(0xde9653, 18, 23, 20, 28)
-	z.dome(0xffdb8e, 28, 32, 6); z.rect(0x66394a, 25, 29, 6, 7)
-	z.rect(0x4a1729, 22, 36, 12, 15); z.rect(0x8c2031, 24, 36, 8, 15); z.rect(0xdd9b81, 26, 31, 4, 4)
+	// Ícone bizantino: Cristo Pantocrator em busto sobre fundo de ouro. Moldura de
+	// madeira com filete vermelho, nimbo cruciforme, IC XC nos cantos, mão direita
+	// abençoando, Evangelho na esquerda, quíton vermelho com clavo e himácio azul.
+	{
+		const K = {
+			g: 0xde9653, G: 0xffdb8e, o: 0xb67547, e: 0x4a1729, H: 0x38212b,
+			f: 0xdd9b81, s: 0xb67547, x: 0xae2936, r: 0x8c2031, d: 0x4a1729,
+			b: 0x544365, B: 0x343254, l: 0x645273, W: 0x38212b, R: 0xae2936,
+		}
+		const icon = [
+			'gegeeggggggggggegeee',
+			'gegegggoooooogggegeg',
+			'gegeeoGGGxxGGGoegeee',
+			'ggggoGGGGxxGGGGogggg',
+			'gggoGGGHHHHHHGGGoggg',
+			'gggoGGHHHHHHHHGGoggg',
+			'ggoGGGHHffffHHGGGogg',
+			'ggoxxGHfsffsfHGxxogg',
+			'ggoxxGHfeffesHGxxogg',
+			'ggoGGGHfffsfsHGGGogg',
+			'ggoGGGHfffsfsHGGGogg',
+			'gggoGGHfHHHHsHGGoggg',
+			'gggoGGHHHxxHHHGGoggg',
+			'ggggoGHHHHHHHHGogggg',
+			'gggggoHrHHHHrHoggggg',
+			'ggrrrGrrrHHrbbbbbBgg',
+			'gdrrrGrffrrrlbbbbBBg',
+			'gdrrrGrfffrrlbbbbbBg',
+			'gdrrrGrfffsrlbbbbbBg',
+			'gdrrrGddfdrbooooobBg',
+			'ddrrrGrrrrrboGGGobbB',
+			'ddrrrGrrrrbboGxGobbB',
+			'drrrrGrrrbbboxxxolbB',
+			'drrrrGrrbbbloGxGobbB',
+			'drrrrGrbbbbboGGGobbB',
+			'drrrrGbbblbbooooobbB',
+			'drrrGbbbbbbbbblbbbbB',
+			'drrGbbbbblbbbbbbbbbB',
+			'drrbbbbbbbbbblbbbbbB',
+			'drBbbbbbbbbbbbbbbbbB',
+		]
+		const ix = 16, iy = 18
+		z.rect(K.W, ix, iy, 24, 34); z.rect(K.R, ix + 1, iy + 1, 22, 32)
+		icon.forEach((row, j) => {
+			if (row.length !== 20) throw new Error('linha do ícone ' + j + ' com ' + row.length)
+			for (let i = 0; i < 20; i++) z.px(K[row[i]], ix + 2 + i, iy + 2 + j)
+		})
+		z.rect(0x1b192d, ix + 1, iy + 34, 22, 1)   // sombra do painel no nicho
+	}
 	// Mesa do altar com toalha.
 	z.rect(0x39293b, 8, 60, 40, 28); z.rect(0x553749, 8, 60, 40, 2)
 	z.rect(0xd9b890, 10, 62, 36, 6); z.rect(0xb38b74, 10, 67, 36, 1); z.rect(0xae2936, 26, 62, 4, 10)
+	// Lamparina de vidro vermelho diante do ícone.
+	z.rect(0x8c2031, 26, 55, 4, 5); z.rect(0xae2936, 27, 55, 2, 4); z.rect(0xb67547, 25, 54, 6, 1)
+	z.px(0xf9bb64, 28, 52); z.px(0xffe7b5, 28, 53)
 	// Velas.
 	for (let x of [12, 41]) {
 		z.rect(0xf2d7a8, x, 50, 3, 10); z.rect(0xd9b890, x + 2, 50, 1, 10)

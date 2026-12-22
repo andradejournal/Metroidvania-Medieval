@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/pixel_character.gd" id="1_pc"]
 [ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/almanasiano_equipado_d.png" id="2_eq_d"]
@@ -6,12 +6,25 @@
 [ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/almanasiano_equipado_e.png" id="4_eq_e"]
 [ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/almanasiano_livre_e.png" id="5_lv_e"]
 
+[ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/anim/almanasiano_idle_d.png" id="idle_d"]
+[ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/anim/almanasiano_idle_e.png" id="idle_e"]
+[ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/anim/almanasiano_walk_d.png" id="walk_d"]
+[ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/anim/almanasiano_walk_e.png" id="walk_e"]
+[ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/anim/almanasiano_attack_d.png" id="attack_d"]
+[ext_resource type="Texture2D" path="res://assets/enemies/almanasianos/anim/almanasiano_attack_e.png" id="attack_e"]
+
 [node name="Almanasiano" type="Node2D"]
 script = ExtResource("1_pc")
 sheet = ExtResource("2_eq_d")
 sheet_free = ExtResource("3_lv_d")
 sheet_left = ExtResource("4_eq_e")
 sheet_free_left = ExtResource("5_lv_e")
+idle_sheet = ExtResource("idle_d")
+idle_sheet_left = ExtResource("idle_e")
+walk_sheet = ExtResource("walk_d")
+walk_sheet_left = ExtResource("walk_e")
+attack_sheet = ExtResource("attack_d")
+attack_sheet_left = ExtResource("attack_e")
 frame_count = 1
 fps = 1.0
 anchor_x = 48

@@ -55,6 +55,10 @@ func _pick_track() -> StringName:
 	var path := scene.scene_file_path
 	if path.ends_with("cais_jogavel.tscn"):
 		return &"cais"
+	if "/prologo/" in path:
+		return _prologue_track(path.get_file())
+	if path.ends_with("castrum_sancti_michaelis.tscn"):
+		return &"muralha"
 	if path.ends_with("fase_beta1.tscn"):
 		var player := get_tree().get_first_node_in_group("player") as Node2D
 		if player and player.global_position.y > CISTERN_Y:
@@ -82,3 +86,15 @@ func play(track: StringName) -> void:
 	_front.volume_db = -80.0
 	_front.play()
 	create_tween().tween_property(_front, "volume_db", VOLUME_DB, FADE)
+
+
+## Prólogo: o prefixo do arquivo define o clima.
+## D = subterrâneo (Dies irae); P, H, O = porto, povoado, cidade (Kyrie);
+## V, M = estrada, ruínas, montanha (Phos Hilaron).
+func _prologue_track(file: String) -> StringName:
+	match file.substr(0, 1):
+		"D":
+			return &"cisterna"
+		"V", "M":
+			return &"muralha"
+	return &"cais"

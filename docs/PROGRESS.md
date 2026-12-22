@@ -483,6 +483,14 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Verificado em headless: andar/correr 1,5 s + 1 s = 9 passos; combo, pulo, aterrissagem e esquiva tocam na ordem.
   Testes: movimento 42/0, Fase Beta 1 16/0, passagem OK.
 - Pendente: ouvir e ajustar volumes; superfícies (madeira do cais, água); sons do Reanimado, do portão e da chave.
+- Música nos mapas do Prólogo e no Castrum: `Music` escolhe pelo prefixo do arquivo (D = Dies irae; P/H/O = Kyrie; V/M e castrum = Phos Hilaron).
+
+### 2026-12-21: Ícone do oratório
+- `oratorio.png` (gerado por `tools/sprites/elenco_v3/cais_jogavel.js`): o painel genérico virou um ícone
+  bizantino de verdade, um Cristo Pantocrator em busto (24x34 px) com moldura de madeira e filete vermelho, fundo de ouro,
+  nimbo cruciforme, IC XC, mão abençoando, Evangelho, quíton vermelho com clavo e himácio azul. Lamparina
+  de vidro vermelho no altar. Vale para o cais jogável, a Fase Beta 1 e a P03.
+- O ícone de São Miguel danificado (lista de assets) continua pendente; este é o oratório comum.
 
 ## Fonte bitmap do texto (2026-12-21)
 
@@ -526,25 +534,167 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - 20 PNGs substituídos: poses livres/equipadas e folhas idle (3 poses originais, 6 quadros), walk (4 poses originais, 8 quadros) e bless (3 poses originais, 8 quadros), para ambas as direções. Manifestos preservam contagem, FPS e pivô.
 - Prévias ampliadas atualizadas em `docs/screenshots/clero_estatico_x6.png` e `clero_base_x3.png`; dimensões, transparência, apoio no chão e espelhamento verificados em todos os quadros. Revisão visual do dono pendente.
 
+### 2026-12-21: V01 (Estrada florestal) com arte, primeiro kit do Vale
+- Lista de peças e rampa nova `folha` aprovadas pelo dono. Gerador `tools/sprites/elenco_v3/vale_v.js` (mesmo padrão
+  de `portao_p04.js`; cores do cais V3 + `folha`) → 20 PNGs em `assets/environment/vale_v/`. Lista em `ASSET_LIST.md`.
+- `arte_v01()` em `gen_prologo_graybox.py`. A colisão não mudou. Continua a saída da P04 (fim de tarde, estrada de terra,
+  ciprestes): três `Parallax2D` (céu e serras 0.3, colinas 0.5, linha de copas 0.75), outeiro e tronco caído sobre os
+  sólidos do graybox, árvores e miúdos atrás do jogador. A classe `Arte` ganhou `na_frente()`: nó `Frente` escrito depois
+  do Niketas (capim escuro preso à borda de baixo). Caixa de suprimento a 80% é só a `caixa_pequena` do cais V3.
+- Copas sombreadas pela forma da copa inteira (`global` em `copa()`), com contraluz de oeste; sem isso cada disco vira uma bolha.
+- Prévia `previa_v01.py` → `docs/screenshots/v01_montagem_*.png` e `v01_pecas_x3.png`. Capturas no Godot:
+  `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_v01.gd` → `v01_cena_*_x3.png`.
+- Testes: `movement_test` 42/0 (rodar **sem** `--fixed-fps`: com ele dá 6 falhas falsas no combate), `passage_test`,
+  `prologo_travessia_test` e `prologo_caminhada_test` OK.
+- Pendente na V01: E01 (sem sprite) a 43%, caixa de suprimento sem pickup, cruz pequena demais, chão abaixo da estrada
+  chapado (terra.png da P04), folhas sem animação. Próximo no kit: V02 (ruínas baixas: cantaria gasta + este kit).
+
+
 ### 2026-12-21: Caminhada do clero
 - Papa e Patriarca receberam novo ciclo `walk` com oito poses distintas a 8 FPS (contato, apoio, passagem e elevação), com balanço das vestes e do báculo. Matrizes novas `papa_walk.png` e `patriarca_walk.png`.
 - Quatro folhas de animação atualizadas, mantendo células 96x80 e pivô (48,79). Verificadas transparência, apoio no chão, oito poses únicas e reprodução do ciclo em ambas as direções pelo `SpriteAnimator` no Godot 4.8 headless.
 - Prévia animada em `docs/screenshots/clero_walk.gif`.
+
+### 2026-12-21: Povoado (H01–H03) com arte na cena
+- Sala mais barata até aqui: **nenhuma peça nova**. `arte_h01/h02/h03()` em `gen_prologo_graybox.py` montam o que já
+  existia: `ceu_mar` em parallax (o lago de Ócrida com a cidade ao fundo), madeira da P02, fachadas e telhado da P03,
+  terra, escada, porta e carroça da P04 e props do cais V3. A colisão é a do graybox.
+- Os tablados da P02 viraram a função `tablados()` (a P02 sai idêntica) e o `Arte.sprite` ganhou `src` para recortar
+  um pedaço da textura (o telhado é a faixa de telhas da `arcada_vao`; a H01 usa só um recorte das fachadas).
+- H01: estrada de terra à beira do lago, cercas de ripas (o guarda-corpo da P02), barranco de terra no degrau do
+  graybox, marco miliário, carroça e cestos de peixe; as primeiras casas aparecem a leste em parallax 0.8.
+- H02: escada de pedra da P04 nos três degraus largos, escadinha de madeira e a varanda de uma casa de pedra com
+  telhado e janelas; sob a varanda, a porta, o nicho com o ícone e cacos no chão; mercado com duas barracas a leste.
+  **EV17 (rascunho):** o pregador (sprite do Devotano) a 58% e Guillaume a 45%, como companheiro. A fala do
+  morador entrou na conversa do pregador (o morador não tem sprite). `NPCS` aceita cenas fora de `characters/`
+  (`"enemies/devotano"`).
+- H03: duas casas em corte (as "reentrâncias"): parede de cascalho, forro e tesouras, escadinha interna e sobrado
+  (oeste 0..400, leste 632..1168), prateleiras e mantimentos; o lugar do item opcional (80%U) fica livre. Barraca do
+  comerciante entre as casas e o marco da estrada para Ócrida.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_h.gd` →
+  `docs/screenshots/h0{1,2,3}_cena_*_x3.png`. Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`
+  e `prologo_caminhada_test` (atravessa H01–H03 nos dois sentidos) OK.
+- Pendente: sprites de civis (morador, civil que reage, comerciante e os civis da H01), a imagem danificada, o
+  evento EV17 de verdade (hoje são só conversas, sem gatilho nem bloqueio do M02→H01), o item opcional da H03 e
+  luz/`CanvasModulate`.
+- **Casario rural** (primeira peça própria da área, a pedido do dono): `node tools/sprites/elenco_v3/povoado_h.js` →
+  `assets/environment/povoado_h/casario_rural.png` (640x144, L4, repete em x, dá a volta na borda). Povoado da Macedônia
+  bizantina: térreo de pedra seca, sobrado de taipa caiada com enxaimel saliente, telhado de quatro águas de telha canal,
+  galerias de madeira com panos no parapeito; igrejinha de nave única com abside, fiadas de tijolo e campanário de
+  empena; pomar, ciprestes, meda de palha, cerca de vime e muro seco. Substitui as fachadas da P03 nas três salas.
+  Primeira versão com a pedra nos tons `longe` sumia contra o lago; a pedra passou para a rampa `pano` (mais escura
+  que o reboco) e a folhagem desceu um degrau. Travessia, caminhada e passagem OK.
+- **Casa da varanda da H02 em escala jogável** (mesmo gerador, cores da camada jogável): `pedra_seca` (térreo, 64x64),
+  `sobrado` (taipa caiada com enxaimel, 128x144, mãos-francesas espelhadas), `beiral` (telha canal de frente, 64x28),
+  `janela_rural` e `porta_rural`. Trocam a cantaria, o telhado da arcada, as janelas da P02 e a folha do portão da P04
+  na H02. Janelas no meio dos vãos, longe dos esteios (x 560, 752, 880). Primeira passada com reboco claro e
+  chapado demais e vime em grade; ficou um tom abaixo, mais escuro sob o beiral, com um remendo irregular só.
+  Capturas `h02_cena_*_x3.png` refeitas; travessia e caminhada OK.
+- Pendente na casa: o remendo de vime se repete a cada 128 px (4 vezes na fachada); a parede não tem quina nas pontas.
 
 ### 2026-12-21: Integração do clero no Godot
 - Cenas reutilizáveis `scenes/characters/papa.tscn` e `patriarca.tscn`, com `SpriteAnimator` e `idle` automático. A configuração `autoplay` é opcional; os animadores existentes continuam usando suas máquinas de estados.
 - No trecho de Roma e Constantinopla de `scripts/debug/trailer_prologo.gd`, as cenas entram por lados opostos, caminham até o centro durante um ciclo completo e executam a bênção. A duração do trecho foi preservada.
 - Verificado no projeto com Godot 4.8 headless: cena real, oito quadros percorridos durante o deslocamento e transição para bless, sem placeholders; a sequência completa de Roma e Constantinopla executou.
 
+### 2026-12-21: V02 (Ruínas da estrada) com arte
+- Peças de ruína acrescentadas a `tools/sprites/elenco_v3/vale_v.js` (calcário antigo na rampa `pano`, com musgo e lascas):
+  `mureta`, `portico`, `escadaria`, `muro_arco`, `coluna_quebrada`, `tambor`, `capitel`. Funções novas `alvenaria()`,
+  `lascas()` e `coluna()`, reaproveitáveis na V04.
+- `arte_v02()` em `gen_prologo_graybox.py`; a colisão não mudou. A plataforma U é o entablamento de um pórtico (passa-se
+  por baixo, entre as colunas); os degraus e o recesso no alto são o topo de um muro em ruína com um arco; os degraus que
+  descem viram escadaria. Fundos da V01 descidos `f - 320` px, com `ColorRect` da cor do topo do céu atrás.
+- Prévia `previa_v02.py`; capturas `capture_prologo_v02.gd` → `v02_cena_*_x3.png`.
+- Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
+- Pendente na V02: E01 (35%) e E02 (72%U) sem sprite, item opcional (90%U); a parte de cima da sala é só céu
+  (vista do recesso); a escadaria e o muro são maciços, mas o jogador passa por trás deles no piso (degraus atravessáveis,
+  como na P04). Próximo: V04 (ruínas elevadas, mesmo kit), deixando a V03 (ponte, três estados) por último.
+
+### 2026-12-21: V04 (Ruínas da encosta) com arte
+- Peças da vigia em `vale_v.js` (calcário da V02; função nova `vaoArco()`): `escada_sobe`, `muro_passagem`,
+  `arco_ligacao`, `torre_vigia`. `arte_v04()` em `gen_prologo_graybox.py`; a colisão não mudou. Os degraus viram escada
+  maciça, a plataforma 352..672 é o topo de um muro com dois arcos no pé, o degrau 672..768 é um arco de ligação e a
+  plataforma alta é o topo da torre: o mirante (78%), com um capitel caído que lê como braseiro.
+- Os fundos do Vale passaram para `fundos_vale()` (V01, V02 e V04); as cenas da V01 e da V02 saíram idênticas.
+- Prévia `previa_v04.py`; capturas `capture_prologo_v04.gd` → `v04_cena_*_x3.png`.
+- Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
+- Pendente na V04: E02 (40%) e E01 (68%U) sem sprite; gatilho do EV05 no mirante (82%U) e o volume E fechado até a defesa;
+  a torre é uma parede grande e lisa (pede mais variação); acima do mirante, só céu. Falta no Vale só a V03 (ponte, três estados).
+
+
+### 2026-12-21: Catacumbas D01–D07 com arte (kit A06)
+- Kit A06 novo em `tools/environment/catacumbas_a06.py` (Python, cores só de `palette.py`, como manda a regra do
+  cenário): 40 peças em `assets/environment/catacumbas_a06/` (pedra úmida, lóculos, ossuário, teto de rocha, piso,
+  lajes, degraus, pilares, arcos, grades, celas, correntes, velas e candelas animadas, halo aditivo, props da D05–D07).
+  Lista em `ASSET_LIST.md`.
+- Montagem em `tools/levels/arte_catacumbas.py`, ligado ao `gen_prologo_graybox.py` por duas linhas (`instala`), num
+  arquivo à parte porque outras sessões editam o gerador ao mesmo tempo. `arte_catacumba()` lê a colisão do graybox
+  e põe: parede, teto com as bocas das subidas, meio arco nas saídas abertas, pilastra nas paredes fechadas, piso com
+  os buracos, escadas de alvenaria (degraus encadeados), lajes com pilares, blocos. Cada sala só lista faixas e props.
+  A colisão não mudou.
+- D01 (boca com luz da superfície, feixe e corrente até o patamar, portão do atalho fechado com degraus no escuro,
+  descanso com nicho e velas), D02 (lóculos, ossário, velas de aviso no buraco), D03 (lajes salientes em ziguezague,
+  arco para a D05 no 1º giro), D04 (parede de ossos e galerias recuadas), D05 (fissura, esconderijo, vela de indício),
+  D06 (celas com grade ou porta, argolas, trapos, palha), D07 (colunas, panos e mesa ritual com símbolo fictício).
+  A D08 fica cinza até o B01.
+- Capturas: `godot --display-driver x11 --path . -s res://scripts/debug/capture_prologo_catacumbas.gd [-- d02]` →
+  `docs/screenshots/d0X_*_x3.png`. Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test` e
+  `prologo_dungeon_test` OK.
+- Pendente: inimigos, itens e o B01; os estandartes da D07 ficam altos e quase não aparecem; a repetição da parede
+  ainda se nota nas salas largas.
+- **Ambientação "breu e vela"** (escolha do dono, mesmo dia): rampas novas `cripta` (pedra jogável, verde-musgo) e
+  `cripta_fria` (fundo) em `palette.py`, com duas cores-base novas (`breu_cripta`, `pedra_cripta`); o kit foi
+  recolorido com elas. Cada sala D ganhou `CanvasModulate` quase preto (`cripta[1]`) e uma `PointLight2D` âmbar
+  (`fogo[2]`) por vela e candela, tremendo em degraus a 8 FPS (`FlickerLight`, `scripts/level/flicker_light.gd`;
+  grupos `dynamic_lights` e `night_lights`). Os halos pintados saíram. Luzes frias fixas na boca da D01 (superfície)
+  e na fissura da D05. Uma luz fraca e fria segue o Niketas (`FollowNode`, `scripts/level/follow_node.gd`) para ele
+  não sumir no breu. Na D03 há velas a cada quatro lajes, para a descida se ler; na D07, na escada e no mirante.
+  Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test` e `prologo_dungeon_test` OK.
+
 ### 2026-12-21: Caminhada dos cinco personagens restantes
 - Guillaume, Rurik, Eirene, Anselmo e Theodoros têm oito poses de caminhada equipada a 8 FPS nas duas direções. Matrizes ilustradas em `tools/sprites/elenco_v3/Matrizes/walk_*.png`, rasterizadas por `gen_walk.py` na paleta V3, mantendo células 96x80 e pés na linha 79.
 - Folhas em `assets/characters/<nome>/anim/` e manifestos em `data/animations/`. As cenas dos cinco personagens usam a propriedade opcional `walking` de `PixelCharacter`; a vitrine do cais (`cais_provisorio.tscn`) alterna a caminhada com W ou botão Andar, com equipamento ativo.
 - Validação no Godot 4.8: oito quadros em ciclo, troca de direção e retorno às poses estáticas para os cinco personagens. Prévia em `docs/screenshots/elenco_walk.gif` e `elenco_walk_x3.png`.
 
-### 2026-12-21: Repouso animado dos cinco personagens
-- Guillaume, Rurik, Eirene, Anselmo e Theodoros têm `idle` e `idle_free` a 6 FPS, seis quadros de três poses de respiração, nas duas direções. Matrizes `idle_*.png` em `tools/sprites/elenco_v3/Matrizes/`, rasterizadas por `gen_idle.py`.
-- As cenas dos cinco personagens passam a reproduzir a animação de repouso por padrão, com início aleatório; `walking` mantém a caminhada equipada e o retorno ao idle. O gerador de caminhada preserva as animações de repouso nos manifestos.
-- Validação no Godot 4.8: seis quadros em ciclo, equipamento, direção, caminhada e retorno ao repouso; todos os manifestos carregaram sem fallback para idle, idle_free e walk. Prévia animada em `docs/screenshots/elenco_idle.gif` (equipados acima, livres abaixo).
+### 2026-12-21: V03 (Ponte do Genuso) com arte, só o estado da ida
+- Decisão do dono: por ora só V03_ANTES. Peças em `vale_v.js`: `ponte`, `aterro_oeste`, `aterro_leste`, `pedras_secas`,
+  `cascalho_topo`, `rio` (4 quadros, `frame_cycler` a 4 FPS) e `juncos`; rampas `mar` e `reflexo` do cais V3 no gerador.
+  O `selout` copia em laço (o `splice(...novo)` estourava a pilha em imagens grandes).
+- `arte_v03()` em `gen_prologo_graybox.py`; a colisão não mudou. Leitura: o piso é o leito seco do rio (camada L, pedras
+  secas sobre os blocos); a estrada sobe por aterros com degraus de pedra ao tabuleiro da ponte romana de dois arcos; o
+  pilar central cobre o sólido de estrutura; o rio estreito corre ao fundo sob os arcos.
+- Comboio no tabuleiro: duas carroças da P04 e carga do cais V3 (20–65%), no nó `Arte/Comboio` (para trocar pelas variantes
+  depois). NPCs em `NPCS["V03"]` com falas do EV04: Anselmo (36%), Theodoros (56%) e Guillaume como comandante (65%).
+  `NPCS` aceita um 6º elemento opcional, o chão (aqui y = 576), porque `chao_em()` só olha até 100 px acima do piso.
+- Prévia `previa_v03.py`; capturas `capture_prologo_v03.gd` → `v03_cena_*_x3.png`.
+- Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
+- Pendente na V03: estados ATAQUE e APÓS (variantes de arte e lógica), animais do comboio, checkpoint `CP_V03`, item
+  opcional do ramal L (50%), gatilhos do EV04/EV06. Com isso as quatro salas do Vale têm arte (rascunho).
+
+### 2026-12-21: M01 (Subida) e M02 (Desfiladeiro) com arte
+- Lista aprovada pelo dono: hora azul (sol posto, fio laranja no horizonte, estrelas, névoa) e rocha fria na rampa `ferro`
+  do elenco, sem cor nova. Gerador `tools/sprites/elenco_v3/montanha_m.js` → `assets/environment/montanha_m/` (22 peças).
+  A rocha natural usa facetas de Voronoi (células 44x26) iluminadas de cima/oeste; o mesmo `rocha()` com tons de névoa faz
+  o paredão ao longe da M02.
+- `fundos_montanha()`, `chao_trilha()`, `arte_m01()` e `arte_m02()` em `gen_prologo_graybox.py`; a colisão não mudou.
+  Fundo, serras com pinheiros, névoa translúcida (`modulate` 0.35) e pinhal em parallax 0.3/0.5/0.6/0.8.
+- M01: os degraus 128..416 são terraços de rocha; os degraus de 32 sobem por blocos empilhados à laje saliente do platô
+  (672..928), com raízes pendendo e a rota de baixo passando sob ela. Rastros do EV08 a leste: pegadas na trilha e um
+  farrapo vermelho na árvore seca junto à saída.
+- M02: paredão da garganta em parallax 0.7 cobrindo o céu; escadaria talhada na rocha sobre os degraus e a plataforma; portal
+  antigo de pedras toscas, verga rachada, sem símbolos, na face do penhasco (1056..1120, entrada do poço da D01, soleira no
+  nível da plataforma). A 70%, as pegadas terminam junto a uma lanterna caída. Pedregulhos ao lado da saída leste, sem bloquear.
+- Prévia `previa_m.py` → `m01_/m02_montagem_*` e `m_pecas_x3.png`; capturas `capture_prologo_m01.gd`/`m02.gd` →
+  `docs/screenshots/m0{1,2}_cena_*_x3.png`.
+- Testes: `movement_test` 42/0, `passage_test`, `prologo_travessia_test`, `prologo_caminhada_test` e `prologo_dungeon_test` OK.
+- Pendente nas Montanhas: o desmoronamento que bloqueia a saída leste da M02 (estado do evento), inimigos, gatilho do
+  ponto de investigação, as pegadas são discretas (conferir em jogo se leem).
+- Revisão (mesmo dia): o pé da rocha escurece faceta a faceta, sem o pontilhado granulado; o paredão da M02 virou lajes
+  em pé (lê como penhasco, não calçada), desceu 60 px para mostrar o céu e perdeu as linhas soltas; a névoa virou bancos
+  macios; o brilho da hora azul subiu e aparece entre os picos; sem as linhas compridas na encosta; pegadas mais escuras;
+  lanterna maior (26x15), ainda acesa, com brilho no chão; o portal vem antes da escadaria (sem a costura). Testes de novo OK.
+
+
 
 ### O01 (Portão urbano de Ócrida) com arte na cena (2026-12-21)
 
@@ -565,6 +715,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Pendente na O01: guarda e NPC da delegação (EV18), luz/`CanvasModulate`. A pedra continua no tom do cais V3; se o dono quiser
   Ócrida mais clara, é a pergunta 2 do `ARTE_OCRIDA.md`.
 
+
 ### O02 (Pátio de Santa Sofia) com arte na cena (2026-12-21)
 
 - Gerador `tools/sprites/elenco_v3/ocrida_o02.js` (2 peças) e `arte_o02()` em `tools/levels/arte_ocrida.py`. A colisão é a do graybox.
@@ -577,6 +728,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 - Pendente na O02: NPC a 55%B, luz/`CanvasModulate`. As cúpulas grandes do `ceu_mar` (o horizonte de Dirráquio, reaproveitado
   em H e O) aparecem atrás da catedral e competem com ela. Vale um fundo próprio de Ócrida, sem essas cúpulas.
 
+
 ### Fundo próprio de Ócrida (2026-12-21)
 
 - `fundo_ocrida.png` (640x360, no gerador `ocrida_o01.js`) substitui o `ceu_mar` do cais em O01 e O02. Ele não tem as cúpulas grandes de
@@ -585,6 +737,19 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   (`fundo_ocrida()` em `arte_ocrida.py`, parallax 0.4).
 - A catedral da O02 passa a ser a única cúpula do horizonte. Capturas `o01_cena_*` e `o02_cena_*` refeitas; travessia e caminhada OK.
 - A H01–H03 continua com o `ceu_mar`: trocar lá também é decisão do dono (o povoado é de outra sessão).
+
+### 2026-12-21: Repouso animado dos cinco personagens
+- Guillaume, Rurik, Eirene, Anselmo e Theodoros têm `idle` e `idle_free` a 6 FPS, seis quadros de três poses de respiração, nas duas direções. Matrizes `idle_*.png` em `tools/sprites/elenco_v3/Matrizes/`, rasterizadas por `gen_idle.py`.
+- As cenas dos cinco personagens passam a reproduzir a animação de repouso por padrão, com início aleatório; `walking` mantém a caminhada equipada e o retorno ao idle. O gerador de caminhada preserva as animações de repouso nos manifestos.
+- Validação no Godot 4.8: seis quadros em ciclo, equipamento, direção, caminhada e retorno ao repouso; todos os manifestos carregaram sem fallback para idle, idle_free e walk. Prévia animada em `docs/screenshots/elenco_idle.gif` (equipados acima, livres abaixo).
+
+### Animações dos quatro inimigos V3 (2026-12-21)
+
+- Almanasiano, Devotano, Kenosiano e Reanimado receberam repouso (6 quadros, 6 FPS), caminhada (8 quadros, 8 FPS) e ataque equipado (9 quadros, 10 FPS), em ambas as direções. O Reanimado usa também a caminhada a 10 FPS na perseguição.
+- Golpes: estocada do cajado ritual, chicotada do flagelo, balanço do incensário e corte de espada lascada. Matrizes ilustradas pelo gerador de imagens integrado, em `tools/sprites/elenco_v3/Matrizes/anim_*.png`; gerador `gen_enemy_animations.py` na mesma árvore. Prompt de cada matriz: personagem isolado da referência V3, perfil direito, 4 × 4 sem rótulos e com fundo transparente; primeira fileira respiração, duas fileiras marcha alternada e última fileira preparação, execução do gesto com a arma e recuperação.
+- Folhas em `assets/enemies/<grupo>/anim/`, manifestos em `data/animations/`. No cais provisório, W alterna caminhada, J dispara o golpe e V troca a direção. O Reanimado com IA usa as folhas automaticamente.
+- Prévias: `docs/screenshots/enemies_{idle,walk,attack}.gif` e `enemies_poses_x2.png`. As folhas esquerdas são pré-espelhadas por quadro; variantes livres e reações hurt/stagger/death do Reanimado continuam provisórias.
+
 
 ### O03 (Santa Sofia) com arte na cena (2026-12-21)
 

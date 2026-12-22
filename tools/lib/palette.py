@@ -33,6 +33,10 @@ BASE: dict[str, str] = {
     "dourado_antigo": "#C49B54",
     "ambar": "#DA8951",
     "marfim": "#E2D5B8",
+    # Catacumbas (D01–D07, "breu e vela", escolha do dono em 2026-12-21): pedra verde-musgo
+    # fria e úmida; o calor fica só nas velas (rampa fogo).
+    "breu_cripta": "#0B1210",
+    "pedra_cripta": "#3E4A40",
 }
 
 
@@ -169,6 +173,27 @@ RAMPS: dict[str, list[str]] = {
         mix(B["pedra_escura"], B["azul_acinzentado"], 0.5, -0.5),
         mix(B["azul_acinzentado"], B["pedra_envelhecida"], 0.5),
         mix(B["cinza_atmosferico"], B["pedra_envelhecida"], 0.4),
+    ],
+    # Catacumbas: pedra do plano jogável (8 tons, mesma ordem da rampa pedra).
+    "cripta": [
+        B["breu_cripta"],
+        mix(B["breu_cripta"], B["pedra_cripta"], 0.45, 0.3),
+        mix(B["breu_cripta"], B["pedra_cripta"], 0.75),
+        B["pedra_cripta"],
+        mix(B["pedra_cripta"], B["calcario_iluminado"], 0.3, 0.5),
+        mix(B["pedra_cripta"], B["calcario_iluminado"], 0.55, 1),
+        mix(B["pedra_cripta"], B["calcario_iluminado"], 0.8, 1),
+        mix(B["calcario_iluminado"], B["marfim"], 0.5, 1),
+    ],
+    # Catacumbas: pedra do fundo, mais fria e escura (7 tons, mesma ordem da rampa mar).
+    "cripta_fria": [
+        B["breu_cripta"],
+        mix(B["breu_cripta"], B["verde_profundo"], 0.4, -0.5),
+        mix(B["breu_cripta"], B["pedra_cripta"], 0.55, -0.5),
+        mix(B["pedra_cripta"], B["verde_profundo"], 0.35, -0.5),
+        mix(B["pedra_cripta"], B["cinza_atmosferico"], 0.3, -0.5),
+        mix(B["pedra_cripta"], B["cinza_atmosferico"], 0.6),
+        mix(B["cinza_atmosferico"], B["calcario_iluminado"], 0.5, 1),
     ],
     "metal": [
         B["sombra_profunda"],

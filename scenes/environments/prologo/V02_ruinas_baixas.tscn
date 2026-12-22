@@ -1,10 +1,35 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/fundo_vale.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/colinas.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/bosque.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/carvalho.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/cipreste.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/arvore_b.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/environment/portao_p04/terra.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/estrada_topo.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/muro_arco.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/portico.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/escadaria.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/mureta.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/arbusto_a.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/coluna_quebrada.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/tambor.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/samambaia.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/capitel.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/pedra_b.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/tufo_a.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/arbusto_b.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/flores.png" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/tufo_b.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/pedra_a.png" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/environment/vale_v/moita_frente.png" id="t23"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -33,15 +58,169 @@ size = Vector2(192, 32)
 metadata/room_id = "V02"
 metadata/camera_bounds = Rect2(0, 0, 1280, 768)
 
+[node name="CeuTopo" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 768.0
+color = Color(0.203922, 0.196078, 0.329412, 1)
+
+[node name="Fundo" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Faixa" type="Sprite2D" parent="Fundo"]
+texture = ExtResource("t0")
+centered = false
+position = Vector2(0, 384)
+
+[node name="Colinas" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Faixa" type="Sprite2D" parent="Colinas"]
+texture = ExtResource("t1")
+centered = false
+position = Vector2(0, 564)
+
+[node name="Bosque" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.75, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Faixa" type="Sprite2D" parent="Bosque"]
+texture = ExtResource("t2")
+centered = false
+position = Vector2(0, 574)
+
+[node name="Arte" type="Node2D" parent="."]
+
+[node name="Arvore0_carvalho" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t3")
+centered = false
+position = Vector2(120, 514)
+
+[node name="Arvore1_cipreste" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(270, 592)
+
+[node name="Arvore2_arvore_b" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t5")
+centered = false
+position = Vector2(640, 426)
+
+[node name="Arvore3_cipreste" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(830, 464)
+
+[node name="Arvore4_carvalho" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t3")
+centered = false
+position = Vector2(1150, 514)
+
+[node name="TerraCorpo" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t6")
+centered = false
+position = Vector2(0, 718)
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 50)
+
+[node name="EstradaTopo" type="Sprite2D" parent="Arte"]
+texture_repeat = 2
+texture = ExtResource("t7")
+centered = false
+position = Vector2(0, 700)
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 18)
+
+[node name="MuroArco" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t8")
+centered = false
+position = Vector2(448, 480)
+
+[node name="Portico" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t9")
+centered = false
+position = Vector2(416, 576)
+
+[node name="Escadaria" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t10")
+centered = false
+position = Vector2(928, 608)
+
+[node name="Mureta" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t11")
+centered = false
+position = Vector2(320, 670)
+
+[node name="Miudo0_arbusto_a" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t12")
+centered = false
+position = Vector2(30, 682)
+
+[node name="Miudo1_coluna_quebrada" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t13")
+centered = false
+position = Vector2(210, 630)
+
+[node name="Miudo2_tambor" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t14")
+centered = false
+position = Vector2(250, 686)
+
+[node name="Miudo3_samambaia" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t15")
+centered = false
+position = Vector2(300, 690)
+
+[node name="Miudo4_capitel" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t16")
+centered = false
+position = Vector2(600, 686)
+
+[node name="Miudo5_pedra_b" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t17")
+centered = false
+position = Vector2(760, 690)
+
+[node name="Miudo6_tufo_a" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t18")
+centered = false
+position = Vector2(880, 696)
+
+[node name="Miudo7_arbusto_b" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t19")
+centered = false
+position = Vector2(470, 558)
+
+[node name="Miudo8_flores" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t20")
+centered = false
+position = Vector2(820, 567)
+
+[node name="Miudo9_tufo_b" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t21")
+centered = false
+position = Vector2(700, 474)
+
+[node name="Miudo10_pedra_a" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t22")
+centered = false
+position = Vector2(1230, 694)
+
+[node name="Miudo11_tambor" type="Sprite2D" parent="Arte"]
+texture = ExtResource("t14")
+centered = false
+position = Vector2(1100, 686)
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_0"]
 shape = SubResource("Shape_0")
-
-[node name="Visual" type="Polygon2D" parent="Solido_0"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-640, -16, 640, -16, 640, 16, -640, 16)
 
 [node name="Solido_1" type="StaticBody2D" parent="."]
 position = Vector2(640, 736)
@@ -49,19 +228,11 @@ position = Vector2(640, 736)
 [node name="Forma" type="CollisionShape2D" parent="Solido_1"]
 shape = SubResource("Shape_1")
 
-[node name="Visual" type="Polygon2D" parent="Solido_1"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-640, -32, 640, -32, 640, 32, -640, 32)
-
 [node name="Solido_2" type="StaticBody2D" parent="."]
 position = Vector2(368, 688)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_2"]
 shape = SubResource("Shape_2")
-
-[node name="Visual" type="Polygon2D" parent="Solido_2"]
-color = Color(0.5, 0.5, 0.52, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
 
 [node name="Solido_3" type="StaticBody2D" parent="."]
 position = Vector2(672, 592)
@@ -70,20 +241,12 @@ position = Vector2(672, 592)
 shape = SubResource("Shape_3")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_3"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-256, -16, 256, -16, 256, 16, -256, 16)
-
 [node name="Solido_4" type="StaticBody2D" parent="."]
 position = Vector2(976, 624)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_4"]
 shape = SubResource("Shape_4")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_4"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
 
 [node name="Solido_5" type="StaticBody2D" parent="."]
 position = Vector2(1072, 656)
@@ -92,20 +255,12 @@ position = Vector2(1072, 656)
 shape = SubResource("Shape_5")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_5"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
-
 [node name="Solido_6" type="StaticBody2D" parent="."]
 position = Vector2(1168, 688)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_6"]
 shape = SubResource("Shape_6")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_6"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
 
 [node name="Solido_7" type="StaticBody2D" parent="."]
 position = Vector2(472, 560)
@@ -114,20 +269,12 @@ position = Vector2(472, 560)
 shape = SubResource("Shape_7")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_7"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-24, -16, 24, -16, 24, 16, -24, 16)
-
 [node name="Solido_8" type="StaticBody2D" parent="."]
 position = Vector2(520, 528)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_8"]
 shape = SubResource("Shape_8")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_8"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-24, -16, 24, -16, 24, 16, -24, 16)
 
 [node name="Solido_9" type="StaticBody2D" parent="."]
 position = Vector2(568, 496)
@@ -136,20 +283,12 @@ position = Vector2(568, 496)
 shape = SubResource("Shape_9")
 one_way_collision = true
 
-[node name="Visual" type="Polygon2D" parent="Solido_9"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-24, -16, 24, -16, 24, 16, -24, 16)
-
 [node name="Solido_10" type="StaticBody2D" parent="."]
 position = Vector2(688, 496)
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_10"]
 shape = SubResource("Shape_10")
 one_way_collision = true
-
-[node name="Visual" type="Polygon2D" parent="Solido_10"]
-color = Color(0.65, 0.65, 0.68, 1)
-polygon = PackedVector2Array(-96, -16, 96, -16, 96, 16, -96, 16)
 
 [node name="EntradaOeste" type="Marker2D" parent="."]
 position = Vector2(64, 704)
@@ -179,6 +318,18 @@ room_id = "V02"
 
 [node name="Niketas" parent="." instance=ExtResource("nik")]
 position = Vector2(96, 704)
+
+[node name="Frente" type="Node2D" parent="."]
+
+[node name="Moita0" type="Sprite2D" parent="Frente"]
+texture = ExtResource("t23")
+centered = false
+position = Vector2(140, 712)
+
+[node name="Moita1" type="Sprite2D" parent="Frente"]
+texture = ExtResource("t23")
+centered = false
+position = Vector2(1010, 712)
 
 [node name="Camera" type="Camera2D" parent="."]
 script = ExtResource("cam")

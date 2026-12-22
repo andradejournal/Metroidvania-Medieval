@@ -20,6 +20,8 @@ const PURPURA_BIZANTINA := Color("#512C46")
 const DOURADO_ANTIGO := Color("#C49B54")
 const AMBAR := Color("#DA8951")
 const MARFIM := Color("#E2D5B8")
+const BREU_CRIPTA := Color("#0B1210")
+const PEDRA_CRIPTA := Color("#3E4A40")
 
 const RAMPS := {
 	"pedra": [Color("#10151D"), Color("#2B2F36"), Color("#514A43"), Color("#71675A"), Color("#928572"), Color("#AF9875"), Color("#C2AE8A"), Color("#E2D5B8")],
@@ -32,5 +34,7 @@ const RAMPS := {
 	"fogo": [Color("#481B24"), Color("#98583F"), Color("#DA8951"), Color("#E7AD76"), Color("#E2D5B8")],
 	"pele": [Color("#4F3836"), Color("#785242"), Color("#996E54"), Color("#AC936E")],
 	"pele_morta": [Color("#10151D"), Color("#50585F"), Color("#727574"), Color("#8A8C88")],
+	"cripta": [Color("#0B1210"), Color("#222A23"), Color("#303B33"), Color("#3E4A40"), Color("#666651"), Color("#897E5F"), Color("#AB9871"), Color("#D7C097")],
+	"cripta_fria": [Color("#0B1210"), Color("#14201E"), Color("#23302D"), Color("#34433C"), Color("#4F5F5D"), Color("#677373"), Color("#A89E89")],
 	"metal": [Color("#10151D"), Color("#172331"), Color("#3E454A"), Color("#536574"), Color("#849097"), Color("#BCB4A1")],
 }

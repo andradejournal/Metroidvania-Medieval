@@ -34,6 +34,8 @@ Depois de editá-la, rode `python3 tools/build_palette.py`, que regenera:
 | Dourado antigo | `#C49B54` | cruzes, mosaico, bordados |
 | Âmbar | `#DA8951` | fogo, luz do pôr do sol |
 | Marfim | `#E2D5B8` | brilhos máximos, túnicas kenosianas |
+| Breu da cripta | `#0B1210` | catacumbas: escuro máximo (acrescentada em 2026-12-21) |
+| Pedra da cripta | `#3E4A40` | catacumbas: pedra verde-musgo úmida (acrescentada em 2026-12-21) |
 
 ## Rampas (escuro → claro)
 
@@ -52,6 +54,8 @@ As intermediárias são misturas em Oklab. Na metade escura puxam para o azul
 | `fogo` (5) | braseiros, tochas, brilho do sol |
 | `pele` (4) | pele viva |
 | `pele_morta` (4) | pele do soldado reanimado |
+| `cripta` (8) | catacumbas D01–D07: pedra do plano jogável, ossos na ponta clara |
+| `cripta_fria` (7) | catacumbas D01–D07: pedra do fundo, mais escura e fria |
 | `metal` (6) | lamelas, malha, elmos, lâminas |
 
 ## Regras

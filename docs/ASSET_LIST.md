@@ -27,10 +27,10 @@ cada (`equipado`/`livre` × `d`/`e`). Idle equipado/livre e caminhadas equipadas
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Devotano penitente | assets/enemies/devotanos | 2 | — | OK (estático) |
-| Soldado reanimado | assets/enemies/reanimated | 2 | — | OK (estático) |
-| Kenosiano contemplativo | assets/enemies/kenosianos | 5 | — | OK (estático) |
-| Almanasiano | assets/enemies/almanasianos | 5 | — | OK (estático) |
+| Devotano penitente | assets/enemies/devotanos | 2 | 3 (anim/) | OK (idle, walk, ataque equipado) |
+| Soldado reanimado | assets/enemies/reanimated | 2 | 4 (anim/) | OK (idle, walk, chase, ataque; hurt/stagger/death provisórios) |
+| Kenosiano contemplativo | assets/enemies/kenosianos | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
+| Almanasiano | assets/enemies/almanasianos | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
 
 ## Cenário provisório
 
@@ -155,7 +155,7 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 | Asset | Pasta | Modelo | Status |
 |---|---|---|---|
 | Salas P01–P04 e V01–V04 em cinza (`gen_prologo_graybox.py`) | scenes/environments/prologo | S | GRAYBOX (sem arte; sem `Passage`) |
-| Arte das salas do Prólogo | environment | O | P01, P02, P03 e P04 com arte (RASCUNHO); demais em graybox |
+| Arte das salas do Prólogo | environment | O | P01–P04, V01–V04 (V03 só no estado da ida), M01–M02 e H01–H03 com arte (RASCUNHO); demais em graybox |
 
 ### P01: Cais de Dirráquio (lista aprovada pelo dono em 2026-12-21)
 
@@ -232,6 +232,154 @@ Na cena: `arte_p04()` em `gen_prologo_graybox.py`. Capturas: `docs/screenshots/p
 | carroca (duas rodas, carga e lona; comboio do EV03) | 104x58 | O | RASCUNHO |
 | marco (marco miliário da Via Egnatia) | 14x30 | O | RASCUNHO |
 
+### V01: Estrada florestal: kit do Vale (2026-12-21)
+
+Primeira sala do Vale do Genuso; as peças formam o kit de natureza (A03) para V02–V04. Continua
+a saída da P04: fim de tarde, estrada de terra, ciprestes. Cores do cais V3 mais a rampa nova
+`folha` (verde-oliva quente do entardecer, aprovada pelo dono). Gerador:
+`node tools/sprites/elenco_v3/vale_v.js` → `assets/environment/vale_v/`. Montagem e prancha:
+`python3 tools/sprites/elenco_v3/previa_v01.py docs/screenshots/v01_montagem.png`. Na cena:
+`arte_v01()` em `gen_prologo_graybox.py`. Capturas: `docs/screenshots/v01_cena_{entrada,outeiro,cruz,tronco,saida}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| fundo_vale (céu do entardecer sem a cidade, serras da Candávia, vale; parallax 0.3) | 640x384 | O | RASCUNHO |
+| colinas (duas dobras com bosquetes e ciprestes; parallax 0.5) | 640x204 | O | RASCUNHO |
+| bosque (linha de copas e ciprestes escuros, BG_MID; parallax 0.75) | 640x150 | O | RASCUNHO |
+| estrada_topo (terra da P04 com sulcos de roda e capim; corpo usa terra.png da P04) | 64x18 | O | RASCUNHO |
+| outeiro (rampas e topo do graybox 400..880, pedras e raízes) | 480x42 | O | RASCUNHO |
+| tronco (tronco caído sobre o sólido 1280..1472, musgo, ponta serrada) | 200x34 | O | RASCUNHO |
+| carvalho; arvore_b; cipreste | 150x190; 112x150; 30x112 | O | RASCUNHO |
+| arbusto_a/b, samambaia, tufo_a/b, flores, pedra_a/b/c | 8–40 px | O | RASCUNHO |
+| moita_frente (capim escuro na frente, preso à borda de baixo) | 88x60 | O | RASCUNHO |
+| cruz (cruz de madeira de beira de estrada com telhadinho) | 24x46 | O | RASCUNHO (pequena, some no escuro) |
+
+### V02: Ruínas da estrada (2026-12-21)
+
+Kit do Vale (fundos, chão, árvores e miúdos da V01) mais as peças de ruína, no mesmo gerador
+`vale_v.js`: calcário antigo (rampa `pano`, mais claro que a cantaria bizantina) com musgo. Montagem:
+`python3 tools/sprites/elenco_v3/previa_v02.py docs/screenshots/v02_montagem.png`. Na cena: `arte_v02()`.
+Capturas: `docs/screenshots/v02_cena_{entrada,portico,terraco,recesso,escadaria}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| mureta (sobre o bloco do graybox 320..416) | 96x38 | O | RASCUNHO |
+| portico (entablamento = plataforma U 416..928, colunas até o chão, um pilar remendado) | 512x132 | O | RASCUNHO |
+| escadaria (degraus 928..1216, maciços até o chão) | 288x100 | O | RASCUNHO |
+| muro_arco (degraus 448/496/544 e recesso 592..784 no topo, arco aberto, ponta leste quebrada) | 336x100 | O | RASCUNHO |
+| coluna_quebrada; tambor; capitel | 26x74; 32x18; 30x18 | O | RASCUNHO |
+
+### V04: Ruínas da encosta (2026-12-21)
+
+Posto de vigia romano em ruína, no kit do Vale (`vale_v.js`, mesmas funções de alvenaria da V02).
+Montagem: `python3 tools/sprites/elenco_v3/previa_v04.py docs/screenshots/v04_montagem.png`. Na cena:
+`arte_v04()`. Capturas: `docs/screenshots/v04_cena_{entrada,escada,muro,mirante,saida}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| escada_sobe (degraus 64..352, maciços até o chão) | 288x100 | S | RASCUNHO |
+| muro_passagem (topo = plataforma 352..672, dois arcos no pé) | 320x132 | S | RASCUNHO |
+| arco_ligacao (degrau 672..768 entre o muro e a torre) | 96x40 | S | RASCUNHO |
+| torre_vigia (topo = mirante 768..992, seteiras, hera, porta em arco) | 224x238 | S | RASCUNHO |
+
+### V03: Ponte do Genuso, estado da ida (2026-12-21)
+
+Só o estado V03_ANTES; emboscada e depois ficam para quando houver o estado narrativo (EV04–EV07).
+O piso é o leito seco do rio; a estrada sobe por aterros ao tabuleiro da ponte romana. Peças em
+`vale_v.js` (rampas `mar` e `reflexo` do cais V3 para o rio). Montagem:
+`python3 tools/sprites/elenco_v3/previa_v03.py docs/screenshots/v03_montagem.png`. Na cena: `arte_v03()`.
+Capturas: `docs/screenshots/v03_cena_{entrada,aterro,comboio,leito,comandante,saida}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| ponte (parapeito ao fundo, tabuleiro 512..1408, dois arcos rebaixados, pilar com talha-mar e marca de cheia) | 896x144 | O | RASCUNHO |
+| aterro_oeste / aterro_leste (degraus de pedra sobre terra, cabeceira de cantaria) | 384x132 | O | RASCUNHO |
+| pedras_secas (sobre os blocos 640..736 e 1184..1280) | 96x36 | S | RASCUNHO |
+| cascalho_topo (leito de seixos sob a ponte, repete em x) | 64x18 | S | RASCUNHO |
+| rio (faixa ao fundo, 4 quadros de 64x40, 4 FPS) | 256x40 | O | RASCUNHO |
+| juncos | 40x30 | S | RASCUNHO |
+| Variantes da emboscada e do depois (carroças danificadas, entulho, fumaça) | — | O | FALTA |
+
+### M01–M02: Montanhas da Candávia (2026-12-21)
+
+Hora azul e rocha fria (rampa `ferro` do elenco; `longe`, `mar`, `folha` para fundo e vegetação, sem cor nova).
+Gerador `node tools/sprites/elenco_v3/montanha_m.js` → `assets/environment/montanha_m/`. Montagem:
+`python3 tools/sprites/elenco_v3/previa_m.py docs/screenshots/m_montagem.png`. Na cena: `arte_m01()` e `arte_m02()`.
+Capturas: `docs/screenshots/m01_cena_{entrada,terracos,laje,sob_laje,rastros}_x3.png` e
+`m02_cena_{entrada,garganta,lanterna,portal,saida}_x3.png`.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| fundo_montanha (céu da hora azul, estrelas, três serras com névoa) | 640x384 | O | RASCUNHO |
+| serras (encosta próxima com pinheiros em silhueta) | 640x300 | O | RASCUNHO |
+| nevoa (fiapos, translúcida na cena) / pinhal (linha de pinheiros atrás da trilha) | 640x40 / 640x170 | S | RASCUNHO |
+| trilha_topo / rocha_corpo (chão, repetem) | 64x18 / 64x56 | S | RASCUNHO |
+| pinheiro, pinheiro_b, arvore_seca, zimbro, capim_ralo, pedra_fria_a/b | variados | S | RASCUNHO |
+| pegadas, farrapo (rastros do EV08), lanterna_caida, pedregulhos | variados | S | RASCUNHO |
+| terracos (M01, degraus 128..416) | 288x100 | O | RASCUNHO |
+| rochedo (M01, blocos 512..672 e laje saliente 672..928) | 416x164 | O | RASCUNHO |
+| paredao (M02, parede da garganta ao longe, lajes em pé, parallax 0.7) | 640x360 | O | RASCUNHO |
+| escadaria_rocha (M02, degraus 768..960 e plataforma até 1056) | 288x132 | O | RASCUNHO |
+| portal (M02, entrada do poço da D01 em 1056..1120) | 120x262 | O | RASCUNHO |
+| Desmoronamento que bloqueia a saída leste da M02 | — | O | FALTA |
+
+### H01–H03: Povoado (2026-12-21)
+
+Montagem em `arte_h01()`, `arte_h02()` e `arte_h03()` do `gen_prologo_graybox.py`, com uma peça
+própria (gerador `node tools/sprites/elenco_v3/povoado_h.js` → `assets/environment/povoado_h/`,
+cores do cais V3 mais a rampa `folha` do Vale) e o resto reaproveitado. Céu e lago do `ceu_mar` (lido como o lago de Ócrida, com a cidade
+do outro lado); madeira da P02 (tablados, esteios, escoras, guarda-corpo como cerca e
+balaustrada, prateleiras, parede de cascalho, forro e tesouras); fachadas da P03 (casario em
+parallax, trocadas pelo casario rural) e a faixa de telhas do alto da `arcada_vao` como
+telhado; terra, escada, porta e carroça da P04; props do cais V3 (barracas, cestos, cacos).
+Pregador: sprite do Devotano. Capturas: `docs/screenshots/h0{1,2,3}_cena_*_x3.png`
+(`scripts/debug/capture_prologo_h.gd`).
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| casario_rural (L4, repete em x: casas de térreo de pedra e sobrado caiado com enxaimel, telha canal, galerias de madeira; igrejinha com abside, fiadas de tijolo e campanário de empena; pomar, ciprestes, meda, cerca de vime, muro seco) | 640x144 | O | RASCUNHO |
+| pedra_seca (térreo da casa da H02; pedras irregulares, argamassa grossa; repete em x e y) | 64x64 | O | RASCUNHO |
+| sobrado (taipa caiada com enxaimel, esteios a cada 64, mãos-francesas espelhadas, remendo de vime; repete em x) | 128x144 | O | RASCUNHO (o remendo se repete a cada 128) |
+| beiral (telha canal de frente, bocas, caibros e frechal; repete em x) | 64x28 | O | RASCUNHO |
+| janela_rural (portadas de tábua abertas, peitoril de pedra); porta_rural (tábuas, cintas de ferro, ombreiras de pedra) | 36x34; 44x68 | O | RASCUNHO |
+
+| Falta (para sair do RASCUNHO) | Modelo | Status |
+|---|---|---|
+| Sprites de civis (morador, civil que reage, comerciante, camponeses) | ChatGPT (V3) | — |
+| Imagem danificada (vestígio para a H02; hoje o nicho da P03 está inteiro, com cacos ao lado) | O | — |
+
+### D01–D07: Catacumbas, kit A06 (2026-12-21)
+
+Gerador `python3 tools/environment/catacumbas_a06.py [--folha]` → `assets/environment/catacumbas_a06/`.
+**Ambientação "breu e vela"** (escolha do dono): rampas próprias `cripta` e `cripta_fria` em `tools/lib/palette.py`
+(pedra verde-musgo fria), `CanvasModulate` quase preto e `PointLight2D` âmbar tremendo em cada vela (`luz_vela.png`,
+`scripts/level/flicker_light.gd`), luz fraca e fria seguindo o Niketas (`scripts/level/follow_node.gd`).
+Montagem em `tools/levels/arte_catacumbas.py` (ligado ao `gen_prologo_graybox.py` por `instala`): uma
+função veste a sala a partir da colisão; cada sala só lista faixas e props. Prancha: `docs/screenshots/a06_kit_x3.png`.
+Capturas: `scripts/debug/capture_prologo_catacumbas.gd` → `docs/screenshots/d0{1..7}_*_x3.png`.
+A **D08 (arena) continua graybox** até existir o guardião B01.
+
+| Asset | Tamanho | Modelo | Status |
+|---|---|---|---|
+| parede (pedra úmida, fiadas irregulares, escorridos, musgo; repete) | 128x112 | O | RASCUNHO |
+| nichos (lóculos com ossos, lajes seladas/quebradas; repete) | 256x112 | O | RASCUNHO |
+| ossos (parede de ossuário: crânios e pontas de ossos; repete) | 64x56 | O | RASCUNHO |
+| teto, abertura, abertura_luz, feixe, buraco | 128x40 … 64x64 | O | RASCUNHO |
+| piso_topo, piso, plataforma (+ pontas), degrau, pilar_baixo, pilastra | vários | O | RASCUNHO |
+| arco (saída), arcada_fundo (galeria recuada), nicho, portao_atalho (grade fechada) | vários | O | RASCUNHO |
+| cela, cela_porta, corrente, argola, trapo, palha | vários | O | RASCUNHO |
+| vela (4 q.), candela (4 q.), luz_vela (máscara das PointLight2D, anéis de alfa em degraus) | vários | O | RASCUNHO |
+| ossario, cranios, fissura, deposito | vários | O | RASCUNHO |
+| mesa_ritual, manuscritos, estandarte (símbolo fictício dos almanasianos), pilar, capitel, base_coluna | vários | O | RASCUNHO |
+
+| Falta (para sair do RASCUNHO) | Modelo | Status |
+|---|---|---|
+| D08: piso de arena, portas da arena, saída superior, junto com o B01 | O | — |
+| Inimigos E05/E06 e itens (D03 22%T, D05 78%F) | — | — |
+| Som de gotejamento e eco (a luz já está; falta o áudio do ambiente) | S | — |
+| Mais variação na parede (a repetição de 128 px aparece em salas largas) e no ossuário (lê como textura fina em 1x) | S | — |
+
+
 ### O01: Portão urbano de Ócrida (lista aprovada pelo dono em 2026-12-21)
 
 Pesquisa e lista das três salas de Ócrida: `docs/ARTE_OCRIDA.md`. Mesmas cores do cais V3 (nenhuma cor nova);
@@ -249,6 +397,7 @@ da P03 (começo do pórtico do pátio), lanternas e props do cais V3.
 | casario_o01 (colina com a fortaleza, casas em socalcos, igreja com cúpula, ciprestes; abre para o lago a leste; parallax, repete) | 640x220 | O | RASCUNHO |
 | guarita (telheiro, banco, escudo, lanças, lanterna) | 64x76 | O | RASCUNHO |
 
+
 ### O02: Pátio de Santa Sofia (2026-12-21)
 
 Gerador: `node tools/sprites/elenco_v3/ocrida_o02.js` → `assets/environment/ocrida_o02/` (cores do cais V3 + `azul` e `pele`
@@ -261,6 +410,7 @@ Reuso: arcada, nicho, banco e lajes da P03; cipreste e flores do Vale; casario d
 | fachada_o02 (flanco sul da catedral: arcadas cegas de tijolo em dois registros, bíforas das galerias, tambor e cúpula de chumbo, nártex com o portal aberto e a Virgem em mosaico no tímpano) | 400x280 | O | RASCUNHO |
 | fiale_o02 (fonte de ablução: bacia de mármore com cruzes no bloco do graybox, colunas, cupulim, dois jorros) | 128x136 | O | RASCUNHO |
 
+
 ### Fundo de Ócrida (2026-12-21)
 
 | Asset | Tamanho | Modelo | Status |
@@ -269,6 +419,7 @@ Reuso: arcada, nicho, banco e lajes da P03; cipreste e flores do Vale; casario d
 
 Gerado em `tools/sprites/elenco_v3/ocrida_o01.js` → `assets/environment/ocrida_o01/fundo_ocrida.png`. Substitui o `ceu_mar` do cais
 nas salas O (função `fundo_ocrida()` em `tools/levels/arte_ocrida.py`).
+
 
 ### O03: Santa Sofia por dentro, kit A07 (2026-12-21)
 

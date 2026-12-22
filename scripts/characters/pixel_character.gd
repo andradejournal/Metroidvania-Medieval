@@ -39,6 +39,18 @@ extends Node2D
 	set(v):
 		walk_sheet_left = v
 		_rebuild()
+## Folhas opcionais de repouso e ataque equipado, na mesma grade de 96x80.
+@export var idle_sheet: Texture2D:
+	set(v):
+		idle_sheet = v
+		_rebuild()
+@export var idle_sheet_left: Texture2D:
+	set(v):
+		idle_sheet_left = v
+		_rebuild()
+@export var attack_sheet: Texture2D
+@export var attack_sheet_left: Texture2D
+@export var attack_fps := 10.0
 @export var walking := false:
 	set(v):
 		if walking != v:
@@ -75,6 +87,7 @@ extends Node2D
 var _sprite: Sprite2D
 var _label: Label
 var _time := 0.0
+var _attacking := false
 
 
 func _ready() -> void:
@@ -102,8 +115,20 @@ func _process(delta: float) -> void:
 	if _sprite == null or _sprite.hframes <= 1:
 		return
 	_time += delta
-	var active_fps := 8.0 if _current_walk_sheet() != null else fps
-	_sprite.frame = int(_time * active_fps) % _sprite.hframes
+	var active_fps := fps
+	if _attacking:
+		active_fps = attack_fps
+	elif _current_walk_sheet() != null:
+		active_fps = 8.0
+	elif _current_idle_sheet() != null:
+		active_fps = 6.0
+	var index := int(_time * active_fps)
+	if _attacking and index >= _sprite.hframes:
+		_attacking = false
+		_time = 0.0
+		_rebuild()
+		return
+	_sprite.frame = index % _sprite.hframes
 
 
 func _rebuild() -> void:
@@ -113,11 +138,35 @@ func _rebuild() -> void:
 		_sprite = Sprite2D.new()
 		_sprite.centered = false
 		add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
-	var walk := _current_walk_sheet()
-	_sprite.texture = walk if walk != null else _current_sheet()
-	_sprite.hframes = 8 if walk != null else maxi(1, frame_count)
+	var animated: Texture2D = null
+	if _attacking:
+		animated = attack_sheet if facing_right else attack_sheet_left
+		if not equipped or animated == null:
+			_attacking = false
+			animated = null
+	if animated == null:
+		animated = _current_walk_sheet()
+	if animated == null:
+		animated = _current_idle_sheet()
+	_sprite.texture = animated if animated != null else _current_sheet()
+	_sprite.hframes = int(animated.get_width() / 96.0) if animated != null else maxi(1, frame_count)
 	_sprite.frame = 0
 	_sprite.offset = Vector2(-anchor_x, -(feet_row + 1))
+
+
+## Toca um golpe completo e volta automaticamente ao repouso ou caminhada.
+func play_attack() -> void:
+	if not equipped or attack_sheet == null or attack_sheet_left == null:
+		return
+	_attacking = true
+	_time = 0.0
+	_rebuild()
+
+
+func _current_idle_sheet() -> Texture2D:
+	if not equipped:
+		return null
+	return idle_sheet if facing_right else idle_sheet_left
 
 
 func _current_walk_sheet() -> Texture2D:
