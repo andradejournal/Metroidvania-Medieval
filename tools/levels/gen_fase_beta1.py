@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera scenes/environments/fase_beta1.tscn (Fase Beta 1: O Cais e a Muralha).
 
-Fonte editável da cena. O mapa está em docs/LEVEL_DESIGN_BETA1.md.
+Fonte editável da cena. O mapa está em contexto/level_design/LEVEL_DESIGN_BETA1.md.
 Coordenadas em pixels do mundo: chão do cais y = 288; muralha y = -72;
 cisterna y = 648. Cada tela tem 640 px de largura.
 

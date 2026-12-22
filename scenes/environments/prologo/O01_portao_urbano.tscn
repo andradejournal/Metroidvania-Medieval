@@ -23,8 +23,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/carroca_mao.png" id="t13"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/cesto_vazio.png" id="t14"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/fardos.png" id="t15"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/arcada_vao.png" id="t16"]
-[ext_resource type="Texture2D" path="res://assets/environment/praca_p03/arcada_fim.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o02/arcada_vao_o02.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o02/arcada_fim_o02.png" id="t17"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)

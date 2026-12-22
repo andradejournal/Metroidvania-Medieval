@@ -5,7 +5,7 @@ tools/ importa daqui; scripts/core/palette.gd é gerado a partir daqui
 (rode `python3 tools/build_palette.py`).
 
 Regras:
-- As 17 cores-base vêm da direção de arte (docs/COLOR_PALETTE.md).
+- As 17 cores-base vêm da direção de arte (contexto/arte/COLOR_PALETTE.md).
 - Cores intermediárias são misturas em Oklab com leve deslocamento de
   matiz: sombras puxam para o azul (frio), luzes puxam para o âmbar (quente).
 - Sprites só podem usar cores que existam em RAMPS.

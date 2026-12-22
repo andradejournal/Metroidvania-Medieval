@@ -1,4 +1,4 @@
-"""Arte de Ócrida (salas O01–O03 do Prólogo). Pesquisa e lista de peças: docs/ARTE_OCRIDA.md.
+"""Arte de Ócrida (salas O01–O03 do Prólogo). Pesquisa e lista de peças: contexto/arte/ARTE_OCRIDA.md.
 
 Peças novas em tools/sprites/elenco_v3/ocrida_o01.js (cores do cais V3), mais reuso da P03,
 da P04, do cais V3 e do céu/lago da H03. A colisão continua a do graybox.
@@ -37,7 +37,7 @@ def arte_o01(room: dict):
     chega pelo arco, vindo da H03) e a escadaria pública dos degraus do graybox (64..448),
     que sobe até a porta da escada da muralha. A guarita fica ao pé da escadaria (guarda a
     32%B). A leste, a rua em nível com o casario de Ócrida na colina e o lago; no fim, o
-    pórtico do pátio (O02) começa com dois vãos da arcada da P03."""
+    pórtico do pátio (O02) começa com dois vãos da arcada de Ócrida (ocrida_o02.js)."""
     g = _G
     a = g["Arte"]()
     P3, P4, V3, CJ, fmt = g["P3"], g["P4"], g["V3"], g["CJ"], g["fmt"]
@@ -68,8 +68,8 @@ def arte_o01(room: dict):
     # Começo do pórtico do pátio (O02) junto à saída leste.
     AX0 = w - 2 * 96 - 14
     for i in range(2):
-        a.sprite(f"Vao{i}", P3 + "arcada_vao.png", AX0 + i * 96, f - 152)
-    a.sprite("ArcadaFim", P3 + "arcada_fim.png", AX0 + 192, f - 152)
+        a.sprite(f"Vao{i}", O2 + "arcada_vao_o02.png", AX0 + i * 96, f - 152)
+    a.sprite("ArcadaFim", O2 + "arcada_fim_o02.png", AX0 + 192, f - 152)
     a.sprite("LanternaArcada", V3 + "lanterna_parede.png", AX0 + 96 - 6, f - 92)
     return a
 
@@ -90,8 +90,8 @@ def arte_o02(room: dict):
     # Pórtico: quatro vãos a partir da borda oeste e o pilar que fecha.
     NV = 4
     for i in range(NV):
-        a.sprite(f"Vao{i}", P3 + "arcada_vao.png", i * 96, f - 152)
-    a.sprite("ArcadaFim", P3 + "arcada_fim.png", NV * 96, f - 152)
+        a.sprite(f"Vao{i}", O2 + "arcada_vao_o02.png", i * 96, f - 152)
+    a.sprite("ArcadaFim", O2 + "arcada_fim_o02.png", NV * 96, f - 152)
     a.sprite("Nicho", P3 + "nicho.png", 2 * 96 + 55 - 14, f - 5 - 44)
     a.no_chao("Banco0", P3 + "banco.png", 36, f)
     a.no_chao("Banco1", P3 + "banco.png", 3 * 96 + 36, f)

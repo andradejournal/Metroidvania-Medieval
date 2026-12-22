@@ -3,7 +3,7 @@
 // ocrida_o01/o02.js (rampas do cais V3 e do elenco, todas de raster.js). Releitura autoral do
 // programa de afrescos do arcebispo Leão (1037–1056), novo em 1064: afresco, não mosaico, com
 // fundos azuis, molduras de ocre e vermelho, santos bispos de branco com cruzes pretas.
-// Pesquisa em docs/ARTE_OCRIDA.md. Sala de 1280x768, chão em y = 704; escadas de 32 px nas
+// Pesquisa em contexto/arte/ARTE_OCRIDA.md. Sala de 1280x768, chão em y = 704; escadas de 32 px nas
 // duas pontas (x 32..192 sobe, 1088..1248 desce), galerias em y 544 (192..416 e 864..1088).
 // A câmera mostra quase só y 360..768: o detalhe fica nessa faixa.
 //   nave_o03.png       1280x768  a igreja inteira atrás do jogador: chão de opus sectile,

@@ -105,11 +105,15 @@ let seed = 1064
 const rand = n => Math.floor((seed = seed * 16807 % 2147483647) / 2147483647 * n)
 const dome = (z, c, cx, cy, r) => { for (let y = -r; y <= 0; y++) { const w = Math.round(Math.sqrt(r * r - y * y)); z.rect(c, cx - w, cy + y, 2 * w + 1, 1) } }
 
+// Pedra clara de Ócrida (calcário do lago, com fiadas de tijolo): tons de corpo da rampa `pano`, um degrau
+// abaixo do pico para o personagem continuar sendo o ponto mais claro. ST[0] fica na junta escura.
+const ST = [K[0], P[1], P[2], P[3], P[4], P[5]]
+
 // Alvenaria mista: blocos de pedra em fiadas de 14 px (12 + junta) e, a cada `passo` px,
 // uma faixa de três fiadas de tijolo (3 px + junta de 1). `escuro` desce um tom (planos de trás).
 // `luz`: primeira linha de cada pedra mais clara (aresta de cima ao sol).
 function mista(z, x0, y0, w, h, { escuro = 0, passo = 56, fase = 0 } = {}) {
-	const pedra = [K[3 - escuro], K[2], K[2 - escuro]], junta = K[0], luz = K[4 - escuro]
+	const pedra = [ST[3 - escuro], ST[2], ST[2 - escuro]], junta = K[0], luz = ST[4 - escuro]
 	const tij = [C[3 - escuro], C[2], C[3 - escuro], C[4 - escuro]]
 	z.rect(junta, x0, y0, w, h)
 	let y = y0
@@ -143,9 +147,9 @@ function arco(z, cx, ya, r, e, escuro = 0) {
 		const d = Math.hypot(x - cx, y - ya)
 		if (d < r || d > r + e) continue
 		const ang = Math.atan2(ya - y, x - cx), k = Math.floor(ang / (Math.PI / 11))
-		let c = k % 2 ? C[4 - escuro] : K[4 - escuro]
+		let c = k % 2 ? C[4 - escuro] : ST[4 - escuro]
 		if (d > r + e - 1) c = K[0]
-		else if (d < r + 1) c = k % 2 ? C[2] : K[3 - escuro]
+		else if (d < r + 1) c = k % 2 ? C[2] : ST[3 - escuro]
 		z.px(c, x, y)
 	}
 }
@@ -153,11 +157,11 @@ function arco(z, cx, ya, r, e, escuro = 0) {
 // Ameias: merlões de `mw` com intervalos de `gap`, topo em y.
 function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 	for (let x = x0 + 2; x + mw <= x1; x += mw + gap) {
-		z.rect(K[0], x, y, mw, 14); z.rect(K[3 - escuro], x + 1, y + 1, mw - 2, 12)
-		z.rect(K[4 - escuro], x + 1, y + 1, mw - 2, 1); z.rect(K[4 - escuro], x + 1, y + 1, 1, 12)
+		z.rect(K[0], x, y, mw, 14); z.rect(ST[3 - escuro], x + 1, y + 1, mw - 2, 12)
+		z.rect(ST[4 - escuro], x + 1, y + 1, mw - 2, 1); z.rect(ST[4 - escuro], x + 1, y + 1, 1, 12)
 		z.rect(C[3], x + 1, y + 7, mw - 2, 2)                                   // tijolo no meio do merlão
 	}
-	z.rect(K[0], x0, y + 14, x1 - x0, 3); z.rect(K[4 - escuro], x0, y + 14, x1 - x0, 1)   // cordão
+	z.rect(K[0], x0, y + 14, x1 - x0, 3); z.rect(ST[4 - escuro], x0, y + 14, x1 - x0, 1)   // cordão
 }
 
 // ------------------------------------------------------------------ muralha
@@ -275,11 +279,27 @@ function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 		if (h > 20) { z.rect(F[1], x + w / 2 - 1, t + 8, 3, 5); z.rect(JAN, x + w / 2, t + 9, 1, 3) }
 	}
 	// Casas em socalcos encosta abaixo; telhados de quatro águas de telha canal (tons de longe).
+	// Reforma: fachadas com a face oeste acesa pelo sol baixo (rampa `pano`), reboco em dois tons,
+	// telhado de telha canal terracota (rampa `casco`) com a água de oeste mais clara e beiral
+	// em sombra; janelas acesas só nas casas mais fundas. Os tons ficam um degrau abaixo do
+	// primeiro plano para o casario continuar sendo fundo (parallax).
 	const casa = (x, w, topo, alt) => {
-		z.rect(F[2], x, topo, w, alt); z.rect(F[6], x, topo, 1, alt); z.rect(F[1], x + w - 1, topo, 1, alt)
-		for (let k = 0; k < 5; k++) z.rect(k < 2 ? F[7] : F[5], x - 2 + k, topo - 5 + k, w + 4 - 2 * k, 1)
-		z.rect(F[1], x - 2, topo, w + 4, 1)
-		for (let wx = x + 3; wx < x + w - 4; wx += 8) if (rand(3)) { z.rect(F[0], wx, topo + 4, 3, 4); if (rand(2)) z.rect(JAN, wx + 1, topo + 5, 1, 2) }
+		z.rect(F[3], x, topo, w, alt)                                              // reboco na sombra
+		z.rect(P[1], x, topo, Math.max(3, w >> 3), alt)                            // face oeste acesa
+		z.rect(P[2], x, topo, 1, alt)
+		z.rect(F[1], x + w - 2, topo, 2, alt)                                      // ombro leste, escuro
+		z.rect(F[2], x, topo + 6, w, 1)                                            // linha de sombra do beiral
+		for (let k = 0; k < 6; k++) {                                              // telhado de quatro águas
+			const l = x - 2 + k, r = w + 4 - 2 * k
+			z.rect(k < 2 ? C[4] : C[3], l, topo - 6 + k, r, 1)
+			if (k % 2 === 0) for (let tx = l + (k % 4); tx < l + r; tx += 4) z.px(C[2], tx, topo - 6 + k)   // sulcos das telhas
+		}
+		z.rect(C[5], x - 2, topo - 6, w >> 1, 1)                                    // cumeeira acesa a oeste
+		z.rect(C[0], x - 2, topo, w + 4, 1)                                         // sombra do beiral
+		for (let wx = x + 4; wx < x + w - 4; wx += 8) if (rand(3)) {
+			z.rect(F[0], wx, topo + 7, 3, 4)
+			if (rand(2)) z.rect(JAN, wx + 1, topo + 8, 1, 2)
+		}
 	}
 	// Igreja a meia encosta (a do monte de Plaošnik): nave, tambor e cúpula, abside para leste.
 	{

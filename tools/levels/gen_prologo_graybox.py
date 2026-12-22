@@ -3,7 +3,7 @@
 
 Fonte editável das cenas em scenes/environments/prologo/ e do mapa
 docs/level_design/prologo_graybox_mapa.svg. Geometria descartável: retângulos
-cinza, sem arte. Ver docs/Metroidvania_Medieval_Prologo_Level_Design.md (seção 3).
+cinza, sem arte. Ver contexto/level_design/Metroidvania_Medieval_Prologo_Level_Design.md (seção 3).
 
 Ligações:
 - LIGACOES_H: (A, B) liga A.E com B.W. Passagem horizontal, chegada em
@@ -37,7 +37,7 @@ MOD_W, MOD_H = 640, 384
 PISO = 64              # espessura do chão principal, a partir de f
 POCO_LARGURA = 64
 CHEGADA_DX = 96        # quanto a chegada fica longe do buraco
-# Medidas do M0 (docs/PROGRESS.md). Atualizar se a física mudar.
+# Medidas do M0 (contexto/projeto/PROGRESS.md). Atualizar se a física mudar.
 A_MEDIDO = 51.3
 J_MEDIDO = 89.4
 MAX_DESNIVEL = 0.7 * A_MEDIDO

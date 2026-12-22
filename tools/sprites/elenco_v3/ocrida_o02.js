@@ -93,11 +93,14 @@ let seed = 1064
 const rand = n => Math.floor((seed = seed * 16807 % 2147483647) / 2147483647 * n)
 const dome = (z, c, cx, cy, r) => { for (let y = -r; y <= 0; y++) { const w = Math.round(Math.sqrt(r * r - y * y)); z.rect(c, cx - w, cy + y, 2 * w + 1, 1) } }
 
+// Pedra clara de Ócrida (mesma de ocrida_o01.js): tons de corpo da rampa `pano`; K[0] e K[1] ficam como junta e sombra.
+const ST = [K[0], P[1], P[2], P[3], P[4], P[5]]
+
 // Alvenaria mista: blocos de pedra em fiadas de 14 px (12 + junta) e, a cada `passo` px,
 // uma faixa de três fiadas de tijolo (3 px + junta de 1). `escuro` desce um tom (planos de trás).
 // `luz`: primeira linha de cada pedra mais clara (aresta de cima ao sol).
 function mista(z, x0, y0, w, h, { escuro = 0, passo = 56, fase = 0 } = {}) {
-	const pedra = [K[3 - escuro], K[2], K[2 - escuro]], junta = K[0], luz = K[4 - escuro]
+	const pedra = [ST[3 - escuro], ST[2], ST[2 - escuro]], junta = K[0], luz = ST[4 - escuro]
 	const tij = [C[3 - escuro], C[2], C[3 - escuro], C[4 - escuro]]
 	z.rect(junta, x0, y0, w, h)
 	let y = y0
@@ -131,9 +134,9 @@ function arco(z, cx, ya, r, e, escuro = 0) {
 		const d = Math.hypot(x - cx, y - ya)
 		if (d < r || d > r + e) continue
 		const ang = Math.atan2(ya - y, x - cx), k = Math.floor(ang / (Math.PI / 11))
-		let c = k % 2 ? C[4 - escuro] : K[4 - escuro]
+		let c = k % 2 ? C[4 - escuro] : ST[4 - escuro]
 		if (d > r + e - 1) c = K[0]
-		else if (d < r + 1) c = k % 2 ? C[2] : K[3 - escuro]
+		else if (d < r + 1) c = k % 2 ? C[2] : ST[3 - escuro]
 		z.px(c, x, y)
 	}
 }
@@ -141,11 +144,11 @@ function arco(z, cx, ya, r, e, escuro = 0) {
 // Ameias: merlões de `mw` com intervalos de `gap`, topo em y.
 function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 	for (let x = x0 + 2; x + mw <= x1; x += mw + gap) {
-		z.rect(K[0], x, y, mw, 14); z.rect(K[3 - escuro], x + 1, y + 1, mw - 2, 12)
-		z.rect(K[4 - escuro], x + 1, y + 1, mw - 2, 1); z.rect(K[4 - escuro], x + 1, y + 1, 1, 12)
+		z.rect(K[0], x, y, mw, 14); z.rect(ST[3 - escuro], x + 1, y + 1, mw - 2, 12)
+		z.rect(ST[4 - escuro], x + 1, y + 1, mw - 2, 1); z.rect(ST[4 - escuro], x + 1, y + 1, 1, 12)
 		z.rect(C[3], x + 1, y + 7, mw - 2, 2)                                   // tijolo no meio do merlão
 	}
-	z.rect(K[0], x0, y + 14, x1 - x0, 3); z.rect(K[4 - escuro], x0, y + 14, x1 - x0, 1)   // cordão
+	z.rect(K[0], x0, y + 14, x1 - x0, 3); z.rect(ST[4 - escuro], x0, y + 14, x1 - x0, 1)   // cordão
 }
 
 
@@ -159,7 +162,7 @@ function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 	// Tambor e cúpula (atrás do telhado da nave).
 	const DX = 150, DR = 34, DT = 50                                    // topo do tambor
 	mista(z, DX - DR, DT, 2 * DR, NT - DT, { passo: 28, fase: 6 })
-	for (let y = DT; y < NT; y++) { z.px(K[5], DX - DR, y); z.px(K[4], DX - DR + 1, y); z.rect(K[1], DX + DR - 4, y, 4, 1) }
+	for (let y = DT; y < NT; y++) { z.px(K[5], DX - DR, y); z.px(ST[4], DX - DR + 1, y); z.rect(K[1], DX + DR - 4, y, 4, 1) }
 	for (let k = 0; k < 6; k++) {                                         // janelas do tambor entre pilastras
 		const x = DX - DR + 5 + k * 11
 		z.rect(K[0], x, DT + 12, 7, 22); dome(z, K[0], x + 3, DT + 12, 3)
@@ -181,7 +184,7 @@ function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 	mista(z, 0, NT, NX, H - NT, { fase: 10 })
 	const cega = (x, y, w, h, escuro = false) => {                     // nicho cego em arco, recuado
 		z.rect(K[0], x - 1, y, w + 2, h); dome(z, K[0], x + w / 2, y, w / 2 + 1)
-		for (let j = 0; j < h; j++) z.rect(j % 4 === 3 ? K[1] : (escuro ? K[1] : K[2]), x, y + j, w, 1)
+		for (let j = 0; j < h; j++) z.rect(j % 4 === 3 ? K[1] : (escuro ? K[1] : ST[2]), x, y + j, w, 1)
 		dome(z, K[1], x + w / 2, y, w / 2)
 		arco(z, x + w / 2, y, w / 2, 3)
 		z.rect(K[1], x, y, 2, h)                                            // sombra do recuo (luz de oeste)
@@ -192,15 +195,15 @@ function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 		cega(x, NT + 26, 34, 46)
 		z.rect(S[0], x + 7, NT + 34, 8, 26); dome(z, S[0], x + 11, NT + 34, 4)
 		z.rect(S[0], x + 19, NT + 34, 8, 26); dome(z, S[0], x + 23, NT + 34, 4)
-		z.rect(K[4], x + 16, NT + 30, 2, 32)                                 // colunelo
+		z.rect(ST[4], x + 16, NT + 30, 2, 32)                                 // colunelo
 		if (k % 2) { z.rect(JAN, x + 8, NT + 40, 6, 18); z.rect(JAN, x + 20, NT + 40, 6, 18) }
 	}
 	z.rect(C[3], 0, NT + 80, NX, 3); z.rect(C[5], 0, NT + 80, NX, 1)          // friso de tijolo
 	for (let x = 0; x < NX; x += 3) z.px(C[1], x, NT + 82)
 	// Registro de baixo: arcos cegos altos (até perto do chão).
 	for (let k = 0; k < 5; k++) cega(14 + k * 56, NT + 104, 34, H - NT - 112, true)
-	z.rect(K[3], 0, H - 8, NX, 8); z.rect(K[4], 0, H - 8, NX, 1)             // embasamento
-	for (let y = NT; y < H; y++) { z.px(K[5], 0, y); z.px(K[4], 1, y) }
+	z.rect(ST[3], 0, H - 8, NX, 8); z.rect(ST[4], 0, H - 8, NX, 1)             // embasamento
+	for (let y = NT; y < H; y++) { z.px(K[5], 0, y); z.px(ST[4], 1, y) }
 	// Telhado da nave (perfil): telha canal, beiral sobre cornija de tijolo.
 	for (let x = -2; x < NX + 4; x++) {
 		const t = NT - 14 + Math.round(Math.abs(x - XT) / XT * 6)
@@ -211,7 +214,7 @@ function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 	for (let x = 0; x < NX; x += 3) z.px(C[1], x, NT + 3)
 	// Nártex: mais baixo, avança um pouco (tom mais claro), portal em arco com a porta aberta.
 	mista(z, NX, NXT, W - NX, H - NXT, { passo: 56, fase: 30 })
-	for (let y = NXT; y < H; y++) { z.px(K[5], NX, y); z.px(K[4], NX + 1, y) }
+	for (let y = NXT; y < H; y++) { z.px(K[5], NX, y); z.px(ST[4], NX + 1, y) }
 	for (let y = NT; y < NXT; y++) for (let x = NX; x < W; x++) z.clear(x, y)   // céu acima do nártex
 	for (let x = NX - 2; x < W; x++) {
 		const t = NXT - 10 + Math.round((x - NX) / (W - NX) * 3)
@@ -232,8 +235,8 @@ function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 	// Folhas da porta abertas para dentro, vistas de quina nas ombreiras.
 	for (const x of [PX - PR, PX + PR - 6]) { z.rect(M[2], x, PY - 4, 6, H - PY + 4); z.rect(M[4], x, PY - 4, 1, H - PY + 4); z.rect(FE[2], x, PY + 12, 6, 2); z.rect(FE[2], x, PY + 44, 6, 2) }
 	arco(z, PX, PY, PR, 6)
-	for (let y = PY; y < H; y++) { z.rect(K[4], PX - PR - 6, y, 6, 1); z.px(K[5], PX - PR - 6, y); z.rect(K[3], PX + PR, y, 6, 1); z.px(K[0], PX + PR + 5, y) }
-	z.rect(K[4], PX - PR - 7, PY, PR * 2 + 14, 2); z.rect(K[5], PX - PR - 7, PY, PR * 2 + 14, 1)   // lintel sob o tímpano
+	for (let y = PY; y < H; y++) { z.rect(ST[4], PX - PR - 6, y, 6, 1); z.px(K[5], PX - PR - 6, y); z.rect(ST[3], PX + PR, y, 6, 1); z.px(K[0], PX + PR + 5, y) }
+	z.rect(ST[4], PX - PR - 7, PY, PR * 2 + 14, 2); z.rect(K[5], PX - PR - 7, PY, PR * 2 + 14, 1)   // lintel sob o tímpano
 	// Tímpano: a Virgem com o Menino em mosaico, fundo de ouro.
 	for (let y = PY - PR + 1; y < PY; y++) for (let x = PX - PR + 1; x < PX + PR; x++) {
 		if (Math.hypot(x - PX + 0.5, y - PY) > PR - 1) continue
@@ -250,6 +253,77 @@ function ameias(z, x0, x1, y, mw = 14, gap = 8, escuro = 0) {
 	z.rect(C[4], 318, 166, 3, 14); z.rect(C[4], 313, 171, 13, 3)
 	z.rect(K[0], 382, 172, 8, 16); dome(z, K[0], 386, 172, 4); z.rect(S[0], 383, 173, 6, 14)
 	z.save('fachada_o02.png')
+}
+
+// ------------------------------------------------------------------ arcada de Ócrida
+// Pórtico do pátio (fundo da camada jogável, sem colisão), no lugar da arcada da P03 nas salas
+// O01 e O02. Mesmas medidas (vão 96x152, pilar 14, arco de raio 41 com centro em y 72), mas na
+// família de Ócrida: coluna de mármore com capitel, arco de aduelas alternadas de pedra e
+// tijolo, parede do fundo em alvenaria mista na sombra, telhado de telha canal terracota.
+const AH = 152, AYI = 72, AR = 41, PW = 14
+function telhadoO(z, x0, x1) {
+	for (let x = x0; x < x1; x++) {
+		const tel = x % 6
+		for (let y = 0; y < 8; y++) {
+			let c = tel < 2 ? C[4] : tel < 4 ? C[3] : C[2]
+			if (y === 0) c = tel < 3 ? C[6] : C[5]
+			if (y >= 6) c = tel < 3 ? C[2] : C[1]
+			if (y === 7) c = C[0]
+			z.px(c, x, y)
+		}
+	}
+	z.rect(P[5], x0, 8, x1 - x0, 1); z.rect(P[4], x0, 9, x1 - x0, 3); z.rect(P[2], x0, 12, x1 - x0, 1)
+	for (let x = x0; x < x1; x += 3) { z.rect(P[3], x, 13, 2, 2); z.rect(K[0], x + 2, 13, 1, 2) }   // dentículos
+	z.rect(K[0], x0, 15, x1 - x0, 1)
+}
+function colunaO(z, x0) {
+	const cx0 = x0 + 2                                                            // fuste de 10 px
+	for (let y = AYI; y < AH - 8; y++) {
+		z.rect(P[4], cx0, y, 10, 1); z.px(P[5], cx0 + 1, y); z.px(P[6], cx0 + 2, y)
+		z.rect(P[3], cx0 + 6, y, 3, 1); z.px(P[1], cx0 + 9, y)
+		if ((y * 5 + 3) % 17 === 0) z.rect(P[3], cx0 + 3, y, 3, 1)               // veio do mármore
+	}
+	z.rect(K[0], x0, AYI - 8, PW, 9)                                              // capitel coríntio
+	z.rect(P[4], x0 + 1, AYI - 7, PW - 2, 6); z.rect(P[5], x0 + 1, AYI - 7, PW - 2, 1); z.rect(P[2], x0 + PW - 4, AYI - 6, 3, 5)
+	z.rect(P[6], x0 + 3, AYI - 4, 2, 2); z.rect(P[3], x0 + 7, AYI - 4, 3, 1)      // acantos
+	z.rect(P[3], x0 + 2, AYI - 1, 10, 2)
+	z.rect(K[0], x0, AH - 8, PW, 8)                                               // base
+	z.rect(P[4], x0 + 1, AH - 7, PW - 2, 6); z.rect(P[5], x0 + 1, AH - 7, PW - 2, 1); z.rect(P[2], x0 + PW - 4, AH - 6, 3, 5)
+}
+{
+	const W = 96, z = canvas(W, AH); seed = 3204
+	const cx = PW + AR
+	const dentro = (x, y) => y > 15 && ((y >= AYI && x >= PW) || ((x + 0.5 - cx) ** 2 + (y + 0.5 - AYI) ** 2 < AR * AR))
+	const frente = canvas(W, AH), fundo = canvas(W, AH)
+	mista(frente, 0, 16, W, AH - 16, { passo: 42, fase: 6 })
+	mista(fundo, 0, 16, W, AH - 16, { escuro: 2, passo: 42, fase: 20 })
+	for (let y = 0; y < AH; y++) for (let x = 0; x < W; x++) {
+		if (dentro(x, y)) {
+			let c = fundo.get(x, y)
+			// A sombra do pilar cai para leste e o alto do vão fica no escuro.
+			const sombra = (x < PW + 8 ? 1 : 0) + (y < AYI - 8 ? 1 : 0)
+			if (c >= 0 && sombra >= 1) c = sombra >= 2 ? S[2] : S[3]
+			if (y >= AH - 5) c = y === AH - 5 ? P[3] : P[2]                       // lajes ao pé
+			if (c >= 0) z.px(c, x, y)
+		} else {
+			const c = frente.get(x, y)
+			if (c >= 0) z.px(c, x, y)
+		}
+	}
+	telhadoO(z, 0, W)
+	arco(z, cx, AYI, AR, 8)
+	colunaO(z, 0)
+	z.save('arcada_vao_o02.png')
+}
+{
+	const z = canvas(PW, AH); seed = 3205
+	const frente = canvas(PW, AH)
+	mista(frente, 0, 16, PW, AYI - 8 - 16, { passo: 42, fase: 6 })
+	for (let y = 0; y < AH; y++) for (let x = 0; x < PW; x++) { const c = frente.get(x, y); if (c >= 0) z.px(c, x, y) }
+	telhadoO(z, 0, PW)
+	colunaO(z, 0)
+	z.rect(K[0], PW - 1, 0, 1, AH)
+	z.save('arcada_fim_o02.png')
 }
 
 // ------------------------------------------------------------------ fiale (fonte)
