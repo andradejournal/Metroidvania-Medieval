@@ -8,7 +8,7 @@ Cada módulo é uma receita. Leia só os que o pedido usa. Todos obedecem à reg
 
 **Entrada:** pasta/sala/família a reformar, versão atual e ativos consumidores.
 
-1. Leia `AGENTS.md`, `CLAUDE.md`, `docs/ART_DIRECTION.md`, a seção relevante de `docs/ASSET_LIST.md` e a parte mais recente de `docs/PROGRESS.md`.
+1. Leia `AGENTS.md`, `CLAUDE.md`, `contexto/arte/ART_DIRECTION.md`, a seção relevante de `contexto/projeto/ASSET_LIST.md` e a parte mais recente de `contexto/projeto/PROGRESS.md`.
 2. Faça inventário por função: piso jogável, parede de fundo, arquitetura, prop, faixa de parallax, foreground, efeito e interface. Identifique os arquivos realmente carregados pelo Godot e os geradores; marque assets antigos ou fora de cena. Verifique `git status` para evitar misturar trabalhos em andamento.
 3. Observe a sala em 1× e 3× e escolha de uma a três referências locais que ensinem algo pertinente. Registre três decisões: o que chama atenção na referência, qual princípio aproveitar e como ele será original na sala atual.
 4. Escolha o lote pelo impacto e dependências. Um piso comum pode exigir revisão de várias cenas; uma janela decorativa pode ser isolada. Se nenhuma mudança concreta melhora a cena, preserve a peça.
@@ -122,7 +122,7 @@ Cada módulo é uma receita. Leia só os que o pedido usa. Todos obedecem à reg
 
 **Use apenas em uma solicitação que abranja áudio.** As referências analisadas são imagens, portanto não fornecem exemplos sonoros. A intenção musical e ambiental deve ser derivada do projeto, da região e da situação narrativa.
 
-- Inspecione `assets/audio/music/`, `assets/audio/sfx/`, `tools/audio/gen_music.py`, `tools/audio/gen_sfx.py`, `scripts/core/music_player.gd` e os sons/inventário registrados em `docs/ASSET_LIST.md`.
+- Inspecione `assets/audio/music/`, `assets/audio/sfx/`, `tools/audio/gen_music.py`, `tools/audio/gen_sfx.py`, `scripts/core/music_player.gd` e os sons/inventário registrados em `contexto/projeto/ASSET_LIST.md`.
 - Defina textura sonora apropriada ao local (água e madeira do porto, vento e folhagem do vale, vento seco da montanha, gotejamento reverberante de catacumbas). Preserve a faixa musical e a identidade litúrgica quando já definidas.
 - Produza sons originais com duração, loops, níveis e sincronização apropriados. Compare em jogo o equilíbrio entre ambiente, música e ações; valide entradas, transições, ausência de clipping e repetições incômodas.
 

@@ -186,11 +186,11 @@ fina; passagem baixa (teto); abismo (`KillZone`); oratório (cura e retorno); NP
 **Falta para a Beta 1:**
 
 1. **Câmera vertical.** O mundo atual tem uma tela de altura. M1, a muralha e a cisterna
-   exigem câmera que sobe e desce (já registrado em `docs/PROGRESS.md`).
+   exigem câmera que sobe e desce (já registrado em `contexto/projeto/PROGRESS.md`).
 2. **Múltiplas salas ou mundo grande.** O `cais_jogavel` é um mundo de 1920x360. A Beta 1 precisa
    de algo maior (ou de transições entre salas). É preciso decidir o formato.
 3. **Gatilho do Portão.** O portão precisa ler a Chave. Hoje o `Player` ainda não usa o
-   `Inventory` (`docs/PROGRESS.md`). Esta é a ligação que falta.
+   `Inventory` (`contexto/projeto/PROGRESS.md`). Esta é a ligação que falta.
 4. **IA do Devotano.** Ou uma IA nova, ou o Reanimado com outro visual.
 5. **Guardião:** parâmetros e fases do chefe.
 6. **Cisterna e muralha:** arte nova (ASSET_LIST ainda não tem essas áreas). O cais atual

@@ -115,7 +115,7 @@ A arte é escrita como **mapas de pixel em código** (`tools/`), por um modelo d
 sem ferramenta de desenho à mão. Isso garante paleta e escala consistentes, mas
 tem um teto de qualidade abaixo de um pixel artist humano em Aseprite, sobretudo
 em rostos, mãos, dobras de tecido e animação orgânica. Todo asset que não atingir
-o padrão é marcado em `docs/ASSET_LIST.md` com o status **SUBSTITUIR**.
+o padrão é marcado em `contexto/projeto/ASSET_LIST.md` com o status **SUBSTITUIR**.
 
 Os personagens não seguem mais esse pipeline: o elenco V3 veio de ilustrações em alta
 resolução reduzidas e retocadas na grade por código (`tools/sprites/elenco_v3/`, Node.js +

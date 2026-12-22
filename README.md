@@ -7,8 +7,8 @@ e portão). Niketas anda, corre, pula, se esquiva, defende, apara e luta contra 
 Reanimado num cais bizantino jogável (tela interna 640x360), e atravessa para a Fase Beta 1.
 Há música ambiente nas três áreas (tecla **M** liga/desliga) e um graybox do Prólogo (Via
 Egnatia) em construção. As animações ainda são provisórias (poses estáticas). Veja o andamento em
-[docs/PROGRESS.md](docs/PROGRESS.md) e o que falta desenhar em
-[docs/ANIMATION_MANIFEST.md](docs/ANIMATION_MANIFEST.md).
+[contexto/projeto/PROGRESS.md](contexto/projeto/PROGRESS.md) e o que falta desenhar em
+[contexto/arte/ANIMATION_MANIFEST.md](contexto/arte/ANIMATION_MANIFEST.md).
 
 ## Requisitos
 

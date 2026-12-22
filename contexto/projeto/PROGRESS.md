@@ -74,12 +74,8 @@
 **Ainda pendente:** rostos mínimos e a qualidade geral abaixo da referência premium
 (limite do pipeline). A fonte do F1 tem kerning irregular, então precisa de uma fonte bitmap própria.
 
-### 2026-12-21: Laboratório `arte_experimental/`
-- Pasta para testes de arte de personagem mais trabalhada, **não oficial**, usada também
-  com o Codex. Uma subpasta por personagem, versões numeradas e `NOTAS.md` por personagem.
-- Protegida: nenhuma sessão mexe nela sem permissão do usuário (`CLAUDE.md`, `AGENTS.md`
-  na raiz e regra `ask` em `.claude/settings.json`). `.gdignore` mantém a pasta fora do Godot.
-- Regras internas em `arte_experimental/AGENTS.md`. Promover uma versão para `assets/` é decisão do usuário.
+### 2026-12-22: Remoção de `arte_experimental/`
+- Pasta apagada a pedido do dono (continua no histórico do git). Regras de proteção retiradas de `CLAUDE.md`, `AGENTS.md`, índice e prompts.
 
 ### 2026-12-21: Etapa 3 (Cais Imperial v1)
 - `tools/lib/draw.py`: faixas com dither de Bayer, polígonos, elipses, cordas.
@@ -114,7 +110,7 @@
 ### 2026-12-21: Promoção do elenco V3 e tela 640x360
 - Os sprites em ASCII ficaram abaixo do padrão (limite do pipeline). O dono trouxe pacotes do
   ChatGPT: V2 (pixel art desenhada por código) e V3 (ilustrações em alta resolução reduzidas e
-  retocadas na grade). Os dois estão guardados em `arte_experimental/referencias/`; promoveu-se o V3.
+  retocadas na grade). Promoveu-se o V3 (os pacotes ficavam em `arte_experimental/`, removida em 2026-12-22).
 - **Tela interna 640x360** (era 480x270), janela 1920x1080 (3x). Escala inspirada no Blasphemous 2.
 - 10 personagens em `assets/characters/` e `assets/enemies/`, 4 variantes cada (`equipado`/`livre`
   × `d`/`e`), células 96x80, pés na linha 79, paleta própria. Fonte em `tools/sprites/elenco_v3/`.
@@ -234,7 +230,7 @@ dano, desequilíbrio depois do parry e morte. Tem 40 de vida, então o combo com
 
 **Animação:** `SpriteAnimator` lê o manifesto `data/animations/{niketas,reanimado}.json` e usa a folha da
 animação quando ela existe. Sem a folha, mostra a pose estática (equipado ou livre) marcada como PROVISÓRIA,
-sem deformação. Documentação completa em `docs/ANIMATION_MANIFEST.md`.
+sem deformação. Documentação completa em `contexto/arte/ANIMATION_MANIFEST.md`.
 
 **Câmera** (`FollowCamera`): zona morta horizontal e vertical, antecipação de 26 px, suavização exponencial,
 a vertical só acompanha no chão (sem tremor em pulos curtos), limites do mundo, arredondamento para pixel e
@@ -263,7 +259,7 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 **Limitações e pendências:**
 - [x] Niketas: 26 animações entregues (`assets/characters/niketas/anim/`, pacote Niketas_Beta01, 2026-12-21). Os PNGs batem com o manifesto (quadros, 96x80, pés na linha 79) e o teste de movimento passa (38/38). A versão `_e` é espelho por quadro, inclusive monograma e gesto do `pray`; precisa de retoque. `turn`, `death` e `ledge_climb` pedem revisão no cenário. Falta ainda ver tudo rodando em jogo.
 - [ ] Reanimado: 7 animações ainda provisórias
-  (`docs/ANIMATION_MANIFEST.md`). Agachado, pendurado e rezando mostram a pose em pé.
+  (`contexto/arte/ANIMATION_MANIFEST.md`). Agachado, pendurado e rezando mostram a pose em pé.
 - [x] Sem áudio: o parry ainda não tem som metálico. (resolvido: SFX do jogador, 2026-12-21)
 - [ ] O `Player` tem vida própria e ainda não usa o `Health` nem o `Inventory` da cena de teste de HP. Falta unificar.
 - [ ] O boneco, o oratório, a escada e a cantaria jogável são funcionais, mas não passaram por revisão de arte (etapa 7).
@@ -272,7 +268,7 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 - [ ] Fonte padrão em tamanho 8 no HUD, no diálogo e no painel. Falta a fonte bitmap.
 
 ### 2026-12-21: Level design da Fase Beta 1 (análise e rascunhos, sem código)
-- `docs/LEVEL_DESIGN_BETA1.md`: análise de princípios de metroidvania (hub, chave-fechadura,
+- `contexto/level_design/LEVEL_DESIGN_BETA1.md`: análise de princípios de metroidvania (hub, chave-fechadura,
   descanso espaçado, atalho de volta, ensinar-testar-virar) e descrição da **Fase Beta 1: O Cais e
   a Muralha**. 6 salas na superfície, 4 na cisterna, 1 arena. Loop central: a Chave da poterna
   fica na cisterna e abre o Portão da muralha, com atalho de volta pelo poço.
@@ -309,7 +305,7 @@ constantes foram restauradas, mantendo as ações `hp_*` e `inv_*`.
 
 ### 2026-12-21: Fase Beta 1 montada (O Cais e a Muralha)
 - `scenes/environments/fase_beta1.tscn`, gerada por `tools/levels/gen_fase_beta1.py` a partir do desenho em
-  `docs/LEVEL_DESIGN_BETA1.md`. Mundo de 3840x920 com câmera vertical: superfície, muralha e cisterna.
+  `contexto/level_design/LEVEL_DESIGN_BETA1.md`. Mundo de 3840x920 com câmera vertical: superfície, muralha e cisterna.
 - Novos scripts: `locked_gate.gd` (portão que abre com o item no inventário), `item_pickup.gd` (item no mundo
   que vai para o `Inventory`), `backdrop_rect.gd` (fundo chapado) e `fase_beta1.gd` (H usa um consumível).
 - `Player.heal(amount)` adicionado. O `Niketas` da fase tem um nó `Inventory`.
@@ -412,7 +408,7 @@ Ainda diferente do documento: P01 sem margem de água; P04 sem o muro; P03 com n
 
 ## Referências abertas de cenário (2026-12-21)
 
-Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copiada do pacote "Assets_Abertos_Via_Egnatia" trazido pelo dono. Só PNGs de packs **CC0**: Ansimuz (igreja e coleção: castelo, castelo escuro, cidade noturna), Stony Tiles 32 px, karsiori Mountains e Woods, Forest Pass. Origem, autores e links em `referencias_abertas/CREDITOS.md`; não exigem crédito.
+Pasta nova `referencias_abertas/` (hoje `referencias/terceiros/`) (com `.gdignore`, o Godot não importa), copiada do pacote "Assets_Abertos_Via_Egnatia" trazido pelo dono. Só PNGs de packs **CC0**: Ansimuz (igreja e coleção: castelo, castelo escuro, cidade noturna), Stony Tiles 32 px, karsiori Mountains e Woods, Forest Pass. Origem, autores e links em `referencias_abertas/CREDITOS.md`; não exigem crédito.
 - Uso: base de forma, material e composição. A arte final é redesenhada com as cores do jogo (a P01 segue as cores do cais V3, decisão do dono) e na escala do jogo; nada é ampliado nem recolorido direto para `assets/`. Os tiles do Ansimuz são de 16 px e não devem ser ampliados 2×.
 - Fora: SeaHook (CC BY 4.0, exigiria crédito; as peças de madeira do cais serão feitas do zero), Kenney e Cam Tatz (não são pixel art), RottingPixels e carroça Pixor (estilo/vista).
 - Lista de peças da P01 aprovada pelo dono: reaproveita o cais V3 e acrescenta navio mercante, prancha de desembarque, borda com água, degrau de cantaria, tábuas sobre estacas, arco da saída leste, muralhas de Dirráquio no fundo (camada nova sobre o céu e mar do V3) e amarras. Começa pelo navio.
@@ -698,7 +694,7 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
 
 ### O01 (Portão urbano de Ócrida) com arte na cena (2026-12-21)
 
-- Pesquisa histórica de Santa Sofia e lista de peças de O01–O03 em `docs/ARTE_OCRIDA.md`, aprovada pelo dono. Ordem: O01 → O02 → O03.
+- Pesquisa histórica de Santa Sofia e lista de peças de O01–O03 em `contexto/arte/ARTE_OCRIDA.md`, aprovada pelo dono. Ordem: O01 → O02 → O03.
 - Gerador novo `tools/sprites/elenco_v3/ocrida_o01.js` (4 peças, cores do cais V3) e montagem em `tools/levels/arte_ocrida.py`,
   ligada ao `gen_prologo_graybox.py` por `instala(globals())`. Fica fora do gerador principal para não disputá-lo com as outras salas.
   A colisão é a do graybox.
@@ -844,3 +840,9 @@ Quatro sistemas novos no jogador, todos com parâmetros em `data/player/niketas_
 
 Pendente: arte e animação das 5 poses novas (`up_attack`, `charge`, `heavy_attack`, `plunge`, `execute` estão no manifesto como PROVISÓRIAS), sons próprios, botão `heavy` nos controles de toque, execução nos outros inimigos, orações, cura por frasco e posturas.
 Teste: `scripts/debug/golpes_especiais_test.gd` (18 verificações); `movement_test.gd` segue com 42.
+
+## Reforma de Ócrida a partir do Kit_Ocrida (2026-12-22): piloto da O01, em revisão
+
+Referências do ChatGPT em `referencias/chatgpt/O/ocrida/` (conceito V2, atlas de arquitetura e props; só inspiração, nada copiado).
+Piloto: `casario_o01.png` (gerador `tools/sprites/elenco_v3/ocrida_o01.js`), com telhado de telha canal terracota, face oeste das casas acesa pelo sol e beiral em sombra, só com as rampas V3 do gerador. Compartilhado com a O02.
+Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` com fiadas de tijolo, como no atlas; constante `ST` no gerador). Fachada da catedral da O02 (`fachada_o02.png`, `ocrida_o02.js`) com a mesma pedra clara. Pórtico novo de Ócrida (`arcada_vao_o02.png`, `arcada_fim_o02.png`: coluna de mármore, arco de aduelas pedra/tijolo, telhado terracota), usado na O01 e na O02 em vez da arcada da P03 (`arte_ocrida.py`); a P03 não mudou. Pendente, aguardando aprovação do dono: Santa Sofia (O03). Colisão e entradas não mudaram. Capturas: `docs/screenshots/o01_cena_*`.

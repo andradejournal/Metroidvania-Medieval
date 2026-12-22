@@ -382,7 +382,7 @@ A **D08 (arena) continua graybox** até existir o guardião B01.
 
 ### O01: Portão urbano de Ócrida (lista aprovada pelo dono em 2026-12-21)
 
-Pesquisa e lista das três salas de Ócrida: `docs/ARTE_OCRIDA.md`. Mesmas cores do cais V3 (nenhuma cor nova);
+Pesquisa e lista das três salas de Ócrida: `contexto/arte/ARTE_OCRIDA.md`. Mesmas cores do cais V3 (nenhuma cor nova);
 Ócrida se distingue pela **alvenaria mista** (fiadas de pedra com faixas de tijolo da rampa `casco`) e pelos
 arcos de aduelas alternadas. Gerador: `node tools/sprites/elenco_v3/ocrida_o01.js` → `assets/environment/ocrida_o01/`.
 Na cena: `arte_o01()` em `tools/levels/arte_ocrida.py` (ligado por `instala`, como as catacumbas).

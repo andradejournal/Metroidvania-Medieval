@@ -294,16 +294,16 @@ Rota estrutural: D01→D02→D03→D04→D06→D07→D08→D01
 Ramal opcional:  D03↔D05
 ```
 
-| Sala | Módulos | Geometria bruta e percurso |
-|---|---:|---|
-| D01 – Vestíbulo | 1×2 | Entrada pelo topo; corredor E; acesso físico ao atalho por baixo, inicialmente fechado. |
-| D02 – Cripta | 2×1 | Corredor baixo, dois patamares e recuo lateral; descida segura para D03. |
-| D03 – Poço | 1×3 | Plataforma central e patamares alternados. Saída inferior para D04 e lateral E para D05. Deve ser possível subir usando o kit básico. |
-| D04 – Ossuário | 2×2 | Galeria larga inferior, pequenas plataformas intermediárias; conexão a D03 e corredor para D06. |
-| D05 – Fosso lateral | 1×2 | Ramal opcional, descida curta, nicho isolado e retorno pelo mesmo acesso. |
-| D06 – Celas | 2×1 | Corredor com reentrâncias laterais rasas e saída de subida para D07. |
-| D07 – Câmara ritual | 2×2 | Salão de pé-direito alto, plataforma superior de observação, subida para D08. |
-| D08 – Arena | 2×2 | Piso central largo, duas extremidades de recuo e acesso superior ao atalho para D01. |
+| Sala                | Módulos | Geometria bruta e percurso                                                                                                            |
+| ------------------- | ------: | ------------------------------------------------------------------------------------------------------------------------------------- |
+| D01 – Vestíbulo     |     1×2 | Entrada pelo topo; corredor E; acesso físico ao atalho por baixo, inicialmente fechado.                                               |
+| D02 – Cripta        |     2×1 | Corredor baixo, dois patamares e recuo lateral; descida segura para D03.                                                              |
+| D03 – Poço          |     1×3 | Plataforma central e patamares alternados. Saída inferior para D04 e lateral E para D05. Deve ser possível subir usando o kit básico. |
+| D04 – Ossuário      |     2×2 | Galeria larga inferior, pequenas plataformas intermediárias; conexão a D03 e corredor para D06.                                       |
+| D05 – Fosso lateral |     1×2 | Ramal opcional, descida curta, nicho isolado e retorno pelo mesmo acesso.                                                             |
+| D06 – Celas         |     2×1 | Corredor com reentrâncias laterais rasas e saída de subida para D07.                                                                  |
+| D07 – Câmara ritual |     2×2 | Salão de pé-direito alto, plataforma superior de observação, subida para D08.                                                         |
+| D08 – Arena         |     2×2 | Piso central largo, duas extremidades de recuo e acesso superior ao atalho para D01.                                                  |
 
 ```text
  D03 — poço vertical      D04 — galeria           D08 — arena e atalho

@@ -4,23 +4,14 @@ Metroidvania medieval 2D em Godot 4.4+ / GDScript. Fase atual: **Beta 0.1
 (movimentação e combate) e Beta 1 (primeira fase com cisterna, chave e portão)** de Niketas (Apúlia, 1064). Já tem movimento,
 combo, esquiva, defesa e parry, o Reanimado com IA simples, interações (NPCs, oratório,
 escada, bordas), HUD mínimo e debug F1–F9. Niketas tem 26 animações; o Reanimado ainda é
-provisório: veja `docs/ANIMATION_MANIFEST.md`.
+provisório: veja `contexto/arte/ANIMATION_MANIFEST.md`.
 
 **O jogo principal começa no Prólogo** (`run/main_scene` = `scenes/environments/prologo/P01_cais.tscn`).
 Cais jogável, Fase Beta 1 e demais mapas são só de teste.
 
-Antes de trabalhar, leia: `docs/PROGRESS.md` (onde estamos),
-`docs/ART_DIRECTION.md` (regras de arte) e `docs/ASSET_LIST.md` (o que falta).
+Antes de trabalhar, leia: `contexto/projeto/PROGRESS.md` (onde estamos),
+`contexto/arte/ART_DIRECTION.md` (regras de arte) e `contexto/projeto/ASSET_LIST.md` (o que falta).
 Ao terminar, atualize `PROGRESS.md` e o status em `ASSET_LIST.md`.
-
-## Pasta protegida: `arte_experimental/`
-
-Laboratório de arte de personagem, mais trabalhada e **não oficial** (usado também
-com o Codex). **Não crie, edite, mova nem apague nada nela sem permissão explícita
-do usuário nesta conversa**, nem mesmo para "consertar" ou "promover" arte. Pode lê-la
-quando for pedido. Nada do projeto referencia a pasta (`.gdignore`). Promover uma
-versão para `assets/` só por pedido do usuário. As regras internas estão em
-`arte_experimental/AGENTS.md`.
 
 ## Divisão de modelos (economia)
 
@@ -60,7 +51,7 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 - Godot instalado em `~/.local/bin/godot` (4.8).
 - Origem dos personagens: centro dos pés. Chão do cais provisório: y = 288.
 - **Fase Beta 1** (O Cais e a Muralha): `scenes/environments/fase_beta1.tscn`, mundo 3840x920 com
-  câmera vertical, gerada por `tools/levels/gen_fase_beta1.py` a partir de `docs/LEVEL_DESIGN_BETA1.md`.
+  câmera vertical, gerada por `tools/levels/gen_fase_beta1.py` a partir de `contexto/level_design/LEVEL_DESIGN_BETA1.md`.
   Edite o gerador, não a cena. Loop: Chave da poterna (cisterna) abre o Portão da muralha.
 - Cena do protótipo: `scenes/environments/cais_jogavel.tscn` (Beta 0.1, mundo 1920x360,
   chão em y = 288). As peças vêm de `tools/sprites/elenco_v3/cais_jogavel.js`, com as cores
@@ -100,7 +91,7 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
 - SFX do jogador: `PlayerAudio` (`player.audio`, `scripts/player/player_audio.gd`) escuta estados, hitbox e
   quadro do sprite (passos). WAV gerados por `tools/audio/gen_sfx.py` em `assets/audio/sfx/`.
 - Prólogo (Via Egnatia): graybox em `scenes/environments/prologo/`, gerado por
-  `tools/levels/gen_prologo_graybox.py` a partir de `docs/Metroidvania_Medieval_Prologo_Level_Design.md`.
+  `tools/levels/gen_prologo_graybox.py` a partir de `contexto/level_design/Metroidvania_Medieval_Prologo_Level_Design.md`.
   Medidas do controlador (M0): `scripts/debug/m0_medicao_saltos.gd`. Edite o gerador, não as cenas.
 - Em `.tscn` escrito à mão, as propriedades de script vêm **depois** da linha `script =`;
   antes dela o Godot as descarta sem avisar.
