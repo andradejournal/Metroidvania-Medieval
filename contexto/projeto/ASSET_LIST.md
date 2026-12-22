@@ -76,6 +76,10 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 
 ## Fundos (parallax)
 
+> **2026-12-22:** os fundos de parallax do Prólogo (`ceu_mar`, `muralhas`, `fachadas`, `portao_p04/fundo`, `fundo_vale`, `colinas`,
+> `bosque`, `fundo_montanha`, `serras`, `pinhal`, `fundo_ocrida`, `casario_o01`, `casario_rural`) foram trocados pelos feitos das pranchas do
+> ChatGPT (`tools/sprites/atlas_chatgpt/fundos_chatgpt.py`), mesmo quadro e caminho. Status: RASCUNHO (ChatGPT). Antigos em `assets/assets_antigos/`.
+
 > Tudo abaixo é do Cais Imperial v1, desenhado para 480x270 e personagens de 44 px.
 > Está **posto de lado** e precisa ser refeito na escala nova (status efetivo: SUBSTITUIR).
 

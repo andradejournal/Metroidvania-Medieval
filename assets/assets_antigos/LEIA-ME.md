@@ -89,3 +89,25 @@ Atenção: os geradores JS/Python de `tools/sprites/` que escreviam os antigos (
 | `environment/cais_p02/janela.png` | `chatgpt/P/janela_armazem.png` (encaixada em 40x64) | troca direta |
 | `environment/cais_p02/portal.png` | `chatgpt/P/arco_armazem.png` (encaixada em 112x136) | troca direta |
 | `environment/props/cais_v3/sacos_empilhados.png` | `chatgpt/V/sacos.png` (encaixada em 27x20) | troca direta |
+
+## Fundos (camadas de parallax)
+
+Feitos por `tools/sprites/atlas_chatgpt/fundos_chatgpt.py` a partir das pranchas de cenário do ChatGPT
+(`referencias/chatgpt/<L>/*_<area>.png`), no mesmo quadro do antigo e com o chão da prancha na linha do
+chão da cena. Os geradores antigos destes fundos, `cais_jogavel.js`, `cais_p01.js`, `praca_p03.js`, `portao_p04.js`, `vale_v.js`, `montanha_m.js`, `povoado_h.js` e `ocrida_o01.js` (em `tools/sprites/elenco_v3/`), os sobrescreveriam.
+
+| Oficial (antigo está aqui) | Fundo novo (origem) | Estado |
+|---|---|---|
+| `environment/montanha_m/fundo_montanha.png` | `chatgpt/M/fundo_montanha.png` (640x384) | já arquivado |
+| `environment/montanha_m/serras.png` | `chatgpt/M/serras.png` (640x300) | já arquivado |
+| `environment/montanha_m/pinhal.png` | `chatgpt/M/pinhal.png` (640x170) | já arquivado |
+| `environment/vale_v/fundo_vale.png` | `chatgpt/V/fundo_vale.png` (640x384) | já arquivado |
+| `environment/vale_v/colinas.png` | `chatgpt/V/colinas.png` (640x204) | já arquivado |
+| `environment/vale_v/bosque.png` | `chatgpt/V/bosque.png` (640x150) | já arquivado |
+| `environment/cais_jogavel/ceu_mar.png` | `chatgpt/P/ceu_mar.png` (640x360) | já arquivado |
+| `environment/cais_p01/muralhas.png` | `chatgpt/P/muralhas.png` (640x64) | já arquivado |
+| `environment/praca_p03/fachadas.png` | `chatgpt/P/fachadas.png` (640x144) | já arquivado |
+| `environment/portao_p04/fundo.png` | `chatgpt/P/fundo_p04.png` (640x768) | já arquivado |
+| `environment/ocrida_o01/fundo_ocrida.png` | `chatgpt/O/fundo_ocrida.png` (640x360) | já arquivado |
+| `environment/ocrida_o01/casario_o01.png` | `chatgpt/O/casario_o01.png` (640x220) | já arquivado |
+| `environment/povoado_h/casario_rural.png` | `chatgpt/H/casario_rural.png` (640x144) | já arquivado |
