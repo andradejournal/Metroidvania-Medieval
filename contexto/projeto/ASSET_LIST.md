@@ -152,6 +152,8 @@ por moda de bloco e leva tudo para as cores do cais e do elenco V3. Saída em
 
 ## Prólogo: Via Egnatia (graybox)
 
+**Referências para reforma (2026-12-22):** pranchas e atlas de P, V, M, D, H e O disponíveis em `referencias/chatgpt/`, com índice em `referencias/chatgpt/INDICE_PROLOGO.md`. Status da referência: gerada, em revisão. Os assets integrados conservam seus status individuais até a reforma e validação no Godot.
+
 | Asset | Pasta | Modelo | Status |
 |---|---|---|---|
 | Salas P01–P04 e V01–V04 em cinza (`gen_prologo_graybox.py`) | scenes/environments/prologo | S | GRAYBOX (sem arte; sem `Passage`) |
@@ -357,7 +359,7 @@ Gerador `python3 tools/environment/catacumbas_a06.py [--folha]` → `assets/envi
 Montagem em `tools/levels/arte_catacumbas.py` (ligado ao `gen_prologo_graybox.py` por `instala`): uma
 função veste a sala a partir da colisão; cada sala só lista faixas e props. Prancha: `docs/screenshots/a06_kit_x3.png`.
 Capturas: `scripts/debug/capture_prologo.gd [-- d02]` → `docs/screenshots/d0{1..7}_*_x3.png`.
-A **D08 (arena) continua graybox** até existir o guardião B01.
+A **D08 (arena)** tem só a casca de arte (2026-12-22); o guardião B01 continua provisório.
 
 | Asset | Tamanho | Modelo | Status |
 |---|---|---|---|
@@ -374,7 +376,7 @@ A **D08 (arena) continua graybox** até existir o guardião B01.
 
 | Falta (para sair do RASCUNHO) | Modelo | Status |
 |---|---|---|
-| D08: piso de arena, portas da arena, saída superior, junto com o B01 | O | — |
+| D08: casca de arte (colunas, arcos cegos, candelas, velas na plataforma do atalho), feita em 2026-12-22 a partir da referência do Codex; falta o guardião B01 e a arte própria de arena (portas, piso) | O | RASCUNHO |
 | Inimigos E05/E06 e itens (D03 22%T, D05 78%F) | — | — |
 | Som de gotejamento e eco (a luz já está; falta o áudio do ambiente) | S | — |
 | Mais variação na parede (a repetição de 128 px aparece em salas largas) e no ossuário (lê como textura fina em 1x) | S | — |

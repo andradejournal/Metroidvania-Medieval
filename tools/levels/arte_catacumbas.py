@@ -1,10 +1,10 @@
-"""Arte das catacumbas (salas D01–D07 do Prólogo), kit A06.
+"""Arte das catacumbas (salas D01–D08 do Prólogo), kit A06.
 
 Peças de tools/environment/catacumbas_a06.py (cores de tools/lib/palette.py). Uma função
 genérica veste qualquer sala D a partir da colisão do graybox (piso, blocos, degraus,
 patamares, buracos, saídas, paredes fechadas); cada sala só acrescenta faixas de parede e
-props. D01 e D02 definem o kit; D03–D07 repetem o padrão. A D08 (arena) fica cinza até
-existir o guardião B01.
+props. D01 e D02 definem o kit; D03–D08 repetem o padrão. A D08 (arena) tem só a casca de
+arte; o guardião B01 continua provisório.
 
 Ligado ao gen_prologo_graybox.py por `instala(globals())`, que devolve as funções para o
 dicionário ARTE. Fica num arquivo à parte para não disputar o gerador com as outras salas.
@@ -23,7 +23,7 @@ def instala(g: dict) -> dict:
     global _G_ref
     _G_ref = g
     return {"D01": arte_d01, "D02": arte_d02, "D03": arte_d03, "D04": arte_d04,
-            "D05": arte_d05, "D06": arte_d06, "D07": arte_d07}
+            "D05": arte_d05, "D06": arte_d06, "D07": arte_d07, "D08": arte_d08}
 
 
 _G_ref: dict = {}
@@ -333,3 +333,20 @@ def arte_d07(room: dict) -> Arte:
         extra=lambda a, r: [a.sprite(f"Estandarte{i}", A6 + "estandarte.png", x, 160)
                             for i, x in enumerate((240, 620, 1060))],
     )
+
+
+def arte_d08(room: dict) -> Arte:
+    """Arena. Referência: referencias/chatgpt/D/D01-D08_catacumbas.png (só forma e luz). Salão largo
+    de pé-direito alto, quatro colunas de fuste liso, arcos cegos no fundo, candelas entre as
+    colunas (luz baixa e fria no centro, para o guardião se destacar) e velas nas duas pontas.
+    A subida de D07 chega por baixo à esquerda; a plataforma alta à direita leva ao atalho D01."""
+    f = room["piso"]
+    return arte_catacumba(
+        room,
+        colunas=[(x, f - 300) for x in (176, 400, 624, 848)],
+        arcadas=[(48, f - 40), (1136, f - 40)],
+        velas=[(40, None), (96, None), (1210, f - 192), (1232, f - 192)],
+        candelas=[(x, f - 190) for x in (146, 370, 594, 818, 1000)],
+        correntes=[(300, 34, 200), (950, 34, 160)],
+    )
+

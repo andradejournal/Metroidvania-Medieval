@@ -846,3 +846,15 @@ Teste: `scripts/debug/golpes_especiais_test.gd` (18 verificações); `movement_t
 Referências do ChatGPT em `referencias/chatgpt/O/ocrida/` (conceito V2, atlas de arquitetura e props; só inspiração, nada copiado).
 Piloto: `casario_o01.png` (gerador `tools/sprites/elenco_v3/ocrida_o01.js`), com telhado de telha canal terracota, face oeste das casas acesa pelo sol e beiral em sombra, só com as rampas V3 do gerador. Compartilhado com a O02.
 Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` com fiadas de tijolo, como no atlas; constante `ST` no gerador). Fachada da catedral da O02 (`fachada_o02.png`, `ocrida_o02.js`) com a mesma pedra clara. Pórtico novo de Ócrida (`arcada_vao_o02.png`, `arcada_fim_o02.png`: coluna de mármore, arco de aduelas pedra/tijolo, telhado terracota), usado na O01 e na O02 em vez da arcada da P03 (`arte_ocrida.py`); a P03 não mudou. Pendente, aguardando aprovação do dono: Santa Sofia (O03). Colisão e entradas não mudaram. Capturas: `docs/screenshots/o01_cena_*`.
+
+
+## Referências de cenário do Prólogo (2026-12-22)
+
+13 PNGs gerados para as seis áreas (24 salas), cada uma com prancha de cenário e atlas, mais uma referência exclusiva da O03. Índice e revisão em `referencias/chatgpt/INDICE_PROLOGO.md`. V03 tem variantes de carroças e detritos no atlas, D08 tem proposta visual de arena. Assets oficiais continuam em RASCUNHO; integração pelos geradores e novas capturas permanecem pendentes. Testes da versão atual: `movement_test.gd` 42 verificações, 0 falhas; `passage_test.gd` PASSAGEM: OK. Ambos registraram avisos de recursos ainda em uso no encerramento.
+
+### 2026-12-22: Conferência das referências do Codex e D08
+- **Conferência** das 13 imagens de `referencias/chatgpt/`: nenhuma está na grade de pixels (blocos de 1 px, 12 mil a 55 mil cores por imagem, bordas suavizadas); servem só de forma e luz, como a especificação já prevê. Os atlas têm fundo magenta (limpo) e as pranchas vêm em faixas 2172x724, não por sala. Fora do padrão: D tem molduras, rótulos e uma figura humana; O tem marcadores da captura; M foi a segunda proposta (portal à direita).
+- **O Codex apagou** `referencias/chatgpt/O/ocrida/01_conceito/Ocrida_V1.png` (continua no git, commit `ae639e1`); decidir se volta.
+- **D08** ganhou arte (`arte_d08` em `tools/levels/arte_catacumbas.py`): quatro colunas, arcos cegos, candelas junto às colunas e velas na plataforma do atalho. Colisão e entradas não mudaram. Vistas `d08_*` em `data/captures/prologo_views.json`; capturas em `docs/screenshots/d08_*_x3.png`. Testes: `movement_test` 42/0, `passage_test` OK, `prologo_dungeon_test` OK.
+- **Pendente:** guardião B01 e portas e piso próprios da arena; reforma das demais salas a partir das referências (P, V, M, H, O) pelos geradores, uma área por vez.
+
