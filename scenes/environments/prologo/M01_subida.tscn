@@ -1,10 +1,11 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/fundo_montanha.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/serras.png" id="t1"]
@@ -23,6 +24,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/capim_ralo.png" id="t14"]
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/pedra_fria_a.png" id="t15"]
 [ext_resource type="Texture2D" path="res://assets/environment/montanha_m/farrapo.png" id="t16"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -227,6 +229,8 @@ texture = ExtResource("t16")
 centered = false
 position = Vector2(1214, 626)
 
+[node name="RoomInstance" parent="." instance=ExtResource("roominst")]
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)
 
@@ -323,6 +327,41 @@ script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/M02_desfiladeiro.tscn"
 entry = &"EntradaOeste"
 size = Vector2i(16, 768)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="E03_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(320, 704)
+patrol_left = 256
+patrol_right = 384
+max_health = 40.0
+attack_damage = 12.0
+sight_range = 150.0
+
+[node name="Sprite" parent="Inimigos/E03_01" index="0"]
+manifest_path = "res://data/animations/kenosiano.json"
+
+[node name="E04_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(768, 704)
+patrol_left = 704
+patrol_right = 832
+max_health = 50.0
+attack_damage = 14.0
+sight_range = 140.0
+
+[node name="Sprite" parent="Inimigos/E04_01" index="0"]
+manifest_path = "res://data/animations/almanasiano.json"
+
+[node name="E03_02" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(1050, 704)
+patrol_left = 986
+patrol_right = 1114
+max_health = 40.0
+attack_damage = 12.0
+sight_range = 150.0
+
+[node name="Sprite" parent="Inimigos/E03_02" index="0"]
+manifest_path = "res://data/animations/kenosiano.json"
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

@@ -61,6 +61,7 @@ const ACTION_KEYS := {
 	"attack": [KEY_J, KEY_X],
 	"dash": [KEY_K, KEY_C],
 	"block": [KEY_L, KEY_V],
+	"heavy": [KEY_U, KEY_B],
 	"interact": [KEY_E],
 	"run": [KEY_SHIFT],
 	"run_toggle": [KEY_CAPSLOCK],
@@ -74,6 +75,7 @@ const ACTION_KEYS := {
 	"debug_step": [KEY_F7],
 	"debug_params": [KEY_F8],
 	"debug_free_camera": [KEY_F9],
+	"debug_rooms": [KEY_F10],
 }
 ## Gamepad (layout Xbox): ação -> botões.
 const ACTION_JOY_BUTTONS := {
@@ -95,6 +97,7 @@ const ACTION_JOY_AXES := {
 	"move_up": [JOY_AXIS_LEFT_Y, -1.0],
 	"move_down": [JOY_AXIS_LEFT_Y, 1.0],
 	"run": [JOY_AXIS_TRIGGER_RIGHT, 1.0],
+	"heavy": [JOY_AXIS_TRIGGER_LEFT, 1.0],
 }
 const JOY_DEADZONE := 0.35
 const ACTION_MOUSE := {

@@ -1,15 +1,14 @@
 extends CanvasLayer
 ## HUD de localização do graybox do Prólogo: nome da sala no canto superior
-## direito e mini mapa das 24 salas no canto inferior direito, com a sala
-## atual destacada. Dados em data/level/prologo_mapa.json (gerado pelo
-## tools/levels/gen_prologo_graybox.py).
+## direito e mini mapa do MetSys no canto inferior direito. Nomes das salas em
+## data/level/prologo_mapa.json (gerado pelo tools/levels/gen_prologo_graybox.py).
 
 const MAPA_JSON := "res://data/level/prologo_mapa.json"
-const CELULA := 8.0
+const MINIMAP_SCENE := "res://addons/MetroidvaniaSystem/Template/Nodes/Minimap.tscn"
+const AREA_MINIMAPA := Vector2i(5, 3)  # células; ímpar para o jogador ficar no centro
+const ESCALA_MINIMAPA := 0.5  # as células do tema têm 48 px; metade cabe na tela de 640x360
 const MARGEM := 6.0
-const COR_SALA := Color(0.35, 0.37, 0.42, 0.95)
 const COR_ATUAL := Color(0.95, 0.75, 0.3, 1.0)
-const COR_LIGACAO := Color(0.6, 0.62, 0.7, 0.8)
 
 ## ID da sala (P01, D08 etc.), usado para achar a posição no mapa.
 @export var room_id := ""
@@ -17,6 +16,7 @@ const COR_LIGACAO := Color(0.6, 0.62, 0.7, 0.8)
 var _dados: Dictionary = {}
 var _rotulo: Label
 var _mini: Control
+var _jogador: Node2D
 
 
 func _ready() -> void:
@@ -27,6 +27,11 @@ func _ready() -> void:
 		return
 	_monta_rotulo()
 	_monta_mini()
+	var seletor := RoomPicker.new()
+	seletor.room_id = room_id
+	add_child(seletor)
+	if TouchControls.is_mobile():
+		_ativa_controle_celular()
 
 
 func _monta_rotulo() -> void:
@@ -46,13 +51,16 @@ func _monta_rotulo() -> void:
 
 
 func _monta_mini() -> void:
-	var salas: Dictionary = _dados.get("salas", {})
-	var max_col := 0
-	var max_row := 0
-	for id in salas:
-		max_col = maxi(max_col, int(salas[id]["col"]))
-		max_row = maxi(max_row, int(salas[id]["row"]))
-	var tam := Vector2((max_col + 1) * CELULA, (max_row + 1) * CELULA)
+	# Mini mapa do MetSys (addons/MetroidvaniaSystem). O mapa vem de
+	# data/level/MapData.txt, gerado por tools/levels/gen_prologo_metsys.py.
+	if MetSys.save_data == null:
+		MetSys.set_save_data()  # nova sessão: só as salas visitadas aparecem
+	var mini: Control = load(MINIMAP_SCENE).instantiate()
+	mini.track_position = true
+	mini.display_player_location = true
+	mini.area = AREA_MINIMAPA
+	mini.scale = Vector2.ONE * ESCALA_MINIMAPA
+	var tam: Vector2 = Vector2(AREA_MINIMAPA) * MetSys.CELL_SIZE * ESCALA_MINIMAPA
 	_mini = Control.new()
 	_mini.anchor_left = 1.0
 	_mini.anchor_top = 1.0
@@ -63,22 +71,35 @@ func _monta_mini() -> void:
 	_mini.offset_left = -MARGEM - tam.x
 	_mini.offset_top = -MARGEM - tam.y
 	_mini.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_mini.draw.connect(_desenha_mini)
+	_mini.add_child(mini)
 	add_child(_mini)
+	_jogador = get_parent().get_node_or_null("Niketas") as Node2D
 
 
-func _centro(id: String) -> Vector2:
-	var salas: Dictionary = _dados.get("salas", {})
-	var s: Dictionary = salas.get(id, {"col": 0, "row": 0})
-	return Vector2(int(s["col"]) * CELULA + CELULA * 0.5, int(s["row"]) * CELULA + CELULA * 0.5)
+func _process(_delta: float) -> void:
+	if _jogador == null or MetSys.current_room == null:
+		return
+	MetSys.current_layer = MetSys.current_room.layer
+	MetSys.set_player_position(_jogador.global_position)
 
 
-func _desenha_mini() -> void:
-	var salas: Dictionary = _dados.get("salas", {})
-	for lig in _dados.get("ligacoes", []):
-		_mini.draw_line(_centro(lig[0]), _centro(lig[1]), COR_LIGACAO, 1.0)
-	for id in salas:
-		var s: Dictionary = salas[id]
-		var topo := Vector2(int(s["col"]) * CELULA, int(s["row"]) * CELULA)
-		var cor := COR_ATUAL if id == room_id else COR_SALA
-		_mini.draw_rect(Rect2(topo + Vector2.ONE, Vector2(CELULA - 2.0, CELULA - 2.0)), cor)
+## No celular: põe os botões de toque (com a opção "Controle") na sala e
+## leva o mini mapa para o alto à esquerda, longe dos botões.
+func _ativa_controle_celular() -> void:
+	var sala := get_parent()
+	if sala and sala.find_children("*", "TouchControls", false, false).is_empty():
+		var toque := TouchControls.new()
+		toque.layout = TouchControls.Layout.PLAYER
+		toque.force_visible = true
+		sala.add_child.call_deferred(toque)
+	_rotulo.offset_right = -100.0
+	_mini.anchor_left = 0.0
+	_mini.anchor_top = 0.0
+	_mini.anchor_right = 0.0
+	_mini.anchor_bottom = 0.0
+	var tam := _mini.offset_right - _mini.offset_left
+	var alt := _mini.offset_bottom - _mini.offset_top
+	_mini.offset_left = MARGEM
+	_mini.offset_top = 24.0
+	_mini.offset_right = MARGEM + tam
+	_mini.offset_bottom = 24.0 + alt

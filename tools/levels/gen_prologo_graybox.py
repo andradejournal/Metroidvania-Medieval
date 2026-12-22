@@ -1123,6 +1123,51 @@ def chao_em(room: dict, x: float) -> float:
     return min(tops, default=f)
 
 
+# --- Inimigos ------------------------------------------------------------------
+# Posições da seção 4.3 do documento de level design (X% da largura, piso B ou U = a
+# plataforma mais alta sob o ponto). Todos usam a IA do Reanimado (reanimado_ia.tscn);
+# E01–E04 só trocam o visual (manifesto de animação) e os números. Sem animação própria
+# de perseguição/dor/morte, o SpriteAnimator cai nas poses que existem.
+# V03 (emboscada) fica de fora: depende do estado do evento.
+# id -> (manifesto de animação, vida, dano, alcance de visão)
+TIPOS_INIMIGO = {
+    "E01": ("devotano", 40, 12, 140),       # saqueador da estrada
+    "E02": ("devotano", 40, 12, 150),       # vigia das ruínas
+    "E03": ("kenosiano", 40, 12, 150),      # assaltante do comboio
+    "E04": ("almanasiano", 50, 14, 140),    # devoto almanasiano
+    "E05": ("reanimado", 40, 15, 150),      # morto reanimado
+    "E06": ("reanimado", 60, 18, 150),      # vigia do ossuário
+    "B01": ("reanimado", 120, 22, 220),     # guardião do ritual (provisório, como na Beta 1)
+}
+# sala -> [(id do tipo, X%, "B" ou "U")]
+INIMIGOS = {
+    "V01": [("E01", 0.43, "B")],
+    "V02": [("E01", 0.35, "B"), ("E02", 0.72, "U")],
+    "V04": [("E02", 0.40, "B"), ("E01", 0.68, "U")],
+    "M01": [("E03", 0.25, "B"), ("E04", 0.60, "B"), ("E03", 0.82, "B")],   # tabela diz U, mas a M01 não tem plataforma ali
+    "M02": [("E04", 0.42, "B"), ("E04", 0.75, "B")],
+    "D02": [("E05", 0.50, "B")],
+    "D04": [("E05", 0.25, "B"), ("E05", 0.64, "B"), ("E06", 0.82, "U")],
+    "D06": [("E05", 0.45, "B"), ("E04", 0.76, "B")],
+    "D07": [("E05", 0.30, "B"), ("E04", 0.70, "B")],
+    "D08": [("B01", 0.60, "B")],
+}
+PATRULHA = 64
+
+
+def sup_em(room: dict, x: float, nivel: str):
+    """(y, x_min, x_max) da superfície onde o inimigo pisa. B: o chão perto do piso;
+    U: a plataforma mais alta que cobre x."""
+    f = room["piso"]
+    if nivel == "U":
+        cand = [s for s in room["solidos"] if not s[5] and s[3] <= 48 and 0 <= s[1] < f - 64 and s[0] <= x < s[0] + s[2]]
+        if cand:
+            s = min(cand, key=lambda t: t[1])
+            return s[1], s[0], s[0] + s[2]
+        print(f"AVISO {room['id']}: sem plataforma em x={x:g}; inimigo foi para o piso")
+    return chao_em(room, x), 0.0, room["w"]
+
+
 def tscn_str(t: str) -> str:
     return '"' + t.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -1154,6 +1199,7 @@ def build_room(room: dict) -> str:
         ("hud", "Script", "res://scripts/ui/game_hud.gd"),
         ("pass", "Script", "res://scripts/level/passage.gd"),
         ("sala", "Script", "res://scripts/ui/prologo_sala_hud.gd"),
+        ("roominst", "PackedScene", "res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn"),
     ]
     if arte:
         exts += [("ciclo", "Script", "res://scripts/level/frame_cycler.gd")] + arte.exts
@@ -1162,6 +1208,9 @@ def build_room(room: dict) -> str:
         exts.append(("int", "Script", "res://scripts/level/interactable.gd"))
         for cena in dict.fromkeys(c for c, *_ in npcs):
             exts.append((npc_id(cena), "PackedScene", npc_cena(cena)))
+    inims = INIMIGOS.get(room["id"], [])
+    if inims:
+        exts.append(("ini", "PackedScene", "res://scenes/enemies/reanimado_ia.tscn"))
     lines.append(f"[gd_scene load_steps={1 + len(exts) + len(subs)} format=3]")
     lines.append("")
     for key, typ, path in exts:
@@ -1174,6 +1223,9 @@ def build_room(room: dict) -> str:
     lines.append(f"metadata/camera_bounds = Rect2(0, 0, {fmt(room['w'])}, {fmt(room['h'])})")
     if arte:
         lines.extend(arte.lines)
+    # Integração com o MetSys: marca a sala no mapa (ver gen_prologo_metsys.py).
+    lines.append("")
+    lines.append('[node name="RoomInstance" parent="." instance=ExtResource("roominst")]')
 
     for i, s in enumerate(solidos):
         x, y, w, h = s[:4]
@@ -1238,6 +1290,29 @@ def build_room(room: dict) -> str:
         lines.append('script = ExtResource("int")')
         lines.append(f"speaker = {tscn_str(nome)}")
         lines.append("lines = PackedStringArray(" + ", ".join(tscn_str(t) for t in falas) + ")")
+
+    if inims:
+        lines.append("")
+        lines.append('[node name="Inimigos" type="Node2D" parent="."]')
+    contagem: dict[str, int] = {}
+    for tid, frac, nivel in inims:
+        contagem[tid] = contagem.get(tid, 0) + 1
+        nome = f"{tid}_{contagem[tid]:02d}"
+        manifesto, vida, dano, visao = TIPOS_INIMIGO[tid]
+        x = round(room["w"] * frac)
+        y, x0, x1 = sup_em(room, x, nivel)
+        lines.append("")
+        lines.append(f'[node name="{nome}" parent="Inimigos" instance=ExtResource("ini")]')
+        lines.append(f"position = Vector2({fmt(x)}, {fmt(y)})")
+        lines.append(f"patrol_left = {fmt(max(x0 + 24, x - PATRULHA))}")
+        lines.append(f"patrol_right = {fmt(min(x1 - 24, x + PATRULHA))}")
+        lines.append(f"max_health = {vida}.0")
+        lines.append(f"attack_damage = {dano}.0")
+        lines.append(f"sight_range = {visao}.0")
+        if manifesto != "reanimado":
+            lines.append("")
+            lines.append(f'[node name="Sprite" parent="Inimigos/{nome}" index="0"]')
+            lines.append(f'manifest_path = "res://data/animations/{manifesto}.json"')
 
     lines.append("")
     lines.append('[node name="SalaHUD" type="CanvasLayer" parent="."]')

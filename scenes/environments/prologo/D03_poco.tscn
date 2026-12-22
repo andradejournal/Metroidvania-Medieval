@@ -1,10 +1,11 @@
-[gd_scene load_steps=62 format=3]
+[gd_scene load_steps=63 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
 [ext_resource type="Material" path="res://assets/environment/catacumbas_a06/luz_aditiva.tres" id="luz"]
 [ext_resource type="Script" path="res://scripts/level/flicker_light.gd" id="tremula"]
@@ -956,6 +957,8 @@ centered = false
 position = Vector2(590, 900)
 hframes = 4
 metadata/frame_offset = 3
+
+[node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(320, -16)

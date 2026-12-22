@@ -808,3 +808,39 @@ Pasta nova `referencias_abertas/` (com `.gdignore`, o Godot não importa), copia
   das fiadas para alinhar com a cantaria. Regenerados `cais_p01`, `praca_p03`, `portao_p04`; só os PNGs de pedra mudaram.
   Visto em P01 (degrau), P03 (portal) e P04 (chegada, adarve). Pendentes: H02, O01, O02 (usam a cantaria nova, não olhei),
   muralhas de parallax, vale V, montanha M, catacumbas D, e a aprovação estética do dono.
+
+### 2026-12-22: Metroidvania-System (MetSys 1.6.1) e mapa do Prólogo
+- Addon em `addons/MetroidvaniaSystem/` (repo KoBeWi/Metroidvania-System), plugin ativo.
+- `tools/levels/gen_prologo_metsys.py` gera `data/level/MapData.txt` a partir das listas do
+  `gen_prologo_graybox.py` (não roda o gerador das cenas): 24 salas, 78 células de 640x384,
+  camada 0 Superfície e camada 1 Catacumbas. Edite o script, não o mapa na aba MetSys.
+- `MetSysSettings.tres` aponta para esse arquivo. Teste headless: 78 células, 24 cenas atribuídas.
+- Integrado: `gen_prologo_graybox.py` põe um `RoomInstance` em cada sala (as 24 cenas foram
+  regeneradas; só essa linha mudou). `prologo_sala_hud.gd` usa o minimapa do MetSys (5x3 células,
+  escala 0,5), cria o `save_data` na primeira sala e chama `set_player_position` a cada quadro.
+  O mapa só mostra as salas visitadas. O MetSys exige um script de elementos customizados:
+  `scripts/level/metsys_elements.gd` (vazio).
+- Tema do minimapa: cópia em `data/level/MinimapaTema.tres` (sem as células decorativas das áreas
+  desconhecidas). Para o visual pixel art, edite essa cópia, não a do addon.
+- Falta: tema pixel art, salvar o `save_data` junto com o jogo, mapa em tela cheia. M02 -> D01
+  (entre camadas) e o atalho D08 -> D01 não aparecem como bordas.
+
+### 2026-12-22: Seletor de salas (F10)
+- `scripts/ui/room_picker.gd` (`RoomPicker`): menu em jogo com as 24 salas do Prólogo por região.
+  F10 abre e fecha (Esc também), pausa o jogo, e o clique leva à sala pela `EntradaOeste` via
+  `SceneTransition`. Criado pelo `prologo_sala_hud.gd`, então existe em todas as salas.
+- Ação `debug_rooms` (F10) em `visual_settings.gd`. Teste: abrir, ir à D03, conferir pausa e sala.
+- Em `addons/MetroidvaniaSystem/Database/EditorMapView.gd`: rolagem do mouse ou touchpad move a
+  visão do editor do MetSys (o addon só tinha o botão do meio). Some se o addon for atualizado.
+
+## Golpes especiais (2026-12-22)
+
+Quatro sistemas novos no jogador, todos com parâmetros em `data/player/niketas_config.tres`:
+
+- **Execução** (`EXECUTE`): ataque perto de inimigo em `STAGGER` (parry ou golpe de peso) finaliza o inimigo, com invulnerabilidade, hitstop e cura de 10. A execução vem do componente `Executable` (`scripts/combat/executable.gd`): o inimigo o anexa como filho, define `is_vulnerable` e reage aos sinais `began`, `released` e `struck`. Hoje só o `ReanimadoAI` o usa; Devotano, Kenosiano e Almanasiano ainda não têm IA.
+- **Golpe de peso** (`CHARGE` → `HEAVY_ATTACK`): segurar `heavy` (U/B, gatilho esquerdo) por 0,55 s e soltar. `guard_break` desequilibra o inimigo.
+- **Corte de arrombar** (`UP_ATTACK`): cima + ataque no chão.
+- **Queda sagrada** (`PLUNGE`): baixo + ataque no ar; acertar um inimigo quica e devolve o golpe aéreo.
+
+Pendente: arte e animação das 5 poses novas (`up_attack`, `charge`, `heavy_attack`, `plunge`, `execute` estão no manifesto como PROVISÓRIAS), sons próprios, botão `heavy` nos controles de toque, execução nos outros inimigos, orações, cura por frasco e posturas.
+Teste: `scripts/debug/golpes_especiais_test.gd` (18 verificações); `movement_test.gd` segue com 42.

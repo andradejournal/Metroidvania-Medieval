@@ -1,10 +1,11 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
 [ext_resource type="Material" path="res://assets/environment/catacumbas_a06/luz_aditiva.tres" id="luz"]
 [ext_resource type="Script" path="res://scripts/level/flicker_light.gd" id="tremula"]
@@ -26,6 +27,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/ossario.png" id="t14"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t15"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t16"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -356,6 +358,8 @@ position = Vector2(1000, 170)
 hframes = 4
 metadata/frame_offset = 3
 
+[node name="RoomInstance" parent="." instance=ExtResource("roominst")]
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)
 
@@ -417,6 +421,27 @@ script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/D07_camara_ritual.tscn"
 entry = &"EntradaPoco_D06"
 size = Vector2i(64, 48)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="E05_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(576, 320)
+patrol_left = 512
+patrol_right = 640
+max_health = 40.0
+attack_damage = 15.0
+sight_range = 150.0
+
+[node name="E04_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(973, 320)
+patrol_left = 909
+patrol_right = 1037
+max_health = 50.0
+attack_damage = 14.0
+sight_range = 140.0
+
+[node name="Sprite" parent="Inimigos/E04_01" index="0"]
+manifest_path = "res://data/animations/almanasiano.json"
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

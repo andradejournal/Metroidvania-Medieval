@@ -1,10 +1,11 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=41 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
 [ext_resource type="Material" path="res://assets/environment/catacumbas_a06/luz_aditiva.tres" id="luz"]
 [ext_resource type="Script" path="res://scripts/level/flicker_light.gd" id="tremula"]
@@ -27,6 +28,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/ossario.png" id="t15"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t16"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t17"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -411,6 +413,8 @@ position = Vector2(1120, 170)
 hframes = 4
 metadata/frame_offset = 0
 
+[node name="RoomInstance" parent="." instance=ExtResource("roominst")]
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)
 
@@ -509,6 +513,16 @@ script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/D03_poco.tscn"
 entry = &"EntradaPoco_D02"
 size = Vector2i(64, 48)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="E05_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(640, 320)
+patrol_left = 576
+patrol_right = 704
+max_health = 40.0
+attack_damage = 15.0
+sight_range = 150.0
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

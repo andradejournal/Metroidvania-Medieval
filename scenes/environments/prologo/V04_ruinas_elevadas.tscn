@@ -1,10 +1,11 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/fundo_vale.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/colinas.png" id="t1"]
@@ -31,6 +32,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/arbusto_b.png" id="t22"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/pedra_a.png" id="t23"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/moita_frente.png" id="t24"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -216,6 +218,8 @@ texture = ExtResource("t23")
 centered = false
 position = Vector2(1200, 694)
 
+[node name="RoomInstance" parent="." instance=ExtResource("roominst")]
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)
 
@@ -291,6 +295,30 @@ script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/M01_subida.tscn"
 entry = &"EntradaOeste"
 size = Vector2i(16, 768)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="E02_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(512, 704)
+patrol_left = 448
+patrol_right = 576
+max_health = 40.0
+attack_damage = 12.0
+sight_range = 150.0
+
+[node name="Sprite" parent="Inimigos/E02_01" index="0"]
+manifest_path = "res://data/animations/devotano.json"
+
+[node name="E01_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(870, 512)
+patrol_left = 806
+patrol_right = 934
+max_health = 40.0
+attack_damage = 12.0
+sight_range = 140.0
+
+[node name="Sprite" parent="Inimigos/E01_01" index="0"]
+manifest_path = "res://data/animations/devotano.json"
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

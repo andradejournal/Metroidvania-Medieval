@@ -1,10 +1,11 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=45 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/level/passage.gd" id="pass"]
 [ext_resource type="Script" path="res://scripts/ui/prologo_sala_hud.gd" id="sala"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="roominst"]
 [ext_resource type="Script" path="res://scripts/level/frame_cycler.gd" id="ciclo"]
 [ext_resource type="Material" path="res://assets/environment/catacumbas_a06/luz_aditiva.tres" id="luz"]
 [ext_resource type="Script" path="res://scripts/level/flicker_light.gd" id="tremula"]
@@ -28,6 +29,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/cranios.png" id="t16"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t17"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t18"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -461,6 +463,8 @@ position = Vector2(1240, 524)
 hframes = 4
 metadata/frame_offset = 2
 
+[node name="RoomInstance" parent="." instance=ExtResource("roominst")]
+
 [node name="Solido_0" type="StaticBody2D" parent="."]
 position = Vector2(640, -16)
 
@@ -580,6 +584,32 @@ script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/D03_poco.tscn"
 entry = &"EntradaPoco_D04"
 size = Vector2i(64, 48)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="E05_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(320, 704)
+patrol_left = 256
+patrol_right = 384
+max_health = 40.0
+attack_damage = 15.0
+sight_range = 150.0
+
+[node name="E05_02" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(819, 704)
+patrol_left = 755
+patrol_right = 883
+max_health = 40.0
+attack_damage = 15.0
+sight_range = 150.0
+
+[node name="E06_01" parent="Inimigos" instance=ExtResource("ini")]
+position = Vector2(1050, 576)
+patrol_left = 1048
+patrol_right = 1114
+max_health = 60.0
+attack_damage = 18.0
+sight_range = 150.0
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

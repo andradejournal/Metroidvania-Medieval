@@ -53,7 +53,7 @@ func _pick_track() -> StringName:
 	if scene == null:
 		return &""
 	var path := scene.scene_file_path
-	if path.ends_with("cais_jogavel.tscn"):
+	if path.ends_with("cais_jogavel.tscn") or path.ends_with("cais_provisorio.tscn"):
 		return &"cais"
 	if "/prologo/" in path:
 		return _prologue_track(path.get_file())

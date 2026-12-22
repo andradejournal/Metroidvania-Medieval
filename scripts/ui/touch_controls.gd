@@ -37,7 +37,7 @@ const CAST_BOTTOM := [
 
 func _ready() -> void:
 	layer = 90
-	visible = force_visible or DisplayServer.is_touchscreen_available()
+	visible = force_visible or is_mobile()
 	if not visible:
 		return
 	if layout == Layout.PLAYER:
@@ -109,9 +109,29 @@ const PLAYER_BUTTONS := [
 ]
 
 
+## Celular ou tablet (inclui iPhone/Android pela versão web).
+static func is_mobile() -> bool:
+	return DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") \
+		or OS.has_feature("web_ios") or OS.has_feature("web_android")
+
+
+var _pad: Node2D
+
+
 func _build_player() -> void:
+	_pad = Node2D.new()
+	add_child(_pad)
 	for spec: Array in PLAYER_BUTTONS:
-		add_child(_touch_button(spec[0], spec[1], Vector2(spec[2], spec[3]), Vector2(spec[4], spec[5]), spec[6]))
+		_pad.add_child(_touch_button(spec[0], spec[1], Vector2(spec[2], spec[3]), Vector2(spec[4], spec[5]), spec[6]))
+	# Opção "Controle": liga e desliga os botões do celular.
+	var toggle := _button("Controle", "", 44)
+	for c in toggle.pressed.get_connections():
+		toggle.pressed.disconnect(c["callable"])
+	toggle.toggle_mode = true
+	toggle.button_pressed = true
+	toggle.toggled.connect(func(on: bool) -> void: _pad.visible = on)
+	add_child(toggle)
+	toggle.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 3)
 
 
 func _touch_button(text: String, action: String, pos: Vector2, size: Vector2, passby: bool) -> TouchScreenButton:
