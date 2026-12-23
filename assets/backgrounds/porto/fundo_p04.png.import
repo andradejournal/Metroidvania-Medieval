@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8hvckmtncdoh"
-path="res://.godot/imported/fachadas.png-251c781f87803ee145d5846c0b96a5b3.ctex"
+uid="uid://b6mo7vc76oa8w"
+path="res://.godot/imported/fundo_p04.png-4509882d81b57d64603a926ba5fa8211.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/praca_p03/fachadas.png"
-dest_files=["res://.godot/imported/fachadas.png-251c781f87803ee145d5846c0b96a5b3.ctex"]
+source_file="res://assets/backgrounds/porto/fundo_p04.png"
+dest_files=["res://.godot/imported/fundo_p04.png-4509882d81b57d64603a926ba5fa8211.ctex"]
 
 [params]
 

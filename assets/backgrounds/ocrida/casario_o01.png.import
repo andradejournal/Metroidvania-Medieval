@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ta8em777ldvc"
-path="res://.godot/imported/cais_provisorio.png-66d58f74226f93ff99b4977bb58a9572.ctex"
+uid="uid://bf0uyvakhdyyl"
+path="res://.godot/imported/casario_o01.png-9f57b153788758190a6d78d93cb0c759.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/cais_provisorio.png"
-dest_files=["res://.godot/imported/cais_provisorio.png-66d58f74226f93ff99b4977bb58a9572.ctex"]
+source_file="res://assets/backgrounds/ocrida/casario_o01.png"
+dest_files=["res://.godot/imported/casario_o01.png-9f57b153788758190a6d78d93cb0c759.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clmdnr5igd46f"
-path="res://.godot/imported/l2_horizonte.png-37909b55f5d36e41d16cc11806e8fb25.ctex"
+uid="uid://k4fcpjpd6ydg"
+path="res://.godot/imported/nave_o03.png-609fe2798fd79fb73b851f839fd7d8ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/l2_horizonte.png"
-dest_files=["res://.godot/imported/l2_horizonte.png-37909b55f5d36e41d16cc11806e8fb25.ctex"]
+source_file="res://assets/backgrounds/ocrida/nave_o03.png"
+dest_files=["res://.godot/imported/nave_o03.png-609fe2798fd79fb73b851f839fd7d8ae.ctex"]
 
 [params]
 

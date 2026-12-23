@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6jqym6dftjym"
-path="res://.godot/imported/l1_ceu_mar.png-a9627178e3ecb00dbf301b7c8e0b2172.ctex"
+uid="uid://b0jwgbv5bbwr8"
+path="res://.godot/imported/muralhas.png-be7ffc9476d1e2ab1a1025bad52b570d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/l1_ceu_mar.png"
-dest_files=["res://.godot/imported/l1_ceu_mar.png-a9627178e3ecb00dbf301b7c8e0b2172.ctex"]
+source_file="res://assets/backgrounds/porto/muralhas.png"
+dest_files=["res://.godot/imported/muralhas.png-be7ffc9476d1e2ab1a1025bad52b570d.ctex"]
 
 [params]
 

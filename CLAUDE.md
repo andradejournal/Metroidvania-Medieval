@@ -44,6 +44,8 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   Peça nova que substitui um asset vai para o **mesmo caminho oficial** (`tools/sprites/atlas_chatgpt/promove.py`) e o antigo
   vai para `assets/assets_antigos/` (com `.gdignore`; lista em `LEIA-ME.md`). Não rode os geradores JS antigos (`vale_v.js`,
   `povoado_h.js`, `montanha_m.js`): sobrescrevem as peças novas. Fundos: `nave_santa_sofia.py` (O03), `fundo_paredao.py` (M02) e `fundos_chatgpt.py` (parallax de P, V, M, H e O; `--promove` troca os oficiais).
+  Os fundos oficiais ficam em `assets/backgrounds/<região>/` (`porto`, `vale`, `montanha`, `povoado`, `ocrida`);
+  o que falta gerar ali está em `assets/backgrounds/FALTA_GERAR.md`.
   Troca no mesmo quadro do antigo, sem mexer na cena: `troca_direta.py` (tabela `PARES`; `--testar` só gera a prancha).
 - **Reforma estética de cenário:** use a skill `imago-dei-reforma-assets` (`.claude/skills/`).
 - Cenário é **mapa de pixel em ASCII** dentro de scripts Python em

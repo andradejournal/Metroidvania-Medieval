@@ -10,7 +10,7 @@ from PIL import Image
 R = Path(__file__).resolve().parents[3] / 'assets'
 L = lambda p: Image.open(R / p).convert('RGBA')
 E = 'environment/vale_v/'; P4 = 'environment/portao_p04/'; V = 'environment/props/cais_v3/'
-g = lambda n: L(E + n + '.png')
+g = lambda n: L(('backgrounds/vale/' if n in ('fundo_vale', 'colinas', 'bosque') else E) + n + '.png')
 W, H, F = 1920, 384, 320
 
 # Mesma lista que arte_v01() no gerador da cena: (peça, x, chão) com chão = topo de apoio.

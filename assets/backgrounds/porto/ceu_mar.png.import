@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blydk6xurp64s"
-path="res://.godot/imported/serras.png-01210359ff7200654edcd570bc49bdcf.ctex"
+uid="uid://bvfup7u8yfbgf"
+path="res://.godot/imported/ceu_mar.png-95e95196aea4fdfbc393a09548ef8935.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/montanha_m/serras.png"
-dest_files=["res://.godot/imported/serras.png-01210359ff7200654edcd570bc49bdcf.ctex"]
+source_file="res://assets/backgrounds/porto/ceu_mar.png"
+dest_files=["res://.godot/imported/ceu_mar.png-95e95196aea4fdfbc393a09548ef8935.ctex"]
 
 [params]
 

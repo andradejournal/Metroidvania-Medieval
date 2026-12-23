@@ -31,10 +31,10 @@ TROCAS = [  # (peça nova, asset oficial que ela substitui)
     ("V/pedra_p", "vale_v/pedra_a"), ("V/pedra_p", "vale_v/pedra_c"), ("V/cruz_pedra", "vale_v/cruz"),
     ("V/coluna_quebrada_a", "vale_v/coluna_quebrada"), ("V/capitel", "vale_v/capitel"), ("V/juncal", "vale_v/juncos"),
     ("M/terracos_m01", "montanha_m/terracos"), ("M/portal_antigo", "montanha_m/portal"),
-    ("M/paredao", "montanha_m/paredao"), ("M/pedregulhos_g", "montanha_m/pedregulhos"),
+    ("M/paredao", "../backgrounds/montanha/paredao"), ("M/pedregulhos_g", "montanha_m/pedregulhos"),
     ("D/porta_cela", "catacumbas_a06/cela_porta"), ("D/grade_cela", "catacumbas_a06/cela"),
     ("D/altar_ritual", "catacumbas_a06/mesa_ritual"),
-    ("O/fiale", "ocrida_o02/fiale_o02"), ("O/nave_o03", "ocrida_o03/nave_o03"),
+    ("O/fiale", "ocrida_o02/fiale_o02"), ("O/nave_o03", "../backgrounds/ocrida/nave_o03"),
 ]
 ARQUIVAR = ["catacumbas_a06/manuscritos", "ocrida_o03/tapete_o03", "ocrida_o03/templon_o03",
             "ocrida_o03/candelabro", "ocrida_o03/corrente_o03", "ocrida_o03/polykandelon", "ocrida_o03/proskynetarion"]
@@ -42,6 +42,11 @@ ARQUIVAR = ["catacumbas_a06/manuscritos", "ocrida_o03/tapete_o03", "ocrida_o03/t
 
 def git(*a: str) -> None:
     subprocess.run(["git", *a], cwd=RAIZ, check=True, capture_output=True)
+
+
+def rotulo(rel: str) -> str:
+    """Caminho do asset oficial a partir de assets/ (fundos ficam em backgrounds/, o resto em environment/)."""
+    return rel[3:] if rel.startswith("../") else "environment/" + rel
 
 
 def arquiva(rel: str) -> bool:
@@ -75,11 +80,11 @@ def main() -> None:
         destino = ENV / (oficial + ".png")
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(fonte, destino)
-        linhas.append(f"| `environment/{oficial}.png` | `chatgpt/{novo}.png` | {'arquivado' if moveu else 'já arquivado'} |")
+        linhas.append(f"| `{rotulo(oficial)}.png` | `chatgpt/{novo}.png` | {'arquivado' if moveu else 'já arquivado'} |")
     sem = []
     for rel in ARQUIVAR:
         if arquiva(rel):
-            sem.append(f"| `environment/{rel}.png` | (sem peça nova: o atlas já traz isto pintado) |")
+            sem.append(f"| `{rotulo(rel)}.png` | (sem peça nova: o atlas já traz isto pintado) |")
     doc = RAIZ / "assets/assets_antigos/LEIA-ME.md"
     doc.write_text(
         "# Assets antigos\\n\\n".replace("\\n", "\n")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf0uyvakhdyyl"
-path="res://.godot/imported/casario_o01.png-b88b5fcd8818353fcab6de29a694e625.ctex"
+uid="uid://8hvckmtncdoh"
+path="res://.godot/imported/fachadas.png-5cc63f9460d73a86b595a79a5560ce67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/ocrida_o01/casario_o01.png"
-dest_files=["res://.godot/imported/casario_o01.png-b88b5fcd8818353fcab6de29a694e625.ctex"]
+source_file="res://assets/backgrounds/porto/fachadas.png"
+dest_files=["res://.godot/imported/fachadas.png-5cc63f9460d73a86b595a79a5560ce67.ctex"]
 
 [params]
 

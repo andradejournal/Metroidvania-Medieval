@@ -8,7 +8,8 @@ from PIL import Image
 R = Path(__file__).resolve().parents[3] / 'assets'
 L = lambda p: Image.open(R / p).convert('RGBA')
 E = 'environment/portao_p04/'; V = 'environment/props/cais_v3/'; CJ = 'environment/cais_jogavel/'
-g = {n: L(E + n + '.png') for n in 'fundo torre muralha_portao escada calcada_topo terra_topo terra portao_aberto carroca marco'.split()}
+g = {n: L(E + n + '.png') for n in 'torre muralha_portao escada calcada_topo terra_topo terra portao_aberto carroca marco'.split()}
+g['fundo'] = L('backgrounds/porto/fundo_p04.png')
 W, H, F = 640, 768, 704
 c = Image.new('RGBA', (W, H))
 c.alpha_composite(g['fundo'], (0, 0))

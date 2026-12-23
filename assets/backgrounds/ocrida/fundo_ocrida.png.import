@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k4fcpjpd6ydg"
-path="res://.godot/imported/nave_o03.png-e75be444428ba0541b2113877e7fa5fa.ctex"
+uid="uid://b8qhq0usn0fyj"
+path="res://.godot/imported/fundo_ocrida.png-5517b1d79f8c9c8bd84b208331a59d7f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/ocrida_o03/nave_o03.png"
-dest_files=["res://.godot/imported/nave_o03.png-e75be444428ba0541b2113877e7fa5fa.ctex"]
+source_file="res://assets/backgrounds/ocrida/fundo_ocrida.png"
+dest_files=["res://.godot/imported/fundo_ocrida.png-5517b1d79f8c9c8bd84b208331a59d7f.ctex"]
 
 [params]
 

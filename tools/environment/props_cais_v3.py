@@ -296,7 +296,7 @@ def process_sheet(name: str, grid: list[list[tuple[str, str, int]]], mapper: Map
 def contact_sheet(props: dict[str, Image.Image]) -> None:
 	"""Folha de revisão: props sobre a cantaria do cais, ao lado de Niketas."""
 	cant = Image.open(ROOT / "assets/environment/cais_jogavel/cantaria_topo.png").convert("RGBA")
-	sky = Image.open(ROOT / "assets/environment/cais_jogavel/ceu_mar.png").convert("RGBA")
+	sky = Image.open(ROOT / "assets/backgrounds/porto/ceu_mar.png").convert("RGBA")
 	nik = Image.open(ROOT / "assets/characters/niketas/niketas_equipado_d.png").convert("RGBA")
 	W, H = 640, 720
 	sheet = Image.new("RGBA", (W, H))

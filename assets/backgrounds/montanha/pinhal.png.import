@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbt1slby1uqor"
-path="res://.godot/imported/colinas.png-4877e00eee68177cbda530056dad66ca.ctex"
+uid="uid://bwqj1kddgyv2o"
+path="res://.godot/imported/pinhal.png-864e6f3abea7fb371a21d3434a1fa2c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/vale_v/colinas.png"
-dest_files=["res://.godot/imported/colinas.png-4877e00eee68177cbda530056dad66ca.ctex"]
+source_file="res://assets/backgrounds/montanha/pinhal.png"
+dest_files=["res://.godot/imported/pinhal.png-864e6f3abea7fb371a21d3434a1fa2c3.ctex"]
 
 [params]
 

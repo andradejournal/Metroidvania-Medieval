@@ -36,7 +36,7 @@ cada (`equipado`/`livre` × `d`/`e`). Idle equipado/livre e caminhadas equipadas
 
 | Asset | Pasta | Status |
 |---|---|---|
-| Cais estático 640x360 (pacote V3) | assets/backgrounds/cais_provisorio.png | provisório |
+| Cais estático 640x360 (pacote V3) | assets/backgrounds/cais_provisorio.png | **falta gerar** (antigo em `assets/assets_antigos/backgrounds/`; pedido em `assets/backgrounds/FALTA_GERAR.md`) |
 
 ## Props do cais V3 (pranchas do dono, convertidas)
 

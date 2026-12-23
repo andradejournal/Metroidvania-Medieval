@@ -393,6 +393,7 @@ class Arte:
 
 
 CJ = "res://assets/environment/cais_jogavel/"
+BG = "res://assets/backgrounds/"   # fundos de parallax (pranchas do ChatGPT, fundos_chatgpt.py)
 P1 = "res://assets/environment/cais_p01/"
 V3 = "res://assets/environment/props/cais_v3/"
 CGV = "res://assets/environment/chatgpt/V/"
@@ -418,9 +419,9 @@ def arte_p01(room: dict) -> Arte:
     dy = f - 288
     a.node("CeuTopo", "ColorRect", "Fundo", "offset_right = 640.0", f"offset_bottom = {fmt(dy)}.0",
            "color = Color(0.203922, 0.196078, 0.329412, 1)")
-    a.sprite("CeuMar", CJ + "ceu_mar.png", 0, dy, "Fundo")
+    a.sprite("CeuMar", BG + "porto/ceu_mar.png", 0, dy, "Fundo")
     a.node("Muralhas", "Parallax2D", ".", "scroll_scale = Vector2(0.45, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-    a.sprite("Trecho", P1 + "muralhas.png", 0, dy + 205 - 63, "Muralhas")
+    a.sprite("Trecho", BG + "porto/muralhas.png", 0, dy + 205 - 63, "Muralhas")
     a.node("Arte", "Node2D", ".")
     # Navio atracado atrás do tablado; prancha descendo até as tábuas.
     a.sprite("Navio", P1 + "navio_mercante.png", -48, f + 30 - 110 - 6)
@@ -577,9 +578,9 @@ def arte_p03(room: dict) -> Arte:
     dy = f - 288
     a.node("CeuTopo", "ColorRect", "Fundo", "offset_right = 640.0", f"offset_bottom = {fmt(dy)}.0",
            "color = Color(0.203922, 0.196078, 0.329412, 1)")
-    a.sprite("CeuMar", CJ + "ceu_mar.png", 0, dy, "Fundo")
+    a.sprite("CeuMar", BG + "porto/ceu_mar.png", 0, dy, "Fundo")
     a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-    a.sprite("Fachadas", P3 + "fachadas.png", 0, f - 144, "Casario")
+    a.sprite("Fachadas", BG + "porto/fachadas.png", 0, f - 144, "Casario")
     a.node("Arte", "Node2D", ".")
     # Chão: lajeado por cima, cantaria do cais no corpo.
     a.sprite("Lajes", P3 + "lajes_topo.png", 0, f, region=(w, 14))
@@ -632,7 +633,7 @@ def arte_p04(room: dict) -> Arte:
     MX = 576                                 # face de fora da muralha: daí para leste, terra
     # Fundo: céu, cidade e serras numa peça só (a sala tem a largura da tela: sem parallax).
     a.node("Fundo", "Node2D", ".")
-    a.sprite("Ceu", P4 + "fundo.png", 0, 0, "Fundo")
+    a.sprite("Ceu", BG + "porto/fundo_p04.png", 0, 0, "Fundo")
     a.node("Arte", "Node2D", ".")
     # Torre atrás do adarve; escada encostada na muralha; corte da muralha com o túnel.
     a.sprite("Torre", P4 + "torre.png", 392, f - 352)
@@ -666,7 +667,7 @@ def fundos_vale(a: Arte, room: dict) -> None:
     for nome, img, escala, y in (("Fundo", "fundo_vale", 0.3, dy), ("Colinas", "colinas", 0.5, 180 + dy),
                                  ("Bosque", "bosque", 0.75, f - 130)):
         a.node(nome, "Parallax2D", ".", f"scroll_scale = Vector2({escala}, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-        a.sprite("Faixa", VV + img + ".png", 0, y, nome)
+        a.sprite("Faixa", BG + "vale/" + img + ".png", 0, y, nome)
 
 
 def p_vv(nome: str) -> str:
@@ -714,7 +715,7 @@ def arte_v01(room: dict) -> Arte:
 
 PH = "res://assets/environment/povoado_h/"
 CGM = "res://assets/environment/chatgpt/M/"   # peças recortadas do atlas do ChatGPT (tools/sprites/atlas_chatgpt)
-LAGO_H = "res://assets/environment/ocrida_o01/fundo_ocrida.png"   # céu e lago sem as cúpulas de Dirráquio
+LAGO_H = "res://assets/backgrounds/ocrida/fundo_ocrida.png"   # céu e lago sem as cúpulas de Dirráquio
 
 def fundo_lago(a: Arte, f: float, png: str = None) -> None:
     """Céu e lago em parallax, como na P01 (o ceu_mar foi feito para o chão em y = 288).
@@ -723,7 +724,7 @@ def fundo_lago(a: Arte, f: float, png: str = None) -> None:
     a.node("Fundo", "Parallax2D", ".", "scroll_scale = Vector2(0.4, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
     a.node("CeuTopo", "ColorRect", "Fundo", "offset_right = 640.0", f"offset_bottom = {fmt(dy)}.0",
            "color = Color(0.203922, 0.196078, 0.329412, 1)")
-    a.sprite("CeuMar", png or (CJ + "ceu_mar.png"), 0, dy, "Fundo")
+    a.sprite("CeuMar", png or (BG + "porto/ceu_mar.png"), 0, dy, "Fundo")
 
 
 def chao_terra(a: Arte, room: dict, x0: float, x1: float, nome="Terra") -> None:
@@ -868,13 +869,13 @@ def fundos_montanha(a: Arte, room: dict, pinhal: bool = True) -> None:
     w, h, f = room["w"], room["h"], room["piso"]
     a.node("CeuTopo", "ColorRect", ".", f"offset_right = {fmt(w)}.0", f"offset_bottom = {fmt(h)}.0",
            "color = Color(0.203922, 0.196078, 0.329412, 1)")
-    camadas = [("Fundo", "fundo_montanha", 0.3, f - 320, ()), ("Serras", "serras", 0.5, f - 250, ()),
-               ("Nevoa", "nevoa", 0.6, f - 160, ("modulate = Color(1, 1, 1, 0.35)",))]
+    camadas = [("Fundo", BG + "montanha/fundo_montanha", 0.3, f - 320, ()), ("Serras", BG + "montanha/serras", 0.5, f - 250, ()),
+               ("Nevoa", MM + "nevoa", 0.6, f - 160, ("modulate = Color(1, 1, 1, 0.35)",))]
     if pinhal:
-        camadas.append(("Pinhal", "pinhal", 0.8, f - 150, ()))
+        camadas.append(("Pinhal", BG + "montanha/pinhal", 0.8, f - 150, ()))
     for nome, img, escala, y, extra in camadas:
         a.node(nome, "Parallax2D", ".", f"scroll_scale = Vector2({escala}, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-        a.sprite("Faixa", MM + img + ".png", 0, y, nome, extra=extra)
+        a.sprite("Faixa", img + ".png", 0, y, nome, extra=extra)
 
 
 def chao_trilha(a: Arte, room: dict) -> None:
@@ -921,7 +922,7 @@ def arte_m02(room: dict) -> Arte:
     w, h, f = room["w"], room["h"], room["piso"]
     fundos_montanha(a, room, pinhal=False)
     a.node("Paredao", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(1280, 0)", "repeat_times = 3")
-    a.sprite("Faixa", MM + "paredao.png", 0, f - 300, "Paredao")   # faixa do ChatGPT (fundo_paredao.py)
+    a.sprite("Faixa", BG + "montanha/paredao.png", 0, f - 300, "Paredao")   # faixa do ChatGPT (fundo_paredao.py)
     a.node("Arte", "Node2D", ".")
     for i, (nome, x, ch) in enumerate([("pinheiro_b", 60, f), ("arvore_seca", 300, f), ("pinheiro", 560, f),
                                        ("pinheiro_b", 1190, f)]):
@@ -949,7 +950,7 @@ def arte_h01(room: dict) -> Arte:
     fundo_lago(a, f, LAGO_H)
     # Casas ao longe só no fim leste (três casas e a torre das fachadas da P03).
     a.node("Casas", "Parallax2D", ".", "scroll_scale = Vector2(0.8, 1)")
-    a.sprite("Casario", PH + "casario_rural.png", 810, f - 140, "Casas", region=(340, 144), src=(300, 0))
+    a.sprite("Casario", BG + "povoado/casario_rural.png", 810, f - 140, "Casas", region=(340, 144), src=(300, 0))
     a.node("Arte", "Node2D", ".")
     chao_terra(a, room, 0, w)
     # Barranco do graybox: sol(384, f - 24, 256, 24).
@@ -979,7 +980,7 @@ def arte_h02(room: dict) -> Arte:
     HX0, HX1, HY = 464, 976, f - 272          # casa da varanda
     fundo_lago(a, f, LAGO_H)
     a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-    a.sprite("Casas", PH + "casario_rural.png", 0, f - 144, "Casario")
+    a.sprite("Casas", BG + "povoado/casario_rural.png", 0, f - 144, "Casario")
     a.node("Arte", "Node2D", ".")
     # Chão: calçada da P04 por cima, cantaria no corpo.
     a.sprite("Calcada", P4 + "calcada_topo.png", 0, f, region=(w, 14))
@@ -1037,7 +1038,7 @@ def arte_h03(room: dict) -> Arte:
     CASAS = (("CasaOeste", 0, 400), ("CasaLeste", 632, 1168))
     fundo_lago(a, f, LAGO_H)
     a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-    a.sprite("Casas", PH + "casario_rural.png", 0, f - 144, "Casario")
+    a.sprite("Casas", BG + "povoado/casario_rural.png", 0, f - 144, "Casario")
     a.node("Arte", "Node2D", ".")
     for nome, x0, x1 in CASAS:
         casa_aberta(a, nome, x0, x1, f)

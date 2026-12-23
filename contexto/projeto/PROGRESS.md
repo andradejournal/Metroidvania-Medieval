@@ -912,3 +912,21 @@ Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` c
 - Regressão: `scripts/debug/reliquia_vida_test.gd`, com o jogador de verdade (10 verificações).
 - Pasta `assets/enemies/boss/vardan/` criada para o boss Vardan, o Sentinela Morto (ficha em
   `contexto/arte/BOSS_VARDAN.md`). Ainda sem arte conceitual no projeto nem sprite.
+
+## 2026-12-23: fundos de parallax em `assets/backgrounds/`
+
+- Os 15 fundos novos (pranchas do ChatGPT) saíram das pastas de área de `assets/environment/` para
+  `assets/backgrounds/<região>/`: `porto/` (ceu_mar, muralhas, fachadas, fundo_p04, que era `portao_p04/fundo.png`),
+  `vale/` (fundo_vale, colinas, bosque), `montanha/` (fundo_montanha, serras, pinhal, paredao), `povoado/`
+  (casario_rural) e `ocrida/` (fundo_ocrida, casario_o01, nave_o03). `git mv` com os `.import` (UIDs mantidos).
+- Atualizados: `gen_prologo_graybox.py` (constante `BG`), `arte_ocrida.py`, `gen_fase_beta1.py`, `props_cais_v3.py`,
+  as tabelas de `promove.py` e `fundos_chatgpt.py` (destino `../backgrounds/...`, rótulo por `promove.rotulo`) e as
+  prévias `previa_p01/p04/v01–v04.py`. Prólogo regenerado; na `fase_beta1.tscn` e na `cais_jogavel.tscn` só o
+  caminho mudou (regenerar a Beta 1 apagaria a passagem para o cais, posta à mão depois). A névoa da montanha
+  (`montanha_m/nevoa.png`) não é das pranchas e ficou onde estava.
+- Os 5 fundos antigos da raiz de `assets/backgrounds/` (`l1_ceu_mar`, `l2_horizonte`, `l3_nevoa`, `l3_paisagem` do
+  Castrum e `cais_provisorio`) foram para `assets/assets_antigos/backgrounds/`. `teste_hp.tscn`, `cais_provisorio.tscn`,
+  `cais_provisorio_jogavel.tscn` e `castrum_sancti_michaelis.tscn` ficam sem fundo até o Codex gerar os substitutos:
+  pedido em `assets/backgrounds/FALTA_GERAR.md`.
+- Capturas `docs/screenshots/salas/` refeitas (P01, P04, V01, M02, H01, O03): as antigas eram de antes da troca dos
+  fundos. Testes: Beta 1 16/16, travessia 30/30, passagem e plataformas finas OK.

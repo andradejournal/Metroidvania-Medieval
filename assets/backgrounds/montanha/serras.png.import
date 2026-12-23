@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwqj1kddgyv2o"
-path="res://.godot/imported/pinhal.png-5faa7aefdb4dd3ee75d5b97e64079127.ctex"
+uid="uid://blydk6xurp64s"
+path="res://.godot/imported/serras.png-5150bca8e0b30a09ca70f45fd6c8a83d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/montanha_m/pinhal.png"
-dest_files=["res://.godot/imported/pinhal.png-5faa7aefdb4dd3ee75d5b97e64079127.ctex"]
+source_file="res://assets/backgrounds/montanha/serras.png"
+dest_files=["res://.godot/imported/serras.png-5150bca8e0b30a09ca70f45fd6c8a83d.ctex"]
 
 [params]
 

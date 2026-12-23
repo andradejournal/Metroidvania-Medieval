@@ -34,7 +34,7 @@ EXT = [
     ("ans", "PackedScene", "res://scenes/characters/anselmo.tscn"),
     ("the", "PackedScene", "res://scenes/characters/theodoros.tscn"),
     ("nik", "PackedScene", "res://scenes/player/niketas_jogador.tscn"),
-    ("ceu", "Texture2D", "res://assets/environment/cais_jogavel/ceu_mar.png"),
+    ("ceu", "Texture2D", "res://assets/backgrounds/porto/ceu_mar.png"),
     ("ora", "Texture2D", "res://assets/environment/cais_jogavel/oratorio.png"),
     ("pilar", "Texture2D", "res://assets/environment/cais_jogavel/pilar.png"),
     ("chave", "Resource", "res://data/items/chave_poterna.tres"),

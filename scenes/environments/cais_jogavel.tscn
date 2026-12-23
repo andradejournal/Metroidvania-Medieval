@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c7pk86433crlx"]
 
 [ext_resource type="Script" uid="uid://dmpuyg1prjnxt" path="res://scripts/level/stone_block.gd" id="1_sb"]
-[ext_resource type="Texture2D" uid="uid://cniky5moxhl4u" path="res://assets/environment/cais_jogavel/ceu_mar.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cniky5moxhl4u" path="res://assets/backgrounds/porto/ceu_mar.png" id="2_bg"]
 [ext_resource type="Texture2D" uid="uid://b7i0l2ilguylc" path="res://assets/environment/cais_jogavel/pilar.png" id="3_pil"]
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="4_pl"]
 [ext_resource type="Script" uid="uid://l0xb5eee00j4" path="res://scripts/camera/follow_camera.gd" id="5_cam"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0jwgbv5bbwr8"
-path="res://.godot/imported/muralhas.png-802547bbcc4bd08d6d50e28d1cf32d77.ctex"
+uid="uid://cwbr8tsf8lelx"
+path="res://.godot/imported/casario_rural.png-fe12c656e9dd04de739d2e8171735899.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/cais_p01/muralhas.png"
-dest_files=["res://.godot/imported/muralhas.png-802547bbcc4bd08d6d50e28d1cf32d77.ctex"]
+source_file="res://assets/backgrounds/povoado/casario_rural.png"
+dest_files=["res://.godot/imported/casario_rural.png-fe12c656e9dd04de739d2e8171735899.ctex"]
 
 [params]
 

@@ -6,8 +6,9 @@ from PIL import Image
 R='/home/cryptojedi/Documentos/METROIDVANIA MEDIEVAL/assets/'
 L=lambda p: Image.open(R+p).convert('RGBA')
 E='environment/cais_p01/'; V='environment/props/cais_v3/'
-bg=L('environment/cais_jogavel/ceu_mar.png'); topo=L('environment/cais_jogavel/cantaria_topo.png'); corpo=L('environment/cais_jogavel/cantaria.png')
-g={n:L(E+n+'.png') for n in 'navio_mercante prancha cais_borda agua_frente degrau_meio degrau_esq degrau_dir tabuas estaca escora arco_leste muro_quina amarra amarra_longa muralhas'.split()}
+bg=L('backgrounds/porto/ceu_mar.png'); topo=L('environment/cais_jogavel/cantaria_topo.png'); corpo=L('environment/cais_jogavel/cantaria.png')
+g={n:L(E+n+'.png') for n in 'navio_mercante prancha cais_borda agua_frente degrau_meio degrau_esq degrau_dir tabuas estaca escora arco_leste muro_quina amarra amarra_longa'.split()}
+g['muralhas']=L('backgrounds/porto/muralhas.png')
 agua=g['agua_frente'].crop((0,0,64,48))
 nik=L('characters/niketas/niketas_equipado_d.png')
 W=1280; chao=288; c=Image.new('RGBA',(W,360))

@@ -691,13 +691,13 @@ def prancha(arquivos: list) -> None:
 
 # Fundo gerado aqui -> asset oficial que ele substitui (mesmo quadro; as cenas não mudam).
 TROCAS = [
-    ("M/fundo_montanha", "montanha_m/fundo_montanha"), ("M/serras", "montanha_m/serras"),
-    ("M/pinhal", "montanha_m/pinhal"),
-    ("V/fundo_vale", "vale_v/fundo_vale"), ("V/colinas", "vale_v/colinas"), ("V/bosque", "vale_v/bosque"),
-    ("P/ceu_mar", "cais_jogavel/ceu_mar"), ("P/muralhas", "cais_p01/muralhas"),
-    ("P/fachadas", "praca_p03/fachadas"), ("P/fundo_p04", "portao_p04/fundo"),
-    ("O/fundo_ocrida", "ocrida_o01/fundo_ocrida"), ("O/casario_o01", "ocrida_o01/casario_o01"),
-    ("H/casario_rural", "povoado_h/casario_rural"),
+    ("M/fundo_montanha", "../backgrounds/montanha/fundo_montanha"), ("M/serras", "../backgrounds/montanha/serras"),
+    ("M/pinhal", "../backgrounds/montanha/pinhal"),
+    ("V/fundo_vale", "../backgrounds/vale/fundo_vale"), ("V/colinas", "../backgrounds/vale/colinas"), ("V/bosque", "../backgrounds/vale/bosque"),
+    ("P/ceu_mar", "../backgrounds/porto/ceu_mar"), ("P/muralhas", "../backgrounds/porto/muralhas"),
+    ("P/fachadas", "../backgrounds/porto/fachadas"), ("P/fundo_p04", "../backgrounds/porto/fundo_p04"),
+    ("O/fundo_ocrida", "../backgrounds/ocrida/fundo_ocrida"), ("O/casario_o01", "../backgrounds/ocrida/casario_o01"),
+    ("H/casario_rural", "../backgrounds/povoado/casario_rural"),
 ]
 GERADORES = "`cais_jogavel.js`, `cais_p01.js`, `praca_p03.js`, `portao_p04.js`, `vale_v.js`, `montanha_m.js`, " \
     "`povoado_h.js` e `ocrida_o01.js` (em `tools/sprites/elenco_v3/`)"
@@ -708,7 +708,7 @@ def promove() -> None:
     oficial; registra a tabela na seção "Fundos" do LEIA-ME."""
     import shutil
     sys.path.insert(0, str(Path(__file__).parent))
-    from promove import ENV, arquiva
+    from promove import ENV, arquiva, rotulo
     linhas = []
     for novo, oficial in TROCAS:
         fonte = CG / (novo + ".png")
@@ -716,7 +716,7 @@ def promove() -> None:
         destino = ENV / (oficial + ".png")
         a, b = Image.open(fonte).size, (Image.open(destino).size if destino.exists() else None)
         shutil.copy2(fonte, destino)
-        linhas.append(f"| `environment/{oficial}.png` | `chatgpt/{novo}.png` ({a[0]}x{a[1]}) | "
+        linhas.append(f"| `{rotulo(oficial)}.png` | `chatgpt/{novo}.png` ({a[0]}x{a[1]}) | "
                       f"{'arquivado' if moveu else 'já arquivado'} |")
         assert b is None or b == a, (oficial, a, b)
     doc = RAIZ / "assets/assets_antigos/LEIA-ME.md"

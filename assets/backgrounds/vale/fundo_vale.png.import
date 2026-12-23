@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu102dqcx7oev"
-path="res://.godot/imported/l3_paisagem.png-e1bb0757e6c6715cb8fdccb1170e4575.ctex"
+uid="uid://t0p14l6lww7t"
+path="res://.godot/imported/fundo_vale.png-64b8525ea337f0db2b81f661c7f05300.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/l3_paisagem.png"
-dest_files=["res://.godot/imported/l3_paisagem.png-e1bb0757e6c6715cb8fdccb1170e4575.ctex"]
+source_file="res://assets/backgrounds/vale/fundo_vale.png"
+dest_files=["res://.godot/imported/fundo_vale.png-64b8525ea337f0db2b81f661c7f05300.ctex"]
 
 [params]
 

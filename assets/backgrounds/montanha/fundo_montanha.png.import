@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy7d38qrq7ml"
-path="res://.godot/imported/paredao.png-5c060c1cdc320e51a177917a2b975059.ctex"
+uid="uid://7nae2kt6gix3"
+path="res://.godot/imported/fundo_montanha.png-7101ef42cac27643c56eb6c05f513fc6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/montanha_m/paredao.png"
-dest_files=["res://.godot/imported/paredao.png-5c060c1cdc320e51a177917a2b975059.ctex"]
+source_file="res://assets/backgrounds/montanha/fundo_montanha.png"
+dest_files=["res://.godot/imported/fundo_montanha.png-7101ef42cac27643c56eb6c05f513fc6.ctex"]
 
 [params]
 

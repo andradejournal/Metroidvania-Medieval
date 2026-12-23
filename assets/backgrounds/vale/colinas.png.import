@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6mo7vc76oa8w"
-path="res://.godot/imported/fundo.png-7e1f756f0a93c0038950911137047c69.ctex"
+uid="uid://bbt1slby1uqor"
+path="res://.godot/imported/colinas.png-d8d269f8fa94aa80df0bd313e85d9dec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/portao_p04/fundo.png"
-dest_files=["res://.godot/imported/fundo.png-7e1f756f0a93c0038950911137047c69.ctex"]
+source_file="res://assets/backgrounds/vale/colinas.png"
+dest_files=["res://.godot/imported/colinas.png-d8d269f8fa94aa80df0bd313e85d9dec.ctex"]
 
 [params]
 

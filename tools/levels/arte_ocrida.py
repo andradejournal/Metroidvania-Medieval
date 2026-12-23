@@ -23,6 +23,7 @@ def instala(g: dict) -> dict:
 O1 = "res://assets/environment/ocrida_o01/"
 O2 = "res://assets/environment/ocrida_o02/"
 O3 = "res://assets/environment/ocrida_o03/"
+BG = "res://assets/backgrounds/"   # fundos de parallax
 VV = "res://assets/environment/vale_v/"
 CGO = "res://assets/environment/chatgpt/O/"   # peças do atlas do ChatGPT (tools/sprites/atlas_chatgpt)
 
@@ -34,7 +35,7 @@ def fundo_ocrida(a, f: float) -> None:
     a.node("Fundo", "Parallax2D", ".", "scroll_scale = Vector2(0.4, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
     a.node("CeuTopo", "ColorRect", "Fundo", "offset_right = 640.0", f"offset_bottom = {_G['fmt'](dy)}.0",
            "color = Color(0.203922, 0.196078, 0.329412, 1)")
-    a.sprite("CeuLago", O1 + "fundo_ocrida.png", 0, dy, "Fundo")
+    a.sprite("CeuLago", BG + "ocrida/fundo_ocrida.png", 0, dy, "Fundo")
 
 
 def arte_o01(room: dict):
@@ -49,7 +50,7 @@ def arte_o01(room: dict):
     w, h, f = room["w"], room["h"], room["piso"]
     fundo_ocrida(a, f)
     a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-    a.sprite("Cidade", O1 + "casario_o01.png", 0, f - 220, "Casario")
+    a.sprite("Cidade", BG + "ocrida/casario_o01.png", 0, f - 220, "Casario")
     a.node("Arte", "Node2D", ".")
     # Muralha (x 0..480, 300 de altura) e a escadaria encostada nela.
     a.sprite("Muralha", O1 + "muralha_o01.png", 0, f - 300)
@@ -90,7 +91,7 @@ def arte_o02(room: dict):
     w, h, f = room["w"], room["h"], room["piso"]
     fundo_ocrida(a, f)
     a.node("Casario", "Parallax2D", ".", "scroll_scale = Vector2(0.7, 1)", "repeat_size = Vector2(640, 0)", "repeat_times = 3")
-    a.sprite("Cidade", O1 + "casario_o01.png", 0, f - 220, "Casario")
+    a.sprite("Cidade", BG + "ocrida/casario_o01.png", 0, f - 220, "Casario")
     a.node("Arte", "Node2D", ".")
     # Pórtico: quatro vãos a partir da borda oeste e o pilar que fecha.
     NV = 4
@@ -129,7 +130,7 @@ def arte_o03(room: dict):
     P3, CJ = g["P3"], g["CJ"]
     w, h, f = room["w"], room["h"], room["piso"]
     a.node("Arte", "Node2D", ".")
-    a.sprite("Nave", O3 + "nave_o03.png", 0, 0)   # prancha do ChatGPT (nave_santa_sofia.py)
+    a.sprite("Nave", BG + "ocrida/nave_o03.png", 0, 0)   # prancha do ChatGPT (nave_santa_sofia.py)
     # Feixes da cúpula, descendo para leste (alfa baixo).
     for i, x in enumerate((470, 590, 700)):
         a.sprite(f"Feixe{i}", O3 + "feixe_o03.png", x, 250, extra=("modulate = Color(1, 1, 1, 0.1)",))

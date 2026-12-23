@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bckmioef7qxft"
-path="res://.godot/imported/bosque.png-bb239909db5321de7a60d2714da51350.ctex"
+uid="uid://dy7d38qrq7ml"
+path="res://.godot/imported/paredao.png-783f07da41335e005845023a38d4b315.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/vale_v/bosque.png"
-dest_files=["res://.godot/imported/bosque.png-bb239909db5321de7a60d2714da51350.ctex"]
+source_file="res://assets/backgrounds/montanha/paredao.png"
+dest_files=["res://.godot/imported/paredao.png-783f07da41335e005845023a38d4b315.ctex"]
 
 [params]
 

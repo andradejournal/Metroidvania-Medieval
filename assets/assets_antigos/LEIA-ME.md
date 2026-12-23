@@ -96,6 +96,10 @@ Feitos por `tools/sprites/atlas_chatgpt/fundos_chatgpt.py` a partir das pranchas
 (`referencias/chatgpt/<L>/*_<area>.png`), no mesmo quadro do antigo e com o chão da prancha na linha do
 chão da cena. Os geradores antigos destes fundos, `cais_jogavel.js`, `cais_p01.js`, `praca_p03.js`, `portao_p04.js`, `vale_v.js`, `montanha_m.js`, `povoado_h.js` e `ocrida_o01.js` (em `tools/sprites/elenco_v3/`), os sobrescreveriam.
 
+Em 2026-12-23 os fundos oficiais saíram de `environment/<área>/` para `assets/backgrounds/<região>/`
+(`porto/`, `vale/`, `montanha/`, `povoado/`, `ocrida/`; `portao_p04/fundo.png` virou `porto/fundo_p04.png`). Os antigos
+continuam arquivados aqui no caminho da tabela.
+
 | Oficial (antigo está aqui) | Fundo novo (origem) | Estado |
 |---|---|---|
 | `environment/montanha_m/fundo_montanha.png` | `chatgpt/M/fundo_montanha.png` (640x384) | já arquivado |
@@ -111,3 +115,17 @@ chão da cena. Os geradores antigos destes fundos, `cais_jogavel.js`, `cais_p01.
 | `environment/ocrida_o01/fundo_ocrida.png` | `chatgpt/O/fundo_ocrida.png` (640x360) | já arquivado |
 | `environment/ocrida_o01/casario_o01.png` | `chatgpt/O/casario_o01.png` (640x220) | já arquivado |
 | `environment/povoado_h/casario_rural.png` | `chatgpt/H/casario_rural.png` (640x144) | já arquivado |
+
+## Fundos antigos de `assets/backgrounds/` (2026-12-23, sem substituto ainda)
+
+Saíram da raiz de `assets/backgrounds/` para que a pasta tenha só os fundos novos. Estão em `backgrounds/` aqui.
+As cenas que os usam abrem sem fundo até que sejam gerados de novo no caminho antigo: o pedido para o Codex está
+em `assets/backgrounds/FALTA_GERAR.md`. `tools/environment/backgrounds.py` regrava os quatro do Castrum.
+
+| Arquivo | Usado por |
+|---|---|
+| `backgrounds/cais_provisorio.png` (640x360) | `teste_hp.tscn`, `cais_provisorio.tscn`, `cais_provisorio_jogavel.tscn` |
+| `backgrounds/l1_ceu_mar.png` (544x270) | `castrum_sancti_michaelis.tscn` |
+| `backgrounds/l2_horizonte.png` (640x270) | `castrum_sancti_michaelis.tscn` |
+| `backgrounds/l3_paisagem.png` (832x270) | `castrum_sancti_michaelis.tscn` |
+| `backgrounds/l3_nevoa.png` (832x30) | `castrum_sancti_michaelis.tscn` |
