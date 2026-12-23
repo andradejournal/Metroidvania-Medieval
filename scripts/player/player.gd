@@ -614,15 +614,18 @@ func start_rest(target: Interactable) -> void:
 	change_state(KNEEL)
 
 
-## Cura `amount` de vida, sem passar do máximo. Usado pelos consumíveis.
+## Recalcula a vida máxima pelos itens equipados. Mudar o máximo não cura:
+## com a vida cheia, continua cheia no novo máximo; ferido, mantém a vida atual
+## (o setter de `max_hp` só corta o que passar do máximo). Assim equipar e
+## desequipar uma relíquia de vida não restaura HP (BUG-001).
 func refresh_stats() -> void:
 	var inv := get_node_or_null("Inventory") as Inventory
 	var bonus := inv.modifier(&"max_hp") if inv != null else 0
 	var new_max := roundi(config.max_health) + bonus
-	var gained := new_max - vitals.max_hp
+	var was_full := vitals.current >= vitals.max_hp
 	vitals.max_hp = new_max
-	if gained > 0:
-		vitals.current += gained
+	if was_full and not vitals.is_dead():
+		vitals.current = new_max
 	vitals.changed.emit(vitals.current, vitals.max_hp)
 
 
@@ -632,6 +635,7 @@ func defense_bonus() -> int:
 	return inv.modifier(&"defense") if inv != null else 0
 
 
+## Cura `amount` de vida, sem passar do máximo. Usado pelos consumíveis.
 func heal(amount: float) -> void:
 	vitals.heal(roundi(amount))
 

@@ -903,3 +903,12 @@ Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` c
   O Prólogo não tem túnel de agachar; cais jogável e Beta 1 já estavam certos.
 - Regressão: `scripts/debug/plataformas_finas_test.gd` (camada em todas as salas, esquiva sob a escada da P02 e
   descida pelo Solido_3).
+
+## 2026-12-23: BUG-001 corrigido (cura gratuita pela Lasca do Gargano)
+
+- `Player.refresh_stats()` somava o aumento da vida máxima ao HP atual a cada equipamento; equipar e desequipar a
+  Lasca (+10) curava 10 por ciclo. Agora mudar o máximo não cura: vida cheia continua cheia no novo máximo, ferido
+  mantém o HP (desequipar só corta o excesso). O jogo continua começando com a vida cheia.
+- Regressão: `scripts/debug/reliquia_vida_test.gd`, com o jogador de verdade (10 verificações).
+- Pasta `assets/enemies/boss/vardan/` criada para o boss Vardan, o Sentinela Morto (ficha em
+  `contexto/arte/BOSS_VARDAN.md`). Ainda sem arte conceitual no projeto nem sprite.

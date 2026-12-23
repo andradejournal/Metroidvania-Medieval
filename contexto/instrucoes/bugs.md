@@ -6,7 +6,7 @@ Diagnóstico realizado pelo agente `tester` em 22/12/2026.
 
 | ID      | Severidade | Bug                                                                    | Status   |
 | ------- | ---------- | ---------------------------------------------------------------------- | -------- |
-| BUG-001 | Alta       | Cura gratuita pela Lasca do Gargano                                    | PENDENTE |
+| BUG-001 | Alta       | Cura gratuita pela Lasca do Gargano                                    | CORRIGIDO 23/12 |
 | BUG-002 | Média      | Perda de inventário nas transições                                     | PENDENTE |
 | BUG-003 | Média      | Jogo pausado após F10 durante transição                                | PENDENTE |
 | BUG-004 | Alta       | Agachamento involuntário após esquiva nas plataformas finas do prólogo | CORRIGIDO 23/12 |
@@ -20,6 +20,7 @@ Diagnóstico realizado pelo agente `tester` em 22/12/2026.
 - **Causa** — o recálculo da vida máxima acrescenta o aumento ao HP atual a cada equipamento.
 - **Código** — `scripts/player/player.gd:618–626`.
 - **Correção proposta** — revisar o recálculo da vida atual e máxima para impedir a cura acumulada. Cobrir ciclos de equipamento em teste de regressão.
+- **Corrigido em 23/12/2026** — `Player.refresh_stats()` não soma mais o aumento ao HP atual. Mudar o máximo não cura: com a vida cheia, Niketas continua cheio no novo máximo; ferido, mantém o HP atual (ao desequipar, só corta o que passar do máximo). Regressão: `scripts/debug/reliquia_vida_test.gd` (3 ciclos com 40 HP ficam em 40; com o código antigo o teste reproduz 50, 60 e 70).
 
 ### BUG-002 — Perda de inventário nas transições
 
