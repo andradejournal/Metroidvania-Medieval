@@ -12,6 +12,7 @@ Arquivos marcados com ↗ são atalhos (links simbólicos): o original fica onde
 - [[ESPECIFICACAO_IMAGENS_CHATGPT]]: padrão que as imagens do ChatGPT devem seguir e como são processadas
 - [[COLOR_PALETTE]]: paleta mestre
 - [[ARTE_OCRIDA]]: pesquisa e lista de peças de Ócrida
+- [[REFERENCIAS_HISTORICAS_VIA_EGNATIA]]: pesquisa histórica ilustrada das 24 salas e propostas de reforma de cenário
 - [[REFORMA_ASSETS_DIAGNOSTICO]]: diagnóstico da reforma de cenário
 - [[DIAGNOSTICO_FUNDOS_PARALLAX]]: frestas de 1 px e pedaços soltos nas faixas de parallax (resolvido)
 - [[ANIMATION_MANIFEST]]: animações de Niketas e inimigos
