@@ -120,17 +120,17 @@ def arte_o02(room: dict):
 
 
 def arte_o03(room: dict):
-    """Santa Sofia por dentro. A igreja inteira é uma peça (nave_o03.png, 1280x768) alinhada com
-    a colisão: escadas de 32 px nas pontas, galerias em y 544, abside no centro (a Virgem
-    entronizada, a Comunhão dos Apóstolos, os santos bispos). Na frente dela, o templon e os
-    candelabros; lustres pendurados e feixes de luz da cúpula. Descanso a 16%B (oratório e banco,
-    sob a galeria oeste); autoridades e delegações em 45–78%B ficam diante do templon."""
+    """Santa Sofia por dentro, com a nave e o piso alinhados à geometria jogável.
+
+    Os candelabros próximos à câmera têm parallax próprio. A sombra de contato
+    acompanha o piso e as plataformas debaixo do jogador.
+    """
     g = _G
     a = g["Arte"]()
     P3, CJ = g["P3"], g["CJ"]
     w, h, f = room["w"], room["h"], room["piso"]
     a.node("Arte", "Node2D", ".")
-    a.sprite("Nave", BG + "ocrida/nave_o03.png", 0, 0)   # prancha do ChatGPT (nave_santa_sofia.py)
+    a.sprite("Nave", BG + "ocrida/nave_o03.png", 0, 0)
     # Feixes da cúpula, descendo para leste (alfa baixo).
     for i, x in enumerate((470, 590, 700)):
         a.sprite(f"Feixe{i}", O3 + "feixe_o03.png", x, 250, extra=("modulate = Color(1, 1, 1, 0.1)",))
@@ -138,4 +138,12 @@ def arte_o03(room: dict):
     # Descanso (16%B) sob a galeria oeste; ícones para veneração.
     a.no_chao("Oratorio", CJ + "oratorio.png", 196, f)
     a.no_chao("Banco", P3 + "banco.png", 250, f)
+    a.exts.append(("sombra_chao", "Script", "res://scripts/level/sombra_chao.gd"))
+    a.node("SombraJogador", "Polygon2D", ".",
+           "visible = false",
+           "polygon = PackedVector2Array(-14, 0, -11, -2, -5, -3, 5, -3, 11, -2, 14, 0, 11, 2, 5, 3, -5, 3, -11, 2)",
+           'script = ExtResource("sombra_chao")')
+    a.node("PrimeiroPlano", "Parallax2D", ".", "z_index = 1", "scroll_scale = Vector2(1.12, 1)")
+    for nome, x in (("CandelabroOeste", 312), ("CandelabroLeste", 940)):
+        a.no_chao(nome, O3 + "candelabro_frente.png", x, f + 28, "PrimeiroPlano")
     return a

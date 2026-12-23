@@ -1166,7 +1166,12 @@ TIPOS_INIMIGO = {
     "E04": ("almanasiano", 50, 14, 140),    # devoto almanasiano
     "E05": ("reanimado", 40, 15, 150),      # morto reanimado
     "E06": ("reanimado", 60, 18, 150),      # vigia do ossuário
-    "B01": ("reanimado", 120, 22, 220),     # guardião do ritual (provisório, como na Beta 1)
+    "B01": ("vardan", 200, 24, 170),        # guardião do ritual: Vardan (IA própria, vardan_ia.tscn)
+}
+# Chefes: IA e cena próprias; a sala ganha um nó BossArena (scripts/level/boss_arena.gd).
+# id -> (cena, passagens fechadas durante a luta, passagens fechadas até a vitória)
+CHEFES = {
+    "B01": ("res://scenes/enemies/boss/vardan_ia.tscn", ["PassagemPoco_D07"], ["PassagemPoco_D01"]),
 }
 # sala -> [(id do tipo, X%, "B" ou "U")]
 INIMIGOS = {
@@ -1238,8 +1243,13 @@ def build_room(room: dict) -> str:
         for cena in dict.fromkeys(c for c, *_ in npcs):
             exts.append((npc_id(cena), "PackedScene", npc_cena(cena)))
     inims = INIMIGOS.get(room["id"], [])
-    if inims:
+    if any(t not in CHEFES for t, *_ in inims):
         exts.append(("ini", "PackedScene", "res://scenes/enemies/reanimado_ia.tscn"))
+    chefes = [t for t in dict.fromkeys(t for t, *_ in inims) if t in CHEFES]
+    for t in chefes:
+        exts.append((f"chefe_{t}", "PackedScene", CHEFES[t][0]))
+    if chefes:
+        exts.append(("arena", "Script", "res://scripts/level/boss_arena.gd"))
     lines.append(f"[gd_scene load_steps={1 + len(exts) + len(subs)} format=3]")
     lines.append("")
     for key, typ, path in exts:
@@ -1335,6 +1345,12 @@ def build_room(room: dict) -> str:
         manifesto, vida, dano, visao = TIPOS_INIMIGO[tid]
         x = round(room["w"] * frac)
         y, x0, x1 = sup_em(room, x, nivel)
+        if tid in CHEFES:
+            # O chefe traz os próprios números (vardan_ia.tscn / VardanAI).
+            lines.append("")
+            lines.append(f'[node name="{nome}" parent="Inimigos" instance=ExtResource("chefe_{tid}")]')
+            lines.append(f"position = Vector2({fmt(x)}, {fmt(y)})")
+            continue
         lines.append("")
         lines.append(f'[node name="{nome}" parent="Inimigos" instance=ExtResource("ini")]')
         lines.append(f"position = Vector2({fmt(x)}, {fmt(y)})")
@@ -1347,6 +1363,17 @@ def build_room(room: dict) -> str:
             lines.append("")
             lines.append(f'[node name="Sprite" parent="Inimigos/{nome}" index="0"]')
             lines.append(f'manifest_path = "res://data/animations/{manifesto}.json"')
+
+    for t in chefes:
+        _, durante, ate_vitoria = CHEFES[t]
+        npath = lambda ns: "Array[NodePath]([" + ", ".join(f'NodePath("../{n}")' for n in ns) + "])"
+        lines.append("")
+        lines.append(f'[node name="Arena_{t}" type="Node2D" parent="."]')
+        lines.append('script = ExtResource("arena")')
+        lines.append(f'boss_path = NodePath("../Inimigos/{t}_01")')
+        lines.append(f"seal_during_fight = {npath(durante)}")
+        lines.append(f"locked_until_victory = {npath(ate_vitoria)}")
+        lines.append(f'object_id = &"prologo/{room["id"]}/{t}"')
 
     lines.append("")
     lines.append('[node name="SalaHUD" type="CanvasLayer" parent="."]')

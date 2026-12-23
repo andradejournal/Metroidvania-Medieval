@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug/vardan_vitrine.gd" id="1_vit"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/porto/ceu_mar.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/niketas.tscn" id="3_nik"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/vardan.tscn" id="4_var"]
+
+[node name="TesteVardan" type="Node2D"]
+script = ExtResource("1_vit")
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Piso" type="Polygon2D" parent="."]
+color = Color(0.2, 0.17, 0.2, 1)
+polygon = PackedVector2Array(0, 288, 640, 288, 640, 360, 0, 360)
+
+[node name="Borda" type="Polygon2D" parent="."]
+color = Color(0.42, 0.33, 0.3, 1)
+polygon = PackedVector2Array(0, 288, 640, 288, 640, 290, 0, 290)
+
+[node name="Niketas" parent="." instance=ExtResource("3_nik")]
+position = Vector2(250, 288)
+
+[node name="Vardan" parent="." instance=ExtResource("4_var")]
+position = Vector2(380, 288)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Info" type="Label" parent="HUD"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 632.0
+offset_bottom = 40.0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8

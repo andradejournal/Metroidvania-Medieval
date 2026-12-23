@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/feixe_o03.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/environment/cais_jogavel/oratorio.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/environment/praca_p03/banco.png" id="t3"]
+[ext_resource type="Script" path="res://scripts/level/sombra_chao.gd" id="sombra_chao"]
+[ext_resource type="Texture2D" path="res://assets/environment/ocrida_o03/candelabro_frente.png" id="t4"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -81,6 +83,25 @@ position = Vector2(196, 608)
 texture = ExtResource("t3")
 centered = false
 position = Vector2(250, 689)
+
+[node name="SombraJogador" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-14, 0, -11, -2, -5, -3, 5, -3, 11, -2, 14, 0, 11, 2, 5, 3, -5, 3, -11, 2)
+script = ExtResource("sombra_chao")
+
+[node name="PrimeiroPlano" type="Parallax2D" parent="."]
+z_index = 1
+scroll_scale = Vector2(1.12, 1)
+
+[node name="CandelabroOeste" type="Sprite2D" parent="PrimeiroPlano"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(312, 632)
+
+[node name="CandelabroLeste" type="Sprite2D" parent="PrimeiroPlano"]
+texture = ExtResource("t4")
+centered = false
+position = Vector2(940, 632)
 
 [node name="RoomInstance" parent="." instance=ExtResource("roominst")]
 

@@ -31,6 +31,7 @@ cada (`equipado`/`livre` × `d`/`e`). Idle equipado/livre e caminhadas equipadas
 | Soldado reanimado | assets/enemies/almanasianos/reanimado01 | 2 | 4 (anim/) | OK (idle, walk, chase, ataque; hurt/stagger/death provisórios) |
 | Kenosiano contemplativo | assets/enemies/kenosianos/kenosiano01 | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
 | Almanasiano | assets/enemies/almanasianos/almanasiano01 | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
+| Vardan, o Sentinela Morto (boss almanasiano, nome provisório) | assets/enemies/boss/vardan | 11 animações (anim/), movimento cambaleante | ChatGPT/Codex | REVISÃO (11 animações integradas; posto na D08 do Prólogo como B01; revisão visual em jogo pendente) |
 
 ## Cenário provisório
 
@@ -432,15 +433,16 @@ nas salas O (função `fundo_ocrida()` em `tools/levels/arte_ocrida.py`).
 
 ### O03: Santa Sofia por dentro, kit A07 (2026-12-21)
 
-Gerador: `node tools/sprites/elenco_v3/ocrida_o03.js` → `assets/environment/ocrida_o03/` (cores do cais V3 e do elenco). Releitura
+Gerador da nave e candelabro frontal: `python3 tools/sprites/atlas_chatgpt/nave_santa_sofia.py` (pranchas em `referencias/chatgpt/O/`). Kit original: `node tools/sprites/elenco_v3/ocrida_o03.js`. Releitura
 autoral do programa de afrescos do arcebispo Leão: afresco com fundo azul, não mosaico. Na cena: `arte_o03()` em
 `tools/levels/arte_ocrida.py`. Capturas: `scripts/debug/capture_prologo.gd -- o03` →
 `docs/screenshots/o03_cena_{entrada,descanso,galeria,abside,galeria_leste,leste}_x3.png`.
 
 | Asset | Tamanho | Modelo | Status |
 |---|---|---|---|
-| nave_o03 (a igreja inteira alinhada com a colisão: abside com a Virgem entronizada e o Menino no medalhão, Comunhão dos Apóstolos, nove santos bispos e sintrono; São Basílio e São João Crisóstomo dos lados; pilares; galerias com parapeito, colunas e arcos; escadas; Hospitalidade de Abraão; Três Jovens na fornalha; santos guerreiros; arco triunfal com medalhões; chão de opus sectile) | 1280x768 | O | RASCUNHO |
+| nave_o03 (a igreja inteira alinhada com a colisão: abside com a Virgem entronizada e o Menino no medalhão, Comunhão dos Apóstolos, nove santos bispos e sintrono; São Basílio e São João Crisóstomo dos lados; pilares; galerias com parapeito, colunas e arcos; escadas; Hospitalidade de Abraão; Três Jovens na fornalha; santos guerreiros; arco triunfal com medalhões; chão de opus sectile, com faixa pisável em y 704 e arcadas laterais profundas) | 1280x768 | O | EM REVISÃO |
 | templon_o03 (placas com cruzes, colunelos, epistílio com ícones, porta aberta) | 300x104 | O | RASCUNHO |
 | polykandelon (4 quadros de chama) + corrente_o03 | 4× 44x30; 3x8 | O | RASCUNHO |
 | candelabro; proskynetarion | 14x58; 26x52 | O | RASCUNHO |
+| candelabro_frente (parallax 1.12, à frente do jogador) | 28x100 | O | EM REVISÃO |
 | feixe_o03 (luz da cúpula, alfa 0.1); tapete_o03 (repete em x) | 120x340; 64x6 | O | RASCUNHO |

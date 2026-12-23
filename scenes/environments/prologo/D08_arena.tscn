@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3]
+[gd_scene load_steps=47 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -32,7 +32,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/buraco.png" id="t19"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/vela.png" id="t20"]
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t21"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/vardan_ia.tscn" id="chefe_B01"]
+[ext_resource type="Script" path="res://scripts/level/boss_arena.gd" id="arena"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -640,13 +641,15 @@ size = Vector2i(64, 32)
 
 [node name="Inimigos" type="Node2D" parent="."]
 
-[node name="B01_01" parent="Inimigos" instance=ExtResource("ini")]
+[node name="B01_01" parent="Inimigos" instance=ExtResource("chefe_B01")]
 position = Vector2(768, 704)
-patrol_left = 704
-patrol_right = 832
-max_health = 120.0
-attack_damage = 22.0
-sight_range = 220.0
+
+[node name="Arena_B01" type="Node2D" parent="."]
+script = ExtResource("arena")
+boss_path = NodePath("../Inimigos/B01_01")
+seal_during_fight = Array[NodePath]([NodePath("../PassagemPoco_D07")])
+locked_until_victory = Array[NodePath]([NodePath("../PassagemPoco_D01")])
+object_id = &"prologo/D08/B01"
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

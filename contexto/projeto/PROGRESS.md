@@ -913,6 +913,16 @@ Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` c
 - Pasta `assets/enemies/boss/vardan/` criada para o boss Vardan, o Sentinela Morto (ficha em
   `contexto/arte/BOSS_VARDAN.md`). Ainda sem arte conceitual no projeto nem sprite.
 
+### 2026-12-23: Vardan, o Sentinela Morto (arte)
+- Codex gerou a partir da referência do dono as quatro poses e folhas de animação
+  das duas fases, 128×112 por quadro, em `assets/enemies/boss/vardan/`.
+- Pranchas originais e folha de revisão em `referencias/vardan/`; conversão reproduzível
+  por `tools/sprites/vardan/processa.py`.
+- Cena, manifesto, combate e revisão em jogo ficam para a etapa de integração.
+- Vardan entregue (Codex) e conferido: 11 animações em célula 128x112. Manifesto `data/animations/vardan.json`,
+  cena `scenes/enemies/boss/vardan.tscn` e vitrine `scenes/test/teste_vardan.tscn` (com o Niketas para escala).
+  Falta a IA de boss (escudo, marcha fúnebre, segunda fase) e decidir a sala.
+
 ## 2026-12-23: fundos de parallax em `assets/backgrounds/`
 
 - Os 15 fundos novos (pranchas do ChatGPT) saíram das pastas de área de `assets/environment/` para
@@ -930,3 +940,36 @@ Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` c
   pedido em `assets/backgrounds/FALTA_GERAR.md`.
 - Capturas `docs/screenshots/salas/` refeitas (P01, P04, V01, M02, H01, O03): as antigas eram de antes da troca dos
   fundos. Testes: Beta 1 16/16, travessia 30/30, passagem e plataformas finas OK.
+- IA do Vardan (`VardanAI`, `scenes/enemies/boss/vardan_ia.tscn`): dormente, marcha lenta que vira devagar, golpe
+  pesado, escudo que defende golpes leves pela frente, marcha fúnebre (golpe leve não interrompe), desequilíbrio por
+  parry ou golpe de peso, segunda fase sem escudo e errática, morte com o corpo na arena e recomeço quando o Niketas
+  morre. Arena `scenes/test/arena_vardan.tscn`; teste `scripts/debug/vardan_test.gd` (29 verificações, 0 falhas).
+  As cenas de teste do Vardan usam `porto/ceu_mar.png` com um piso simples (o `cais_provisorio.png` foi arquivado).
+
+### 2026-12-23: Vardan — revisão de movimento
+- Redesenhados idle, walk e attack em ambas as fases com postura inclinada,
+  passos arrastados e ataques desequilibrados. Marchas e ataques com oito quadros.
+- Atualizados manifesto, GIFs de revisão e sincronização do golpe com o quadro 6.
+- Velocidade horizontal acompanha a cadência da passada; 29 verificações do
+  teste da arena passaram.
+
+## 2026-12-23: Santa Sofia (O03) — piso e profundidade
+
+- Retomada da versão gerada antes da interrupção do PC. Nave com arcadas laterais em perspectiva, ícones mais definidos, opus sectile iluminado e paleta azul, pedra e ouro.
+- Gerador `tools/sprites/atlas_chatgpt/nave_santa_sofia.py`: pranchas originais em `referencias/chatgpt/O/`, saída 1280×768. Faixa do mosaico em y 684–736; piso de colisão em y 704, galeria em y 544.
+- Candelabros de primeiro plano com parallax 1.12 e sombra de contato projetada sobre piso e plataformas. `arte_o03()` reproduz a cena O03; geometria física preservada.
+- Seis vistas capturadas em Godot, incluindo abside e galeria; revisadas em 640×360 e abside em 3×. Travessia e caminhada do Prólogo passaram. Em revisão estética pelo dono.
+
+## 2026-12-23: Vardan na D08 (Arena das catacumbas)
+
+- O Vardan agora é o B01, o "Guardião do ritual" do level design, na D08 em 60%B (x 768, piso 704).
+  No gerador `gen_prologo_graybox.py`, a tabela `CHEFES` troca a IA do Reanimado pela `vardan_ia.tscn`
+  e põe na sala um nó `Arena_B01` (`scripts/level/boss_arena.gd`, `BossArena`).
+- `BossArena`: o atalho para a D01 fica fechado com grade até a vitória. Quando o chefe acorda, a volta
+  para a D07 também fecha e a barra do chefe aparece. Se o jogador morre, o Vardan volta a dormir e a
+  volta reabre. A vitória fica no save do MetSys (`prologo/D08/B01`): voltando à sala, o chefe não está
+  mais lá e o atalho continua aberto.
+- Teste `scripts/debug/d08_arena_test.gd` (14 verificações, 0 falhas). Movimento (42), Vardan (29) e
+  passagem continuam passando. Capturas `d08_*` conferidas.
+- Pendente: a recompensa em 60%B depois da vitória (o level design não diz qual é) e a revisão da luta
+  em jogo pelo dono.

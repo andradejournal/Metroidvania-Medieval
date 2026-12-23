@@ -15,6 +15,7 @@ Arquivos marcados com ↗ são atalhos (links simbólicos): o original fica onde
 - [[REFORMA_ASSETS_DIAGNOSTICO]]: diagnóstico da reforma de cenário
 - [[DIAGNOSTICO_FUNDOS_PARALLAX]]: frestas de 1 px e pedaços soltos nas faixas de parallax (resolvido)
 - [[ANIMATION_MANIFEST]]: animações de Niketas e inimigos
+- [[BOSS_VARDAN]]: ficha do boss Vardan, o Sentinela Morto (almanasiano)
 - [[PROMPT_ANIMACOES_NIKETAS]]
 
 ## level_design/
