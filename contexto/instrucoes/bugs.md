@@ -9,7 +9,7 @@ Diagnóstico realizado pelo agente `tester` em 22/12/2026.
 | BUG-001 | Alta       | Cura gratuita pela Lasca do Gargano                                    | PENDENTE |
 | BUG-002 | Média      | Perda de inventário nas transições                                     | PENDENTE |
 | BUG-003 | Média      | Jogo pausado após F10 durante transição                                | PENDENTE |
-| BUG-004 | Alta       | Agachamento involuntário após esquiva nas plataformas finas do prólogo | PENDENTE |
+| BUG-004 | Alta       | Agachamento involuntário após esquiva nas plataformas finas do prólogo | CORRIGIDO 23/12 |
 | BUG-005 | Média      | Agachamento involuntário por sobreposição dos botões de toque          | PENDENTE |
 
 ### BUG-001 — Cura gratuita pela Lasca do Gargano
@@ -51,6 +51,8 @@ Diagnóstico realizado pelo agente `tester` em 22/12/2026.
 - **Validação em escala** — 154 plataformas finas do prólogo estavam fora da camada 2. Repetindo a travessia com esquivas e a camada corrigida em memória em cada sala, as ocorrências caíram de 20 para zero e as 30 passagens continuaram funcionando.
 - **Observação visual** — os dois primeiros quadros de `niketas_land_d.png` mostram os joelhos dobrados, podendo aparentar agachamento durante a aterrissagem. Esse movimento pertence ao estado `LAND`.
 - **Correção proposta** — definir a camada 2 nos corpos de plataformas finas pelo gerador, regenerar as cenas e verificar esquiva, passagem sob plataformas, queda voluntária por plataformas finas e travessia. Preservar os tetos sólidos que exigem agachamento.
+- **Efeito adicional da mesma causa** — `Player.on_one_way_floor()` só reconhece a camada 2, então ↓ + pulo não descia pelas plataformas finas do prólogo.
+- **Corrigido em 23/12/2026** — o gerador põe `collision_layer = 2` nas plataformas finas; as 24 salas foram regeneradas (154 plataformas na camada 2). Uma varredura de todos os pisos do prólogo não encontrou mais pontos alcançáveis onde Niketas não caiba em pé. Regressão: `scripts/debug/plataformas_finas_test.gd`.
 
 ### BUG-005 — Agachamento involuntário nos controles de toque
 

@@ -260,6 +260,7 @@ shape = SubResource("Shape_1")
 
 [node name="Solido_2" type="StaticBody2D" parent="."]
 position = Vector2(144, 688)
+collision_layer = 2
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_2"]
 shape = SubResource("Shape_2")
@@ -267,6 +268,7 @@ one_way_collision = true
 
 [node name="Solido_3" type="StaticBody2D" parent="."]
 position = Vector2(176, 656)
+collision_layer = 2
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_3"]
 shape = SubResource("Shape_3")
@@ -274,6 +276,7 @@ one_way_collision = true
 
 [node name="Solido_4" type="StaticBody2D" parent="."]
 position = Vector2(208, 624)
+collision_layer = 2
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_4"]
 shape = SubResource("Shape_4")
@@ -281,6 +284,7 @@ one_way_collision = true
 
 [node name="Solido_5" type="StaticBody2D" parent="."]
 position = Vector2(240, 592)
+collision_layer = 2
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_5"]
 shape = SubResource("Shape_5")
@@ -288,6 +292,7 @@ one_way_collision = true
 
 [node name="Solido_6" type="StaticBody2D" parent="."]
 position = Vector2(320, 592)
+collision_layer = 2
 
 [node name="Forma" type="CollisionShape2D" parent="Solido_6"]
 shape = SubResource("Shape_6")

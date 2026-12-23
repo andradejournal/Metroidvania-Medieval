@@ -881,3 +881,17 @@ Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` c
 - Regenerados e promovidos: `muralhas`, `serras`, `pinhal`, `colinas`, `bosque`, `fachadas`, `casario_o01`, `casario_rural`.
   Varredura nos oficiais: nenhuma fresta, vão preso nem ilha (fora a `nevoa`, pontilhada de propósito e de outro gerador).
 - Capturas refeitas: `p01_*`, `p03_*`, `v01_*`, `m01_*`, `m02_*`, `h01_*`, `o01_*`.
+
+## 2026-12-23: BUG-004 corrigido (agachar sozinho sob plataformas finas)
+
+- Causa: `gen_prologo_graybox.py` marcava as plataformas finas como `one_way_collision`, mas deixava o corpo na
+  camada 1 (mundo sólido). `Player.fits_at()` as lia como teto: a esquiva sob elas terminava em `CROUCH` (ex.: P02,
+  chão sob a escada Solido_2–4, x 60–260). E `on_one_way_floor()` não as reconhecia: ↓ + pulo não descia.
+- Correção: o gerador põe `collision_layer = 2` nas plataformas finas (como o `StoneBlock` da Beta 1). As 24 salas
+  foram regeneradas; as 154 plataformas finas estão na camada 2. A P03 também perdeu os UIDs que o editor tinha gravado
+  (formato do gerador). Efeito colateral esperado: não dá mais para se pendurar na quina de uma plataforma fina
+  (a borda só detecta paredes sólidas, igual à Beta 1).
+- Varredura de todos os pisos do Prólogo depois da correção: nenhum ponto alcançável onde Niketas não caiba em pé.
+  O Prólogo não tem túnel de agachar; cais jogável e Beta 1 já estavam certos.
+- Regressão: `scripts/debug/plataformas_finas_test.gd` (camada em todas as salas, esquiva sob a escada da P02 e
+  descida pelo Solido_3).

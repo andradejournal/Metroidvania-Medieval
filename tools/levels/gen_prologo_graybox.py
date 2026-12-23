@@ -1263,6 +1263,11 @@ def build_room(room: dict) -> str:
         lines.append("")
         lines.append(f'[node name="Solido_{i}" type="StaticBody2D" parent="."]')
         lines.append(f"position = Vector2({fmt(cx)}, {fmt(cy)})")
+        if one_way and not rampa:
+            # Plataforma fina na camada 2 ("plataforma fina"), como o StoneBlock.
+            # Na camada 1 o Player.fits_at() a lê como teto (agacha ao fim da
+            # esquiva) e on_one_way_floor() não a reconhece (↓ + pulo não desce).
+            lines.append("collision_layer = 2")
         if rampa == "sobe":
             pts = [(-half_w, half_h), (half_w, half_h), (half_w, -half_h)]
         elif rampa == "desce":
