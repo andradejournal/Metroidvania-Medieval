@@ -99,7 +99,7 @@ def load_palette() -> list[tuple[int, int, int]]:
 		for h in re.findall(r"0x([0-9a-fA-F]{6})\b", js.read_text()):
 			n = int(h, 16)
 			cores.add((n >> 16, (n >> 8) & 255, n & 255))
-	poses = glob.glob(str(ROOT / "assets/characters/*/*_d.png")) + glob.glob(str(ROOT / "assets/enemies/*/*_d.png"))
+	poses = glob.glob(str(ROOT / "assets/characters/*/*_d.png")) + [p for p in glob.glob(str(ROOT / "assets/enemies/**/*_d.png"), recursive=True) if "/anim/" not in p]
 	for p in sorted(poses):
 		im = Image.open(p).convert("RGBA")
 		for r, g, b, a in im.getdata():

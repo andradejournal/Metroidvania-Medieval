@@ -868,6 +868,14 @@ Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` c
 - **Controles de toque reorganizados (2026-12-22):** `TouchControls` (layout PLAYER) em arranjo de controle de videogame, com 12 px de folga das bordas. À esquerda, uma cruz de 44 px com setas desenhadas na textura (a fonte bitmap não tem `^`). À direita, Pular (56 px) no canto, Golpe ao lado, Esquiva e Defesa em arco acima, e Usar e Correr menores. Painel e Reinic. foram para o topo central, e o nome da sala voltou ao canto direito. Captura: `scripts/debug/capture_toque.gd [-- P01_cais]` → `docs/screenshots/toque_*.png`.
 - **Ícone e APK Android (2026-12-22):** ícone do jogo com o busto do Niketas (elmo e escudo com o Chi-Rho) sobre vinho com moldura dourada, gerado por `tools/icon/gen_icone.py` → `assets/icon/` (192 px, camadas adaptativas frente/fundo e monocromática). Agora é o `config/icon` do projeto. Preset "Android" em `export_presets.cfg` (pacote `com.imagodei.prologo`, arm64-v8a + armeabi-v7a, tela deitada, imersivo, sem Gradle) e `import_etc2_astc` ligado. Ferramentas em `~/.local/share/godot/` (modelos 4.8, Java 17, Android SDK com build-tools 36.1.0 e plataforma 36; chave de depuração em `keystores/debug.keystore`). Exportar: `godot --headless --path . --export-debug "Android" builds/android/ImagoDei.apk`. Ainda não testado num aparelho.
 
+## 2026-12-23: pastas de inimigos por variante
+
+- `assets/enemies/<grupo>/<nome>01/` (com `anim/` dentro): `almanasianos/almanasiano01`,
+  `devotanos/devotano01`, `kenosianos/kenosiano01`. Cenas, manifestos `data/animations/*.json`,
+  `.import` e `gen_enemy_animations.py` apontam para o novo caminho. Variantes futuras: `<nome>02`, ...
+- O Reanimado (Soldado Imperial Reanimado, IA da Beta 0.1) foi para `almanasianos/reanimado01/`: na história,
+  os reanimados são mortos submetidos pelos almanasianos, não uma facção à parte.
+
 ## 2026-12-23: frestas e pedaços soltos nos fundos de parallax
 
 - Diagnóstico em `contexto/arte/DIAGNOSTICO_FUNDOS_PARALLAX.md` (agora **resolvido**): colunas de 1 px transparentes

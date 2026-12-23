@@ -8,16 +8,16 @@
 		48,
 		79
 	],
-	"sheet_pattern": "res://assets/enemies/reanimated/anim/reanimado_{anim}_{dir}.png",
+	"sheet_pattern": "res://assets/enemies/almanasianos/reanimado01/anim/reanimado_{anim}_{dir}.png",
 	"layout": "Faixa horizontal, células 96x80, pivô (48,79).",
 	"placeholders": {
 		"equipado": [
-			"res://assets/enemies/reanimated/reanimado_equipado_d.png",
-			"res://assets/enemies/reanimated/reanimado_equipado_e.png"
+			"res://assets/enemies/almanasianos/reanimado01/reanimado_equipado_d.png",
+			"res://assets/enemies/almanasianos/reanimado01/reanimado_equipado_e.png"
 		],
 		"livre": [
-			"res://assets/enemies/reanimated/reanimado_livre_d.png",
-			"res://assets/enemies/reanimated/reanimado_livre_e.png"
+			"res://assets/enemies/almanasianos/reanimado01/reanimado_livre_d.png",
+			"res://assets/enemies/almanasianos/reanimado01/reanimado_livre_e.png"
 		]
 	},
 	"animations": {

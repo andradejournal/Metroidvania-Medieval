@@ -69,7 +69,7 @@ cai sobre os quadros ativos marcados acima.
 
 ## Soldado Imperial Reanimado
 
-Caminho: `assets/enemies/reanimated/anim/reanimado_<anim>_<d/e>.png`, mesma convenção, mas com célula 96 x 80.
+Caminho: `assets/enemies/almanasianos/reanimado01/anim/reanimado_<anim>_<d/e>.png`, mesma convenção, mas com célula 96 x 80.
 
 | Animação | Quadros | FPS | Loop | Provisória usa | Observações |
 |---|---|---|---|---|---|

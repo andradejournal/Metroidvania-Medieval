@@ -8,16 +8,16 @@
 		48,
 		79
 	],
-	"sheet_pattern": "res://assets/enemies/devotanos/anim/devotano_{anim}_{dir}.png",
+	"sheet_pattern": "res://assets/enemies/devotanos/devotano01/anim/devotano_{anim}_{dir}.png",
 	"layout": "Faixa horizontal, células 96x80, pivô (48,79).",
 	"placeholders": {
 		"equipado": [
-			"res://assets/enemies/devotanos/devotano_equipado_d.png",
-			"res://assets/enemies/devotanos/devotano_equipado_e.png"
+			"res://assets/enemies/devotanos/devotano01/devotano_equipado_d.png",
+			"res://assets/enemies/devotanos/devotano01/devotano_equipado_e.png"
 		],
 		"livre": [
-			"res://assets/enemies/devotanos/devotano_livre_d.png",
-			"res://assets/enemies/devotanos/devotano_livre_e.png"
+			"res://assets/enemies/devotanos/devotano01/devotano_livre_d.png",
+			"res://assets/enemies/devotanos/devotano01/devotano_livre_e.png"
 		]
 	},
 	"animations": {

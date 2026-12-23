@@ -27,10 +27,10 @@ cada (`equipado`/`livre` × `d`/`e`). Idle equipado/livre e caminhadas equipadas
 
 | Asset | Pasta | Etapa | Modelo | Status |
 |---|---|---|---|---|
-| Devotano penitente | assets/enemies/devotanos | 2 | 3 (anim/) | OK (idle, walk, ataque equipado) |
-| Soldado reanimado | assets/enemies/reanimated | 2 | 4 (anim/) | OK (idle, walk, chase, ataque; hurt/stagger/death provisórios) |
-| Kenosiano contemplativo | assets/enemies/kenosianos | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
-| Almanasiano | assets/enemies/almanasianos | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
+| Devotano penitente | assets/enemies/devotanos/devotano01 | 2 | 3 (anim/) | OK (idle, walk, ataque equipado) |
+| Soldado reanimado | assets/enemies/almanasianos/reanimado01 | 2 | 4 (anim/) | OK (idle, walk, chase, ataque; hurt/stagger/death provisórios) |
+| Kenosiano contemplativo | assets/enemies/kenosianos/kenosiano01 | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
+| Almanasiano | assets/enemies/almanasianos/almanasiano01 | 5 | 3 (anim/) | OK (idle, walk, ataque equipado) |
 
 ## Cenário provisório
 

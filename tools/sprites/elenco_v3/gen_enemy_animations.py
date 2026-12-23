@@ -12,10 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from clero.gen_clero import rasterize, mirror, W, H, PAL
 
 ENEMIES = {
-    'almanasiano': ('almanasianos', 'Almanasiano', 71, 'Estocada com cajado ritual.'),
-    'devotano': ('devotanos', 'Devotano Penitente', 64, 'Chicotada com o flagelo.'),
-    'kenosiano': ('kenosianos', 'Kenosiano Contemplativo', 68, 'Balanço do incensário.'),
-    'reanimado': ('reanimated', 'Soldado Imperial Reanimado', 69, 'Corte com a espada lascada.'),
+    'almanasiano': ('almanasianos/almanasiano01', 'Almanasiano', 71, 'Estocada com cajado ritual.'),
+    'devotano': ('devotanos/devotano01', 'Devotano Penitente', 64, 'Chicotada com o flagelo.'),
+    'kenosiano': ('kenosianos/kenosiano01', 'Kenosiano Contemplativo', 68, 'Balanço do incensário.'),
+    'reanimado': ('almanasianos/reanimado01', 'Soldado Imperial Reanimado', 69, 'Corte com a espada lascada.'),
 }
 
 

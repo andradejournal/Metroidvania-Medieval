@@ -8,16 +8,16 @@
 		48,
 		79
 	],
-	"sheet_pattern": "res://assets/enemies/almanasianos/anim/almanasiano_{anim}_{dir}.png",
+	"sheet_pattern": "res://assets/enemies/almanasianos/almanasiano01/anim/almanasiano_{anim}_{dir}.png",
 	"layout": "Faixa horizontal, células 96x80, pivô (48,79).",
 	"placeholders": {
 		"equipado": [
-			"res://assets/enemies/almanasianos/almanasiano_equipado_d.png",
-			"res://assets/enemies/almanasianos/almanasiano_equipado_e.png"
+			"res://assets/enemies/almanasianos/almanasiano01/almanasiano_equipado_d.png",
+			"res://assets/enemies/almanasianos/almanasiano01/almanasiano_equipado_e.png"
 		],
 		"livre": [
-			"res://assets/enemies/almanasianos/almanasiano_livre_d.png",
-			"res://assets/enemies/almanasianos/almanasiano_livre_e.png"
+			"res://assets/enemies/almanasianos/almanasiano01/almanasiano_livre_d.png",
+			"res://assets/enemies/almanasianos/almanasiano01/almanasiano_livre_e.png"
 		]
 	},
 	"animations": {
