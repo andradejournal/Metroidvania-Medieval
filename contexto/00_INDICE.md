@@ -13,6 +13,7 @@ Arquivos marcados com ↗ são atalhos (links simbólicos): o original fica onde
 - [[COLOR_PALETTE]]: paleta mestre
 - [[ARTE_OCRIDA]]: pesquisa e lista de peças de Ócrida
 - [[REFORMA_ASSETS_DIAGNOSTICO]]: diagnóstico da reforma de cenário
+- [[DIAGNOSTICO_FUNDOS_PARALLAX]]: frestas de 1 px e pedaços soltos nas faixas de parallax (resolvido)
 - [[ANIMATION_MANIFEST]]: animações de Niketas e inimigos
 - [[PROMPT_ANIMACOES_NIKETAS]]
 

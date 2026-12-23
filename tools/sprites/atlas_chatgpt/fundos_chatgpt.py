@@ -313,10 +313,100 @@ def quantiza(img: Image.Image, cores: int) -> Image.Image:
     return q
 
 
+def sem_frestas(img: Image.Image) -> Image.Image:
+    """Tapa a fresta de 1 px (pixel transparente com as duas colunas vizinhas opacas na mesma linha)
+    com a cor da vizinha da esquerda. Vem dos recortes por coluna (perfil, limpa, camada): uma coluna
+    clara da prancha vira céu e o fundo de trás aparece por ela. Circular em x, como o Parallax2D."""
+    w, h = img.size
+    a = img.getchannel("A").load()
+    out = img.copy()
+    px = out.load()
+    for y in range(h):
+        for x in range(w):
+            if not a[x, y] and a[(x - 1) % w, y] and a[(x + 1) % w, y]:
+                px[x, y] = px[(x - 1) % w, y]
+    return out
+
+
+def sem_vaos(img: Image.Image, larg: int = 6) -> Image.Image:
+    """Tapa o vazio que não é céu: (1) o que não se liga à linha de cima por vizinhos transparentes
+    (furo dentro da serra, buraco no muro); (2) a fenda de até `larg` px que desce até a linha de
+    baixo (a base do pinhal é maciça). Cada trecho da linha recebe a cor das vizinhas opacas, metade
+    de cada lado; sem vizinha na linha, a de baixo. Circular em x."""
+    from collections import deque
+    w, h = img.size
+    out = img.copy()
+    px = out.load()
+    a = out.getchannel("A").load()
+    ceu = [[False] * w for _ in range(h)]
+    fila = deque((x, 0) for x in range(w) if not a[x, 0])
+    for x, y in fila:
+        ceu[y][x] = True
+    while fila:
+        x, y = fila.popleft()
+        for xx, yy in (((x - 1) % w, y), ((x + 1) % w, y), (x, y - 1), (x, y + 1)):
+            if 0 <= yy < h and not ceu[yy][xx] and not a[xx, yy]:
+                ceu[yy][xx] = True
+                fila.append((xx, yy))
+    poco = [False] * w   # coluna transparente desde a linha de baixo até a linha atual
+    for y in range(h - 1, -1, -1):
+        poco = [poco[x] or y == h - 1 for x in range(w)]
+        vazio = [not px[x, y][3] for x in range(w)]
+        poco = [poco[x] and vazio[x] for x in range(w)]
+        if all(vazio):
+            continue
+        ini = next(x for x in range(w) if not vazio[x])   # começa num opaco: trechos não cruzam o 0
+        x = 1
+        while x <= w:
+            if not vazio[(ini + x) % w]:
+                x += 1
+                continue
+            s = x
+            while vazio[(ini + x) % w]:
+                x += 1
+            trecho = [(ini + k) % w for k in range(s, x)]
+            preso = any(not ceu[y][c] for c in trecho)
+            fenda = len(trecho) <= larg and all(poco[c] for c in trecho)
+            if preso or fenda:
+                esq, dir_ = px[(ini + s - 1) % w, y], px[(ini + x) % w, y]
+                for k, c in enumerate(trecho):   # `poco` fica: a fenda tapada continua subindo
+                    px[c, y] = esq if k < len(trecho) / 2 else dir_
+    return out
+
+
+def sem_ilhas_circular(img: Image.Image) -> Image.Image:
+    """sem_ilhas com a coluna LARG-1 vizinha da 0: depois do ladrilho, um pedaço solto que caiu na
+    emenda (metade em cada ponta) some; o que se liga ao chão pelo outro lado da emenda fica."""
+    from collections import deque
+    w, h = img.size
+    a = img.getchannel("A").load()
+    liga = [[False] * w for _ in range(h)]
+    fila = deque((x, h - 1) for x in range(w) if a[x, h - 1])
+    for x, y in fila:
+        liga[y][x] = True
+    while fila:
+        x, y = fila.popleft()
+        for xx, yy in (((x - 1) % w, y), ((x + 1) % w, y), (x, y - 1), (x, y + 1)):
+            if 0 <= yy < h and not liga[yy][xx] and a[xx, yy]:
+                liga[yy][xx] = True
+                fila.append((xx, yy))
+    out = img.copy()
+    px = out.load()
+    for y in range(h):
+        for x in range(w):
+            if a[x, y] and not liga[y][x]:
+                px[x, y] = (0, 0, 0, 0)
+    return out
+
+
 def grava(img: Image.Image, letra: str, nome: str, cores: int) -> Path:
     destino = CG / letra / (nome + ".png")
     destino.parent.mkdir(parents=True, exist_ok=True)
-    quantiza(img, cores).save(destino)
+    img = quantiza(img, cores)
+    if silhueta(img):   # camada recortada (as opacas, céu e mar, não têm alfa 0); depois da
+        img = sem_ilhas_circular(sem_vaos(sem_vaos(sem_frestas(img))))   # paleta: só copia cor que já existe
+        # (a 2ª passada fecha o pé de uma fenda larga cujo meio a 1ª tapou: virou vão preso)
+    img.save(destino)
     print(destino.relative_to(RAIZ), img.size)
     return destino
 
