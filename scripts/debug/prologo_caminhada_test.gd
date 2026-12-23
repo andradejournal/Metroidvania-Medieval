@@ -31,6 +31,11 @@ func _run() -> void:
 	await _frames(10)
 	var st: Node = root.get_node("SceneTransition")
 	st.fade_time = 0.05
+	# A rota atravessa P04 → V01, V02 → V03 e V03 → V04: o Prólogo já vem adiantado (comboio
+	# partido, ponte bloqueada e portão aberto). Os fluxos têm testes próprios
+	# (comboio_test.gd, v03_portao_test.gd).
+	for m in [&"comboio_instruido", &"estrada_limpa", &"comboio_partiu", &"ponte_bloqueada", &"portao_aberto"]:
+		PrologoMarcos.marcar(m)
 
 	for i in ORDEM.size() - 1:
 		await _anda(st, "move_right", ORDEM[i], ORDEM[i + 1])

@@ -339,16 +339,13 @@ size = Vector2i(16, 768)
 
 [node name="Inimigos" type="Node2D" parent="."]
 
-[node name="E03_01" parent="Inimigos" instance=ExtResource("ini")]
+[node name="E05_01" parent="Inimigos" instance=ExtResource("ini")]
 position = Vector2(320, 704)
 patrol_left = 256
 patrol_right = 384
 max_health = 40.0
-attack_damage = 12.0
+attack_damage = 15.0
 sight_range = 150.0
-
-[node name="Sprite" parent="Inimigos/E03_01" index="0"]
-manifest_path = "res://data/animations/kenosiano.json"
 
 [node name="E04_01" parent="Inimigos" instance=ExtResource("ini")]
 position = Vector2(768, 704)
@@ -361,16 +358,13 @@ sight_range = 140.0
 [node name="Sprite" parent="Inimigos/E04_01" index="0"]
 manifest_path = "res://data/animations/almanasiano.json"
 
-[node name="E03_02" parent="Inimigos" instance=ExtResource("ini")]
+[node name="E05_02" parent="Inimigos" instance=ExtResource("ini")]
 position = Vector2(1050, 704)
 patrol_left = 986
 patrol_right = 1114
 max_health = 40.0
-attack_damage = 12.0
+attack_damage = 15.0
 sight_range = 150.0
-
-[node name="Sprite" parent="Inimigos/E03_02" index="0"]
-manifest_path = "res://data/animations/kenosiano.json"
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

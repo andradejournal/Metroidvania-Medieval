@@ -82,42 +82,42 @@
   },
   "D01": {
    "nome": "Vestíbulo",
-   "col": 9,
+   "col": 6,
    "row": 1
   },
   "D02": {
    "nome": "Cripta",
-   "col": 10,
+   "col": 7,
    "row": 1
   },
   "D03": {
    "nome": "Poço",
-   "col": 10,
+   "col": 7,
    "row": 2
   },
   "D04": {
    "nome": "Ossuário",
-   "col": 10,
+   "col": 7,
    "row": 3
   },
   "D05": {
    "nome": "Fosso lateral",
-   "col": 11,
+   "col": 8,
    "row": 2
   },
   "D06": {
    "nome": "Celas",
-   "col": 9,
+   "col": 6,
    "row": 4
   },
   "D07": {
    "nome": "Câmara ritual",
-   "col": 9,
+   "col": 6,
    "row": 3
   },
   "D08": {
    "nome": "Arena",
-   "col": 9,
+   "col": 6,
    "row": 2
   }
  },
@@ -195,7 +195,7 @@
    "D04"
   ],
   [
-   "M02",
+   "V03",
    "D01"
   ],
   [

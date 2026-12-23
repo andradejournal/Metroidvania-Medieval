@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3]
+[gd_scene load_steps=52 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -34,6 +34,11 @@
 [ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/candela.png" id="t21"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss/vardan_ia.tscn" id="chefe_B01"]
 [ext_resource type="Script" path="res://scripts/level/boss_arena.gd" id="arena"]
+[ext_resource type="Script" path="res://scripts/level/ladder.gd" id="ladder"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/corda.png" id="corda_tex"]
+[ext_resource type="Script" path="res://scripts/level/chave_missao.gd" id="chave"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/chave_ponte.png" id="chave_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/catacumbas_a06/luz_vela.png" id="chave_luz"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1280, 32)
@@ -633,11 +638,11 @@ entry = &"EntradaPoco_D08"
 size = Vector2i(64, 48)
 
 [node name="PassagemPoco_D01" type="Area2D" parent="."]
-position = Vector2(1120, 416)
+position = Vector2(1120, 232)
 script = ExtResource("pass")
 target_scene = "res://scenes/environments/prologo/D01_vestibulo.tscn"
 entry = &"EntradaPoco_D08"
-size = Vector2i(64, 32)
+size = Vector2i(64, 24)
 
 [node name="Inimigos" type="Node2D" parent="."]
 
@@ -648,8 +653,25 @@ position = Vector2(768, 704)
 script = ExtResource("arena")
 boss_path = NodePath("../Inimigos/B01_01")
 seal_during_fight = Array[NodePath]([NodePath("../PassagemPoco_D07")])
-locked_until_victory = Array[NodePath]([NodePath("../PassagemPoco_D01")])
+locked_until_victory = Array[NodePath]([])
+revealed_on_victory = Array[NodePath]([NodePath("../PassagemPoco_D01"), NodePath("../Corda")])
 object_id = &"prologo/D08/B01"
+
+[node name="Corda" type="Area2D" parent="."]
+position = Vector2(1152, 34)
+script = ExtResource("ladder")
+height = 478
+segment = ExtResource("corda_tex")
+segment_width = 8
+
+[node name="ChaveDaPonte" type="Area2D" parent="."]
+position = Vector2(830, 704)
+script = ExtResource("chave")
+marco = &"chave_ponte"
+boss_object_id = &"prologo/D08/B01"
+arena = NodePath("../Arena_B01")
+textura = ExtResource("chave_tex")
+luz = ExtResource("chave_luz")
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

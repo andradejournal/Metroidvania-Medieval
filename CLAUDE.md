@@ -83,7 +83,7 @@ Uma sessão por etapa ou asset; não arraste conversas longas.
   hitboxes, 9 interação, 10 escada). O autoload `GameTime` faz hitstop, câmera lenta e congelamento.
 - Depois de mexer na física, rode os testes:
   `godot --headless --path . -s res://scripts/debug/movement_test.gd` (42 verificações) e
-  `.../fase_beta1_test.gd` (16 verificações). Boss Vardan: `.../vardan_test.gd` (29), arena `scenes/test/arena_vardan.tscn`; no jogo ele é o B01 da D08 (`BossArena`, teste `d08_arena_test.gd`, 14). Capturas da fase: `capture_fase_beta1.gd` → `beta1_*`.
+  `.../fase_beta1_test.gd` (16 verificações). Caverna e rio da V03: `.../v03_caverna_test.gd` (12); portão e evento da ponte: `.../v03_portao_test.gd` (14). Comboio (P04 → V01/V02 → V03): `.../comboio_test.gd` (24). Chave do Vardan e corda D08 → D01: `.../chave_corda_test.gd` (15). Rode `movement_test` e `vardan_test` sem `--fixed-fps`. Marcos da história: `PrologoMarcos`. Boss Vardan: `.../vardan_test.gd` (29), arena `scenes/test/arena_vardan.tscn`; no jogo ele é o B01 da D08 (`BossArena`, teste `d08_arena_test.gd`, 14). Capturas da fase: `capture_fase_beta1.gd` → `beta1_*`.
 - Screenshots das salas do Prólogo: `scripts/debug/capture_prologo.gd [-- p01 d02 ...]`, vistas em `data/captures/prologo_views.json`.
 - Sala inteira em 1:1 (sem Niketas e HUD): `scripts/debug/capture_salas_inteiras.gd [-- p01 ...]` → `docs/screenshots/salas/` (+ `_area_<L>.png`).
 - Screenshots da cena jogável: `scripts/debug/capture_gameplay.gd` → `docs/screenshots/beta01_*`.

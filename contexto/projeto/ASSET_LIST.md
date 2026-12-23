@@ -304,11 +304,16 @@ Capturas: `docs/screenshots/v03_cena_{entrada,aterro,comboio,leito,comandante,sa
 |---|---|---|---|
 | ponte (parapeito ao fundo, tabuleiro 512..1408, dois arcos rebaixados, pilar com talha-mar e marca de cheia) | 896x144 | O | RASCUNHO |
 | aterro_oeste / aterro_leste (degraus de pedra sobre terra, cabeceira de cantaria) | 384x132 | O | RASCUNHO |
-| pedras_secas (sobre os blocos 640..736 e 1184..1280) | 96x36 | S | RASCUNHO |
+| pedras_secas (fora da cena desde a revisão v1.0: o leito virou rio) | 96x36 | S | SEM USO |
 | cascalho_topo (leito de seixos sob a ponte, repete em x) | 64x18 | S | RASCUNHO |
 | rio (faixa ao fundo, 4 quadros de 64x40, 4 FPS) | 256x40 | O | RASCUNHO |
 | juncos | 40x30 | S | RASCUNHO |
 | Variantes da emboscada e do depois (carroças danificadas, entulho, fumaça) | — | O | FALTA |
+| rio funda (revisão v1.0): rio.png sem a margem (linhas 7..39) em duas fileiras, 640..1280 | — | — | PROVISÓRIO (reuso) |
+| Boca da caverna das catacumbas na margem oeste (544..608), com escada descendo | 64x64+ | O | FALTA (hoje: buraco.png do kit A06) |
+| corda.png (kit A06): corda de cânhamo do atalho D08 → D01, repete em y | 8x16 | O | RASCUNHO |
+| chave_ponte.png (kit A06): chave de ferro que o Vardan carrega | 16x9 | O | RASCUNHO |
+| Portão da ponte (fechado e aberto), na ponta leste do tabuleiro, ~92x96, estilo do vale | ~92x96 | O | FALTA (hoje: postes e folha da P04 + folha_portao do atlas P) |
 
 ### M01–M02: Montanhas da Candávia (2026-12-21)
 

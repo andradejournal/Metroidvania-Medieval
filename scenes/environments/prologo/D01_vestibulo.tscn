@@ -440,7 +440,7 @@ metadata/facing = -1
 position = Vector2(480, 704)
 metadata/facing = 1
 
-[node name="EntradaPoco_M02" type="Marker2D" parent="."]
+[node name="EntradaPoco_V03" type="Marker2D" parent="."]
 position = Vector2(352, 512)
 metadata/facing = 1
 
@@ -451,10 +451,10 @@ target_scene = "res://scenes/environments/prologo/D02_cripta.tscn"
 entry = &"EntradaOeste"
 size = Vector2i(16, 768)
 
-[node name="PassagemPoco_M02" type="Area2D" parent="."]
+[node name="PassagemPoco_V03" type="Area2D" parent="."]
 position = Vector2(320, 416)
 script = ExtResource("pass")
-target_scene = "res://scenes/environments/prologo/M02_desfiladeiro.tscn"
+target_scene = "res://scenes/environments/prologo/V03_ponte.tscn"
 entry = &"EntradaPoco_D01"
 size = Vector2i(64, 32)
 

@@ -49,9 +49,12 @@ Peças (assets/environment/catacumbas_a06/):
   capitel.png         36x14   capitel românico de almofada
   base_coluna.png     32x10   base da coluna
   estandarte.png      22x60   pano ritual pendurado (símbolo fictício dos almanasianos)
+  corda.png            8x16   corda de cânhamo trançada (repete em y): atalho D08 → D01 (revisão v1.0)
+  chave_ponte.png     16x9    chave de ferro do portão da ponte (V03), que o Vardan carrega
 
-Uso: python3 tools/environment/catacumbas_a06.py [--folha]
+Uso: python3 tools/environment/catacumbas_a06.py [--folha] [--so corda.png,chave_ponte.png]
   --folha também grava docs/screenshots/a06_kit_x3.png (revisão).
+  --so    gera só as peças listadas (as outras podem ter sido trocadas por peças promovidas do atlas).
 """
 from __future__ import annotations
 
@@ -749,6 +752,38 @@ def corrente() -> Canvas:
     return cv
 
 
+def corda() -> Canvas:
+    """Corda de cânhamo, 4 px de grossura, fios em diagonal com período de 4 px (emenda em y)."""
+    cv = Canvas(8, 16)
+    # cânhamo (rampa ouro): cada fio é uma faixa diagonal que vai do brilho ao sulco
+    tons = (O[3], O[2], O[1], O[0])
+    for y in range(16):
+        for x in range(2, 6):
+            cv.set(x, y, tons[(y - x) % 4])
+        if (y - 2) % 4 == 3:
+            cv.set(2, y, O[1])                      # borda esquerda (luz do oeste) sem sulco preto
+        cv.set(5, y, O[0] if (y - 5) % 4 >= 2 else O[1])   # sombra na borda direita
+    return cv
+
+
+def chave_ponte() -> Canvas:
+    """Chave grande de ferro: anel à esquerda, haste e palhetão à direita, brilho no anel."""
+    cv = Canvas(16, 9)
+    for y in range(7):                              # anel 7x7, furo no meio
+        for x in range(7):
+            d = (x - 3) ** 2 + (y - 3) ** 2
+            if 4 <= d <= 10:
+                cv.set(x, y + 1, T[4] if x + y < 5 else (T[2] if x + y > 8 else T[3]))
+    cv.set(1, 2, T[6] if len(T) > 6 else T[5])
+    for x in range(7, 16):                          # haste
+        cv.set(x, 3, T[4]); cv.set(x, 4, T[3]); cv.set(x, 5, T[1])
+    for x, h in ((11, 3), (13, 2), (15, 3)):        # palhetão
+        for y in range(6, 6 + h):
+            cv.set(x, min(y, 8), T[2])
+    cv.set(15, 3, T[5])
+    return cv
+
+
 def argola() -> Canvas:
     cv = Canvas(14, 22)
     rect(cv, 3, 0, 8, 6, T[2]); rect(cv, 3, 0, 8, 1, T[3]); rect(cv, 3, 5, 8, 1, T[1])
@@ -1087,10 +1122,16 @@ def main() -> None:
         ("deposito.png", deposito), ("trapo.png", trapo), ("palha.png", palha),
         ("mesa_ritual.png", mesa_ritual), ("manuscritos.png", manuscritos), ("pilar.png", lambda: escurecer_tudo(pilar())),
         ("capitel.png", lambda: escurecer_tudo(capitel())), ("base_coluna.png", lambda: escurecer_tudo(base_coluna())), ("estandarte.png", estandarte),
+        ("corda.png", corda), ("chave_ponte.png", chave_ponte),
     ]
+    so = None
+    if "--so" in sys.argv:
+        so = set(sys.argv[sys.argv.index("--so") + 1].split(","))
     for nome, fn in pecas:
-        salvar(nome, fn())
-    luz_vela()
+        if so is None or nome in so:
+            salvar(nome, fn())
+    if so is None:
+        luz_vela()
     if "--folha" in sys.argv:
         folha()
 

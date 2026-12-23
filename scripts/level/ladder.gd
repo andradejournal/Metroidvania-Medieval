@@ -11,6 +11,10 @@ const SEGMENT := preload("res://assets/environment/cais_jogavel/escada.png")
 	set(v):
 		height = maxi(16, v)
 		_rebuild()
+## Textura do segmento (repete em y). Vazio = a escada de madeira. A corda da D08 usa corda.png.
+@export var segment: Texture2D
+## Largura desenhada do segmento.
+@export var segment_width := 20
 
 
 func _ready() -> void:
@@ -42,4 +46,5 @@ func _rebuild() -> void:
 
 
 func _draw() -> void:
-	draw_texture_rect(SEGMENT, Rect2(-10, 0, 20, height), true)
+	draw_texture_rect(segment if segment != null else SEGMENT,
+		Rect2(-segment_width / 2.0, 0, segment_width, height), true)

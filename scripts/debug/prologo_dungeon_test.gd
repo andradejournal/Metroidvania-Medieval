@@ -1,6 +1,6 @@
 extends SceneTree
-## Rota da dungeon do Prólogo: o robô entra em D01 pela M02 e segue
-## D01 → D02 → D03 → D04 → D06 → D07 → D08 → D01 (atalho), caindo nos buracos.
+## Rota da dungeon do Prólogo: o robô entra em D01 pela V03 e segue
+## D01 → D02 → D03 → D04 → D06 → D07 → D08 → D01 (corda do atalho), caindo nos buracos.
 ##
 ##   godot --headless --fixed-fps 60 --path . -s res://scripts/debug/prologo_dungeon_test.gd
 ##
@@ -16,13 +16,13 @@ const LIMITE := 3000
 # D03 e D08 têm entrada e saída no alto: descer o ziguezague e subir os degraus são
 # checados pelo gerador (alcance), e aqui o robô parte do piso ou da borda.
 const ROTA := [
-	["D01_vestibulo", "EntradaPoco_M02", "move_right", "D02_cripta"],
+	["D01_vestibulo", "EntradaPoco_V03", "move_right", "D02_cripta"],
 	["D02_cripta", "EntradaOeste", "move_right", "D03_poco"],
 	["D03_poco", "", "move_left", "D04_ossuario", {"x": 560.0, "dy": 0.0}],
 	["D04_ossuario", "EntradaPoco_D03", "move_left", "D06_celas"],
 	["D06_celas", "EntradaLeste", "move_left", "D07_camara_ritual"],
 	["D07_camara_ritual", "EntradaPoco_D06", "move_right", "D08_arena"],
-	["D08_arena", "", "pula", "D01_vestibulo", {"x": 1120.0, "dy": -192.0}],
+	["D08_arena", "", "move_up", "D01_vestibulo", {"x": 1152.0, "dy": -192.0}],   # sobe a corda
 ]
 
 var _fails := 0
@@ -37,6 +37,13 @@ func _run() -> void:
 	await _frames(10)
 	var st: Node = root.get_node("SceneTransition")
 	st.fade_time = 0.05
+
+	# O atalho D08 → D01 só abre depois da vitória sobre o Vardan (BossArena): a luta tem
+	# teste próprio (d08_arena_test.gd); aqui a vitória já vem gravada no save do MetSys.
+	var metsys: Node = root.get_node("MetSys")
+	if metsys.save_data == null:
+		metsys.set_save_data()
+	metsys.save_data.stored_objects[&"prologo/D08/B01"] = true
 
 	for passo in ROTA:
 		await _passo(st, passo[0], passo[1], passo[2], passo[3], passo[4] if passo.size() > 4 else {})

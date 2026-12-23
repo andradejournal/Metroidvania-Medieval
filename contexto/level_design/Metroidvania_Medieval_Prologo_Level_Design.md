@@ -4,6 +4,18 @@
 Versão: 0.1 · Planejamento / blockout · 21/12/2026  
 Engine-alvo: Godot 4.x · Jogo 2D side-scrolling · Pixel art autoral
 
+> **Revisão v1.0 (23/12/2026, anotações do autor no esquema impresso):** a entrada das catacumbas passou
+> de M02 para a **V03** (caverna sob o arco oeste da ponte, aberta quando os almanasianos fecham o portão;
+> marco `ponte_bloqueada`, disparado pelo `EventoPonte` quando o comboio chega). O portão fica na ponta leste
+> do tabuleiro e só abre com a chave (marco `portao_aberto`). O comboio se forma na **P04** (Guillaume é o
+> porta-voz); Niketas limpa V01 e V02 (encontros obrigatórios), volta, e o comboio segue até a V03. De V01
+> a M02, só almanasianos e reanimados. Onde as seções 4–6 divergem disso (EV03–EV07, NPCs da P03, elenco
+> E01–E03 nessas salas), vale a revisão. O Vardan (B01, D08) carrega a chave: ela cai com a vitória, e
+> uma corda (não um gatilho de pulo) leva da arena à D01. Sob a ponte corre um rio que não dá para atravessar a pé. M02 não liga mais a
+> nenhuma sala D (o portal antigo está desmoronado). Onde este documento ainda fala em M02 ↔ D01 (EV09,
+> EV15, T17), vale a revisão; a narrativa do comboio (P04, reconhecimento em V01/V02, portão da V03, chave
+> do chefe da D08, corda D08 → D01) está sendo implementada por etapas. Ver `PROGRESS.md`.
+
 > Este documento é um plano de implementação para o prólogo, não um mapa final ou um projeto Godot já testado. As dimensões, posições, falas e nomes locais são propostas de trabalho. A ordem narrativa é a premissa aprovada; os detalhes de balanceamento devem ser confirmados em jogo antes de congelar as salas.
 
 ---
@@ -179,7 +191,7 @@ OESTE                                                                    LESTE
                               └─[D06]──┘
 ```
 
-A entrada da dungeon é exclusivamente M02 ↔ D01. A linha pontilhada D08 ╎ D01 é a passagem de retorno, inicialmente fechada; nenhuma ligação direta M01 → D01 ou diagonal implícita existe. As salas externas são ligadas por transições entre regiões, condensando a distância histórica.
+A entrada da dungeon é exclusivamente V03 ↔ D01 (revisão v1.0; antes era M02 ↔ D01). A linha pontilhada D08 ╎ D01 é a passagem de retorno, inicialmente fechada; nenhuma ligação direta M01 → D01 ou diagonal implícita existe. As salas externas são ligadas por transições entre regiões, condensando a distância histórica.
 
 ### Tabela de conexões especiais
 
@@ -189,7 +201,7 @@ A entrada da dungeon é exclusivamente M02 ↔ D01. A linha pontilhada D08 ╎ D
 | V03 ↔ V04 | Saída leste da ponte, acesso às ruínas |
 | V04 ↔ M01 | Estrada que sobe para a Candávia |
 | M02 ↔ H01 | Estrada de saída, porta controlável |
-| M02 ↔ D01 | Acesso subterrâneo descendente |
+| V03 ↔ D01 | Caverna sob a ponte, acesso descendente (abre com o bloqueio do portão) |
 | D01 ↔ D02 | Corredor superior |
 | D02 ↔ D03 | Escada/descida |
 | D03 ↔ D04 | Percurso para a galeria inferior |
@@ -273,14 +285,14 @@ ___    ___|   |_____|___    _________|____     _____________ G _|_______
 | Sala | Módulos | Geometria bruta e percurso |
 |---|---:|---|
 | M01 – Subida | 2×2 | Terraços rochosos, duas rotas locais (baixo e cima) que se reencontram. Saltos intermediários. |
-| M02 – Desfiladeiro | 2×2 | Espaço de encontro de rotas, saída E para H01 com volume fechável, acesso F por escadaria/poço acessível para D01. |
+| M02 – Desfiladeiro | 2×2 | Espaço de encontro de rotas, saída E para H01 com volume fechável. O portal antigo no alto da escadaria está desmoronado (sem acesso à D01). |
 
 **Critério:** a entrada da dungeon deve ser visível ou facilmente identificável do caminho principal; o retorno do subterrâneo traz o jogador à mesma sala sem salto impossível.
 
 ### Área D — Catacumbas almanasianas
 
 ```text
-                      entrada de M02
+                      entrada da V03
                             T
                          [D01]──────[D02]
                             G          H
@@ -977,7 +989,7 @@ O controle de fase pertence a um sistema único (ex.: autoload StoryState), não
 | P04→V01 | Fechada | EV02/03 concluídos | Ponto de interação leva de volta à reunião |
 | V03→V04 | Aberta na ida | Fechada temporariamente durante a defesa; reaberta em EV07 | Gatilho cobre acesso pela rota baixa |
 | V04→M01 | Fechada | EV07 concluído | Tentativa na fase SCOUT dispara notícia de retorno |
-| M02→D01 | Acessível após perseguição | Continua acessível | Não fecha com jogador dentro |
+| V03→D01 | Abre com o bloqueio do portão (ponte_bloqueada) | Continua acessível | Não fecha com jogador dentro |
 | M02→H01 | Fechada | EV16 concluído | Objetivo lembra de retornar à ponte |
 | D07→D08 | Fechada | EV12 concluído | Evidência obrigatória permanece disponível |
 | D08→D01 | Fechada | EV14, miniboss vencido | Se falhar animação, estado lógico abre a porta |
@@ -1120,7 +1132,7 @@ Usar composições originais ou devidamente licenciadas. Não reproduzir trilhas
 | T14 | Subir poço D03 pelo caminho inverso | Rotas de retorno funcionam com kit inicial |
 | T15 | Morrer em D08 e repetir combate | Recomeço justo; sem duplicar provas |
 | T16 | Derrotar guardião, fechar jogo e reabrir | Vitória e atalho preservados |
-| T17 | Voltar D08→D01→M02 | Atalho significativamente mais curto que o percurso original |
+| T17 | Voltar D08→D01→V03 | Atalho significativamente mais curto que o percurso original |
 | T18 | Tentar avançar sem relatório em V03 | Objetivo explícito de reencontro, E bloqueada |
 | T19 | Relatório e viagem assistida opcional | Jogador sai na estrada coerentemente, sem teleportar para área inédita |
 | T20 | Relatório e caminho manual | Rota completa funciona, sem duplicar partida |

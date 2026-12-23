@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/niketas_jogador.tscn" id="nik"]
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="cam"]
@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/props/cais_v3/caixa_pequena.png" id="t20"]
 [ext_resource type="Texture2D" path="res://assets/environment/vale_v/moita_frente.png" id="t21"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/reanimado_ia.tscn" id="ini"]
+[ext_resource type="Script" path="res://scripts/level/encontros_estrada.gd" id="encontros"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(1920, 32)
@@ -289,16 +290,21 @@ size = Vector2i(16, 384)
 
 [node name="Inimigos" type="Node2D" parent="."]
 
-[node name="E01_01" parent="Inimigos" instance=ExtResource("ini")]
+[node name="E04_01" parent="Inimigos" instance=ExtResource("ini")]
 position = Vector2(826, 320)
 patrol_left = 762
 patrol_right = 890
-max_health = 40.0
-attack_damage = 12.0
+max_health = 50.0
+attack_damage = 14.0
 sight_range = 140.0
 
-[node name="Sprite" parent="Inimigos/E01_01" index="0"]
-manifest_path = "res://data/animations/devotano.json"
+[node name="Sprite" parent="Inimigos/E04_01" index="0"]
+manifest_path = "res://data/animations/almanasiano.json"
+
+[node name="EncontrosEstrada" type="Node" parent="."]
+script = ExtResource("encontros")
+sala = "V01"
+inimigos = Array[NodePath]([NodePath("../Inimigos/E04_01")])
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

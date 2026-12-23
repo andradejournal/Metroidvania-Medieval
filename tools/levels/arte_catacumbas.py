@@ -121,7 +121,7 @@ def arte_catacumba(room: dict, faixas=(), arcadas=(), colunas=(), props=(), vela
     # Teto de rocha, com as bocas das subidas (escura; com luz se vier da superfície).
     a.sprite("Teto", A6 + "teto.png", -rnd.randrange(128), 0, region=(w + 128, 40))
     for i, p in enumerate(subidas):
-        luz = p["alvo"] == "M02"
+        luz = p["alvo"] == "V03"
         a.sprite(f"Boca{i}", A6 + ("abertura_luz.png" if luz else "abertura.png"), p["x"], 0)
     # Luzes: o breu (CanvasModulate), uma PointLight2D âmbar tremendo em cada vela e
     # candela, luzes frias fixas e a luz fraca que segue o Niketas.

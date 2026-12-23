@@ -7,7 +7,7 @@ sem gerar as cenas. Cada módulo de 640x384 vira uma célula do MetSys.
 - Camada 0 (Superfície): P01..O03 em fila, com o piso alinhado na linha 0.
 - Camada 1 (Catacumbas): D01..D08, posições à mão em CATACUMBAS abaixo.
 - Bordas: 0 parede, 1 passagem, -1 interno da sala. Passagens entre camadas
-  (M02 -> D01) e o atalho D08 -> D01 não cabem em bordas e ficam de fora.
+  (V03 -> D01) e o atalho D08 -> D01 não cabem em bordas e ficam de fora.
 
     python3 tools/levels/gen_prologo_metsys.py
 """

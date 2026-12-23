@@ -36,10 +36,10 @@ MASMORRA = [("D01", 0, 0), ("D02", 1, 0), ("D08", 0, 1), ("D03", 1, 1), ("D05", 
 LIGACOES = [
     ("P01", "P02", "n", ""), ("P02", "P03", "n", ""), ("P03", "P04", "n", ""),
     ("P04", "V01", "n", "portão"), ("V01", "V02", "n", ""), ("V02", "V03", "n", ""),
-    ("V03", "V04", "n", ""), ("V04", "M01", "n", "estrada"), ("M01", "M02", "n", ""),
+    ("V03", "V04", "f", "portão"), ("V04", "M01", "n", "estrada"), ("M01", "M02", "n", ""),
     ("M02", "H01", "f", "porta"), ("H01", "H02", "n", ""), ("H02", "H03", "n", ""),
     ("H03", "O01", "n", "entrada"), ("O01", "O02", "n", ""), ("O02", "O03", "n", ""),
-    ("M02", "D01", "n", "desce"), ("D01", "D02", "n", ""), ("D02", "D03", "n", ""),
+    ("V03", "D01", "n", "caverna"), ("D01", "D02", "n", ""), ("D02", "D03", "n", ""),
     ("D03", "D04", "n", ""), ("D03", "D05", "o", "opcional"), ("D04", "D06", "n", ""),
     ("D06", "D07", "n", ""), ("D07", "D08", "n", ""), ("D08", "D01", "a", "atalho"),
 ]
@@ -57,8 +57,8 @@ def main() -> None:
         x += w + GAP
     largura = x - GAP + margem
 
-    # masmorra: colunas e linhas de largura/altura máximas, abaixo e sob o M02
-    cx0 = pos["M02"][0] - 40
+    # masmorra: colunas e linhas de largura/altura máximas, abaixo e sob a V03 (entrada)
+    cx0 = pos["V03"][0] - 40
     ly0 = chao + 90
     colw = {c: max(SALAS[s][1] * UW for s, cc, _ in MASMORRA if cc == c) for c in range(3)}
     rowh = {r: max(SALAS[s][2] * UH for s, _, rr in MASMORRA if rr == r) for r in range(4)}
@@ -113,10 +113,10 @@ def main() -> None:
             cor, dash = "#e0a030", ' stroke-dasharray="5 4"'
         elif tipo == "f":
             cor = "#d06050"
-        if a == "M02" and b == "D01":
-            # sai da base do M02 e entra no topo do D01
-            mx = pos["M02"][0] + pos["M02"][2] / 2
-            x1, y1 = mx, pos["M02"][1] + pos["M02"][3]
+        if a == "V03" and b == "D01":
+            # sai da base da V03 e entra no topo do D01
+            mx = pos["V03"][0] + pos["V03"][2] / 4
+            x1, y1 = mx, pos["V03"][1] + pos["V03"][3]
             x2, y2 = pos["D01"][0] + pos["D01"][2] / 2, pos["D01"][1]
             ym = (y1 + y2) / 2
             d = f"M{x1:.0f},{y1:.0f} V{ym:.0f} H{x2:.0f} V{y2:.0f}"
@@ -152,8 +152,8 @@ def main() -> None:
             p.append(f'<text x="{px + w / 2:.0f}" y="{ty:.0f}" font-size="10" fill="#c8c8d0" '
                      f'text-anchor="middle">{nome} · {l}×{a}</text>')
 
-    p.append(f'<text x="{pos["M02"][0] + pos["M02"][2] / 2 + 24:.0f}" y="{ly0 - 24}" font-size="13" fill="#d06060" font-weight="bold">'
-             'Catacumbas: entrada única M02 ↔ D01; D08 ↔ D01 é o atalho de retorno, aberto pelo lado D08</text>')
+    p.append(f'<text x="{pos["V03"][0] + pos["V03"][2] / 2 + 24:.0f}" y="{ly0 - 24}" font-size="13" fill="#d06060" font-weight="bold">'
+             'Catacumbas: entrada única V03 ↔ D01 (caverna sob a ponte, abre quando o portão fecha); D08 → D01 é o atalho de retorno pela corda</text>')
     p.append("</svg>")
     OUT.write_text("".join(p), encoding="utf-8")
     print(f"gravado {OUT.relative_to(ROOT)} ({largura:.0f}x{altura:.0f})")

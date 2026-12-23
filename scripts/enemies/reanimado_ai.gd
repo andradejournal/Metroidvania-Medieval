@@ -11,6 +11,9 @@ extends CharacterBody2D
 ## DEATH: some aos poucos e é removido. Não para à beira de abismos por
 ## engano: verifica o chão à frente.
 
+## Morreu (golpe, execução ou abismo). Uma vez por inimigo; não dispara ao trocar de sala.
+signal died
+
 enum State { IDLE, PATROL, CHASE, ATTACK, HURT, STAGGER, DEATH, EXECUTED }
 
 const STATE_ANIM := {
@@ -81,6 +84,8 @@ func _setup_executable() -> void:
 
 
 func _set_state(s: State) -> void:
+	if s == State.DEATH and state != State.DEATH:
+		died.emit()
 	state = s
 	state_time = 0.0
 	sprite.play(STATE_ANIM[s], true)
@@ -243,6 +248,7 @@ func _on_execution_struck(_executor: Node2D) -> void:
 
 
 func die_in_abyss() -> void:
+	died.emit()
 	queue_free()
 
 

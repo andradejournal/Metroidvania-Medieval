@@ -319,7 +319,7 @@ facing_right = false
 [node name="Conversa" type="Area2D" parent="Personagens/Eirene"]
 script = ExtResource("int")
 speaker = "Eirene"
-lines = PackedStringArray("Bem-vindo a Dirráquio, soldado. Os navios de Constantinopla chegam cansados, e os homens também.", "Os enviados de Roma desembarcaram ontem. Esperam na praça, depois dos armazéns.", "Andam sumindo viajantes na Via Egnatia. Que Deus guarde o teu caminho.")
+lines = PackedStringArray("Bem-vindo a Dirráquio, soldado. Os navios de Constantinopla chegam cansados, e os homens também.", "Os enviados de Roma desembarcaram ontem. O comboio deles se forma no portão, depois da praça.", "Andam sumindo viajantes na Via Egnatia. Que Deus guarde o teu caminho.")
 
 [node name="Rurik" parent="Personagens" instance=ExtResource("npc_rurik")]
 position = Vector2(998, 320)
@@ -328,7 +328,7 @@ facing_right = false
 [node name="Conversa" type="Area2D" parent="Personagens/Rurik"]
 script = ExtResource("int")
 speaker = "Rurik"
-lines = PackedStringArray("Alto. Ah, és da escolta. Passa.", "Servi a guarda do imperador em Constantinopla. Aqui me pagam para vigiar caixas de azeite.", "A praça fica a leste, depois dos armazéns. A delegação já te espera.")
+lines = PackedStringArray("Alto. Ah, és da escolta. Passa.", "Servi a guarda do imperador em Constantinopla. Aqui me pagam para vigiar caixas de azeite.", "O portão fica a leste, depois dos armazéns e da praça. O comboio já te espera.")
 
 [node name="SalaHUD" type="CanvasLayer" parent="."]
 script = ExtResource("sala")

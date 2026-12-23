@@ -973,3 +973,107 @@ Alvenaria mista da muralha, escadaria e guarita clareada (pedra de tons `pano` c
   passagem continuam passando. Capturas `d08_*` conferidas.
 - Pendente: a recompensa em 60%B depois da vitória (o level design não diz qual é) e a revisão da luta
   em jogo pelo dono.
+
+## 2026-12-23: Prólogo revisão v1.0, etapa 1 (topologia V03 ↔ D01 e rio sob a ponte)
+
+Especificação: `IMAGO_DEI_Prologo_Especificacao_Claude.md` (anotações do autor no esquema impresso).
+- A entrada das catacumbas saiu da M02 e foi para a **V03**: caverna no leito, na margem oeste sob o
+  arco (x 544..608), do lado do comboio. Em `gen_prologo_graybox.py`, `POCOS` troca M02 por V03 e o
+  marcador da D01 passa a `EntradaPoco_V03`. A boca usa o `buraco.png` do kit A06 (provisório; a escada
+  entra na etapa das escadas). A luz da boca na D01 segue a V03 (`arte_catacumbas.py`).
+- **Marcos do Prólogo:** `PrologoMarcos` (`scripts/core/prologo_marcos.gd`), única fonte de verdade,
+  guardada em `MetSys.save_data.stored_objects` (`prologo/marco/<nome>`). Quem depende de um marco entra
+  no grupo `marcos_prologo`. Primeiro marco: `ponte_bloqueada`.
+- `AcessoCondicional` (`scripts/level/acesso_condicional.gd`): sem o marco, a passagem fica desligada e
+  uma tampa sólida cobre o buraco; com ele, a tampa some e a boca aparece. Tabela `ACESSOS_CONDICIONAIS`.
+  **Ainda não há quem marque `ponte_bloqueada`**: o evento do portão é a próxima etapa.
+- **Rio da V03** (pedido do dono): vão no piso de 640 a 1280 (tabela `RIOS`), água funda emendada na do
+  fundo, pilar central na água. Quem cai volta à margem do seu lado (`KillZone`, perde vida). As pedras
+  secas saíram. A ponte é a única travessia.
+- **M02:** sem passagem para a D01; o portal antigo foi fechado com duas pilhas de pedregulhos.
+- Mapas: mini mapa (catacumbas sob a V03, colunas 6–8), SVG do graybox, mapa topológico (V03–D01
+  "caverna", V03–V04 "portão" fechável) e comentário do `gen_prologo_metsys.py` (MapData não mudou).
+- Testes: novo `scripts/debug/v03_caverna_test.gd` (12 verificações, 0 falhas). Dungeon OK (agora grava
+  a vitória do Vardan antes do atalho; falhava desde a arena da D08), caminhada, travessia, D08 (14) e
+  passagem OK. `movement_test`: 6 falhas de combate/escadaria que já existiam antes desta etapa
+  (conferido no código anterior, com `git stash`).
+- Capturas: `docs/screenshots/salas/V03_ponte.png`, `M02_desfiladeiro.png` e
+  `docs/screenshots/v03_caverna_aberta_x3.png` (`capture_v03_caverna.gd`).
+- Próximas etapas: evento do portão da V03 (bloqueio, colisão, marco); comboio em P04 e reconhecimento
+  V01/V02; chave do Vardan e corda D08 → D01; escadas entre salas; andar de cima da P02; elenco de
+  inimigos V01–M02 (só almanasianos e reanimados).
+
+## 2026-12-23: Prólogo revisão v1.0, etapa 2 (portão da ponte e evento de bloqueio)
+
+- `PortaoPonte` (`scripts/level/portao_ponte.gd`, um `Interactable`): portão na ponta leste do tabuleiro
+  da V03 (x 1446, pé em y 576). Fonte única: marco `portao_aberto`. Dele saem a colisão (do tabuleiro
+  até o teto da sala, sem pular por cima), a arte (`Arte/PortaoPonte/Fechado|Aberto`), o aviso
+  "Examinar" e a passagem V03 → V04 (`PassagemLeste` desligada com o portão fechado). Examinar sem
+  chave: "trancado" (antes do bloqueio) ou a fala do bloqueio; com o marco `chave_ponte`, abre de vez
+  (não fecha de novo, não gasta a chave duas vezes, some o aviso).
+- `EventoPonte` (`scripts/level/evento_ponte.gd`): ao entrar na V03 com `comboio_partiu`, marca
+  `ponte_bloqueada` uma única vez (abre a caverna) e o Guillaume fala (rascunho de 3 falas). Sem o
+  marco do comboio, não faz nada. Reentrar não repete.
+- Pegadas dos almanasianos descem do aterro oeste até a boca da caverna (aparecem com o bloqueio).
+- No gerador: tabelas `PORTOES` e `EVENTOS_PONTE`.
+- **Ainda ninguém marca** `comboio_partiu` (etapa do comboio) nem `chave_ponte` (etapa da chave da D08).
+  Os testes marcam à mão.
+- Arte do portão provisória (postes e folha da P04, folha_portao do atlas P): pedido em `ASSET_LIST.md`.
+- Testes: novo `v03_portao_test.gd` (14 verificações, 0 falhas). Caminhada e travessia agora começam com
+  `portao_aberto` (atravessam a V03). Caverna (12), dungeon, caminhada, travessia, D08 (14) e passagem OK;
+  `movement_test` com as mesmas 6 falhas antigas.
+- Capturas: `docs/screenshots/v03_portao_{fechado,aberto}_x3.png` e `v03_caverna_aberta_x3.png`
+  (`capture_v03_caverna.gd`).
+- Pendente da especificação: a emboscada da ponte (estado `emboscada` da `PonteEstados`) não foi usada;
+  aguardando decisão do dono.
+
+## 2026-12-23: Prólogo revisão v1.0, etapa 3 (comboio em P04 e reconhecimento da estrada)
+
+- **Comboio em P04** (decisão adotada, a confirmar pelo dono): Guillaume, Anselmo e Theodoros saíram da
+  P03 para a P04, com a carroça. A P03 ficou sem NPCs (transição para o portão). Eirene e Rurik (P01)
+  agora apontam para o portão.
+- `PortaVozComboio` (`scripts/level/porta_voz_comboio.gd`), no Guillaume: 1ª conversa fala dos homens
+  "endemoniados" na estrada e pede o reconhecimento (`comboio_instruido`); sem a estrada limpa, o comboio
+  espera; com ela, confirma a partida (`comboio_partiu`) e, ao fim da conversa, leva Niketas à V03
+  (marcador `ChegadaComboio`, no tabuleiro), onde o `EventoPonte` dispara o bloqueio. Falas: rascunhos
+  da especificação.
+- `BloqueioMarco` (`scripts/level/bloqueio_marco.gd`): P04 → V01 fechada até `comboio_instruido`;
+  V02 → V03 fechada até `comboio_partiu` (aviso muda depois da estrada limpa). Tabela `BLOQUEIOS`.
+- `EncontrosEstrada` (`scripts/level/encontros_estrada.gd`): os inimigos de V01 e V02 são obrigatórios
+  (`OBRIGATORIOS`: V01/E04_01, V02/E05_01, V02/E04_01; o gerador confere com `INIMIGOS`). Cada morte vira
+  marco; com todos, `estrada_limpa` e Niketas diz que precisa voltar. Obrigatório derrotado não reaparece.
+  `ReanimadoAI` ganhou o sinal `died` (golpe, execução ou abismo).
+- `VisivelPorMarco`: o comboio (NPCs e carroça) some da P04 quando parte. `FalaEvento`: fala de evento
+  sem NPC, usada também pelo `EventoPonte`.
+- **Elenco (R06):** V01, V02, V04 e M01 agora só com almanasianos (E04) e reanimados (E05); M02 já era.
+  Os devotanos e kenosianos (E01–E03) saíram dessas salas. H01 em diante sem mudança (a confirmar).
+- Testes: novo `comboio_test.gd` (24 verificações, 0 falhas: T03–T07). Caminhada e travessia começam com o
+  Prólogo adiantado (comboio partido, ponte bloqueada, portão aberto). Portão (14), caverna (12), dungeon,
+  D08 (14) e passagem OK; `movement_test` com as mesmas 6 falhas antigas.
+- Capturas refeitas: `docs/screenshots/salas/{P03,P04,V01,V02}_*.png`.
+- Ainda falta: chave do Vardan (`chave_ponte`) e corda D08 → D01; escadas entre salas; andar de cima da P02.
+
+## 2026-12-23: Prólogo revisão v1.0, etapa 4 (chave do Vardan e corda D08 → D01)
+
+- **Chave** (`ChaveMissao`, `scripts/level/chave_missao.gd`, nó `ChaveDaPonte` da D08 em x 830): não
+  existe antes da vitória; com o sinal `victory` da `BossArena`, cai no chão livre entre o candelabro e os
+  degraus, com uma luz fria fraca (a arena é escura) e um brilho em degraus. Pegar marca `chave_ponte` e
+  Niketas fala ("A chave do portão. Preciso voltar à ponte."). Voltando à arena sem pegá-la, ela continua
+  lá; pega, não volta. Arte: `chave_ponte.png` (16x9, rampa metal) no kit A06.
+- **Corda:** o atalho D08 → D01 deixou de ser um gatilho de pulo. Agora é uma corda (`Ladder` com textura
+  própria: `segment`, `segment_width`) pendurada da boca do teto (x 1152, y 34) até a plataforma alta
+  (y 512); a passagem para a D01 fica no alto dela (y 232), fora do alcance de um pulo. Sobe em ~3 s.
+  A D01 não tem caminho de volta pela corda. Arte: `corda.png` (8x16, cânhamo, rampa ouro).
+- `BossArena`: sinal `victory` e `revealed_on_victory` (corda e passagem escondidas e sem área até a
+  vitória; com a vitória salva, aparecem ao entrar). O atalho saiu de `locked_until_victory` (a grade
+  ficaria flutuando no alto).
+- `catacumbas_a06.py`: peças `corda` e `chave_ponte` e a opção `--so` (gera só as peças pedidas; rodar
+  tudo poderia sobrescrever peças promovidas do atlas).
+- `FalaEvento` agora adia a criação da fala (chamada de dentro de sinal de colisão dava erro de física).
+- Testes: novo `chave_corda_test.gd` (15 verificações: T12–T14, T16, T18). Dungeon sobe a corda (200
+  quadros). Comboio (24), portão (14), caverna (12), D08 (14), caminhada, travessia e passagem OK.
+- **Correção:** nas etapas 1–3 registrei "6 falhas antigas" no `movement_test` e o `vardan_test` com 3
+  falhas. Eram efeito de eu rodar esses dois com `--fixed-fps 60`; rodados como está documentado (sem a
+  opção), passam: movimento 42/42, Vardan 29/29.
+- Captura: `docs/screenshots/d08_chave_corda_x3.png` (`capture_d08_chave.gd`).
+- Ainda falta: escadas nas passagens verticais entre salas (R08) e o andar de cima da P02 (R07).

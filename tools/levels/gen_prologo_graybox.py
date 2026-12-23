@@ -91,14 +91,14 @@ SALAS = [
     ("V02", "Ruinas_baixas", 2, 2,
      lambda w, h, f: [sol(320, f - 32, 96, 32), sol(416, f - 128, 512, 32, True)] + degraus_desce(928, f, 3)
      + degraus_sobe(448, f - 128, 3, largura=48) + [sol(592, f - 224, 192, 32, True)]),  # recesso no alto
-    # V03: a ponte B (laje plana a f-128, margens largas nas pontas) é a rota principal,
-    # subida por escadas nas duas entradas. A camada L é o piso sob a laje: dois bolsões
-    # opcionais de pedras secas, um por margem, separados por um pilar central.
+    # V03: a ponte B (laje plana a f-128, margens largas nas pontas) é a única travessia,
+    # subida por escadas nas duas entradas. Sob a laje corre o rio (640..1280, ver RIOS), que
+    # não dá para atravessar a pé; o pilar central fica na água. Na margem oeste (512..640),
+    # a caverna das catacumbas.
     ("V03", "Ponte", 3, 2,
      lambda w, h, f: degraus_sobe(128, f, 4) + [sol(512, f - 128, 896, 32)]
      + degraus_desce(1408, f, 4)
-     + [sol(832, f - 96, 256, 96, False, None, True),
-        sol(640, f - 32, 96, 32), sol(1184, f - 32, 96, 32)]),
+     + [sol(832, f - 96, 256, 96, False, None, True)]),
     ("V04", "Ruinas_elevadas", 2, 2,
      lambda w, h, f: degraus_sobe(64, f, 3)
      + [sol(352, f - 128, 320, 32, True), sol(672, f - 160, 96, 32, True), sol(768, f - 192, 224, 32, True)]),
@@ -106,8 +106,8 @@ SALAS = [
     ("M01", "Subida", 2, 2,
      lambda w, h, f: degraus_sobe(128, f, 3) + degraus_sobe(512, f, 5, largura=32)
      + [sol(672, f - 160, 256, 32, True)]),
-    # M02: buraco na plataforma elevada (nível f-128) leva à D01. Não fica no piso,
-    # porque a rota pelo piso precisa passar por ali.
+    # M02: a escadaria de rocha leva ao portal antigo, hoje desmoronado (a entrada das
+    # catacumbas passou para a V03, sob a ponte).
     ("M02", "Desfiladeiro", 2, 2,
      lambda w, h, f: degraus_sobe(768, f, 4, largura=48) + [sol(960, f - 128, 96, 32, True)]),
     # --- Povoado ---
@@ -126,7 +126,7 @@ SALAS = [
                                                          sol(864, f - 160, 224, 32, True)]
      + degraus_desce(1088, f, 5, largura=32)),
     # --- Catacumbas almanasianas ---
-    # D01: entrada pelo topo (borda alta com o gatilho de subida para a M02), corredor E.
+    # D01: entrada pelo topo (borda alta com o gatilho de subida para a V03), corredor E.
     ("D01", "Vestibulo", 1, 2,
      lambda w, h, f: degraus_sobe(96, f, 6, largura=32) + [sol(288, f - 192, 192, 32, True)]),
     ("D02", "Cripta", 2, 1,   # dois patamares
@@ -156,26 +156,64 @@ LIGACOES_H = list(zip(CADEIA, CADEIA[1:])) + [("D01", "D02"), ("D03", "D05"), ("
 # do piso; ("acima", dy) = gatilho de subida logo acima de uma borda a dy do piso
 # (a "escada": o jogador pula e é levado).
 POCOS = [
-    ("M02", 1056, -128, "D01", 320, ("acima", -192)),  # M02: buraco na plataforma, não no piso da rota
+    # V03: caverna no leito seco, sob o arco oeste da ponte (lado do comboio, antes do portão).
+    # Só abre com o marco `ponte_bloqueada` (ver ACESSOS_CONDICIONAIS).
+    ("V03", 544, None, "D01", 320, ("acima", -192)),
     ("D02", 960, None, "D03", 32, ("acima", -896)),  # topo do poço (y=192 em D03)
     ("D03", 288, None, "D04", 256, None),
     ("D06", 1024, None, "D07", 256, None),
     ("D07", 1024, None, "D08", 256, None),
 ]
 # (A, xA, nivelA, B, xChegada): mão única, liberado pelo lado D08. Gatilho no alto, na borda.
-ATALHOS = [("D08", 1120, ("acima", -192), "D01", 480)]
+# D08 → D01: corda de subida pendurada da boca do teto sobre a plataforma alta (revisão v1.0, R10).
+# A passagem fica no alto da corda (("corda", y): área a partir de y), longe do alcance de um pulo.
+ATALHOS = [("D08", 1120, ("corda", 232), "D01", 480)]
+# Cordas (scripts/level/ladder.gd com corda.png): sala -> (x do centro, y do topo, y do pé).
+# Só aparecem depois da vitória do chefe da sala (CHEFES, revealed_on_victory).
+CORDAS = {"D08": (1152, 34, 512)}
+# Chave de missão (scripts/level/chave_missao.gd): cai no chão da arena com a vitória.
+# x 830: chão livre entre o candelabro (744) e os degraus (880), perto de onde o Vardan cai.
+CHAVES = {"D08": dict(x=830, arena="Arena_B01", marco="chave_ponte", boss="prologo/D08/B01")}
+# Rios: vão no piso com água; quem cai volta à margem. sala -> [(x0, x1, x_volta), ...]
+# (cada trecho tem a sua margem de volta; o pilar da V03 divide o rio em dois).
+RIOS = {"V03": [(640, 960, 448), (960, 1280, 1472)]}
+# Portão da ponte (scripts/level/portao_ponte.gd): pé no tabuleiro, fecha a passagem leste.
+# Evento de bloqueio (scripts/level/evento_ponte.gd): o porta-voz do comboio explica.
+PORTOES = {"V03": {"x": 1446, "nivel": -128, "passagem": "PassagemLeste", "largura": 64}}
+EVENTOS_PONTE = {"V03": {"falante": "Personagens/Guillaume"}}
+# Comboio (revisão v1.0, seção 5). Porta-voz em P04: (sala, NPC) -> (destino da partida, marcador).
+PORTA_VOZ = {("P04", "Guillaume"): ("V03", "ChegadaComboio")}
+# Salas do reconhecimento: os inimigos delas são os encontros obrigatórios (encontros_estrada.gd,
+# lista OBRIGATORIOS, conferida em main()).
+ENCONTROS = ["V01", "V02"]
+# Saídas fechadas até um marco (bloqueio_marco.gd): sala -> dict.
+BLOQUEIOS = {
+    "P04": dict(passagem="PassagemLeste", marco="comboio_instruido",
+                aviso="O comboio espera instruções. Fala com Guillaume antes de sair."),
+    "V02": dict(passagem="PassagemLeste", marco="comboio_partiu",
+                aviso="A ponte fica adiante. Primeiro, limpar a estrada para o comboio.",
+                marco_alt="estrada_limpa", aviso_alt="O caminho está livre. Preciso voltar ao comboio."),
+}
+# Nós que somem quando o comboio parte de P04 (visivel_por_marco.gd).
+SOMEM_COM_COMBOIO = {"P04": ["Personagens", "Arte/Prop0_carroca"]}
+# Passagens que dependem de um marco do Prólogo (scripts/core/prologo_marcos.gd):
+# (sala, passagem) -> (marco, nós de arte visíveis só com o acesso aberto).
+ACESSOS_CONDICIONAIS = {
+    ("V03", "PassagemPoco_D01"): ("ponte_bloqueada", ["Arte/Caverna"]),
+}
 # Aberturas parciais na parede lateral: (sala, lado) -> (y0, y1). Padrão: parede aberta toda.
 ABERTURAS = {("D03", "E"): (256, 352)}
 # Marcadores de chegada que não ficam no piso: (sala, nome) -> (x, y, facing, y_relativo_ao_piso)
 MARCADOR_OVERRIDE = {
     ("D03", "EntradaPoco_D02"): (80, 192, 1, False),
     ("D03", "EntradaLeste"): (576, 352, -1, False),
-    ("D01", "EntradaPoco_M02"): (352, -192, 1, True),
+    ("D01", "EntradaPoco_V03"): (352, -192, 1, True),
+    ("V03", "ChegadaComboio"): (560, -128, 1, True),   # no tabuleiro, junto do comboio
 }
 
 NOMES = {sid: nome for sid, nome, *_ in SALAS}
 # Nome de exibição (com acento) e posição no mini mapa (coluna, linha).
-# Superfície em linha (linha 0); catacumbas abaixo da M02, como no esquema do documento.
+# Superfície em linha (linha 0); catacumbas abaixo da V03 (coluna 6), de onde se entra nelas.
 EXIBIR = {
     "P01": "Cais", "P02": "Armazéns", "P03": "Praça", "P04": "Portão",
     "V01": "Estrada florestal", "V02": "Ruínas da estrada", "V03": "Ponte do Genuso",
@@ -187,8 +225,8 @@ EXIBIR = {
 }
 POSICAO_MAPA = {sid: (i, 0) for i, sid in enumerate(CADEIA)}
 POSICAO_MAPA.update({
-    "D01": (9, 1), "D02": (10, 1), "D08": (9, 2), "D03": (10, 2), "D05": (11, 2),
-    "D07": (9, 3), "D04": (10, 3), "D06": (9, 4),
+    "D01": (6, 1), "D02": (7, 1), "D08": (6, 2), "D03": (7, 2), "D05": (8, 2),
+    "D07": (6, 3), "D04": (7, 3), "D06": (6, 4),
 })
 
 
@@ -212,15 +250,18 @@ def chegada(x_poco: float, w: float, lado: int) -> float:
 def monta_todas() -> list[dict]:
     dim = {sid: (ml * MOD_W, ma * MOD_H) for sid, _, ml, ma, _ in SALAS}
     fl = {sid: h - PISO for sid, (w, h) in dim.items()}
-    buracos_piso = {sid: [] for sid in dim}
+    buracos_piso = {sid: [] for sid in dim}       # (x, largura)
     for a, xa, na, b, xb, nb in POCOS:
         if na is None:
-            buracos_piso[a].append(xa)
+            buracos_piso[a].append((xa, POCO_LARGURA))
         if nb is None:
-            buracos_piso[b].append(xb)
+            buracos_piso[b].append((xb, POCO_LARGURA))
     for a, xa, na, b, xc in ATALHOS:
         if na is None:
-            buracos_piso[a].append(xa)
+            buracos_piso[a].append((xa, POCO_LARGURA))
+    for sid, trechos in RIOS.items():
+        x0, x1 = min(t[0] for t in trechos), max(t[1] for t in trechos)
+        buracos_piso[sid].append((x0, x1 - x0))
     e_aberto = {a for a, _ in LIGACOES_H}
     w_aberto = {b for _, b in LIGACOES_H}
 
@@ -230,10 +271,10 @@ def monta_todas() -> list[dict]:
         f = fl[sid]
         solidos = [sol(0, -32, w, 32)]
         x = 0
-        for g in sorted(buracos_piso[sid]):
+        for g, gl in sorted(buracos_piso[sid]):
             if g > x:
                 solidos.append(sol(x, f, g - x, PISO))
-            x = g + POCO_LARGURA
+            x = g + gl
         if x < w:
             solidos.append(sol(x, f, w - x, PISO))
         solidos += extras(w, h, f)
@@ -247,7 +288,7 @@ def monta_todas() -> list[dict]:
         # Ponto de nascimento: primeiro x sem buraco por perto (o buraco leva embora).
         furos = buracos_piso[sid]
         spawn = next((x for x in (96, 200, 300, w // 2, w - 160)
-                      if not any(g - 40 <= x <= g + POCO_LARGURA + 8 for g in furos)), 96)
+                      if not any(g - 40 <= x <= g + gl + 8 for g, gl in furos)), 96)
         salas.append({
             "id": sid, "nome": nome, "w": w, "h": h, "piso": f,
             "spawn_x": spawn,
@@ -299,6 +340,8 @@ def geom_passagem(r, nivel):
     """(y, altura) da área de passagem de um buraco ou de uma subida."""
     if nivel is None:                      # buraco no piso
         return r["piso"] + POCO_PASSAGEM_Y, PISO - POCO_PASSAGEM_Y
+    if isinstance(nivel, tuple) and nivel[0] == "corda":   # alto de uma corda
+        return nivel[1], 24
     if isinstance(nivel, tuple):           # gatilho logo acima de uma borda
         return r["piso"] + nivel[1] - 96, 32
     # Buraco numa plataforma: a área ocupa só a espessura dela (32 px), para
@@ -778,8 +821,8 @@ def arte_v03(room: dict) -> Arte:
     Mesma montagem de tools/sprites/elenco_v3/previa_v03.py, no chão do graybox (f = 704).
     O piso é o leito seco do rio (camada L); a estrada sobe por aterros com degraus de pedra
     (128..512 e 1408..1792) ao tabuleiro (512..1408, f - 128) da ponte romana de dois arcos, com
-    o pilar central (832..1088) sobre o sólido de estrutura. O rio, estreito na seca, corre ao
-    fundo sob os arcos; pedras secas sobre os blocos 640..736 e 1184..1280. No tabuleiro, as
+    o pilar central (832..1088) sobre o sólido de estrutura. O rio corre sob os arcos, no vão
+    do piso (640..1280), fundo demais para passar a pé: a ponte é a única travessia. No tabuleiro, as
     carroças do comboio da P04 (20–65%) e os NPCs de NPCS["V03"]."""
     a = Arte()
     w, h, f = room["w"], room["h"], room["piso"]
@@ -794,15 +837,22 @@ def arte_v03(room: dict) -> Arte:
         a.no_chao(f"Arvore{i}_{nome}", p_vv(nome), x, ch)
     a.sprite("TerraCorpo", P4 + "terra.png", 0, f + 14, region=(w, h - f - 14))
     a.sprite("EstradaOeste", VV + "estrada_topo.png", 0, f - 4, region=(512, 18))
-    a.sprite("Leito", VV + "cascalho_topo.png", 512, f - 4, region=(896, 18))
+    # Margens de cascalho (512..640 e 1280..1408) e o rio no vão do piso (640..1280, RIOS):
+    # faixas animadas do rio.png sem a margem de grama (linhas 0..6), emendadas na água do fundo
+    # (que acaba em f + 4) e descendo até o pé da sala: o rio é fundo.
+    a.sprite("MargemOeste", VV + "cascalho_topo.png", 512, f - 4, region=(128, 18))
+    a.sprite("MargemLeste", VV + "cascalho_topo.png", 1280, f - 4, region=(128, 18))
+    a.node("Agua", "Node2D", "Arte", 'script = ExtResource("ciclo")', "fps = 4.0")
+    for j, y in enumerate((f + 4, f + 37)):
+        for i, x in enumerate(range(640, 1280, 64)):
+            a.sprite(f"Faixa{j}_{i}", VV + "rio.png", x, y, "Arte/Agua", region=(256, 33), src=(0, 7),
+                     extra=("hframes = 4", f"frame = {(i + j) % 4}"))
     a.sprite("EstradaLeste", VV + "estrada_topo.png", 1408, f - 4, region=(w - 1408, 18))
     a.sprite("Ponte", VV + "ponte.png", 512, T - 12)
     a.sprite("AterroOeste", VV + "aterro_oeste.png", 128, T)
     a.sprite("AterroLeste", VV + "aterro_leste.png", 1408, T)
-    for i, x in enumerate((640, 1184)):
-        a.sprite(f"PedrasSecas{i}", VV + "pedras_secas.png", x, f - 36)
-    miudos = [("arbusto_a", 60, f), ("juncos", 530, f), ("juncos", 1100, f), ("juncos", 1350, f),
-              ("tufo_a", 790, f), ("pedra_c", 1000, f), ("arbusto_b", 1810, f), ("pedra_b", 1870, f)]
+    miudos = [("arbusto_a", 60, f), ("juncos", 616, f), ("juncos", 1284, f), ("juncos", 1350, f),
+              ("arbusto_b", 1810, f), ("pedra_b", 1870, f)]
     for i, (nome, x, ch) in enumerate(miudos):
         a.no_chao(f"Miudo{i}_{nome}", p_vv(nome), x, ch)
     # Os três estados da arte sobre a mesma colisão (documento, seção 5.6): carroças A/B e cargas
@@ -823,6 +873,26 @@ def arte_v03(room: dict) -> Arte:
         a.node(estado, "Node2D", "Arte/Estados")
         for i, (peca, x, dy) in enumerate(itens):
             a.no_chao(f"{estado}{i}_{peca}", CGV + peca + ".png", x, T + dy, f"Arte/Estados/{estado}")
+    # Caverna das catacumbas sob o arco oeste (544..608): o poço de pedra da D01 aparece quando
+    # os almanasianos fecham o portão (marco ponte_bloqueada, AcessoCondicional). Pedras soltas
+    # em volta da boca. Placeholder: peças do kit A06 e do vale, sem arte própria ainda.
+    a.node("Caverna", "Node2D", "Arte", "visible = false")
+    a.sprite("Boca", "res://assets/environment/catacumbas_a06/buraco.png", 544, f - 4, "Arte/Caverna", region=(64, h - f + 4))
+    for i, (peca, x) in enumerate([("pedra_m", 514), ("pedra_p", 612)]):
+        a.no_chao(f"Pedra{i}_{peca}", f"res://assets/environment/chatgpt/V/{peca}.png", x, f, "Arte/Caverna")
+    # Rastros dos almanasianos: descem do aterro oeste até a boca da caverna.
+    for i, x in enumerate((416, 464)):
+        a.sprite(f"Pegadas{i}", MM + "pegadas.png", x, f + 1, "Arte/Caverna")
+    # Portão da ponte (PORTOES): na ponta leste do tabuleiro, sobre o primeiro degrau (x 1446, pé em T).
+    # Placeholder: postes e folha do portão da P04 (portao_p04.js); falta a arte própria (ASSET_LIST).
+    px = PORTOES["V03"]["x"]
+    a.node("PortaoPonte", "Node2D", "Arte")
+    for estado in ("Fechado", "Aberto"):
+        a.node(estado, "Node2D", "Arte/PortaoPonte", *(["visible = false"] if estado == "Aberto" else []))
+        a.no_chao("PosteOeste", P4 + "portao_fechado.png", px - 46, T, f"Arte/PortaoPonte/{estado}")
+        a.no_chao("PosteLeste", P4 + "portao_fechado.png", px + 28, T, f"Arte/PortaoPonte/{estado}")
+    a.no_chao("Folha", P4 + "portao_aberto.png", px - 28, T, "Arte/PortaoPonte/Fechado")
+    a.no_chao("FolhaAberta", CGP + "folha_portao.png", px - 66, T, "Arte/PortaoPonte/Aberto")
     for i, x in enumerate((60, 1660)):
         a.na_frente(f"Moita{i}", VV + "moita_frente.png", x, h + 4 - png_size(VV + "moita_frente.png")[1])
     return a
@@ -915,7 +985,8 @@ def arte_m02(room: dict) -> Arte:
     """Desfiladeiro. Mesma montagem de tools/sprites/elenco_v3/previa_m.py, no chão do graybox
     (f = 704). A parede do outro lado da garganta (parallax 0.7) cobre o céu; os degraus de 48
     (768..960) e a plataforma (960..1056, f - 128) são uma escadaria talhada na rocha que leva ao
-    portal antigo na face do penhasco (1056..1120), a entrada do poço da D01. Ponto de
+    portal antigo na face do penhasco (1056..1120), desmoronado: a entrada das catacumbas
+    passou para a V03 (sob a ponte), e os pedregulhos fecham o portal. Ponto de
     investigação a 70%: as pegadas terminam junto a uma lanterna caída. Pedregulhos ao lado da
     saída leste, sem bloqueá-la (o desmoronamento fica para depois)."""
     a = Arte()
@@ -934,6 +1005,9 @@ def arte_m02(room: dict) -> Arte:
     a.sprite("Portal", MM + "portal.png", 940, f - 128 - 137)   # atlas do ChatGPT, sobre a plataforma
     a.no_chao("PosteLanterna", CGM + "poste_lanterna.png", 640, f)
     a.sprite("Escadaria", MM + "escadaria_rocha.png", 768, f - 128)
+    # Portal desmoronado: duas pilhas de pedregulhos fecham a boca inteira (a entrada mudou para a V03).
+    a.no_chao("PortalDesmoronado", MM + "pedregulhos.png", 937, f - 128)
+    a.no_chao("PortalDesmoronado2", MM + "pedregulhos.png", 932, f - 128 - 34)
     miudos = [("pedra_fria_a", 200, f), ("zimbro", 400, f), ("capim_ralo", 650, f), ("lanterna_caida", 880, f),
               ("capim_ralo", 1240, f)]
     for i, (nome, x, ch) in enumerate(miudos):
@@ -1089,24 +1163,23 @@ NPCS = {
     "P01": [
         ("eirene", "Eirene", 0.35, False, (
             "Bem-vindo a Dirráquio, soldado. Os navios de Constantinopla chegam cansados, e os homens também.",
-            "Os enviados de Roma desembarcaram ontem. Esperam na praça, depois dos armazéns.",
+            "Os enviados de Roma desembarcaram ontem. O comboio deles se forma no portão, depois da praça.",
             "Andam sumindo viajantes na Via Egnatia. Que Deus guarde o teu caminho.")),
         ("rurik", "Rurik", 0.78, False, (
             "Alto. Ah, és da escolta. Passa.",
             "Servi a guarda do imperador em Constantinopla. Aqui me pagam para vigiar caixas de azeite.",
-            "A praça fica a leste, depois dos armazéns. A delegação já te espera.")),
+            "O portão fica a leste, depois dos armazéns e da praça. O comboio já te espera.")),
     ],
-    "P03": [
-        ("guillaume", "Guillaume", 0.42, True, (
-            "Guillaume, da escolta dos enviados latinos. Meu povo e o teu brigam na Apúlia; aqui, vamos pela mesma estrada.",
-            "Faz o reconhecimento das passagens. Se houver perigo, avisa antes de seguirmos.",
-            "Fala com os religiosos. Depois, o portão fica a leste.")),
-        ("anselmo", "Anselmo", 0.60, False, (
+    # P04 (revisão v1.0): o comboio se forma no portão. Guillaume é o porta-voz (PORTA_VOZ): as
+    # falas dele saem de scripts/level/porta_voz_comboio.gd conforme os marcos; as daqui não valem.
+    "P04": [
+        ("anselmo", "Anselmo", 0.18, True, (
             "Agradecemos a escolta. Há notícias inquietantes sobre a estrada.",
             "Anoto cada passo desta viagem. Que fique escrito que viemos para ouvir.")),
-        ("theodoros", "Theodoros", 0.72, False, (
+        ("theodoros", "Theodoros", 0.27, True, (
             "O caminho para Ócrida exige cautela. Seguiremos juntos.",
             "Rezemos antes de partir. As montanhas de Candávia não perdoam o descuido.")),
+        ("guillaume", "Guillaume", 0.70, False, ("",)),
     ],
     # EV17: o pregador devotano (sprite do Devotano) e o companheiro de Niketas. O morador
     # (22%) e o civil que reage (74%) ainda não têm sprite: a fala do morador vai na conversa.
@@ -1169,16 +1242,19 @@ TIPOS_INIMIGO = {
     "B01": ("vardan", 200, 24, 170),        # guardião do ritual: Vardan (IA própria, vardan_ia.tscn)
 }
 # Chefes: IA e cena próprias; a sala ganha um nó BossArena (scripts/level/boss_arena.gd).
-# id -> (cena, passagens fechadas durante a luta, passagens fechadas até a vitória)
+# id -> (cena, passagens fechadas durante a luta, passagens fechadas até a vitória,
+#        nós que só aparecem com a vitória)
 CHEFES = {
-    "B01": ("res://scenes/enemies/boss/vardan_ia.tscn", ["PassagemPoco_D07"], ["PassagemPoco_D01"]),
+    "B01": ("res://scenes/enemies/boss/vardan_ia.tscn", ["PassagemPoco_D07"], [], ["PassagemPoco_D01", "Corda"]),
 }
 # sala -> [(id do tipo, X%, "B" ou "U")]
 INIMIGOS = {
-    "V01": [("E01", 0.43, "B")],
-    "V02": [("E01", 0.35, "B"), ("E02", 0.72, "U")],
-    "V04": [("E02", 0.40, "B"), ("E01", 0.68, "U")],
-    "M01": [("E03", 0.25, "B"), ("E04", 0.60, "B"), ("E03", 0.82, "B")],   # tabela diz U, mas a M01 não tem plataforma ali
+    # Revisão v1.0 (R06): de V01 a M02, só almanasianos (E04) e reanimados (E05).
+    # V01 e V02 são o reconhecimento pedido pelo comboio: todos obrigatórios (ENCONTROS).
+    "V01": [("E04", 0.43, "B")],
+    "V02": [("E05", 0.35, "B"), ("E04", 0.72, "U")],
+    "V04": [("E04", 0.40, "B"), ("E05", 0.68, "U")],
+    "M01": [("E05", 0.25, "B"), ("E04", 0.60, "B"), ("E05", 0.82, "B")],   # tabela diz U, mas a M01 não tem plataforma ali
     "M02": [("E04", 0.42, "B"), ("E04", 0.75, "B")],
     "D02": [("E05", 0.50, "B")],
     "D04": [("E05", 0.25, "B"), ("E05", 0.64, "B"), ("E06", 0.82, "U")],
@@ -1187,6 +1263,16 @@ INIMIGOS = {
     "D08": [("B01", 0.60, "B")],
 }
 PATRULHA = 64
+
+
+def nomes_inimigos(sid: str) -> list[str]:
+    """Nomes dos nós de inimigo de uma sala, na ordem da tabela (E04_01, E05_01, E04_02...)."""
+    contagem: dict[str, int] = {}
+    out = []
+    for tid, *_ in INIMIGOS.get(sid, []):
+        contagem[tid] = contagem.get(tid, 0) + 1
+        out.append(f"{tid}_{contagem[tid]:02d}")
+    return out
 
 
 def sup_em(room: dict, x: float, nivel: str):
@@ -1250,6 +1336,31 @@ def build_room(room: dict) -> str:
         exts.append((f"chefe_{t}", "PackedScene", CHEFES[t][0]))
     if chefes:
         exts.append(("arena", "Script", "res://scripts/level/boss_arena.gd"))
+    if room["id"] in CORDAS:
+        exts += [("ladder", "Script", "res://scripts/level/ladder.gd"),
+                 ("corda_tex", "Texture2D", "res://assets/environment/catacumbas_a06/corda.png")]
+    if room["id"] in CHAVES:
+        exts += [("chave", "Script", "res://scripts/level/chave_missao.gd"),
+                 ("chave_tex", "Texture2D", "res://assets/environment/catacumbas_a06/chave_ponte.png"),
+                 ("chave_luz", "Texture2D", "res://assets/environment/catacumbas_a06/luz_vela.png")]
+    for i, (x0, x1, _) in enumerate(RIOS.get(room["id"], [])):
+        subs.append(f'[sub_resource type="RectangleShape2D" id="ShapeRio{i}"]\nsize = Vector2({fmt(x1 - x0)}, 48)')
+    if any((room["id"], n) in PORTA_VOZ for _, n, *_ in npcs):
+        exts.append(("portavoz", "Script", "res://scripts/level/porta_voz_comboio.gd"))
+    if room["id"] in ENCONTROS and inims:
+        exts.append(("encontros", "Script", "res://scripts/level/encontros_estrada.gd"))
+    if room["id"] in BLOQUEIOS:
+        exts.append(("bloqueio", "Script", "res://scripts/level/bloqueio_marco.gd"))
+    if room["id"] in SOMEM_COM_COMBOIO:
+        exts.append(("vispm", "Script", "res://scripts/level/visivel_por_marco.gd"))
+    if room["id"] in PORTOES:
+        exts.append(("portao", "Script", "res://scripts/level/portao_ponte.gd"))
+    if room["id"] in EVENTOS_PONTE:
+        exts.append(("evento", "Script", "res://scripts/level/evento_ponte.gd"))
+    if RIOS.get(room["id"]):
+        exts.append(("kz", "Script", "res://scripts/level/kill_zone.gd"))
+    if any((room["id"], p["nome"]) in ACESSOS_CONDICIONAIS for p in room["passagens"]):
+        exts.append(("acesso", "Script", "res://scripts/level/acesso_condicional.gd"))
     lines.append(f"[gd_scene load_steps={1 + len(exts) + len(subs)} format=3]")
     lines.append("")
     for key, typ, path in exts:
@@ -1318,6 +1429,53 @@ def build_room(room: dict) -> str:
         lines.append(f'entry = &"{p["entrada"]}"')
         lines.append(f"size = Vector2i({fmt(p['w'])}, {fmt(p['h'])})")
 
+    for i, (x0, x1, volta) in enumerate(RIOS.get(room["id"], [])):
+        lines.append("")
+        lines.append(f'[node name="VoltaRio{i}" type="Marker2D" parent="."]')
+        lines.append(f"position = Vector2({fmt(volta)}, {fmt(room['piso'])})")
+        lines.append("")
+        lines.append(f'[node name="Rio{i}" type="Area2D" parent="."]')
+        lines.append(f"position = Vector2({fmt((x0 + x1) / 2)}, {fmt(room['piso'] + 40)})")
+        lines.append('script = ExtResource("kz")')
+        lines.append(f'respawn_point = NodePath("../VoltaRio{i}")')
+        lines.append("")
+        lines.append(f'[node name="Forma" type="CollisionShape2D" parent="Rio{i}"]')
+        lines.append(f'shape = SubResource("ShapeRio{i}")')
+
+    portao = PORTOES.get(room["id"])
+    if portao:
+        base = "../Arte/PortaoPonte/" if arte else ""
+        lines.append("")
+        lines.append('[node name="PortaoPonte" type="Area2D" parent="."]')
+        lines.append(f"position = Vector2({fmt(portao['x'])}, {fmt(room['piso'] + portao['nivel'])})")
+        lines.append('script = ExtResource("portao")')
+        lines.append(f'passagem = NodePath("../{portao["passagem"]}")')
+        lines.append(f"largura = {fmt(portao['largura'])}")
+        if base:
+            lines.append(f'nodo_fechado = NodePath("{base}Fechado")')
+            lines.append(f'nodo_aberto = NodePath("{base}Aberto")')
+    evento = EVENTOS_PONTE.get(room["id"])
+    if evento:
+        lines.append("")
+        lines.append('[node name="EventoPonte" type="Node2D" parent="."]')
+        lines.append('script = ExtResource("evento")')
+        lines.append(f'falante = NodePath("../{evento["falante"]}")')
+
+    for p in room["passagens"]:
+        cond = ACESSOS_CONDICIONAIS.get((room["id"], p["nome"]))
+        if not cond:
+            continue
+        marco, abertos = cond
+        npath = "Array[NodePath]([" + ", ".join(f'NodePath("../{n}")' for n in abertos) + "])"
+        lines.append("")
+        lines.append(f'[node name="Acesso_{p["alvo"]}" type="Node2D" parent="."]')
+        lines.append(f"position = Vector2({fmt(p['x'])}, {fmt(room['piso'])})")
+        lines.append('script = ExtResource("acesso")')
+        lines.append(f'passagem = NodePath("../{p["nome"]}")')
+        lines.append(f'marco = &"{marco}"')
+        lines.append(f"tamanho_tampa = Vector2({fmt(p['w'])}, {fmt(PISO)})")
+        lines.append(f"visivel_aberto = {npath}")
+
     if npcs:
         lines.append("")
         lines.append('[node name="Personagens" type="Node2D" parent="."]')
@@ -1331,9 +1489,14 @@ def build_room(room: dict) -> str:
         lines.append("")
         # Propriedades do script depois da linha script = (antes, o Godot as descarta).
         lines.append(f'[node name="Conversa" type="Area2D" parent="Personagens/{nome}"]')
-        lines.append('script = ExtResource("int")')
+        pv = PORTA_VOZ.get((room["id"], nome))
+        lines.append(f'script = ExtResource("{"portavoz" if pv else "int"}")')
         lines.append(f"speaker = {tscn_str(nome)}")
-        lines.append("lines = PackedStringArray(" + ", ".join(tscn_str(t) for t in falas) + ")")
+        if pv:
+            lines.append(f'destino = "{caminho(pv[0])}"')
+            lines.append(f'entrada = &"{pv[1]}"')
+        else:
+            lines.append("lines = PackedStringArray(" + ", ".join(tscn_str(t) for t in falas) + ")")
 
     if inims:
         lines.append("")
@@ -1365,7 +1528,7 @@ def build_room(room: dict) -> str:
             lines.append(f'manifest_path = "res://data/animations/{manifesto}.json"')
 
     for t in chefes:
-        _, durante, ate_vitoria = CHEFES[t]
+        _, durante, ate_vitoria, revela = CHEFES[t]
         npath = lambda ns: "Array[NodePath]([" + ", ".join(f'NodePath("../{n}")' for n in ns) + "])"
         lines.append("")
         lines.append(f'[node name="Arena_{t}" type="Node2D" parent="."]')
@@ -1373,7 +1536,58 @@ def build_room(room: dict) -> str:
         lines.append(f'boss_path = NodePath("../Inimigos/{t}_01")')
         lines.append(f"seal_during_fight = {npath(durante)}")
         lines.append(f"locked_until_victory = {npath(ate_vitoria)}")
+        lines.append(f"revealed_on_victory = {npath(revela)}")
         lines.append(f'object_id = &"prologo/{room["id"]}/{t}"')
+
+    corda = CORDAS.get(room["id"])
+    if corda:
+        cx, ytop, ype = corda
+        lines.append("")
+        lines.append('[node name="Corda" type="Area2D" parent="."]')
+        lines.append(f"position = Vector2({fmt(cx)}, {fmt(ytop)})")
+        lines.append('script = ExtResource("ladder")')
+        lines.append(f"height = {fmt(ype - ytop)}")
+        lines.append('segment = ExtResource("corda_tex")')
+        lines.append("segment_width = 8")
+    chave = CHAVES.get(room["id"])
+    if chave:
+        lines.append("")
+        lines.append('[node name="ChaveDaPonte" type="Area2D" parent="."]')
+        lines.append(f"position = Vector2({fmt(chave['x'])}, {fmt(chao_em(room, chave['x']))})")
+        lines.append('script = ExtResource("chave")')
+        lines.append(f'marco = &"{chave["marco"]}"')
+        lines.append(f'boss_object_id = &"{chave["boss"]}"')
+        lines.append(f'arena = NodePath("../{chave["arena"]}")')
+        lines.append('textura = ExtResource("chave_tex")')
+        lines.append('luz = ExtResource("chave_luz")')
+
+    if room["id"] in ENCONTROS and inims:
+        nomes = [n for n in nomes_inimigos(room["id"]) if not n.startswith("B")]
+        lines.append("")
+        lines.append('[node name="EncontrosEstrada" type="Node" parent="."]')
+        lines.append('script = ExtResource("encontros")')
+        lines.append(f'sala = "{room["id"]}"')
+        lines.append("inimigos = Array[NodePath]([" + ", ".join(f'NodePath("../Inimigos/{n}")' for n in nomes) + "])")
+    bl = BLOQUEIOS.get(room["id"])
+    if bl:
+        lines.append("")
+        lines.append('[node name="Bloqueio" type="Node2D" parent="."]')
+        lines.append(f"position = Vector2({fmt(room['w'] - 24)}, 0)")
+        lines.append('script = ExtResource("bloqueio")')
+        lines.append(f'marco = &"{bl["marco"]}"')
+        lines.append(f'passagem = NodePath("../{bl["passagem"]}")')
+        lines.append(f"tamanho = Vector2(8, {fmt(room['h'])})")
+        lines.append(f"aviso = {tscn_str(bl['aviso'])}")
+        if "marco_alt" in bl:
+            lines.append(f'marco_alt = &"{bl["marco_alt"]}"')
+            lines.append(f"aviso_alt = {tscn_str(bl['aviso_alt'])}")
+    somem = SOMEM_COM_COMBOIO.get(room["id"])
+    if somem:
+        lines.append("")
+        lines.append('[node name="ComboioParte" type="Node" parent="."]')
+        lines.append('script = ExtResource("vispm")')
+        lines.append('marco = &"comboio_partiu"')
+        lines.append("alvos = Array[NodePath]([" + ", ".join(f'NodePath("../{n}")' for n in somem) + "])")
 
     lines.append("")
     lines.append('[node name="SalaHUD" type="CanvasLayer" parent="."]')
@@ -1458,6 +1672,12 @@ def main() -> None:
         for p in problemas:
             print("  ", p)
         raise SystemExit(1)
+    obrig = sorted(f"{sid}/{n}" for sid in ENCONTROS for n in nomes_inimigos(sid))
+    gd = (ROOT / "scripts/level/encontros_estrada.gd").read_text(encoding="utf-8")
+    import re
+    lista = sorted(re.findall(r'"(V\d\d/E\d\d_\d\d)"', gd.split("const OBRIGATORIOS", 1)[1].split("\n", 1)[0]))
+    if obrig != lista:
+        raise SystemExit(f"encontros_estrada.gd OBRIGATORIOS {lista} não bate com INIMIGOS {obrig}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for old in OUT_DIR.glob("*.tscn"):
         old.unlink()

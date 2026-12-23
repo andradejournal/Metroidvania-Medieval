@@ -13,10 +13,16 @@ extends Node2D
 @export var boss_path: NodePath
 @export var seal_during_fight: Array[NodePath] = []
 @export var locked_until_victory: Array[NodePath] = []
+## Nós que só existem depois da vitória (a corda da D08 e a passagem no alto dela): escondidos e
+## sem colisão de área (Area2D: monitoring e monitorable desligados) até o chefe cair.
+@export var revealed_on_victory: Array[NodePath] = []
 @export var boss_title := "VARDAN, O SENTINELA MORTO"
 @export var victory_text := "O sentinela tombou"
 ## Id da vitória no save do MetSys.
 @export var object_id: StringName = &"prologo/D08/vardan"
+
+## O chefe caiu (só na luta; quem chega depois lê `MetSys.is_object_id_stored(object_id)`).
+signal victory
 
 var boss: VardanAI
 var _grades: Dictionary = {}       # Passage -> StaticBody2D
@@ -28,7 +34,9 @@ func _ready() -> void:
 	if MetSys.save_data == null:
 		MetSys.set_save_data()
 	boss = get_node_or_null(boss_path) as VardanAI
-	if MetSys.is_object_id_stored(object_id):
+	var venceu := MetSys.is_object_id_stored(object_id)
+	_reveal(venceu)
+	if venceu:
 		if boss != null:
 			boss.queue_free()
 		boss = null
@@ -56,6 +64,8 @@ func _on_defeated() -> void:
 	MetSys.save_data.stored_objects[object_id] = true
 	for p in seal_during_fight + locked_until_victory:
 		_unseal(get_node_or_null(p) as Passage)
+	_reveal(true)
+	victory.emit()
 	_toast(victory_text)
 	get_tree().create_timer(2.5).timeout.connect(func() -> void: _barra.visible = false)
 
@@ -73,6 +83,16 @@ func _check_reset() -> void:
 		_titulo.text = boss_title
 		for p in seal_during_fight:
 			_unseal(get_node_or_null(p) as Passage)
+
+
+func _reveal(show: bool) -> void:
+	for np in revealed_on_victory:
+		var n := get_node_or_null(np)
+		if n is CanvasItem:
+			(n as CanvasItem).visible = show
+		if n is Area2D:
+			(n as Area2D).set_deferred(&"monitoring", show)
+			(n as Area2D).set_deferred(&"monitorable", show)
 
 
 func _seal(p: Passage) -> void:
